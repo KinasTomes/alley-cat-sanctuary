@@ -297,7 +297,7 @@ function Sanctuary.pruneMissingTeamCats(data: PlayerData)
     end
 end
 
-function Sanctuary.advanceIncome(data: PlayerData, elapsedSeconds: number)
+function Sanctuary.advanceIncome(data: PlayerData, elapsedSeconds: number, weatherMoodPct: number?)
     if #data.sanctuaryCrew == 0 then
         return
     end
@@ -318,7 +318,7 @@ function Sanctuary.advanceIncome(data: PlayerData, elapsedSeconds: number)
     end
 
     local lazyMoodPct = math.min(LAZY_MOOD_CAP, lazyCount * LAZY_MOOD_PER_CAT)
-    local sanctuaryBuff = Sanctuary.tier(data).buff * (100 + lazyMoodPct) / 100
+    local sanctuaryBuff = Sanctuary.tier(data).buff * (100 + lazyMoodPct + (weatherMoodPct or 0)) / 100
 
     -- Weight and tier are integer percentages, with hungry income divided by two.
     local units = data.meta.coinRemainderUnits + rate * sanctuaryBuff * (elapsedSeconds + fed)

@@ -2,6 +2,9 @@
   "name": "Alley Cat Sanctuary",
   "tree": {
     "$className": "DataModel",
+    "Lighting": {
+      "WorldAtmosphere": { "$path": "assets/WorldAtmosphere.rbxmx" }
+    },
     "Players": {
       "$properties": { "CharacterAutoLoads": false }
     },
@@ -13,6 +16,7 @@
     },
     "ReplicatedStorage": {
       "CatTemplates": { "$path": "assets/CatTemplates.rbxmx" },
+      "WorldState": { "$path": "assets/WorldState.rbxmx" },
       "SanctuaryRemote": { "$className": "RemoteEvent" },
       "Shared": { "$path": "src/shared" }
     },

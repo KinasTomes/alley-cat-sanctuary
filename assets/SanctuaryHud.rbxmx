@@ -427,7 +427,7 @@
             <bool name="ClipsDescendants">false</bool>
             <bool name="Draggable">false</bool>
             <bool name="Interactable">true</bool>
-            <int name="LayoutOrder">2</int>
+            <int name="LayoutOrder">3</int>
             <Ref name="NextSelectionDown">null</Ref>
             <Ref name="NextSelectionLeft">null</Ref>
             <Ref name="NextSelectionRight">null</Ref>
@@ -530,7 +530,7 @@
             <bool name="ClipsDescendants">false</bool>
             <bool name="Draggable">false</bool>
             <bool name="Interactable">true</bool>
-            <int name="LayoutOrder">3</int>
+            <int name="LayoutOrder">4</int>
             <Ref name="NextSelectionDown">null</Ref>
             <Ref name="NextSelectionLeft">null</Ref>
             <Ref name="NextSelectionRight">null</Ref>
@@ -633,7 +633,7 @@
             <bool name="ClipsDescendants">false</bool>
             <bool name="Draggable">false</bool>
             <bool name="Interactable">true</bool>
-            <int name="LayoutOrder">4</int>
+            <int name="LayoutOrder">5</int>
             <Ref name="NextSelectionDown">null</Ref>
             <Ref name="NextSelectionLeft">null</Ref>
             <Ref name="NextSelectionRight">null</Ref>
@@ -742,7 +742,7 @@
             <bool name="ClipsDescendants">false</bool>
             <bool name="Draggable">false</bool>
             <bool name="Interactable">true</bool>
-            <int name="LayoutOrder">5</int>
+            <int name="LayoutOrder">6</int>
             <Ref name="NextSelectionDown">null</Ref>
             <Ref name="NextSelectionLeft">null</Ref>
             <Ref name="NextSelectionRight">null</Ref>
@@ -874,7 +874,7 @@
             <bool name="ClipsDescendants">false</bool>
             <bool name="Draggable">false</bool>
             <bool name="Interactable">true</bool>
-            <int name="LayoutOrder">18</int>
+            <int name="LayoutOrder">19</int>
             <Ref name="NextSelectionDown">null</Ref>
             <Ref name="NextSelectionLeft">null</Ref>
             <Ref name="NextSelectionRight">null</Ref>
@@ -977,7 +977,7 @@
             <bool name="ClipsDescendants">false</bool>
             <bool name="Draggable">false</bool>
             <bool name="Interactable">true</bool>
-            <int name="LayoutOrder">6</int>
+            <int name="LayoutOrder">7</int>
             <Ref name="NextSelectionDown">null</Ref>
             <Ref name="NextSelectionLeft">null</Ref>
             <Ref name="NextSelectionRight">null</Ref>
@@ -1086,7 +1086,7 @@
             <bool name="ClipsDescendants">false</bool>
             <bool name="Draggable">false</bool>
             <bool name="Interactable">true</bool>
-            <int name="LayoutOrder">7</int>
+            <int name="LayoutOrder">8</int>
             <Ref name="NextSelectionDown">null</Ref>
             <Ref name="NextSelectionLeft">null</Ref>
             <Ref name="NextSelectionRight">null</Ref>
@@ -1218,7 +1218,7 @@
             <bool name="ClipsDescendants">false</bool>
             <bool name="Draggable">false</bool>
             <bool name="Interactable">true</bool>
-            <int name="LayoutOrder">8</int>
+            <int name="LayoutOrder">9</int>
             <Ref name="NextSelectionDown">null</Ref>
             <Ref name="NextSelectionLeft">null</Ref>
             <Ref name="NextSelectionRight">null</Ref>
@@ -1327,7 +1327,7 @@
             <bool name="ClipsDescendants">false</bool>
             <bool name="Draggable">false</bool>
             <bool name="Interactable">true</bool>
-            <int name="LayoutOrder">9</int>
+            <int name="LayoutOrder">10</int>
             <Ref name="NextSelectionDown">null</Ref>
             <Ref name="NextSelectionLeft">null</Ref>
             <Ref name="NextSelectionRight">null</Ref>
@@ -1465,7 +1465,7 @@
             <bool name="ClipsDescendants">false</bool>
             <bool name="Draggable">false</bool>
             <bool name="Interactable">true</bool>
-            <int name="LayoutOrder">16</int>
+            <int name="LayoutOrder">17</int>
             <Ref name="NextSelectionDown">null</Ref>
             <Ref name="NextSelectionLeft">null</Ref>
             <Ref name="NextSelectionRight">null</Ref>
@@ -1597,7 +1597,7 @@
             <bool name="ClipsDescendants">false</bool>
             <bool name="Draggable">false</bool>
             <bool name="Interactable">true</bool>
-            <int name="LayoutOrder">17</int>
+            <int name="LayoutOrder">18</int>
             <Ref name="NextSelectionDown">null</Ref>
             <Ref name="NextSelectionLeft">null</Ref>
             <Ref name="NextSelectionRight">null</Ref>
@@ -1700,7 +1700,7 @@
             <bool name="ClipsDescendants">false</bool>
             <bool name="Draggable">false</bool>
             <bool name="Interactable">true</bool>
-            <int name="LayoutOrder">10</int>
+            <int name="LayoutOrder">11</int>
             <Ref name="NextSelectionDown">null</Ref>
             <Ref name="NextSelectionLeft">null</Ref>
             <Ref name="NextSelectionRight">null</Ref>
@@ -1809,7 +1809,7 @@
             <bool name="ClipsDescendants">false</bool>
             <bool name="Draggable">false</bool>
             <bool name="Interactable">true</bool>
-            <int name="LayoutOrder">11</int>
+            <int name="LayoutOrder">12</int>
             <Ref name="NextSelectionDown">null</Ref>
             <Ref name="NextSelectionLeft">null</Ref>
             <Ref name="NextSelectionRight">null</Ref>
@@ -1941,7 +1941,7 @@
             <bool name="ClipsDescendants">false</bool>
             <bool name="Draggable">false</bool>
             <bool name="Interactable">true</bool>
-            <int name="LayoutOrder">12</int>
+            <int name="LayoutOrder">13</int>
             <Ref name="NextSelectionDown">null</Ref>
             <Ref name="NextSelectionLeft">null</Ref>
             <Ref name="NextSelectionRight">null</Ref>
@@ -2050,7 +2050,7 @@
             <bool name="ClipsDescendants">false</bool>
             <bool name="Draggable">false</bool>
             <bool name="Interactable">true</bool>
-            <int name="LayoutOrder">13</int>
+            <int name="LayoutOrder">14</int>
             <Ref name="NextSelectionDown">null</Ref>
             <Ref name="NextSelectionLeft">null</Ref>
             <Ref name="NextSelectionRight">null</Ref>
@@ -2182,7 +2182,7 @@
             <bool name="ClipsDescendants">false</bool>
             <bool name="Draggable">false</bool>
             <bool name="Interactable">true</bool>
-            <int name="LayoutOrder">14</int>
+            <int name="LayoutOrder">15</int>
             <Ref name="NextSelectionDown">null</Ref>
             <Ref name="NextSelectionLeft">null</Ref>
             <Ref name="NextSelectionRight">null</Ref>
@@ -2291,7 +2291,7 @@
             <bool name="ClipsDescendants">false</bool>
             <bool name="Draggable">false</bool>
             <bool name="Interactable">true</bool>
-            <int name="LayoutOrder">15</int>
+            <int name="LayoutOrder">16</int>
             <Ref name="NextSelectionDown">null</Ref>
             <Ref name="NextSelectionLeft">null</Ref>
             <Ref name="NextSelectionRight">null</Ref>
@@ -2362,6 +2362,109 @@
               <UniqueId name="UniqueId">107c9cf750a5f8980b22f9d200001cf0</UniqueId>
             </Properties>
           </Item>
+        </Item>
+        <Item class="TextLabel" referent="RBXC7DDBE6BEC8B4B9EAC29737B6DDBCC50">
+          <Properties>
+            <Font name="FontFace">
+              <Family>
+                <url>rbxasset://fonts/families/GothamSSm.json</url>
+              </Family>
+              <Weight>500</Weight>
+              <Style>Normal</Style>
+              <CachedFaceId>
+                <url>rbxasset://fonts/Montserrat-Medium.ttf</url>
+              </CachedFaceId>
+            </Font>
+            <float name="LineHeight">1</float>
+            <string name="LocalizationMatchIdentifier" />
+            <string name="LocalizationMatchedSourceText" />
+            <int name="MaxVisibleGraphemes">-1</int>
+            <string name="OpenTypeFeatures" />
+            <bool name="RichText">false</bool>
+            <string name="Text">Day  â¢  Sunny</string>
+            <Color3 name="TextColor3">
+              <R>0.87843138</R>
+              <G>0.811764717</G>
+              <B>0.686274529</B>
+            </Color3>
+            <token name="TextDirection">0</token>
+            <bool name="TextScaled">false</bool>
+            <float name="TextSize">12</float>
+            <Color3 name="TextStrokeColor3">
+              <R>0</R>
+              <G>0</G>
+              <B>0</B>
+            </Color3>
+            <float name="TextStrokeTransparency">1</float>
+            <float name="TextTransparency">0</float>
+            <token name="TextTruncate">0</token>
+            <bool name="TextWrapped">false</bool>
+            <token name="TextXAlignment">0</token>
+            <token name="TextYAlignment">1</token>
+            <bool name="Active">false</bool>
+            <Vector2 name="AnchorPoint">
+              <X>0</X>
+              <Y>0</Y>
+            </Vector2>
+            <token name="AutomaticSize">0</token>
+            <Color3 name="BackgroundColor3">
+              <R>0.639215708</R>
+              <G>0.635294139</G>
+              <B>0.647058845</B>
+            </Color3>
+            <float name="BackgroundTransparency">1</float>
+            <Color3 name="BorderColor3">
+              <R>0.105882354</R>
+              <G>0.164705887</G>
+              <B>0.20784314</B>
+            </Color3>
+            <token name="BorderMode">0</token>
+            <int name="BorderSizePixel">1</int>
+            <bool name="ClipsDescendants">false</bool>
+            <bool name="Draggable">false</bool>
+            <bool name="Interactable">true</bool>
+            <int name="LayoutOrder">2</int>
+            <Ref name="NextSelectionDown">null</Ref>
+            <Ref name="NextSelectionLeft">null</Ref>
+            <Ref name="NextSelectionRight">null</Ref>
+            <Ref name="NextSelectionUp">null</Ref>
+            <UDim2 name="Position">
+              <XS>0</XS>
+              <XO>0</XO>
+              <YS>0</YS>
+              <YO>0</YO>
+            </UDim2>
+            <float name="Rotation">0</float>
+            <bool name="Selectable">false</bool>
+            <Ref name="SelectionImageObject">null</Ref>
+            <int name="SelectionOrder">0</int>
+            <token name="Sink">0</token>
+            <UDim2 name="Size">
+              <XS>1</XS>
+              <XO>0</XO>
+              <YS>0</YS>
+              <YO>16</YO>
+            </UDim2>
+            <token name="SizeConstraint">0</token>
+            <bool name="Visible">true</bool>
+            <int name="ZIndex">1</int>
+            <bool name="AutoLocalize">true</bool>
+            <Ref name="RootLocalizationTable">null</Ref>
+            <token name="SelectionBehaviorDown">0</token>
+            <token name="SelectionBehaviorLeft">0</token>
+            <token name="SelectionBehaviorRight">0</token>
+            <token name="SelectionBehaviorUp">0</token>
+            <bool name="SelectionGroup">false</bool>
+            <BinaryString name="AttributesSerialize" />
+            <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+            <bool name="DefinesCapabilities">false</bool>
+            <UniqueId name="HistoryId">4d9864ec5ce60f0c0b22f15f000011c2</UniqueId>
+            <string name="Name">WeatherLabel</string>
+            <BinaryString name="SerializedOverrides" />
+            <int64 name="SourceAssetId">-1</int64>
+            <SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+            <UniqueId name="UniqueId">107c9cf750a5f8980b22f9d200001fd0</UniqueId>
+          </Properties>
         </Item>
       </Item>
       <Item class="ScrollingFrame" referent="RBX6A460BF36F524D2C809CD686F7C15CD7">

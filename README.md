@@ -18,6 +18,12 @@ Thông số cho bản chơi thử: mỗi thùng cho 1 Scrap và hồi sau 10 gi�
 - Từ Sanctuary Lv.2, nâng thành **Cat Tree Park** với **10.000 Paw Coins + 90 Scrap**. Lv.3 mở bát dụ thứ ba, 10 chỗ Crew, 4 chỗ Squad và hệ số sản lượng ×1,35. Bát thứ ba dùng phím **G** khi đứng gần.
 - Trong Edit mode, chỉnh phố tại `Workspace > Alley District > Old Town`. Bát thứ ba và Cat Tree nằm trong từng plot. Bốn mẫu mèo Rare nằm trong `ReplicatedStorage > CatTemplates`.
 
+## Ngày đêm và thời tiết
+
+HUD hiển thị ngày hoặc đêm cùng thời tiết hiện tại. Mỗi vòng có 12 phút ngày và 8 phút đêm. Server roll thời tiết sau mỗi 10–15 phút. Sunny cộng 10 điểm phần trăm Mood vào thu nhập Crew. Các thông số dùng tỷ lệ 55% Sunny, 25% Rain, 15% Snow và 5% Fog.
+
+Trong Edit mode, chỉnh mưa và tuyết tại `ReplicatedStorage > WorldState > WeatherParticles` và chỉnh khí quyển tại `Lighting > WorldAtmosphere`. Đèn, HUD và hạt thời tiết cập nhật khi chạy game.
+
 ## Mở trong Roblox Studio
 
 1. Mở `AlleyCatSanctuary.rbxlx` trong Roblox Studio. Nếu chưa có file place, tạo từ repo bằng `rojo build -o AlleyCatSanctuary.rbxlx`.
@@ -31,6 +37,8 @@ Sau khi chỉnh asset trong Studio, lưu place. Để thay đổi theo vào bả
 Để sửa code với Studio đang mở, chạy `rojo serve` rồi kết nối qua plugin Rojo. ProfileStore đã nằm trong `vendor/` cùng phiên bản nguồn và giấy phép, nên build chỉ cần Rojo.
 
 ## Kiểm tra
+
+- Chạy `luau tests/weather.luau` để kiểm tra chu kỳ, trọng số thời tiết và thu nhập Sunny.
 
 - Chạy `luau tests/phase1.luau`, `luau tests/phase2.luau` và `luau tests/phase3.luau` để kiểm tra logic trên Linux. Phase 2 có bài kiểm tra chuyển dữ liệu từ Phase 1, mở cổng, giá và tồn kho, hai bát, RNG và cách server chấm điểm.
 - Khi mở profile mới trong Studio, lọc từ khóa `[Phase 2]` ở **Output** để ghi các mốc mèo đầu tiên, đủ Crew khởi đầu, đủ Scrap và mở City Park. Thoát trước khi mở cổng sẽ ghi thời gian đã chơi.

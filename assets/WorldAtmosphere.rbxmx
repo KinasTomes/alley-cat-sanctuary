@@ -1,0 +1,30 @@
+<roblox version="4">
+  <Item class="Atmosphere" referent="RBX85C96067CBE948F49A799D1F67460FA5">
+    <Properties>
+      <Color3 name="Color">
+        <R>0.847058833</R>
+        <G>0.90196079</G>
+        <B>1</B>
+      </Color3>
+      <Color3 name="Decay">
+        <R>0.360799998</R>
+        <G>0.235300004</G>
+        <B>0.0549000017</B>
+      </Color3>
+      <float name="Density">0.180000007</float>
+      <float name="Glare">0</float>
+      <float name="Haze">0.400000006</float>
+      <float name="Offset">0</float>
+      <float name="StartDistance">0</float>
+      <BinaryString name="AttributesSerialize" />
+      <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+      <bool name="DefinesCapabilities">false</bool>
+      <UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+      <string name="Name">WorldAtmosphere</string>
+      <BinaryString name="SerializedOverrides" />
+      <int64 name="SourceAssetId">-1</int64>
+      <SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+      <UniqueId name="UniqueId">107c9cf750a5f8980b22f9d200001fcf</UniqueId>
+    </Properties>
+  </Item>
+</roblox>

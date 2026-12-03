@@ -9,6 +9,7 @@ local ProfileStore = require(script.Parent.Parent.ProfileStore)
 local Sanctuary = require(script.Parent.Sanctuary)
 local Alley = require(script.Parent.Alley)
 local Park = require(script.Parent.Park)
+local WorldClock = require(ReplicatedStorage.Shared.WorldClock)
 local remote = ReplicatedStorage:WaitForChild("SanctuaryRemote") :: RemoteEvent
 
 local TICK_SECONDS = 5
@@ -18,6 +19,15 @@ local useMock = studio and workspace:GetAttribute("UseStudioDataStore") ~= true
 local profiles = ProfileStore.New(if studio then "AlleyCatSanctuary_Studio_v1" else "AlleyCatSanctuary_v1", template)
 local store = if useMock then profiles.Mock else profiles
 local random = Random.new()
+local weatherRandom = Random.new()
+local worldState = ReplicatedStorage:WaitForChild("WorldState")
+local cycleStartedAt = os.time()
+local weather: WorldClock.Weather = "Sunny"
+local weatherEndsAt = cycleStartedAt + weatherRandom:NextInteger(600, 900)
+worldState:SetAttribute("CycleStartedAt", cycleStartedAt)
+worldState:SetAttribute("TimeOfDay", "Day")
+worldState:SetAttribute("Weather", weather)
+worldState:SetAttribute("WeatherEndsAt", weatherEndsAt)
 
 type Session = {
     profile: typeof(assert(store:StartSessionAsync("", {}))),
@@ -31,11 +41,31 @@ type Session = {
 local sessions: { [Player]: Session } = {}
 local slots: { [number]: boolean } = {}
 
-local function settle(session: Session, now: number)
+local function settleIncome(session: Session, now: number)
     if now > session.incomeAt then
-        Sanctuary.advanceIncome(session.profile.Data, now - session.incomeAt)
+        Sanctuary.advanceIncome(session.profile.Data, now - session.incomeAt, WorldClock.weatherMood(weather))
         session.incomeAt = now
     end
+end
+
+local function updateWeather(now: number)
+    while now >= weatherEndsAt do
+        -- Close the previous weather interval before changing the Crew multiplier.
+        for _, session in sessions do
+            if session.profile:IsActive() then
+                settleIncome(session, weatherEndsAt)
+            end
+        end
+        weather = WorldClock.rollWeather(weatherRandom:NextInteger(1, 100))
+        weatherEndsAt += weatherRandom:NextInteger(600, 900)
+        worldState:SetAttribute("Weather", weather)
+        worldState:SetAttribute("WeatherEndsAt", weatherEndsAt)
+    end
+end
+
+local function settle(session: Session, now: number)
+    updateWeather(now)
+    settleIncome(session, now)
 end
 
 local function status(player: Player, session: Session)
@@ -462,9 +492,11 @@ task.spawn(function()
     while not ProfileStore.IsClosing do
         task.wait(TICK_SECONDS)
         local now = os.time()
+        updateWeather(now)
+        worldState:SetAttribute("TimeOfDay", WorldClock.phase(now - cycleStartedAt))
         for player, session in sessions do
             if session.profile:IsActive() and player.Parent == Players then
-                settle(session, now)
+                settleIncome(session, now)
                 if Sanctuary.tryMidasDrop(session.profile.Data, now, function(min, max) return random:NextInteger(min, max) end) then
                     remote:FireClient(player, "Feedback", "Midas Paw found 1 Golden Catnip!")
                 end
