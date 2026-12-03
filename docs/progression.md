@@ -43,7 +43,11 @@ Mỗi món mua 1 lần và cộng dồn vào `Furniture Mood` trong công thức
 ## 3. Bảng Tỉ lệ & Hệ số (RNG & Multipliers)
 
 ### A. Độ hiếm (Rarity) & Thu nhập gốc
-*Tỉ lệ áp dụng khi dùng Bait chuẩn của Zone tương ứng (chưa tính Luck Boost).*
+Đây là trọng số gốc. Với Lure, dùng cấp thấp hơn giữa vùng đã mở cao nhất và vùng của mồi. Giữ các giống từ Z1 đến cấp đó theo bảng vùng. Legendary và Secret luôn bị loại khỏi Lure. Mồi Z5 không cải thiện Lure so với Z4 nên chỉ dùng ngoài map.
+
+Wild dùng vùng của điểm spawn và các vùng trước đó. Chỉ thêm Secret ở Z5 khi có Blood Moon hoặc Fog / Starry Night. Lykoi cần Blood Moon. Fish Truck Spill dùng riêng nhóm Epic và Legendary tại Z4, vẫn áp dụng điều kiện của Lykoi. Blood Moon áp dụng hiệu ứng toàn map, giữ điều kiện vùng.
+
+Loại bậc không còn giống, áp dụng Luck rồi chuẩn hóa. Chọn đều giữa các giống hợp lệ trong bậc. Pool rỗng thì hủy trước khi trừ mồi. Wild roll giống chung khi spawn, chỉ dùng Luck toàn server. Mồi khi bắt phải đạt cấp vùng của điểm spawn. Luck cá nhân chỉ dùng ở Lure. Xem [kết quả tính](balance.md).
 
 | Rarity | Sanctuary Lure | Wild Encounter | Base Income (Paw Coins/phút) |
 | :--- | :---: | :---: | :---: |
@@ -55,7 +59,7 @@ Mỗi món mua 1 lần và cộng dồn vào `Furniture Mood` trong công thức
 | **Secret** | 0% *(chỉ Event/Weather)* | 0.3% | 8,000 |
 
 ### B. Cân nặng (Weight Tiers)
-Cân nặng ảnh hưởng trực tiếp tới **kích thước model (Scale)** và **hệ số thu nhập**:
+Roll hạng trước, sau đó chọn đều theo bước 0,1 kg trong khoảng đóng của hạng. Cân nặng ảnh hưởng trực tiếp tới **kích thước model (Scale)** và **hệ số thu nhập**:
 
 | Hạng cân | Khoảng cân | Tỉ lệ gốc | Model Scale | Weight Multiplier |
 | :--- | :---: | :---: | :---: | :---: |
@@ -66,18 +70,18 @@ Cân nặng ảnh hưởng trực tiếp tới **kích thước model (Scale)** 
 | **Colossal** | 15.1 – 20.0 kg | 1% | 2.3x | x5.0 |
 
 ### C. Đột biến (Mutations)
-Roll độc lập với Rarity. Mỗi con mèo chỉ có tối đa 1 Mutation:
+Roll độc lập với Rarity bằng một lượt chọn giữa các kết quả đủ điều kiện. Blood Moon thay mức Spectral ban đêm. Xem [bảng None](balance.md). Mỗi con mèo chỉ có tối đa 1 Mutation:
 
 | Mutation | Điều kiện xuất hiện | Tỉ lệ | Mutation Multiplier |
 | :--- | :--- | :---: | :---: |
-| **None** | Mặc định | ~88–95% | x1.0 |
+| **None** | Mặc định | Phần còn lại đến 100% | x1.0 |
 | **Drenched** | Trời mưa (Rain) | 12% | x1.8 |
 | **Frosted** | Trời tuyết (Snow) | 10% | x2.2 |
-| **Gilded** | Mọi lúc (tăng mạnh khi dùng Premium Bait) | 2% | x4.0 |
+| **Gilded** | Mọi lúc | 2% | x4.0 |
 | **Spectral** | Ban đêm / *Blood Moon* | 5% *(15% khi Event)* | x3.5 |
 
 ### D. Nội tại (Traits — có thể Reroll)
-Roll khi thu phục (20% cơ hội có Trait sẵn, 80% không có). Dùng **Golden Catnip** hoặc **Trait Reroll** để đổi:
+Dùng cùng phân phối với Reroll nếu có Trait. Roll khi thu phục (20% cơ hội có Trait sẵn, 80% không có). Dùng **Golden Catnip** hoặc **Trait Reroll** để đổi:
 
 | Trait | Tỉ lệ khi Reroll | Hiệu ứng |
 | :--- | :---: | :--- |
@@ -85,7 +89,7 @@ Roll khi thu phục (20% cơ hội có Trait sẵn, 80% không có). Dùng **Gol
 | **Lazy** | 30% | Bản thân ngủ nhiều (-20% thu nhập cá nhân), mỗi con +3% Mood cho Sanctuary Crew (tối đa +15% từ 5 con) |
 | **Nimble** | 20% | Giảm 15% thời gian hồi Scavenging & tăng tốc chạy |
 | **Odd-Eyed** | 8% | +50% thu nhập + hiệu ứng mắt 2 màu phát sáng |
-| **Midas Paw** | 2% | x2.5 thu nhập bản thân + tỉ lệ nhỏ rớt 1 Golden Catnip mỗi giờ (trần tối đa 3 Golden Catnip/ngày toàn tài khoản) |
+| **Midas Paw** | 2% | x2.5 thu nhập bản thân (chưa bật rơi Catnip vì thiếu xác suất) |
 
 ---
 
@@ -94,4 +98,4 @@ Roll khi thu phục (20% cơ hội có Trait sẵn, 80% không có). Dùng **Gol
 Không nhân trực tiếp tỉ lệ % (dễ vượt quá 100%). Dùng hệ thống **Weighted Pool**:
 * Mỗi độ hiếm có trọng số $W_i$. Khi có **Total Luck** ($L = \text{Luck Pass} \times \text{Bait} \times \text{Server Boost}$), chỉ tăng trọng số của nhóm từ **Rare trở lên** theo hệ số tuyến tính:
   $$W_{\text{rare}+}' = W_{\text{rare}+} \times (1 + 0.5 \times (L - 1))$$
-* Sau khi áp dụng hệ số, chia trọng số từng bậc cho tổng trọng số của các bậc đủ điều kiện. Với bảng Wild đầy đủ ở mục 3A, xác suất gặp Secret là 0,300% tại Luck ×1 và khoảng 0,607% tại ×8. Khi Luck tiếp tục tăng, xác suất tiến dần tới 0,3/35 ≈ 0,857%.
+* Sau khi áp dụng hệ số, chia trọng số từng bậc cho tổng trọng số của các bậc đủ điều kiện. Các hệ số chưa định lượng mặc định là phần tử trung hòa ×1. Xem [kiểm tra Luck](balance.md).

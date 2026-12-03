@@ -5,7 +5,7 @@ Chiến lược MVP: **Không model từng con mèo một.** Việc này quá t�
 *   **Mèo (Core Asset):**
     *   Tạo **1 Base Cat Rig** (khung xương chuẩn) duy nhất theo phong cách low-poly hoặc blocky (chuẩn Roblox).
     *   **Giống mèo (Breeds):** Phân biệt bằng cách vẽ lại Texture (UV Map) - mèo mướp, ba tư, tam thể... chỉ là đổi hình ảnh dán lên cùng một model.
-    *   **Cân nặng (Weight):** Code tự động `Scale` (phóng to/thu nhỏ) model theo trục XYZ. Mèo khổng lồ chỉ đơn giản là model scale x3.
+    *   **Cân nặng (Weight):** Code tự động `Scale` (phóng to/thu nhỏ) model theo trục XYZ. Dùng cột Model Scale trong [bảng cân nặng](../docs/progression.md).
     *   **Đột biến (Mutation):** Dùng Material có sẵn của Roblox (Neon cho mèo ma, Glass/Ice cho mèo tuyết) hoặc gắn Particle Emitter.
 *   **Môi trường & Đồ vật (Environment & Props):**
     *   *Giai đoạn đầu:* Tận dụng tối đa các gói Low-Poly City miễn phí trên Creator Store (Toolbox) để dựng map.

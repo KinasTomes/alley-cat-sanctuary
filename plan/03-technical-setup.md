@@ -13,16 +13,6 @@ Quên việc tự viết lại từ đầu đi, hãy dùng các thư viện đã
 - **Trove hoặc Janitor:** Dùng để dọn dẹp bộ nhớ (Memory Management). Khi người chơi rời server hoặc hủy minigame, Trove sẽ dọn sạch các connection/event để server không bị lag (Memory Leak) sau vài ngày chạy.
 - **ByteNet (Tùy chọn nâng cao):** Một thư viện gửi nhận RemoteEvent siêu tối ưu, dùng để đồng bộ vị trí của hàng trăm con mèo.
 
-## 3. Kiến Trúc Client - Server (Quy tắc "Không tin ai")
-- **Server (Kẻ phán xử):**
-    - Lưu giữ toàn bộ Data, tiền tệ, số lượng mèo.
-    - Code thuật toán quay Gacha, quyết định thời điểm/vị trí spawn mèo hiếm ngoài map.
-    - Duyệt và kiểm tra tốc độ chơi Minigame. Nếu Client báo thắng minigame trong 1 giây (trong khi game quy định mất 3 giây) -> Hủy và chặn (Anti-exploit).
-- **Client (Kẻ hiển thị):**
-    - Bấm nút và gửi yêu cầu (RemoteEvent) lên Server (Ví dụ: "Tôi muốn mở cái Bát thức ăn này").
-    - Render 3D và Hiệu ứng.
+## 3. Phân chia trách nhiệm
 
-## 4. Tối ưu hóa Model Mèo (Render Optimization)
-Roblox rất lag nếu có quá nhiều NPC chạy trên server. Giải pháp:
-- **Server:** Chứa 1 Part vô hình (khối vuông nhỏ) đại diện cho vị trí con mèo. Nó sẽ di chuyển, tìm đường... nhưng server tuyệt đối không chứa Mesh/Texture/Animation.
-- **Client:** Khi Client nhận thông tin vị trí khối vuông vô hình, nó sẽ tải Model 3D con mèo (đã lưu sẵn trong bộ nhớ của người chơi) ốp lên vị trí đó, tự tính toán Animation đi bộ bằng thư viện `RunService.Heartbeat`. Điều này giúp Server lúc nào cũng nhẹ nhàng 60 FPS kể cả có 200 con mèo.
+Theo [tech spec](../docs/tech-spec.md). Server quản lý dữ liệu và kết quả, client hiển thị. Đo FPS, bộ nhớ và lưu lượng khi đủ người và đội hình trước khi quyết định tối ưu mạng.

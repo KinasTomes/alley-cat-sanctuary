@@ -32,7 +32,7 @@ Dùng cột **Tiếng Anh (Source)** làm ngôn ngữ gốc trong Roblox Studio 
 | Tí hon | **Tiny** | Hạng cân nhỏ nhất (1.5 – 2.5 kg) |
 | Bình thường | **Normal** | Hạng cân mặc định (2.6 – 6.0 kg) |
 | Nặng cân | **Heavy** | Hạng cân khá lớn (6.1 – 10.0 kg) |
-| Ngoại cỡ / Khổng lồ | **Giant / Colossal** | Hạng cân lớn nhất (10.1 – 20.0 kg) |
+| Ngoại cỡ / Khổng lồ | **Giant / Colossal** | Hai hạng riêng theo [bảng cân nặng](progression.md) |
 | Đột biến | **Mutation** | Hiệu ứng ngoại hình & hệ số nhân theo thời tiết/sự kiện |
 | Ướt sũng | **Drenched** | Đột biến khi trời mưa |
 | Phủ tuyết | **Frosted** | Đột biến khi trời tuyết |
@@ -43,7 +43,7 @@ Dùng cột **Tiếng Anh (Source)** làm ngôn ngữ gốc trong Roblox Studio 
 | Lười | **Lazy** | Trait ngủ nhiều (-20% cá nhân) nhưng +3% Mood cho Sanctuary (tối đa +15%) |
 | Nhanh nhẹn | **Nimble** | Trait giảm thời gian hồi Scavenging & tăng tốc chạy |
 | Mắt 2 màu | **Odd-Eyed** (hoặc **Heterochromia**) | Trait hiếm (+50% thu nhập) |
-| Bàn chân vàng | **Midas Paw** | Trait cực hiếm (x2.5 thu nhập + rớt tối đa 3 Golden Catnip/ngày) |
+| Bàn chân vàng | **Midas Paw** | Trait cực hiếm (x2.5 thu nhập, chưa bật rơi Catnip) |
 
 ---
 
@@ -74,6 +74,6 @@ Dùng cột **Tiếng Anh (Source)** làm ngôn ngữ gốc trong Roblox Studio 
 | Mưa Cá Hồi | **Salmon Rain** | Server Boost x4 Luck do người chơi mua |
 | Tự động thu thập | **Auto-Collect** | Gamepass QoL |
 | Tự động cho ăn | **Auto-Feed** | Gamepass QoL |
-| Thẻ May Mắn | **Luck Pass** | Gamepass tăng tỉ lệ gặp mèo hiếm |
+| Thẻ May Mắn | **Luck Pass** | Gamepass tăng trọng số Rare trở lên tại bát |
 | Tăng cường Server | **Server Boost** | Developer Product khều nạp xã hội |
 | Đổi nội tại | **Trait Reroll** | Developer Product / tiêu Golden Catnip |

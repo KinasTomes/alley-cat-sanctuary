@@ -4,11 +4,17 @@
 
 Tách biệt thành 2 cơ chế để vừa **dễ farm số lượng lớn**, vừa tạo **kịch tính & cảm giác săn bắn** cho mèo hiếm.
 
+### Khởi đầu tại The Alley
+
+Profile mới có nhà Lv.1, Z1, bát ăn đầy, ví và kho trống. Tặng Dried Sardine bằng số slot Crew khởi đầu một lần. Khi hết mồi cơ bản, giữ tương tác tại đống carton Z1 như Scavenging để lấy một Dried Sardine miễn phí. Mỗi lượt kiểm tra lại kho. Từ Phase 2 có thể chọn nhặt một Scrap thay cho mồi. Gỗ, vải và carton cùng cộng vào một số Scrap.
+
+Mèo mới tự vào Crew nếu còn chỗ. Kho tính cả mèo đã xếp đội. Mỗi uid chỉ ở một đội hoặc dự bị. Khi đầy, cho đổi đội hoặc thả thủ công mèo dự bị chưa khóa sau xác nhận. Bản thử dùng sức chứa bằng tổng slot hai đội ở tier tối đa, chưa bán mở rộng.
+
 ### A. Sanctuary Lure (Gacha nhanh tại Khu trú ẩn)
 * **Mục đích:** Farm nhanh các giống **Common – Rare** (và tỉ lệ rất nhỏ ra Epic), săn Weight/Mutation hoặc hoàn thành Cat Index.
 * **Luồng hoạt động:**
   1. Đặt **Bait** vào bát mồi tại Sanctuary (có thể mở nhiều bát cùng lúc bằng nâng cấp hoặc Gamepass).
-  2. Thùng carton / bụi cây rung lắc trong 10–15 giây -> Hệ thống roll RNG (**Breed + Weight + Mutation + Trait**).
+  2. Thùng carton / bụi cây rung lắc trong 10 giây -> Hiện kết quả server đã roll khi đặt mồi (**Breed + Weight + Mutation + Trait**).
   3. Mèo nhảy ra -> Bấm tương tác để nhận luôn (hoặc **Auto-Collect** nếu có Gamepass).
 * **Tối ưu trải nghiệm:** Hỗ trợ **Auto-Delete / Auto-Release** theo độ hiếm hoặc cân nặng để tránh đầy kho khi treo máy (AFK).
 
@@ -16,13 +22,13 @@ Tách biệt thành 2 cơ chế để vừa **dễ farm số lượng lớn**, v
 * **Mục đích:** Thu phục mèo **Epic, Legendary, Secret** xuất hiện ngoài map hoặc trong **Server Event**.
 * **Luồng hoạt động:**
   1. **Phát hiện:** Mèo hiếm xuất hiện ngẫu nhiên tại khu vực tương ứng (kèm hiệu ứng ánh sáng/âm thanh báo hiệu).
-  2. **Đặt mồi & Kích hoạt:** Người chơi tiến lại gần và chọn **Bait** để dụ (mồi càng xịn tăng tỉ lệ giữ chân và giảm độ khó minigame).
+  2. **Đặt mồi & Kích hoạt:** Người chơi tiến lại gần và chọn **Bait** để dụ (theo điều kiện vùng trong progression.md).
   3. **Taming Minigame (3–6 giây, kiểu *Fisch*):**
      * Màn hình hiện thanh **Bond Bar** (thanh độ thân thiết) và một biểu tượng **Mèo** di chuyển lên/xuống ngẫu nhiên.
      * Người chơi giữ/nhả chuột (hoặc chạm màn hình trên mobile) để giữ vùng xanh (**Petting Zone**) bám theo biểu tượng Mèo.
      * **Độ khó scale theo chỉ số:** Rarity càng cao -> tốc độ đổi hướng càng gắt; Weight càng nặng -> thanh tiến độ đầy càng chậm; Mutation hiếm -> có hiệu ứng giật/nhiễu nhẹ.
   4. **Kết quả:**
-     * **Thắng:** Mèo gia nhập đội hình, hiện bảng khoe chỉ số (Rarity, Weight, Mutation, Trait) kèm thông báo toàn server nếu là Legendary/Secret.
+     * **Thắng:** Mèo vào kho theo quy tắc khởi đầu, hiện bảng khoe chỉ số (Rarity, Weight, Mutation, Trait) kèm thông báo toàn server nếu là Legendary/Secret.
      * **Thua:** Mèo chạy mất, tiêu hao 1 mồi. *(Anti-frustration: Người chơi vẫn nhận 1 chút Scrap hoặc điểm Pity tăng nhẹ độ rộng Petting Zone cho lần sau).*
 
 ---
@@ -53,8 +59,8 @@ Mỗi nhóm giống có 1 kỹ năng thực dụng để phục vụ khám phá 
 
 | Nhóm / Giống tiêu biểu | Kỹ năng (Passive) | Công dụng thực tế |
 | :--- | :--- | :--- |
-| **Maine Coon / Norwegian Forest** | *Heavy Lifter* | Tăng sức chứa đồ khi Scavenging & tăng lượng Paw Coins tha về mỗi chuyến. |
+| **Maine Coon / Norwegian Forest** | *Heavy Lifter* | Dự kiến tăng sức chứa khi Scavenging. Chưa bật khi chưa đo sức chứa. |
 | **Bengal / Savannah F1** | *High Jumper* | Cho phép người chơi nhảy cao / leo lên các khu vực mái nhà bị khóa. |
 | **Sphynx / Russian Blue** | *Treasure Sense* | Hiện viền phát sáng (highlight) rương ẩn, đống rác xịn và mèo Secret gần đó. |
-| **Siamese / Ragdoll** | *Charm* | Mở rộng vùng xanh (Petting Zone) thêm 10–15% khi chơi Taming Minigame. |
+| **Siamese / Ragdoll** | *Charm* | Dự kiến mở rộng vùng xanh (Petting Zone) khi chơi Taming Minigame. |
 | **Orange Cat** | *One Braincell* | Random mỗi 2 phút: 85% không làm gì, 15% tự đào ra Scrap hoặc Bait (tối đa bằng bậc Zone cao nhất đã mở khóa, không bao giờ ra Premium Bait). |

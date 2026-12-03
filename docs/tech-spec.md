@@ -35,7 +35,7 @@ src/
 │   │   ├── MinigameService.luau    # Khởi tạo & xác thực phiên Taming/Fishing
 │   │   ├── WorldService.luau       # Chu kỳ Ngày/Đêm, Thời tiết, Server Events
 │   │   ├── MonetizationService.luau# ProcessReceipt (Dev Products) & Gamepass
-│   │   ├── TradeService.luau       # Atomic swap + khóa 3s + Trading Tax (Trading Plaza)
+│   │   ├── TradeService.luau       # Đối soát giao dịch + khóa 3s + Trading Tax (Trading Plaza)
 │   │   └── LeaderboardService.luau # OrderedDataStore cập nhật định kỳ
 │   └── Main.server.luau
 │
@@ -72,8 +72,10 @@ export type PlayerData = {
         goldenCatnip: number,
     },
     inventory: {
-        bait: { [string]: number },      -- { BasicFish = 12, WagyuPate = 2 }
-        scrap: { [string]: number },     -- { Cardboard = 20, Wood = 15 }
+        bait: { [string]: number },      -- { DriedSardine = 12, WagyuPate = 2 }
+        scrap: number,
+        shopWindow: number,
+        purchased: { [string]: number },
     },
     cats: { [string]: CatData },         -- Map theo uid để truy xuất O(1)
     activeSquad: { string },             -- Danh sách uid mèo đi theo (giới hạn theo Sanctuary Lv.1–5 lần lượt là 3/3/4/5/6)
@@ -83,7 +85,7 @@ export type PlayerData = {
         furniture: { string },           -- Danh sách ID đồ trang trí đã sở hữu
         foodLevel: number,               -- 0..100 (Soft Upkeep, 100 tương đương 4 giờ)
         lureBowls: {                     -- Trạng thái các bát dụ đang chạy
-            [number]: { baitId: string, readyAt: number }?
+            [number]: { baitId: string, readyAt: number, result: CatData }?
         },
     },
     unlockedZones: { [string]: boolean },
@@ -101,7 +103,8 @@ export type PlayerData = {
         autoReleaseMaxWeight: number?,
     },
     meta: {
-        lastLogoutTime: number,          -- Dùng tính Offline Progression
+        settledAt: number,
+        coinRemainder: number,
         heaviestCatKg: number,           -- Phục vụ OrderedDataStore
         dailyCatnipDrops: {              -- Trần tối đa 3 Golden Catnip/ngày từ Midas Paw
             dayIndex: number,
@@ -117,7 +120,7 @@ export type PlayerData = {
 ## 3. Luồng Client – Server & Đồng bộ Trạng thái
 
 * **Trạng thái toàn World (WorldState):** Lưu bằng **Attributes** trên một Folder `ReplicatedStorage.WorldState` (VD: `TimeOfDay`, `Weather`, `ActiveEvent`, `ServerLuckMultiplier`, `BoostExpiresAt`). Đặt trong `ReplicatedStorage` tối ưu runtime hơn `Workspace` vì luôn đồng bộ sẵn tới Client mà không chịu ảnh hưởng của StreamingEnabled hay cây render/physics. Client chỉ cần lắng nghe `GetAttributeChangedSignal` để đổi ánh sáng, hạt mưa và banner UI — không cần spam RemoteEvent.
-* **Trạng thái riêng Người chơi:** Server gửi bản sao `PlayerData` khi vào game và gửi diff nhỏ mỗi khi có thay đổi (tiền, kho đồ, mèo mới) qua RemoteEvent `DataUpdated`.
+* **Trạng thái riêng Người chơi:** Server gửi dữ liệu hiển thị (loại meta và kết quả bát chưa nhận) khi vào game và gửi diff nhỏ mỗi khi có thay đổi (tiền, kho đồ, mèo mới) qua RemoteEvent `DataUpdated`.
 * **Render Mèo (Tối ưu hiệu năng):**
   * Server **không** dùng `Humanoid` cho 200 con mèo trong server (sẽ tụt FPS/tăng ping nặng).
   * Server chỉ giữ logic dữ liệu và vị trí đại diện nhẹ; **Client tự render model mèo + animation** chạy quanh Sanctuary và bám theo chủ bằng `RunService.Heartbeat` + nội suy (CFrame lerp).
@@ -130,19 +133,14 @@ Nguyên tắc: **Không bao giờ tin dữ liệu từ Client.**
 
 | Hệ thống | Nguy cơ Exploit | Cách chặn trên Server |
 | :--- | :--- | :--- |
-| **Gacha / Lure** | Client tự gửi kết quả roll mèo Secret | Server tự tính `WeightedRNG`, Client chỉ gửi lệnh `RequestCollectBowl(bowlIndex)` sau khi `os.time() >= readyAt`. |
+| **Gacha / Lure** | Client tự gửi kết quả roll mèo Secret | Server kiểm tra chủ bát, slot mở, bát trống, kho và mồi. Trừ mồi và lưu kết quả cùng hạn nhận trong một lần cập nhật profile. Khi nhận, kiểm tra lại chủ, hạn và kho. Kho đầy giữ nguyên bát. Thêm uid, ghi Index và xóa kết quả cùng lúc, không yield. Yêu cầu lặp không cấp thêm mèo. |
 | **Wild Spawn** | Script teleport cướp mèo hoặc bắt vô hạn | Dùng **Per-Player Claim** (`claimedUserIds[player.UserId] = true`) + kiểm tra khoảng cách (`(playerPos - spawnPos).Magnitude <= 25`) trước khi mở minigame. |
-| **Taming Minigame** | Script gửi thẳng tín hiệu "Thắng" ngay lập tức | Server lưu `sessionStartTime` + độ khó của con mèo đang roll. Nếu Client báo thắng nhanh hơn thời gian tối thiểu vật lý (VD: `< 2.5s`) -> từ chối và đánh dấu nghi vấn. |
-| **Trading Plaza** | Dupe mèo bằng cách ngắt mạng lúc trade | Bắt buộc dùng **ProfileStore Session Locking**. Thực hiện **Atomic Swap** trên cùng 1 frame trong bộ nhớ trước khi save; nếu 1 trong 2 người rời game giữa chừng -> hủy toàn bộ giao dịch. |
-| **Monetization** | Mua Dev Product nhưng bị crash trước khi nhận | Lưu `receiptInfo.PurchaseId` vào `meta.processedReceipts` trong ProfileStore, chỉ trả về `Enum.ProductPurchaseDecision.PurchaseGranted` sau khi lưu thành công. |
+| **Taming Minigame** | Kết quả thiếu căn cứ | Server giữ phiên, mô phỏng Bond từ thao tác giữ/nhả theo đồng hồ server, tự kết thúc và cấp thưởng một lần. |
+| **Trading Plaza** | Chỉ lưu được một bên | Khóa tài sản hai bên, lưu ý định theo mã giao dịch trước khi chuyển. Lưu quyết định hoàn tất hoặc hủy bền vững. Mỗi profile áp dụng quyết định một lần theo mã, đối soát giao dịch dở khi tải trước khi mở khóa. |
+| **Monetization** | Mua lặp | Lưu PurchaseId cùng phần thưởng, chỉ xác nhận sau khi lưu thành công. |
 
----
+[ProfileStore](https://github.com/MadStudioRoblox/ProfileStore) khóa phiên từng profile. [DataStore](https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing) cập nhật nguyên tử từng key. Trước khi mở trade phải thử phục hồi sau từng lần ghi và kiểm tra bảo toàn tài sản sau thuế.
 
-## 5. Lộ trình Xây dựng MVP (Phased Roadmap)
+## 5. Phạm vi triển khai
 
-Chia làm 4 giai đoạn để luôn có bản chạy thử (playable build) sớm nhất:
-
-1. **Phase 1 — Core Loop (Chơi được 1 người):** DataService (ProfileStore) + Plot Sanctuary Lv.1 + Đặt mồi Lure Bowl + Roll RNG (Breed/Weight) + Thu nhập Paw Coins cơ bản.
-2. **Phase 2 — Map & Active Gameplay:** Xây 2 Zone đầu (*The Alley*, *City Park*) + Scavenging + Fishing + Wild Spawn với Taming Minigame + Active Squad đi theo.
-3. **Phase 3 — Retention & Monetization:** Đủ 5 Zone + Mutation/Weather/Day-Night + Server Events + Offline Progression + Cat Index + Gamepasses & Server Boost (*Salmon Rain*).
-4. **Phase 4 — Endgame & Social:** Sub-place **Trading Plaza** + Trade 2 bước có thuế 5% + Leaderboards + tối ưu hóa UI Mobile/Localization (EN gốc).
+Theo [roadmap](../plan/01-master-roadmap.md). Schema trên là đích thiết kế. Chỉ thêm trường theo tính năng đã bật, tăng schemaVersion và kiểm tra chuyển đổi với bản lưu cũ. Nếu tải lỗi, không ghi đè bằng profile mới.
