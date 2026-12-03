@@ -8,12 +8,12 @@ Dự án được chia làm 4 giai đoạn chính để đảm bảo tiến đ�
 
 ## Phase 1: Core Loop & Foundation (Xây móng)
 **Mục tiêu:** Chạy được vòng lặp cốt lõi (Kiếm mồi -> Dụ mèo -> Lưu dữ liệu).
-- [ ] Thiết lập dự án: Cài VS Code, Github, và Rojo (khi có mạng).
-- [ ] Code kiến trúc Dữ liệu: Tích hợp thư viện `ProfileStore` để load/save.
-- [ ] Chức năng Gacha (Sanctuary Lure): Nhận mồi ở Z1, đặt mồi và lưu kết quả giống/cân nặng ngay, nhận sau 10 giây. Ghi giống vào Index từ lần nhận đầu tiên.
-- [ ] Hệ thống Economy ngầm (Idle): Code hàm loop cứ 5-10 giây tự tính toán chỉ số mèo trong "Sanctuary Crew" để cộng Paw Coins.
-
-- [ ] Kiểm tra hết mồi, kho đầy, đổi đội, thả mèo, nhận lặp, vào lại khi bát đang chạy và bảo toàn phần lẻ qua tick. Bật bát ăn cùng chức năng đổ đầy.
+- [x] Tạo project Rojo + Luau và blockout của Sanctuary tại The Alley.
+- [x] Tích hợp ProfileStore với kho test riêng trong Studio.
+- [x] Nhận mồi, đặt mồi và ghi kết quả ngay, nhận sau 10 giây và ghi giống vào Cat Index.
+- [x] Cộng Paw Coins theo thời gian thực, đổ đầy bát ăn, đổi đội và thả mèo dự bị.
+- [x] Chạy kiểm tra Luau và build file bằng Rojo trên Linux.
+- [ ] Chơi thử trong Roblox Studio. Kiểm tra UI, hai plot và lưu qua hai phiên theo [README](../README.md).
 
 ## Phase 2: Active Gameplay & Map (Trải nghiệm tương tác)
 **Mục tiêu:** Người chơi có lý do để chạy ra khỏi khu trú ẩn và tương tác với thành phố.
