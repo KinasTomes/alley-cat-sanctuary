@@ -8,6 +8,7 @@ local RunService = game:GetService("RunService")
 local ProfileStore = require(script.Parent.Parent.ProfileStore)
 local Sanctuary = require(script.Parent.Sanctuary)
 local Alley = require(script.Parent.Alley)
+local Park = require(script.Parent.Park)
 local remote = ReplicatedStorage:WaitForChild("SanctuaryRemote") :: RemoteEvent
 
 local TICK_SECONDS = 5
@@ -24,6 +25,8 @@ type Session = {
     incomeAt: number,
     lastRequest: number,
     lastThrottleNotice: number,
+    selectedBait: Sanctuary.Bait,
+    playtest: { startedAt: number, marks: { [string]: boolean } }?,
 }
 local sessions: { [Player]: Session } = {}
 local slots: { [number]: boolean } = {}
@@ -37,18 +40,42 @@ end
 
 local function status(player: Player, session: Session)
     local data = session.profile.Data
-    local lure = data.sanctuary.lure
+    local bowls = {}
+    for slot = 1, Sanctuary.tier(data).bowls do
+        local lure = data.sanctuary.lureBowls[tostring(slot)]
+        table.insert(bowls, { readyAt = if lure then lure.readyAt else nil })
+    end
     remote:FireClient(player, "Status", {
         coins = data.currencies.pawCoins,
-        bait = data.inventory.bait.DriedSardine,
+        sardines = data.inventory.bait.DriedSardine,
+        mackerel = data.inventory.bait.FreshMackerel,
+        selectedBait = session.selectedBait,
         foodSeconds = data.sanctuary.foodSeconds,
-        readyAt = if lure then lure.readyAt else nil,
+        scrap = data.inventory.scrap,
+        tier = data.sanctuary.tier,
+        park = data.unlockedZones.CityPark,
+        bowls = bowls,
     })
 end
 
 local function snapshot(player: Player, session: Session, message: string?)
     status(player, session)
     local data = session.profile.Data
+    local playtest = session.playtest
+    if playtest then
+        local milestones: { [string]: boolean } = {
+            FirstCat = next(data.catIndex.breeds) ~= nil,
+            FirstFullCrew = #data.sanctuaryCrew >= Sanctuary.tier(template).crew,
+            UpgradeScrap = data.inventory.scrap >= Sanctuary.upgradeScrap,
+            CityPark = data.unlockedZones.CityPark,
+        }
+        for name, reached in milestones do
+            if reached and not playtest.marks[name] then
+                playtest.marks[name] = true
+                print(string.format("[Phase 2] %s %s %.1fs", player.Name, name, os.clock() - playtest.startedAt))
+            end
+        end
+    end
     local cats = {}
     for uid, cat in data.cats do
         local team = if table.find(data.sanctuaryCrew, uid) then "Crew"
@@ -70,22 +97,44 @@ local function snapshot(player: Player, session: Session, message: string?)
         cats = cats,
         index = index,
         crewCount = #data.sanctuaryCrew,
-        crewLimit = Sanctuary.crewLimit,
+        crewLimit = Sanctuary.tier(data).crew,
         squadCount = #data.activeSquad,
-        squadLimit = Sanctuary.squadLimit,
+        squadLimit = Sanctuary.tier(data).squad,
         catLimit = Sanctuary.catLimit,
         message = message,
     })
 end
 
-local function showCrew(session: Session)
-    session.plot.cats:ClearAllChildren()
+local function showCats(player: Player, session: Session)
     local data = session.profile.Data
-    for slot, uid in data.sanctuaryCrew do
-        local cat = data.cats[uid]
-        if cat then
-            Alley.showCat(session.plot, slot, cat.breedId, Sanctuary.catScale(cat.weight))
+    local function visuals(team: { string })
+        local members = {}
+        for _, uid in team do
+            local cat = data.cats[uid]
+            if cat then
+                table.insert(members, { id = cat.uid, breed = cat.breedId, scale = Sanctuary.catScale(cat.weight) })
+            end
         end
+        return members
+    end
+    player:SetAttribute("CatVisuals", HttpService:JSONEncode({
+        crew = visuals(data.sanctuaryCrew), squad = visuals(data.activeSquad),
+    }))
+end
+
+local function updatePlot(session: Session)
+    local data = session.profile.Data
+    local tier = Sanctuary.tier(data)
+    session.plot.food.ObjectText = string.format("Food Bowl · %d Paw Coins", tier.refill)
+    local upgraded = data.sanctuary.tier == 2
+    session.plot.upgrade.Enabled = not upgraded
+    session.plot.lures[2].Enabled = upgraded
+    local secondBowl = session.plot.lures[2].Parent :: BasePart
+    secondBowl.Transparency = if upgraded then 0 else 1
+    secondBowl.CanCollide = upgraded
+    if upgraded then
+        session.plot.shelter.Color = Color3.fromRGB(165, 108, 67)
+        session.plot.shelter.Material = Enum.Material.WoodPlanks
     end
 end
 
@@ -106,9 +155,29 @@ local function active(player: Player): Session?
     return nil
 end
 
+local park = Park.start(Players.MaxPlayers, remote, function(player)
+    local session = active(player)
+    if session then
+        settle(session, os.time())
+        return session.profile.Data
+    end
+    return nil
+end, isNear, function(player, message, changed)
+    local session = active(player)
+    if session then
+        if changed then
+            showCats(player, session)
+        end
+        snapshot(player, session, message)
+    end
+end)
+
 remote.OnServerEvent:Connect(function(player: Player, action: unknown, uid: unknown, destination: unknown)
     local session = active(player)
     if not session or type(action) ~= "string" then
+        return
+    end
+    if park.onAction(player, action, uid, destination) then
         return
     end
     local receivedAt = os.clock()
@@ -127,12 +196,21 @@ remote.OnServerEvent:Connect(function(player: Player, action: unknown, uid: unkn
     local changed = false
     if action == "Sync" then
         settle(session, now)
-    elseif action == "Collect" then
-        if not isNear(player, session.plot.lure) then
+    elseif action == "SelectBait" then
+        if uid == "DriedSardine" or uid == "FreshMackerel" then
+            if uid == "FreshMackerel" and not data.unlockedZones.CityPark then
+                message = "Unlock City Park to use Fresh Mackerel."
+            else
+                session.selectedBait = uid
+                status(player, session)
+            end
+        end
+    elseif action == "Collect" and type(uid) == "number" and (uid == 1 or uid == 2) then
+        if uid > Sanctuary.tier(data).bowls or not isNear(player, session.plot.lures[uid]) then
             message = "Walk to your lure bowl to collect."
         else
             settle(session, now)
-            message, changed = Sanctuary.collectLure(data, workspace:GetServerTimeNow())
+            message, changed = Sanctuary.collectLure(data, workspace:GetServerTimeNow(), uid)
         end
     elseif type(uid) == "string" and #uid == 36 then
         if action == "Move" and type(destination) == "string" then
@@ -143,7 +221,7 @@ remote.OnServerEvent:Connect(function(player: Player, action: unknown, uid: unkn
         end
     end
     if changed then
-        showCrew(session)
+        showCats(player, session)
     end
     if message or action == "Sync" then
         snapshot(player, session, message)
@@ -179,7 +257,7 @@ local function load(player: Player)
         profile:EndSession()
         return
     end
-    if profile.Data.schemaVersion ~= template.schemaVersion then
+    if profile.Data.schemaVersion ~= 1 and profile.Data.schemaVersion ~= template.schemaVersion then
         profile:EndSession()
         player:Kick("This version cannot load your sanctuary.")
         return
@@ -187,6 +265,7 @@ local function load(player: Player)
 
     profile:AddUserId(player.UserId)
     profile:Reconcile()
+    Sanctuary.migrateProfile(profile.Data)
     Sanctuary.pruneMissingTeamCats(profile.Data)
     local slot = 1
     while slots[slot] do
@@ -194,15 +273,18 @@ local function load(player: Player)
     end
     slots[slot] = true
     local plot = Alley.create(slot, player.DisplayName)
-    plot.food.ObjectText = string.format("Food Bowl · %d Paw Coins", Sanctuary.refillCost)
-    local session = {
+    local session: Session = {
         profile = profile,
         plot = plot,
         incomeAt = os.time(),
         lastRequest = -math.huge,
         lastThrottleNotice = -math.huge,
+        selectedBait = "DriedSardine",
+        playtest = if studio and profile.SessionLoadCount == 1 then { startedAt = os.clock(), marks = {} } else nil,
     }
     sessions[player] = session
+    player:SetAttribute("SanctuaryOrigin", plot.origin)
+    park.restore(player)
 
     local function spawnAtPlot()
         if active(player) ~= session or player.Parent ~= Players then
@@ -233,6 +315,9 @@ local function load(player: Player)
 
     profile.OnSessionEnd:Connect(function()
         characterAdded:Disconnect()
+        park.remove(player)
+        player:SetAttribute("CatVisuals", nil)
+        player:SetAttribute("SanctuaryOrigin", nil)
         sessions[player] = nil
         plot.model:Destroy()
         slots[slot] = nil
@@ -251,16 +336,25 @@ local function load(player: Player)
         end)
     end
 
-    connect(plot.lure, function(data)
-        local message = Sanctuary.placeLure(data, workspace:GetServerTimeNow(), HttpService:GenerateGUID(false), function(min, max)
-            return random:NextInteger(min, max)
+    for bowlSlot, prompt in plot.lures do
+        connect(prompt, function(data)
+            local message = Sanctuary.placeLure(data, workspace:GetServerTimeNow(), HttpService:GenerateGUID(false), function(min, max)
+                return random:NextInteger(min, max)
+            end, bowlSlot, session.selectedBait)
+            return message
         end)
+    end
+    plot.upgrade.ObjectText = string.format("Cozy Hideout · %d coins + %d Scrap", Sanctuary.upgradeCoins, Sanctuary.upgradeScrap)
+    connect(plot.upgrade, function(data)
+        local message = Sanctuary.upgrade(data)
+        updatePlot(session)
         return message
     end)
     connect(plot.cardboard, Sanctuary.searchCardboard)
     connect(plot.food, Sanctuary.refillFood)
 
-    showCrew(session)
+    updatePlot(session)
+    showCats(player, session)
     snapshot(player, session)
     spawnAtPlot()
 end
@@ -268,6 +362,10 @@ end
 Players.PlayerRemoving:Connect(function(player)
     local session = active(player)
     if session then
+        local playtest = session.playtest
+        if playtest and not playtest.marks.CityPark then
+            print(string.format("[Phase 2] %s left before City Park %.1fs", player.Name, os.clock() - playtest.startedAt))
+        end
         settle(session, os.time())
         session.profile:EndSession()
     end

@@ -1,8 +1,12 @@
 --!strict
 
+local ContextActionService = game:GetService("ContextActionService")
 local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local remote = ReplicatedStorage:WaitForChild("SanctuaryRemote") :: RemoteEvent
+require(script.Parent.CatVisuals)
 local gui = Instance.new("ScreenGui")
 gui.Name = "Sanctuary"
 gui.ResetOnSpawn = false
@@ -76,21 +80,39 @@ padding.PaddingBottom = UDim.new(0, 9)
 padding.Parent = card
 stack(card, 4)
 
-label(card, "The Alley", 25, 20).LayoutOrder = 1
+local title = label(card, "The Alley", 25, 20)
+title.LayoutOrder = 1
 local wallet = label(card, "Loading your sanctuary…", 20, 15)
 wallet.LayoutOrder = 2
 local food = label(card, "", 18, 13)
 food.LayoutOrder = 3
-local lure = label(card, "", 19, 14)
-lure.LayoutOrder = 4
-local collect = button(card, "Collect cat", 36)
-collect.LayoutOrder = 5
-collect.Visible = false
+local baitLabel = label(card, "", 18, 13)
+baitLabel.LayoutOrder = 4
+local chooseBait = button(card, "Select bait", 32)
+chooseBait.LayoutOrder = 5
+chooseBait.Visible = false
+local objective = label(card, "", 0, 13)
+objective.LayoutOrder = 12
+objective.AutomaticSize = Enum.AutomaticSize.Y
+objective.TextWrapped = true
+local lureControls = {}
+for slot = 1, 2 do
+    local lure = label(card, "", 19, 14)
+    lure.LayoutOrder = 4 + slot * 2
+    lure.Visible = false
+    local collect = button(card, "Collect from bowl " .. slot, 34)
+    collect.LayoutOrder = lure.LayoutOrder + 1
+    collect.Visible = false
+    collect.Activated:Connect(function()
+        remote:FireServer("Collect", slot)
+    end)
+    table.insert(lureControls, { label = lure, collect = collect })
+end
 local toggle = button(card, "Open roster", 36)
-toggle.LayoutOrder = 6
+toggle.LayoutOrder = 10
 toggle.Visible = false
 local feedback = label(card, "", 0, 13)
-feedback.LayoutOrder = 7
+feedback.LayoutOrder = 11
 feedback.AutomaticSize = Enum.AutomaticSize.Y
 feedback.TextWrapped = true
 feedback.Visible = false
@@ -133,22 +155,29 @@ catStack.SortOrder = Enum.SortOrder.LayoutOrder
 catStack.Parent = catsList
 
 local loaded = false
-local readyAt: number? = nil
+type Bowl = { readyAt: number? }
+local bowls: { Bowl } = {}
+local selectedBait = "DriedSardine"
 local feedbackUntil = 0
 local confirmUid: string?
 local confirmButton: TextButton?
 
 local function renderLure()
-    local deadline = readyAt
-    if deadline then
-        local remaining = math.max(0, math.ceil(deadline + 0.1 - workspace:GetServerTimeNow()))
-        collect.Visible = remaining == 0
-        lure.Text = if remaining > 0 then string.format("Lure bowl  •  %ds", remaining) else "Lure bowl  •  Cat ready"
-    else
-        collect.Visible = false
-        if loaded then
-            lure.Text = "Place bait at the lure bowl."
+    local now = workspace:GetServerTimeNow()
+    for slot, control in lureControls do
+        local bowl = bowls[slot]
+        local deadline = bowl and bowl.readyAt
+        if deadline then
+            local remaining = math.max(0, math.ceil(deadline + 0.1 - now))
+            control.collect.Visible = remaining == 0
+            control.label.Text = if remaining > 0
+                then string.format("Bowl %d  •  %ds", slot, remaining)
+                else string.format("Bowl %d  •  Cat ready", slot)
+        else
+            control.collect.Visible = false
+            control.label.Text = string.format("Bowl %d  •  Empty", slot)
         end
+        control.label.Visible = bowl ~= nil
     end
 end
 
@@ -176,8 +205,8 @@ end)
 closeRoster.Activated:Connect(function()
     setRoster(false)
 end)
-collect.Activated:Connect(function()
-    remote:FireServer("Collect")
+chooseBait.Activated:Connect(function()
+    remote:FireServer("SelectBait", if selectedBait == "DriedSardine" then "FreshMackerel" else "DriedSardine")
 end)
 
 type CatView = { uid: string, name: string, weight: number, team: string, locked: boolean }
@@ -191,7 +220,10 @@ type RosterView = {
     catLimit: number,
     message: string?,
 }
-type Status = { coins: number, bait: number, foodSeconds: number, readyAt: number? }
+type Status = {
+    coins: number, sardines: number, mackerel: number, foodSeconds: number,
+    scrap: number, tier: number, park: boolean, selectedBait: string, bowls: { Bowl },
+}
 
 local function showRoster(data: RosterView)
     loaded = true
@@ -260,19 +292,184 @@ local function showRoster(data: RosterView)
     end
 end
 
+type FishView = { id: string, starts: number, ends: number, target: number, window: number }
+type TameView = { id: string, starts: number, ends: number, breed: string, width: number }
+
+local challenge = Instance.new("Frame")
+challenge.Name = "Park Activity"
+challenge.Size = UDim2.new(1, 0, 0, 0)
+challenge.AutomaticSize = Enum.AutomaticSize.Y
+challenge.BackgroundColor3 = brown
+challenge.Visible = false
+challenge.Parent = panel
+round(challenge)
+padding:Clone().Parent = challenge
+stack(challenge, 6)
+
+local challengeTitle = label(challenge, "", 24, 18)
+challengeTitle.LayoutOrder = 1
+local hint = label(challenge, "", 0, 13)
+hint.AutomaticSize = Enum.AutomaticSize.Y
+hint.TextWrapped = true
+hint.LayoutOrder = 2
+local meter = Instance.new("Frame")
+meter.BackgroundColor3 = Color3.fromRGB(84, 65, 58)
+meter.LayoutOrder = 3
+meter.ClipsDescendants = true
+meter.Parent = challenge
+round(meter)
+local zone = Instance.new("Frame")
+zone.BorderSizePixel = 0
+zone.BackgroundColor3 = teal
+zone.Parent = meter
+local mark = Instance.new("Frame")
+mark.BorderSizePixel = 0
+mark.BackgroundColor3 = cream
+mark.Parent = meter
+local timing = label(challenge, "", 18, 13)
+timing.LayoutOrder = 4
+local challengeButton = button(challenge, "", 42)
+challengeButton.LayoutOrder = 5
+
+local fish: FishView? = nil
+local tame: TameView? = nil
+local tapped = false
+local held = false
+local heldInput: InputObject? = nil
+local zoneCenter, marker, bond = 0.5, 0.5, 0
+local ACTION_NAME = "SanctuaryParkActivity"
+
+local function press()
+    if fish and not tapped and workspace:GetServerTimeNow() >= fish.starts then
+        tapped = true
+        remote:FireServer("FishTap", fish.id)
+    elseif tame and not held then
+        held = true
+        remote:FireServer("TameHold", tame.id, true)
+    end
+end
+
+local function release()
+    if tame and held then
+        held = false
+        remote:FireServer("TameHold", tame.id, false)
+    end
+end
+
+challengeButton.Activated:Connect(function()
+    if fish then
+        press()
+    end
+end)
+challengeButton.InputBegan:Connect(function(input)
+    if tame and (input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch) then
+        heldInput = input
+        press()
+    end
+end)
+UserInputService.InputEnded:Connect(function(input: InputObject)
+    local pressed = heldInput
+    if pressed and (input == pressed or (pressed.UserInputType == Enum.UserInputType.MouseButton1
+        and input.UserInputType == Enum.UserInputType.MouseButton1))
+    then
+        heldInput = nil
+        release()
+    end
+end)
+UserInputService.WindowFocusReleased:Connect(function()
+    heldInput = nil
+    release()
+end)
+
+local function openChallenge()
+    roster.Visible = false
+    card.Visible = false
+    challenge.Visible = true
+    ContextActionService:BindActionAtPriority(ACTION_NAME, function(_, state)
+        if state == Enum.UserInputState.Begin then
+            press()
+        elseif state == Enum.UserInputState.End or state == Enum.UserInputState.Cancel then
+            release()
+        end
+        return Enum.ContextActionResult.Sink
+    end, false, Enum.ContextActionPriority.High.Value, Enum.KeyCode.Space, Enum.KeyCode.ButtonA)
+end
+
+RunService.RenderStepped:Connect(function()
+    if not fish and not tame then
+        return
+    end
+    local now = workspace:GetServerTimeNow()
+    if fish then
+        local elapsed = math.clamp((now - fish.starts) / (fish.ends - fish.starts), 0, 1)
+        mark.Position = UDim2.new(elapsed, -2, 0, 0)
+        timing.Text = if now < fish.starts then "Get ready…" elseif tapped then "Waiting for the catch…" else "Tap inside the green zone"
+    elseif tame then
+        zone.Position = UDim2.fromScale(0, 1 - zoneCenter - tame.width / 2)
+        mark.Position = UDim2.new(0, 0, 1 - marker, -2)
+        timing.Text = string.format("Bond %d%%   ·   %.1fs", math.floor(bond * 100), math.max(0, tame.ends - math.max(now, tame.starts)))
+    end
+end)
+
 remote.OnClientEvent:Connect(function(kind, payload)
     if kind == "Status" then
         local data: Status = payload
-        wallet.Text = string.format("Paw Coins  %d    /    Dried Sardines  %d", data.coins, data.bait)
+        title.Text = string.format("Sanctuary  ·  Lv.%d", data.tier)
+        wallet.Text = string.format("Paw Coins  %d   /   Scrap  %d", data.coins, data.scrap)
+        baitLabel.Text = string.format("Sardine  %d   /   Mackerel  %d", data.sardines, data.mackerel)
+        selectedBait = data.selectedBait
+        chooseBait.Visible = data.park
+        chooseBait.Text = if selectedBait == "DriedSardine" then "Bait: Dried Sardine" else "Bait: Fresh Mackerel"
+        objective.Text = if data.park then "Fish or look for a wild cat in City Park."
+            elseif data.tier == 1 then "Find Scrap crates on the street and upgrade at your shelter."
+            else "Unlock City Park at the gate at the far end of the street."
         food.Text = if data.foodSeconds > 0
             then string.format("Food  %dh %02dm", math.floor(data.foodSeconds / 3600), math.floor(data.foodSeconds / 60) % 60)
             else "Food bowl empty  •  Crew earns half"
-        readyAt = data.readyAt
+        bowls = data.bowls
         renderLure()
     elseif kind == "Roster" then
         showRoster(payload)
         renderLure()
     elseif kind == "Feedback" then
+        showFeedback(payload)
+    elseif kind == "FishStart" then
+        local data: FishView = payload
+        fish = data
+        tame = nil
+        tapped = false
+        challengeTitle.Text = "Fishing"
+        hint.Text = "Tap or press Space when the marker enters the green zone."
+        challengeButton.Text = "Reel in"
+        meter.Size = UDim2.new(1, 0, 0, 26)
+        local duration = data.ends - data.starts
+        zone.Size = UDim2.fromScale(data.window * 2 / duration, 1)
+        zone.Position = UDim2.fromScale((data.target - data.starts - data.window) / duration, 0)
+        mark.Size = UDim2.new(0, 4, 1, 0)
+        openChallenge()
+    elseif kind == "TameStart" then
+        local data: TameView = payload
+        tame = data
+        fish = nil
+        held = false
+        zoneCenter, marker, bond = 0.5, 0.5, 0
+        challengeTitle.Text = "Tame " .. data.breed
+        hint.Text = "Hold to raise the green zone. Release to lower it. Keep the marker inside."
+        challengeButton.Text = "Hold to pet  ·  Space"
+        meter.Size = UDim2.fromOffset(58, 142)
+        zone.Size = UDim2.fromScale(1, data.width)
+        mark.Size = UDim2.new(1, 0, 0, 4)
+        openChallenge()
+    elseif kind == "TameProgress" and tame then
+        zoneCenter, marker, bond = payload.zone, payload.target, payload.bond
+    elseif kind == "ActivityEnd" then
+        fish = nil
+        tame = nil
+        held = false
+        heldInput = nil
+        ContextActionService:UnbindAction(ACTION_NAME)
+        challenge.Visible = false
+        card.Visible = true
         showFeedback(payload)
     end
 end)

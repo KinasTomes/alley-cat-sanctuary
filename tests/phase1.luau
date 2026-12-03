@@ -37,10 +37,10 @@ test("starter bait, pending result, deadline, one claim, and Index", function()
     assert(Sanctuary.catCount(original) == 0)
 
     -- Rebuild a pending bowl from saved fields; the runtime need not roll again.
-    local pending = assert(original.sanctuary.lure)
+    local pending = assert(original.sanctuary.lureBowls["1"])
     local restored = Sanctuary.newProfile()
     restored.inventory.bait.DriedSardine = original.inventory.bait.DriedSardine
-    restored.sanctuary.lure = { readyAt = pending.readyAt, result = table.clone(pending.result) }
+    restored.sanctuary.lureBowls["1"] = { readyAt = pending.readyAt, result = table.clone(pending.result) }
     assert(pending.readyAt == 110.25)
     assert(not collect(restored, 110.24))
     assert(collect(restored, 110.25))
@@ -70,7 +70,7 @@ test("full roster leaves the rolled cat pending", function()
         data.cats[uid] = { uid = uid, breedId = "Tabby", weight = 3, locked = false, caughtAt = i }
     end
     assert(not collect(data, 111))
-    assert(assert(data.sanctuary.lure).result.uid == "pending")
+    assert(assert(data.sanctuary.lureBowls["1"]).result.uid == "pending")
     local _, released = Sanctuary.releaseCat(data, "1")
     assert(released and collect(data, 111))
     assert(data.cats.pending and Sanctuary.catCount(data) == 24)
@@ -137,7 +137,7 @@ test("fractional income, hunger boundary, refill price, and non-crew cats", func
     assert(data.currencies.pawCoins == 10 and data.meta.coinRemainderUnits == 0)
     data.sanctuary.foodSeconds = 6
     Sanctuary.advanceIncome(data, 12)
-    assert(data.currencies.pawCoins == 11 and data.meta.coinRemainderUnits == 60)
+    assert(data.currencies.pawCoins == 11 and data.meta.coinRemainderUnits == 600000)
     assert(data.sanctuary.foodSeconds == 0)
     Sanctuary.advanceIncome(data, 6)
     assert(data.currencies.pawCoins == 12 and data.meta.coinRemainderUnits == 0)
@@ -147,10 +147,10 @@ test("fractional income, hunger boundary, refill price, and non-crew cats", func
     Sanctuary.refillFood(data)
     assert(data.currencies.pawCoins == 0 and data.sanctuary.foodSeconds == 14400)
     Sanctuary.moveCat(data, "normal", "Squad")
-    data.meta.coinRemainderUnits = 60
+    data.meta.coinRemainderUnits = 600000
     Sanctuary.advanceIncome(data, 60)
     assert(data.currencies.pawCoins == 0 and data.sanctuary.foodSeconds == 14400)
-    assert(data.meta.coinRemainderUnits == 60)
+    assert(data.meta.coinRemainderUnits == 600000)
 end)
 
 print(string.format("%d Phase 1 checks passed.", cases))

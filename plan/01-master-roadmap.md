@@ -17,13 +17,12 @@ Dự án được chia làm 4 giai đoạn chính để đảm bảo tiến đ�
 
 ## Phase 2: Active Gameplay & Map (Trải nghiệm tương tác)
 **Mục tiêu:** Người chơi có lý do để chạy ra khỏi khu trú ẩn và tương tác với thành phố.
-- [ ] Dựng Map Blockout cơ bản: The Alley, City Park (chỉ dùng khối xám/màu cơ bản).
-- [ ] Hệ thống Scavenging: Nhấn giữ E tại đống rác -> Nhận Scrap.
-- [ ] Mở shop mồi thường, nâng Lv.2 và mở cổng Z2. Đo thời gian từ profile mới đến mèo đầu, đủ Crew, đủ Scrap và qua cổng. Ghi cả lượt bỏ dở.
-- [ ] Hệ thống Fishing: Tương tác tại hồ nước -> Chơi minigame nhịp điệu lấy Bait (mồi).
-- [ ] Chức năng Wild Encounter: Random xuất hiện 1 con mèo ngoài map.
-- [ ] Taming Minigame: Minigame giữ chuột để thu phục mèo hoang (kiểu game Fisch).
-- [ ] Render Client: Hiển thị 3D model mèo chạy quanh khu trú ẩn hoặc đi theo sau lưng người chơi.
+- [x] Dựng blockout The Alley và City Park.
+- [x] Nhặt Scrap ngoài phố, mở shop mồi, nâng nhà Lv.2 và mở cổng Z2.
+- [x] Câu cá ở hồ và thu phục mèo hoang, mỗi người một lượt trên mỗi lần spawn.
+- [x] Hiển thị và di chuyển mèo Crew và Active Squad trên client.
+- [x] Kiểm tra logic, chuyển dữ liệu từ Phase 1 và xuất build Rojo trên Linux.
+- [ ] Kiểm tra trong Studio với hai người chơi và màn hình cảm ứng. Ghi các mốc từ profile mới đến mèo đầu, đủ Crew, đủ Scrap, mở cổng và các lượt bỏ dở từ Output.
 
 ## Phase 3: Progression & Events (Giữ chân người chơi)
 **Mục tiêu:** Tạo chiều sâu, cảm giác cày cuốc nâng cấp và yếu tố bất ngờ.

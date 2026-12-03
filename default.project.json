@@ -6,7 +6,8 @@
       "$properties": { "CharacterAutoLoads": false }
     },
     "ReplicatedStorage": {
-      "SanctuaryRemote": { "$className": "RemoteEvent" }
+      "SanctuaryRemote": { "$className": "RemoteEvent" },
+      "Shared": { "$path": "src/shared" }
     },
     "ServerScriptService": {
       "Server": { "$path": "src/server" },
