@@ -5,7 +5,14 @@
     "Players": {
       "$properties": { "CharacterAutoLoads": false }
     },
+    "Workspace": {
+      "Alley District": { "$path": "assets/AlleyDistrict.rbxmx" }
+    },
+    "StarterGui": {
+      "Sanctuary": { "$path": "assets/SanctuaryHud.rbxmx" }
+    },
     "ReplicatedStorage": {
+      "CatTemplates": { "$path": "assets/CatTemplates.rbxmx" },
       "SanctuaryRemote": { "$className": "RemoteEvent" },
       "Shared": { "$path": "src/shared" }
     },

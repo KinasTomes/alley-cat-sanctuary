@@ -49,11 +49,13 @@ local function status(player: Player, session: Session)
         coins = data.currencies.pawCoins,
         sardines = data.inventory.bait.DriedSardine,
         mackerel = data.inventory.bait.FreshMackerel,
+        salmon = data.inventory.bait.SmokedSalmon,
         selectedBait = session.selectedBait,
         foodSeconds = data.sanctuary.foodSeconds,
         scrap = data.inventory.scrap,
         tier = data.sanctuary.tier,
         park = data.unlockedZones.CityPark,
+        oldTown = data.unlockedZones.OldTown,
         bowls = bowls,
     })
 end
@@ -117,24 +119,45 @@ local function showCats(player: Player, session: Session)
         end
         return members
     end
+    player:SetAttribute("TreasureSense", Sanctuary.hasTreasureSense(data))
     player:SetAttribute("CatVisuals", HttpService:JSONEncode({
         crew = visuals(data.sanctuaryCrew), squad = visuals(data.activeSquad),
     }))
 end
 
+local function showPlotLevel(plot: Alley.Plot, bowls: number)
+    for slot, lure in plot.lures do
+        local enabled = slot <= bowls
+        lure.Enabled = enabled
+        if slot > 1 then
+            local part = lure.Parent :: BasePart
+            part.Transparency = if enabled then 0 else 1
+            part.CanCollide = enabled
+        end
+    end
+    local hasTree = bowls >= 3
+    for _, part in plot.catTree:GetDescendants() do
+        if part:IsA("BasePart") then
+            part.Transparency = if hasTree then 0 else 1
+            part.CanCollide = hasTree
+        end
+    end
+end
+
 local function updatePlot(session: Session)
     local data = session.profile.Data
     local tier = Sanctuary.tier(data)
-    session.plot.food.ObjectText = string.format("Food Bowl · %d Paw Coins", tier.refill)
-    local upgraded = data.sanctuary.tier == 2
-    session.plot.upgrade.Enabled = not upgraded
-    session.plot.lures[2].Enabled = upgraded
-    local secondBowl = session.plot.lures[2].Parent :: BasePart
-    secondBowl.Transparency = if upgraded then 0 else 1
-    secondBowl.CanCollide = upgraded
-    if upgraded then
-        session.plot.shelter.Color = Color3.fromRGB(165, 108, 67)
-        session.plot.shelter.Material = Enum.Material.WoodPlanks
+    local plot = session.plot
+    plot.food.ObjectText = string.format("Food Bowl · %d Paw Coins", tier.refill)
+    local upgrade = Sanctuary.nextUpgrade(data)
+    plot.upgrade.Enabled = upgrade ~= nil
+    if upgrade then
+        plot.upgrade.ObjectText = string.format("%s · %d coins + %d Scrap", upgrade.name, upgrade.coins, upgrade.scrap)
+    end
+    showPlotLevel(plot, tier.bowls)
+    if data.sanctuary.tier >= 2 then
+        plot.shelter.Color = Color3.fromRGB(165, 108, 67)
+        plot.shelter.Material = Enum.Material.WoodPlanks
     end
 end
 
@@ -155,14 +178,21 @@ local function active(player: Player): Session?
     return nil
 end
 
-local park = Park.start(Players.MaxPlayers, remote, function(player)
+for _, plot in Alley.allPlots() do
+    showPlotLevel(plot, 0)
+end
+
+local park = Park.start(remote, function(player)
     local session = active(player)
     if session then
         settle(session, os.time())
         return session.profile.Data
     end
     return nil
-end, isNear, function(player, message, changed)
+end, isNear, function(player)
+    local session = active(player)
+    return if session then session.selectedBait else "DriedSardine"
+end, function(player, message, changed)
     local session = active(player)
     if session then
         if changed then
@@ -197,16 +227,18 @@ remote.OnServerEvent:Connect(function(player: Player, action: unknown, uid: unkn
     if action == "Sync" then
         settle(session, now)
     elseif action == "SelectBait" then
-        if uid == "DriedSardine" or uid == "FreshMackerel" then
-            if uid == "FreshMackerel" and not data.unlockedZones.CityPark then
-                message = "Unlock City Park to use Fresh Mackerel."
+        if uid == "DriedSardine" or uid == "FreshMackerel" or uid == "SmokedSalmon" then
+            local item = Sanctuary.bait[uid]
+            if item.zone > Sanctuary.zone(data) then
+                message = "Unlock its zone to select " .. item.name .. "."
             else
                 session.selectedBait = uid
                 status(player, session)
             end
         end
-    elseif action == "Collect" and type(uid) == "number" and (uid == 1 or uid == 2) then
-        if uid > Sanctuary.tier(data).bowls or not isNear(player, session.plot.lures[uid]) then
+    elseif action == "Collect" and type(uid) == "number" and uid % 1 == 0 then
+        local lure = session.plot.lures[uid]
+        if not lure or uid > Sanctuary.tier(data).bowls or not isNear(player, lure) then
             message = "Walk to your lure bowl to collect."
         else
             settle(session, now)
@@ -271,8 +303,15 @@ local function load(player: Player)
     while slots[slot] do
         slot += 1
     end
+    local plot = Alley.getPlot(slot)
+    if not plot then
+        profile:EndSession()
+        player:Kick("All sanctuary plots are occupied.")
+        return
+    end
     slots[slot] = true
-    local plot = Alley.create(slot, player.DisplayName)
+    local shelterColor, shelterMaterial = plot.shelter.Color, plot.shelter.Material
+    local plotConnections: { RBXScriptConnection } = {}
     local session: Session = {
         profile = profile,
         plot = plot,
@@ -299,6 +338,7 @@ local function load(player: Player)
         end
     end
 
+    plot.spawn.Enabled = true
     player.RespawnLocation = plot.spawn
     local characterAdded = player.CharacterAdded:Connect(function(character)
         local humanoid = character:WaitForChild("Humanoid", 10)
@@ -317,9 +357,19 @@ local function load(player: Player)
         characterAdded:Disconnect()
         park.remove(player)
         player:SetAttribute("CatVisuals", nil)
+        player:SetAttribute("TreasureSense", nil)
         player:SetAttribute("SanctuaryOrigin", nil)
         sessions[player] = nil
-        plot.model:Destroy()
+        for _, connection in plotConnections do
+            connection:Disconnect()
+        end
+        plot.upgrade.Enabled = false
+        plot.cardboard.Enabled = false
+        plot.food.Enabled = false
+        showPlotLevel(plot, 0)
+        plot.spawn.Enabled = false
+        plot.shelter.Color = shelterColor
+        plot.shelter.Material = shelterMaterial
         slots[slot] = nil
         if player.Parent == Players then
             player:Kick("Your sanctuary session ended. Please rejoin.")
@@ -327,13 +377,15 @@ local function load(player: Player)
     end)
 
     local function connect(prompt: ProximityPrompt, action: (Sanctuary.PlayerData) -> string)
-        prompt.Triggered:Connect(function(requester)
+        prompt.Enabled = true
+        local connection = prompt.Triggered:Connect(function(requester)
             if requester ~= player or active(player) ~= session or not isNear(player, prompt) then
                 return
             end
             settle(session, os.time())
             snapshot(player, session, action(profile.Data))
         end)
+        table.insert(plotConnections, connection)
     end
 
     for bowlSlot, prompt in plot.lures do
@@ -344,7 +396,6 @@ local function load(player: Player)
             return message
         end)
     end
-    plot.upgrade.ObjectText = string.format("Cozy Hideout · %d coins + %d Scrap", Sanctuary.upgradeCoins, Sanctuary.upgradeScrap)
     connect(plot.upgrade, function(data)
         local message = Sanctuary.upgrade(data)
         updatePlot(session)

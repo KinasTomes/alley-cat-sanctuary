@@ -9,21 +9,34 @@ local COIN_UNITS = 120 * 100 * 100
 local TIERS = {
     { crew = 4, squad = 3, bowls = 1, buff = 100, refill = 400 },
     { crew = 7, squad = 3, bowls = 2, buff = 115, refill = 3000 },
+    { crew = 10, squad = 4, bowls = 3, buff = 135, refill = 20000 },
 }
 local UPGRADE_COINS, UPGRADE_SCRAP = 1500, 50
 local PARK_COINS = 2500
+local OLD_TOWN_COINS, OLD_TOWN_BREEDS = 25000, 6
+local UPGRADES = {
+    { name = "Cozy Hideout", coins = UPGRADE_COINS, scrap = UPGRADE_SCRAP },
+    { name = "Cat Tree Park", coins = 10000, scrap = 90 },
+}
 
-export type Bait = "DriedSardine" | "FreshMackerel"
+export type Bait = "DriedSardine" | "FreshMackerel" | "SmokedSalmon"
 local BAIT: { [Bait]: { name: string, zone: number, price: number, stock: number } } = {
     DriedSardine = { name = "Dried Sardine", zone = 1, price = 50, stock = 30 },
     FreshMackerel = { name = "Fresh Mackerel", zone = 2, price = 600, stock = 20 },
+    SmokedSalmon = { name = "Smoked Salmon", zone = 3, price = 6200, stock = 12 },
 }
+
+local WILD_BAIT: { [number]: Bait } = { [2] = "FreshMackerel", [3] = "SmokedSalmon" }
 
 local BREEDS: { { ids: { string }, income: number, lure: number, wild: number } } = {
     { ids = { "Tabby", "OrangeCat", "Tuxedo" }, income = 10, lure = 65, wild = 35 },
     { ids = { "Siamese", "BritishShorthair", "Persian" }, income = 35, lure = 25, wild = 30 },
+    { ids = { "MaineCoon", "Ragdoll", "RussianBlue", "ScottishFold" }, income = 120, lure = 8.5, wild = 20 },
 }
-local BREED_NAMES = { OrangeCat = "Orange Cat", BritishShorthair = "British Shorthair" }
+local BREED_NAMES = {
+    OrangeCat = "Orange Cat", BritishShorthair = "British Shorthair",
+    MaineCoon = "Maine Coon", RussianBlue = "Russian Blue", ScottishFold = "Scottish Fold",
+}
 local breedIncome: { [string]: number } = {}
 for _, rarity in BREEDS do
     for _, id in rarity.ids do
@@ -60,7 +73,7 @@ export type PlayerData = {
         lureBowls: { [string]: Bowl },
         lure: Bowl?, -- Phase 1 field, consumed by migration.
     },
-    unlockedZones: { TheAlley: boolean, CityPark: boolean },
+    unlockedZones: { TheAlley: boolean, CityPark: boolean, OldTown: boolean },
     catIndex: { breeds: { [string]: boolean } },
     meta: { coinRemainderUnits: number },
 }
@@ -68,21 +81,22 @@ export type PlayerData = {
 local Sanctuary = {
     catLimit = CAT_LIMIT,
     bait = BAIT,
-    upgradeCoins = UPGRADE_COINS,
     upgradeScrap = UPGRADE_SCRAP,
     parkCoins = PARK_COINS,
+    oldTownCoins = OLD_TOWN_COINS,
+    oldTownBreeds = OLD_TOWN_BREEDS,
 }
 
 function Sanctuary.newProfile(): PlayerData
     return {
         schemaVersion = 2,
         currencies = { pawCoins = 0 },
-        inventory = { bait = { DriedSardine = TIERS[1].crew, FreshMackerel = 0 }, scrap = 0, shopWindow = -1, purchased = {} },
+        inventory = { bait = { DriedSardine = TIERS[1].crew, FreshMackerel = 0, SmokedSalmon = 0 }, scrap = 0, shopWindow = -1, purchased = {} },
         cats = {},
         activeSquad = {},
         sanctuaryCrew = {},
         sanctuary = { tier = 1, foodSeconds = FOOD_SECONDS, lureBowls = {} },
-        unlockedZones = { TheAlley = true, CityPark = false },
+        unlockedZones = { TheAlley = true, CityPark = false, OldTown = false },
         catIndex = { breeds = {} },
         meta = { coinRemainderUnits = 0 },
     }
@@ -105,12 +119,34 @@ function Sanctuary.tier(data: PlayerData)
     return TIERS[data.sanctuary.tier]
 end
 
+function Sanctuary.nextUpgrade(data: PlayerData)
+    return UPGRADES[data.sanctuary.tier]
+end
+
+function Sanctuary.zone(data: PlayerData): number
+    return if data.unlockedZones.OldTown then 3 elseif data.unlockedZones.CityPark then 2 else 1
+end
+
+function Sanctuary.hasTreasureSense(data: PlayerData): boolean
+    for _, uid in data.activeSquad do
+        local cat = data.cats[uid]
+        if cat and cat.breedId == "RussianBlue" then
+            return true
+        end
+    end
+    return false
+end
+
 function Sanctuary.breedName(breedId: string): string
     return BREED_NAMES[breedId] or breedId
 end
 
 function Sanctuary.isUncommon(breedId: string): boolean
     return table.find(BREEDS[2].ids, breedId) ~= nil
+end
+
+function Sanctuary.isRare(breedId: string): boolean
+    return table.find(BREEDS[3].ids, breedId) ~= nil
 end
 
 local function weightTier(weight: number)
@@ -165,9 +201,23 @@ function Sanctuary.advanceIncome(data: PlayerData, elapsedSeconds: number)
 end
 
 function Sanctuary.rollCat(zone: number, method: "lure" | "wild", uid: string, nextInteger: (number, number) -> number): Cat
-    local common = if method == "lure" then BREEDS[1].lure else BREEDS[1].wild
-    local uncommon = if method == "lure" then BREEDS[2].lure else BREEDS[2].wild
-    local group = if zone == 2 and nextInteger(1, common + uncommon) > common then BREEDS[2] else BREEDS[1]
+    local group = BREEDS[1]
+    if zone > 1 then
+        local total = 0
+        -- Half-point units let the 8.5 lure weight use the same integer RNG.
+        local unit = if zone == 3 and method == "lure" then 2 else 1
+        for index = 1, zone do
+            total += BREEDS[index][method] * unit
+        end
+        local pick = nextInteger(1, total)
+        for index = 1, zone do
+            group = BREEDS[index]
+            pick -= group[method] * unit
+            if pick <= 0 then
+                break
+            end
+        end
+    end
     local breedId = group.ids[nextInteger(1, #group.ids)]
 
     local roll = nextInteger(1, 100)
@@ -195,11 +245,11 @@ function Sanctuary.placeLure(
     if Sanctuary.catCount(data) >= CAT_LIMIT then
         return "The roster is full. Release a reserve cat first.", false
     end
-    if data.inventory.bait[bait] == 0 then
+    if (data.inventory.bait[bait] or 0) < 1 then
         return "You are out of " .. BAIT[bait].name .. ".", false
     end
 
-    local zone = if data.unlockedZones.CityPark then BAIT[bait].zone else 1
+    local zone = math.min(Sanctuary.zone(data), BAIT[bait].zone)
     local cat = Sanctuary.rollCat(zone, "lure", uid, nextInteger)
     data.inventory.bait[bait] -= 1
     data.sanctuary.lureBowls[key] = { readyAt = now + LURE_SECONDS, result = cat }
@@ -233,32 +283,42 @@ function Sanctuary.collectLure(data: PlayerData, now: number, slot: number?): (s
     return message, collected
 end
 
-function Sanctuary.offerWildBait(data: PlayerData, claimed: { [number]: boolean }, userId: number): (boolean, string?)
-    if claimed[userId] or not data.unlockedZones.CityPark then
+function Sanctuary.offerWildBait(
+    data: PlayerData, claimed: { [number]: boolean }, userId: number, zone: number?, selected: Bait?
+): (boolean, string?, Bait?)
+    local encounterZone = zone or 2
+    if claimed[userId] or Sanctuary.zone(data) < encounterZone then
         return false, nil
     end
     if Sanctuary.catCount(data) >= CAT_LIMIT then
         return false, "The roster is full. Release a reserve cat first."
     end
-    if data.inventory.bait.FreshMackerel < 1 then
-        return false, "This cat needs one Fresh Mackerel."
+    local minimum = WILD_BAIT[encounterZone]
+    local bait = selected or minimum
+    if BAIT[bait].zone < encounterZone or BAIT[bait].zone > Sanctuary.zone(data) or (data.inventory.bait[bait] or 0) < 1 then
+        bait = minimum
+    end
+    if (data.inventory.bait[bait] or 0) < 1 then
+        return false, "This cat needs one " .. BAIT[minimum].name .. "."
     end
     claimed[userId] = true
-    data.inventory.bait.FreshMackerel -= 1
-    return true, nil
+    data.inventory.bait[bait] -= 1
+    return true, nil, bait
 end
 
 function Sanctuary.upgrade(data: PlayerData): string
-    if data.sanctuary.tier >= 2 then
-        return "Your sanctuary is already Level 2."
+    local upgrade = Sanctuary.nextUpgrade(data)
+    if not upgrade then
+        return "Your sanctuary is already Level 3."
     end
-    if data.currencies.pawCoins < UPGRADE_COINS or data.inventory.scrap < UPGRADE_SCRAP then
-        return string.format("Level 2 needs %d Paw Coins and %d Scrap.", UPGRADE_COINS, UPGRADE_SCRAP)
+    local nextTier = data.sanctuary.tier + 1
+    if data.currencies.pawCoins < upgrade.coins or data.inventory.scrap < upgrade.scrap then
+        return string.format("Level %d needs %d Paw Coins and %d Scrap.", nextTier, upgrade.coins, upgrade.scrap)
     end
-    data.currencies.pawCoins -= UPGRADE_COINS
-    data.inventory.scrap -= UPGRADE_SCRAP
-    data.sanctuary.tier = 2
-    return "Sanctuary upgraded to Level 2."
+    data.currencies.pawCoins -= upgrade.coins
+    data.inventory.scrap -= upgrade.scrap
+    data.sanctuary.tier = nextTier
+    return string.format("Sanctuary upgraded to Level %d.", nextTier)
 end
 
 function Sanctuary.unlockPark(data: PlayerData): (string, boolean)
@@ -273,10 +333,33 @@ function Sanctuary.unlockPark(data: PlayerData): (string, boolean)
     return "City Park unlocked.", true
 end
 
+function Sanctuary.unlockOldTown(data: PlayerData): (string, boolean)
+    if data.unlockedZones.OldTown then
+        return "Welcome to Old Town.", true
+    end
+    local breeds = 0
+    for id, seen in data.catIndex.breeds do
+        if seen and breedIncome[id] then
+            breeds += 1
+        end
+    end
+    if not data.unlockedZones.CityPark then
+        return "Enter through City Park first.", false
+    end
+    if breeds < OLD_TOWN_BREEDS or data.currencies.pawCoins < OLD_TOWN_COINS then
+        return string.format("Old Town needs %d Paw Coins and %d breeds in the Cat Index (%d/%d).",
+            OLD_TOWN_COINS, OLD_TOWN_BREEDS, breeds, OLD_TOWN_BREEDS), false
+    end
+    data.currencies.pawCoins -= OLD_TOWN_COINS
+    data.unlockedZones.OldTown = true
+    return "Old Town unlocked.", true
+end
+
 function Sanctuary.buyBait(data: PlayerData, kind: Bait, now: number): string
     local item = BAIT[kind]
-    if item.zone == 2 and not data.unlockedZones.CityPark then
-        return "Unlock City Park to buy Fresh Mackerel."
+    if item.zone > Sanctuary.zone(data) then
+        local name = if item.zone == 3 then "Old Town" else "City Park"
+        return "Unlock " .. name .. " to buy " .. item.name .. "."
     end
     local inventory = data.inventory
     local window = math.floor(now / WINDOW_SECONDS)
@@ -292,7 +375,7 @@ function Sanctuary.buyBait(data: PlayerData, kind: Bait, now: number): string
         return string.format("You need %d Paw Coins.", item.price)
     end
     data.currencies.pawCoins -= item.price
-    inventory.bait[kind] += 1
+    inventory.bait[kind] = (inventory.bait[kind] or 0) + 1
     inventory.purchased[kind] = bought + 1
     return "Bought one " .. item.name .. "."
 end

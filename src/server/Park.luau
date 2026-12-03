@@ -13,8 +13,8 @@ local SCRAP_COOLDOWN = 10
 local CAST_COOLDOWN = 10
 local START_DELAY = 0.5
 
-type Fishing = { kind: "Fishing", id: string, prompt: ProximityPrompt, run: Activities.Fishing }
-type Taming = { kind: "Taming", id: string, prompt: ProximityPrompt, run: Activities.Taming, cat: Sanctuary.Cat }
+type Fishing = { kind: "Fishing", zone: number, id: string, prompt: ProximityPrompt, run: Activities.Fishing }
+type Taming = { kind: "Taming", zone: number, id: string, prompt: ProximityPrompt, run: Activities.Taming, cat: Sanctuary.Cat }
 type Activity = Fishing | Taming
 type Wild = {
     cat: Sanctuary.Cat,
@@ -24,20 +24,21 @@ type Wild = {
 }
 
 function Park.start(
-    maxPlayers: number,
     remote: RemoteEvent,
     getData: (Player) -> Sanctuary.PlayerData?,
     isNear: (Player, ProximityPrompt) -> boolean,
+    selectedBait: (Player) -> Sanctuary.Bait,
     publish: (Player, string, boolean?) -> ()
 )
-    local city = Alley.makeCity(maxPlayers)
+    local city = Alley.getCity()
     city.enter.ObjectText = string.format("City Park · Level 2 + %d coins to unlock", Sanctuary.parkCoins)
+    city.enterTown.ObjectText = string.format("Old Town · %d coins + %d breeds", Sanctuary.oldTownCoins, Sanctuary.oldTownBreeds)
     local random = Random.new()
     local activities: { [Player]: Activity } = {}
     local castAt: { [Player]: number } = {}
     local scrapsAt: { [Player]: { [ProximityPrompt]: number } } = {}
     local searchStarted: { [Player]: { [ProximityPrompt]: number } } = {}
-    local wild: Wild? = nil
+    local wild: { [number]: Wild } = {}
 
     local function time(): number
         return workspace:GetServerTimeNow()
@@ -78,9 +79,22 @@ function Park.start(
         end
     end)
 
+    connect(city.enterTown, function(player, data)
+        local message, open = Sanctuary.unlockOldTown(data)
+        if open and player.Character then
+            player.Character:PivotTo(city.townEntry)
+        end
+        publish(player, message)
+    end)
+    connect(city.exitTown, function(player, data)
+        if data.unlockedZones.OldTown and player.Character then
+            player.Character:PivotTo(city.townReturn)
+        end
+    end)
+
     local function shop(prompt: ProximityPrompt, kind: Sanctuary.Bait)
         local item = Sanctuary.bait[kind]
-        prompt.ObjectText = string.format("Bait Stall · %d Paw Coins", item.price)
+        prompt.ObjectText = string.format("%s · %d Paw Coins", prompt.ObjectText, item.price)
         connect(prompt, function(player, data)
             publish(player, Sanctuary.buyBait(data, kind, os.time()))
         end)
@@ -88,9 +102,14 @@ function Park.start(
     shop(city.shopDried, "DriedSardine")
     shop(city.shopMackerel, "FreshMackerel")
 
-    for _, prompt in city.scraps do
+    shop(city.shopSalmon, "SmokedSalmon")
+
+    local sources = city.scraps
+    table.insert(sources, city.chest)
+    for _, prompt in sources do
         prompt.PromptButtonHoldBegan:Connect(function(player)
-            if not isNear(player, prompt) or not getData(player) then
+            local data = getData(player)
+            if not isNear(player, prompt) or not data or (prompt == city.chest and not data.unlockedZones.OldTown) then
                 return
             end
             local started = searchStarted[player] or {}
@@ -104,19 +123,21 @@ function Park.start(
                 started[prompt] = nil
             end
             local now = time()
-            if not began or now - began < prompt.HoldDuration - 0.1 then
+            if not began or now - began < prompt.HoldDuration - 0.1
+                or (prompt == city.chest and not data.unlockedZones.OldTown) then
                 return
             end
             local picked = scrapsAt[player] or {}
             local untilRestock = (picked[prompt] or -math.huge) + SCRAP_COOLDOWN - now
             if untilRestock > 0 then
-                tell(player, string.format("This crate restocks in %ds.", math.ceil(untilRestock)))
+                tell(player, string.format("Search again in %ds.", math.ceil(untilRestock)))
                 return
             end
             picked[prompt] = now
             scrapsAt[player] = picked
-            data.inventory.scrap += 1
-            publish(player, "Found one Scrap.")
+            local amount = if prompt == city.chest then 3 else 1
+            data.inventory.scrap += amount
+            publish(player, if prompt == city.chest then "Found 3 Scrap in the hidden chest." else "Found one Scrap.")
         end)
     end
 
@@ -133,58 +154,66 @@ function Park.start(
         castAt[player] = now
         local run = Activities.fishing(now + START_DELAY, random:NextNumber(0.65, 1.35))
         local id = HttpService:GenerateGUID(false)
-        activities[player] = { kind = "Fishing", id = id, prompt = city.fish, run = run }
+        activities[player] = { kind = "Fishing", zone = 2, id = id, prompt = city.fish, run = run }
         remote:FireClient(player, "FishStart", {
             id = id, starts = run.starts, ends = run.ends, target = run.target, window = run.window,
         })
     end)
 
-    local function spawnWild(now: number)
-        if wild then
-            wild.model:Destroy()
+    local function spawnWild(zone: number, now: number)
+        local area = city.wildZones[zone]
+        local previous = wild[zone]
+        if previous then
+            previous.model:Destroy()
         end
-        local cat = Sanctuary.rollCat(2, "wild", HttpService:GenerateGUID(false), function(min, max)
+        local cat = Sanctuary.rollCat(zone, "wild", HttpService:GenerateGUID(false), function(min, max)
             return random:NextInteger(min, max)
         end)
         local model = CatModel.create(cat.breedId, Sanctuary.catScale(cat.weight))
-        local spot = city.wildSpots[random:NextInteger(1, #city.wildSpots)]
+        local spot = area.spots[random:NextInteger(1, #area.spots)]
         model:SetAttribute("WildId", cat.uid)
-        model:PivotTo(CFrame.new(spot))
+        model:SetAttribute("WildZone", zone)
+        model:PivotTo(spot.CFrame)
         local prompt = Alley.wildPrompt(model, spot)
         prompt.ObjectText = Sanctuary.breedName(cat.breedId)
         CollectionService:AddTag(model, "WildCat")
-        model.Parent = city.root
+        model.Parent = area.root
         local encounter: Wild = { cat = cat, model = model, ends = now + random:NextInteger(180, 300), claimed = {} }
-        wild = encounter
+        wild[zone] = encounter
         connect(prompt, function(player, data)
             local startedAt = time()
-            if wild ~= encounter or startedAt >= encounter.ends or not data.unlockedZones.CityPark or activities[player] then
+            if wild[zone] ~= encounter or startedAt >= encounter.ends or Sanctuary.zone(data) < zone or activities[player] then
                 return
             end
-            local run = Activities.taming(startedAt + START_DELAY, random:NextNumber(0, 2 * math.pi),
-                Sanctuary.isUncommon(cat.breedId), cat.weight)
+            local rarity = if Sanctuary.isRare(cat.breedId) then 3 elseif Sanctuary.isUncommon(cat.breedId) then 2 else 1
+            local run = Activities.taming(startedAt + START_DELAY, random:NextNumber(0, 2 * math.pi), rarity, cat.weight)
             if run.ends > encounter.ends then
                 tell(player, "This cat is leaving. Look for the next one.")
                 return
             end
-            local accepted, message = Sanctuary.offerWildBait(data, encounter.claimed, player.UserId)
+            local accepted, message, bait = Sanctuary.offerWildBait(data, encounter.claimed, player.UserId, zone, selectedBait(player))
             if not accepted then
                 if message then
                     tell(player, message)
                 end
                 return
             end
-            player:SetAttribute("ClaimedWildId", cat.uid)
+            local baitItem = Sanctuary.bait[assert(bait)]
+            local baitBonus = math.max(0, baitItem.zone - zone) * 0.04
+            run.halfWidth += baitBonus
+            player:SetAttribute("ClaimedWildId" .. zone, cat.uid)
             local id = HttpService:GenerateGUID(false)
-            activities[player] = { kind = "Taming", id = id, prompt = prompt, run = run, cat = cat }
-            publish(player, "One Fresh Mackerel offered.")
+            activities[player] = { kind = "Taming", zone = zone, id = id, prompt = prompt, run = run, cat = cat }
+            publish(player, "One " .. baitItem.name .. " offered.")
             remote:FireClient(player, "TameStart", {
                 id = id, starts = run.starts, ends = run.ends, breed = Sanctuary.breedName(cat.breedId),
-                width = Activities.zoneHalfWidth * 2,
+                width = run.halfWidth * 2,
             })
         end)
     end
-    spawnWild(time())
+    for zone in city.wildZones do
+        spawnWild(zone, time())
+    end
 
     local function onAction(player: Player, action: string, id: unknown, value: unknown): boolean
         if action ~= "FishTap" and action ~= "TameHold" then
@@ -195,7 +224,7 @@ function Park.start(
             return true
         end
         local data = getData(player)
-        if not data or not data.unlockedZones.CityPark or not isNear(player, activity.prompt) then
+        if not data or Sanctuary.zone(data) < activity.zone or not isNear(player, activity.prompt) then
             return true
         end
         local now = time()
@@ -223,7 +252,7 @@ function Park.start(
                 local data = getData(player)
                 if not data then
                     activities[player] = nil
-                elseif not data.unlockedZones.CityPark or not isNear(player, activity.prompt) then
+                elseif Sanctuary.zone(data) < activity.zone or not isNear(player, activity.prompt) then
                     finish(player, "You left the activity.")
                 elseif activity.kind == "Fishing" then
                     if now > activity.run.ends then
@@ -250,8 +279,10 @@ function Park.start(
                     end
                 end
             end
-            if wild and now >= wild.ends then
-                spawnWild(now)
+            for zone, encounter in wild do
+                if now >= encounter.ends then
+                    spawnWild(zone, now)
+                end
             end
         end
     end)
@@ -259,8 +290,10 @@ function Park.start(
     return {
         onAction = onAction,
         restore = function(player: Player)
-            if wild and wild.claimed[player.UserId] then
-                player:SetAttribute("ClaimedWildId", wild.cat.uid)
+            for zone, encounter in wild do
+                if encounter.claimed[player.UserId] then
+                    player:SetAttribute("ClaimedWildId" .. zone, encounter.cat.uid)
+                end
             end
         end,
         remove = function(player: Player)

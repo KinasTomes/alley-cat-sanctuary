@@ -7,163 +7,42 @@ local UserInputService = game:GetService("UserInputService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local remote = ReplicatedStorage:WaitForChild("SanctuaryRemote") :: RemoteEvent
 require(script.Parent.CatVisuals)
-local gui = Instance.new("ScreenGui")
-gui.Name = "Sanctuary"
-gui.ResetOnSpawn = false
-gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+local gui = Players.LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("Sanctuary") :: ScreenGui
+local panel = gui["Sanctuary Panel"]
+local card = panel.HudCard
+local title = card.TitleLabel :: TextLabel
+local wallet = card.WalletLabel :: TextLabel
+local food = card.FoodLabel :: TextLabel
+local baitLabel = card.BaitLabel :: TextLabel
+local chooseBait = card.ChooseBaitButton :: TextButton
+local objective = card.ObjectiveLabel :: TextLabel
+local toggle = card.ToggleRosterButton :: TextButton
+local feedback = card.FeedbackLabel :: TextLabel
 
-local cream = Color3.fromRGB(255, 243, 218)
-local teal = Color3.fromRGB(56, 115, 100)
-local brown = Color3.fromRGB(46, 36, 33)
-
-local function round(parent: GuiObject)
-    local corner = Instance.new("UICorner")
-    corner.CornerRadius = UDim.new(0, 9)
-    corner.Parent = parent
-end
-
-local function label(parent: Instance, text: string, height: number, size: number, name: string?): TextLabel
-    local result = Instance.new("TextLabel")
-    result.Name = name or text
-    result.BackgroundTransparency = 1
-    result.Size = UDim2.new(1, 0, 0, height)
-    result.Font = Enum.Font.GothamMedium
-    result.TextSize = size
-    result.TextColor3 = cream
-    result.TextXAlignment = Enum.TextXAlignment.Left
-    result.Text = text
-    result.Parent = parent
-    return result
-end
-
-local function button(parent: Instance, text: string, height: number): TextButton
-    local result = Instance.new("TextButton")
-    result.Size = UDim2.new(1, 0, 0, height)
-    result.BackgroundColor3 = teal
-    result.TextColor3 = cream
-    result.Font = Enum.Font.GothamBold
-    result.TextSize = 14
-    result.Text = text
-    result.Parent = parent
-    round(result)
-    return result
-end
-
-local function stack(parent: Instance, padding: number)
-    local layout = Instance.new("UIListLayout")
-    layout.Padding = UDim.new(0, padding)
-    layout.SortOrder = Enum.SortOrder.LayoutOrder
-    layout.Parent = parent
-end
-
-local panel = Instance.new("Frame")
-panel.Name = "Sanctuary Panel"
-panel.Position = UDim2.fromOffset(12, 12)
-panel.Size = UDim2.new(1, -24, 1, -24)
-panel.BackgroundTransparency = 1
-panel.Parent = gui
-local constraint = Instance.new("UISizeConstraint")
-constraint.MaxSize = Vector2.new(370, constraint.MaxSize.Y)
-constraint.Parent = panel
-
-local card = Instance.new("Frame")
-card.Name = "HudCard"
-card.BackgroundColor3 = brown
-card.Size = UDim2.new(1, 0, 0, 0)
-card.AutomaticSize = Enum.AutomaticSize.Y
-card.Parent = panel
-round(card)
-local padding = Instance.new("UIPadding")
-padding.PaddingLeft = UDim.new(0, 12)
-padding.PaddingRight = UDim.new(0, 12)
-padding.PaddingTop = UDim.new(0, 9)
-padding.PaddingBottom = UDim.new(0, 9)
-padding.Parent = card
-stack(card, 4)
-
-local title = label(card, "The Alley", 25, 20, "TitleLabel")
-title.LayoutOrder = 1
-local wallet = label(card, "Loading your sanctuary…", 20, 15, "WalletLabel")
-wallet.LayoutOrder = 2
-local food = label(card, "", 18, 13, "FoodLabel")
-food.LayoutOrder = 3
-local baitLabel = label(card, "", 18, 13, "BaitLabel")
-baitLabel.LayoutOrder = 4
-local chooseBait = button(card, "Select bait", 32)
-chooseBait.Name = "ChooseBaitButton"
-chooseBait.LayoutOrder = 5
-chooseBait.Visible = false
-local objective = label(card, "", 0, 13, "ObjectiveLabel")
-objective.LayoutOrder = 12
-objective.AutomaticSize = Enum.AutomaticSize.Y
-objective.TextWrapped = true
 local lureControls = {}
-for slot = 1, 2 do
-    local lure = label(card, "", 19, 14, "LureLabel" .. slot)
-    lure.LayoutOrder = 4 + slot * 2
-    lure.Visible = false
-    local collect = button(card, "Collect from bowl " .. slot, 34)
-    collect.Name = "CollectButton" .. slot
-    collect.LayoutOrder = lure.LayoutOrder + 1
-    collect.Visible = false
+for slot = 1, 3 do
+    local lure = card["LureLabel" .. slot] :: TextLabel
+    local collect = card["CollectButton" .. slot] :: TextButton
     collect.Activated:Connect(function()
         remote:FireServer("Collect", slot)
     end)
     table.insert(lureControls, { label = lure, collect = collect })
 end
-local toggle = button(card, "Open roster", 36)
-toggle.Name = "ToggleRosterButton"
-toggle.LayoutOrder = 10
-toggle.Visible = false
-local feedback = label(card, "", 0, 13, "FeedbackLabel")
-feedback.LayoutOrder = 11
-feedback.AutomaticSize = Enum.AutomaticSize.Y
-feedback.TextWrapped = true
-feedback.Visible = false
 
-local roster = Instance.new("ScrollingFrame")
-roster.Name = "Cat Roster"
-roster.Size = UDim2.fromScale(1, 1)
-roster.BackgroundColor3 = brown
-roster.ScrollBarThickness = 5
-roster.CanvasSize = UDim2.fromOffset(0, 0)
-roster.AutomaticCanvasSize = Enum.AutomaticSize.Y
-roster.Visible = false
-roster.Parent = panel
-round(roster)
-local listPadding = padding:Clone()
-listPadding.PaddingRight = UDim.new(0, 18)
-listPadding.Parent = roster
-stack(roster, 5)
-local closeRoster = button(roster, "Close roster", 36)
-closeRoster.Name = "CloseRosterButton"
-local counts = label(roster, "", 20, 14, "CountsLabel")
-counts.LayoutOrder = 1
-local index = label(roster, "", 0, 13, "IndexLabel")
-index.LayoutOrder = 2
-index.AutomaticSize = Enum.AutomaticSize.Y
-index.TextWrapped = true
-local catsList = Instance.new("Frame")
-catsList.Name = "CatsList"
-catsList.BackgroundTransparency = 1
-catsList.Size = UDim2.new(1, 0, 0, 0)
-catsList.AutomaticSize = Enum.AutomaticSize.Y
-catsList.Parent = roster
-local rosterFeedback = label(roster, "", 0, 13, "RosterFeedbackLabel")
-rosterFeedback.AutomaticSize = Enum.AutomaticSize.Y
-rosterFeedback.TextWrapped = true
-rosterFeedback.LayoutOrder = 3
-rosterFeedback.Visible = false
-catsList.LayoutOrder = 4
-local catStack = Instance.new("UIListLayout")
-catStack.Padding = UDim.new(0, 5)
-catStack.SortOrder = Enum.SortOrder.LayoutOrder
-catStack.Parent = catsList
+local roster = panel["Cat Roster"] :: ScrollingFrame
+local closeRoster = roster.CloseRosterButton :: TextButton
+local counts = roster.CountsLabel :: TextLabel
+local index = roster.IndexLabel :: TextLabel
+local catsList = roster.CatsList
+local rosterFeedback = roster.RosterFeedbackLabel :: TextLabel
+local catStack = catsList.UIListLayout
+local rowTemplate = gui.CatRow :: Frame
 
 local loaded = false
 type Bowl = { readyAt: number? }
 local bowls: { Bowl } = {}
 local selectedBait = "DriedSardine"
+local oldTown = false
 local feedbackUntil = 0
 local confirmUid: string?
 local confirmButton: TextButton?
@@ -212,7 +91,10 @@ closeRoster.Activated:Connect(function()
     setRoster(false)
 end)
 chooseBait.Activated:Connect(function()
-    remote:FireServer("SelectBait", if selectedBait == "DriedSardine" then "FreshMackerel" else "DriedSardine")
+    local nextBait = if selectedBait == "DriedSardine" then "FreshMackerel"
+        elseif selectedBait == "FreshMackerel" and oldTown then "SmokedSalmon"
+        else "DriedSardine"
+    remote:FireServer("SelectBait", nextBait)
 end)
 
 type CatView = { uid: string, name: string, weight: number, team: string, locked: boolean }
@@ -227,8 +109,8 @@ type RosterView = {
     message: string?,
 }
 type Status = {
-    coins: number, sardines: number, mackerel: number, foodSeconds: number,
-    scrap: number, tier: number, park: boolean, selectedBait: string, bowls: { Bowl },
+    coins: number, sardines: number, mackerel: number, salmon: number, foodSeconds: number,
+    scrap: number, tier: number, park: boolean, oldTown: boolean, selectedBait: string, bowls: { Bowl },
 }
 
 local function showRoster(data: RosterView)
@@ -258,12 +140,12 @@ local function showRoster(data: RosterView)
         return a.uid < b.uid
     end)
     for order, cat in data.cats do
-        local row = Instance.new("Frame")
-        row.Size = UDim2.new(1, 0, 0, 62)
-        row.BackgroundTransparency = 1
+        local row = rowTemplate:Clone()
         row.LayoutOrder = order
+        row.Visible = true
         row.Parent = catsList
-        label(row, string.format("%s  •  %.1f kg  •  %s", cat.name, cat.weight, cat.team), 24, 14)
+        local summary = row.Summary :: TextLabel
+        summary.Text = string.format("%s  •  %.1f kg  •  %s", cat.name, cat.weight, cat.team)
 
         local actions = {}
         for _, team in { "Crew", "Squad", "Reserve" } do
@@ -275,7 +157,11 @@ local function showRoster(data: RosterView)
             table.insert(actions, "Release")
         end
         for column, action in actions do
-            local control = button(row, action, 34)
+            local control = (row.Action :: TextButton):Clone()
+            control.Name = action
+            control.Text = action
+            control.Visible = true
+            control.Parent = row
             control.Size = UDim2.new(1 / #actions, -4, 0, 34)
             control.Position = UDim2.new((column - 1) / #actions, 0, 0, 26)
             control.Activated:Connect(function()
@@ -301,41 +187,14 @@ end
 type FishView = { id: string, starts: number, ends: number, target: number, window: number }
 type TameView = { id: string, starts: number, ends: number, breed: string, width: number }
 
-local challenge = Instance.new("Frame")
-challenge.Name = "Park Activity"
-challenge.Size = UDim2.new(1, 0, 0, 0)
-challenge.AutomaticSize = Enum.AutomaticSize.Y
-challenge.BackgroundColor3 = brown
-challenge.Visible = false
-challenge.Parent = panel
-round(challenge)
-padding:Clone().Parent = challenge
-stack(challenge, 6)
-
-local challengeTitle = label(challenge, "", 24, 18)
-challengeTitle.LayoutOrder = 1
-local hint = label(challenge, "", 0, 13)
-hint.AutomaticSize = Enum.AutomaticSize.Y
-hint.TextWrapped = true
-hint.LayoutOrder = 2
-local meter = Instance.new("Frame")
-meter.BackgroundColor3 = Color3.fromRGB(84, 65, 58)
-meter.LayoutOrder = 3
-meter.ClipsDescendants = true
-meter.Parent = challenge
-round(meter)
-local zone = Instance.new("Frame")
-zone.BorderSizePixel = 0
-zone.BackgroundColor3 = teal
-zone.Parent = meter
-local mark = Instance.new("Frame")
-mark.BorderSizePixel = 0
-mark.BackgroundColor3 = cream
-mark.Parent = meter
-local timing = label(challenge, "", 18, 13)
-timing.LayoutOrder = 4
-local challengeButton = button(challenge, "", 42)
-challengeButton.LayoutOrder = 5
+local challenge = panel["Park Activity"] :: Frame
+local challengeTitle = challenge.ChallengeTitle :: TextLabel
+local hint = challenge.Hint :: TextLabel
+local meter = challenge.Meter :: Frame
+local zone = meter.Zone :: Frame
+local mark = meter.Mark :: Frame
+local timing = challenge.Timing :: TextLabel
+local challengeButton = challenge.ChallengeButton :: TextButton
 
 local fish: FishView? = nil
 local tame: TameView? = nil
@@ -424,9 +283,16 @@ remote.OnClientEvent:Connect(function(kind, payload)
         wallet.Text = string.format("Paw Coins  %d   /   Scrap  %d", data.coins, data.scrap)
         baitLabel.Text = string.format("Sardine  %d   /   Mackerel  %d", data.sardines, data.mackerel)
         selectedBait = data.selectedBait
+        oldTown = data.oldTown
+        if oldTown then
+            baitLabel.Text ..= string.format("   /   Salmon  %d", data.salmon)
+        end
         chooseBait.Visible = data.park
-        chooseBait.Text = if selectedBait == "DriedSardine" then "Bait: Dried Sardine" else "Bait: Fresh Mackerel"
-        objective.Text = if data.park then "Fish or look for a wild cat in City Park."
+        chooseBait.Text = if selectedBait == "DriedSardine" then "Bait: Dried Sardine"
+            elseif selectedBait == "FreshMackerel" then "Bait: Fresh Mackerel"
+            else "Bait: Smoked Salmon"
+        objective.Text = if oldTown then "Buy Smoked Salmon at the Old Town café to lure or tame Rare cats."
+            elseif data.park then "Fish and collect 6 breeds to unlock Old Town at the park gate."
             elseif data.tier == 1 then "Find Scrap crates on the street and upgrade at your shelter."
             else "Unlock City Park at the gate at the far end of the street."
         food.Text = if data.foodSeconds > 0

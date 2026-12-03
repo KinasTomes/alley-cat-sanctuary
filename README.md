@@ -11,17 +11,28 @@ Phase 1 chạy ở The Alley. Người chơi mới có 4 Dried Sardine. Đặt m
 
 Thông số cho bản chơi thử: mỗi thùng cho 1 Scrap và hồi sau 10 giây theo người chơi. Một lượt câu kéo dài 2 giây, vùng bấm hợp lệ rộng 0,36 giây và mỗi người cách nhau ít nhất 10 giây giữa hai lần thả câu. Thu phục kéo dài 6 giây. Server yêu cầu giữ đúng vùng từ 2,4 đến 3,2 giây tùy cân nặng, tính theo bước 0,05 giây. Một mèo hoang ở công viên luân phiên giữa hai vị trí, xuất hiện trong 3–5 phút mỗi lần. Các thông số này dùng để đo và chỉnh sau khi chơi thử.
 
+## Phase 3 · Old Town và Sanctuary Lv.3
+
+- Ở City Park, đi đến cổng **Old Town**. Cổng mở với **25.000 Paw Coins + 6 giống đã ghi trong Cat Index**. Sau khi mở, vào lại hoặc quay về City Park miễn phí.
+- Tại quầy café, mua **Smoked Salmon** với **6.200 Paw Coins**. Kho có 12 mồi mỗi cửa sổ 15 phút theo tài khoản. Dùng mồi ở Old Town hoặc chọn nó trên HUD để dụ mèo Rare ở Sanctuary. Nếu trong Squad có **Russian Blue**, rương ẩn phát viền khi đến gần.
+- Từ Sanctuary Lv.2, nâng thành **Cat Tree Park** với **10.000 Paw Coins + 90 Scrap**. Lv.3 mở bát dụ thứ ba, 10 chỗ Crew, 4 chỗ Squad và hệ số sản lượng ×1,35. Bát thứ ba dùng phím **G** khi đứng gần.
+- Trong Edit mode, chỉnh phố tại `Workspace > Alley District > Old Town`. Bát thứ ba và Cat Tree nằm trong từng plot. Bốn mẫu mèo Rare nằm trong `ReplicatedStorage > CatTemplates`.
+
 ## Mở trong Roblox Studio
 
-1. Tạo file từ repo bằng `rojo build -o AlleyCatSanctuary-Phase2.rbxlx`.
-2. Mở file `AlleyCatSanctuary-Phase2.rbxlx` trong Roblox Studio và bấm **Play**. Map và HUD được tạo khi chạy.
+1. Mở `AlleyCatSanctuary.rbxlx` trong Roblox Studio. Nếu chưa có file place, tạo từ repo bằng `rojo build -o AlleyCatSanctuary.rbxlx`.
+2. Map, plot, mẫu mèo và HUD có sẵn trong Edit mode. Bấm **Play** để thử tương tác.
 3. Nhận một mèo, xem xu tăng và mở **Roster** để thử đổi đội. Dùng **Release** rồi **Confirm release** để thả một mèo dự bị.
+
+Trong Explorer, chỉnh map tại `Workspace > Alley District`, HUD tại `StarterGui > Sanctuary` và mẫu mèo tại `ReplicatedStorage > CatTemplates`. Để xem Roster hoặc Park Activity trong Edit mode, bật `Visible` của panel tương ứng và ẩn `HudCard` khi xem bố cục. Đưa các panel về trạng thái ban đầu trước khi chơi.
+
+Sau khi chỉnh asset trong Studio, lưu place. Để thay đổi theo vào bản `rojo build` tiếp theo, xuất ba cây tương ứng dưới dạng model XML (`.rbxmx`) vào `assets/`. Giữ tên các object mà script dùng để tìm prompt, điểm dịch chuyển và thành phần HUD.
 
 Để sửa code với Studio đang mở, chạy `rojo serve` rồi kết nối qua plugin Rojo. ProfileStore đã nằm trong `vendor/` cùng phiên bản nguồn và giấy phép, nên build chỉ cần Rojo.
 
 ## Kiểm tra
 
-- Chạy `luau tests/phase1.luau` và `luau tests/phase2.luau` để kiểm tra logic trên Linux. Phase 2 có bài kiểm tra chuyển dữ liệu từ Phase 1, mở cổng, giá và tồn kho, hai bát, RNG và cách server chấm điểm.
+- Chạy `luau tests/phase1.luau`, `luau tests/phase2.luau` và `luau tests/phase3.luau` để kiểm tra logic trên Linux. Phase 2 có bài kiểm tra chuyển dữ liệu từ Phase 1, mở cổng, giá và tồn kho, hai bát, RNG và cách server chấm điểm.
 - Khi mở profile mới trong Studio, lọc từ khóa `[Phase 2]` ở **Output** để ghi các mốc mèo đầu tiên, đủ Crew khởi đầu, đủ Scrap và mở City Park. Thoát trước khi mở cổng sẽ ghi thời gian đã chơi.
 - Để thử công viên nhanh, mở một bản sao riêng của file build trong Studio. Trong `ServerScriptService.Server.Sanctuary`, tạm đổi số dư trong `newProfile()` thành 4.000 Paw Coins và 50 Scrap rồi bấm **Play** với kho Mock. Dùng bản build gốc khi đo thời gian chơi từ đầu.
 - Studio mặc định dùng ProfileStore Mock. Kho này tồn tại trong một phiên server Studio, không lưu qua lần **Stop** rồi **Play**.
