@@ -59,10 +59,11 @@ function Alley.create(index: number, owner: string): Plot
     local spawn = Instance.new("SpawnLocation")
     spawn.Name = "Sanctuary Spawn"
     spawn.Anchored = true
+    spawn.CanCollide = false
     spawn.Neutral = true
     spawn.Transparency = 1
     spawn.Size = Vector3.new(4, 1, 4)
-    spawn.Position = origin + Vector3.new(0, 0.5, -9)
+    spawn.Position = origin + Vector3.new(0, 0, -9)
     spawn.Duration = 0
     spawn.Parent = model
 
