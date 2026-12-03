@@ -23,6 +23,7 @@ type Session = {
     plot: Alley.Plot,
     incomeAt: number,
     lastRequest: number,
+    lastThrottleNotice: number,
 }
 local sessions: { [Player]: Session } = {}
 local slots: { [number]: boolean } = {}
@@ -82,7 +83,9 @@ local function showCrew(session: Session)
     local data = session.profile.Data
     for slot, uid in data.sanctuaryCrew do
         local cat = data.cats[uid]
-        Alley.showCat(session.plot, slot, cat.breedId, Sanctuary.catScale(cat.weight))
+        if cat then
+            Alley.showCat(session.plot, slot, cat.breedId, Sanctuary.catScale(cat.weight))
+        end
     end
 end
 
@@ -109,7 +112,11 @@ remote.OnServerEvent:Connect(function(player: Player, action: unknown, uid: unkn
         return
     end
     local receivedAt = os.clock()
-    if receivedAt - session.lastRequest < 0.2 then
+    if receivedAt - session.lastRequest < 0.1 then
+        if receivedAt - session.lastThrottleNotice >= 1 then
+            session.lastThrottleNotice = receivedAt
+            remote:FireClient(player, "Feedback", "Please wait a moment and try again.")
+        end
         return
     end
     session.lastRequest = receivedAt
@@ -126,9 +133,6 @@ remote.OnServerEvent:Connect(function(player: Player, action: unknown, uid: unkn
         else
             settle(session, now)
             message, changed = Sanctuary.collectLure(data, workspace:GetServerTimeNow())
-            if changed then
-                session.profile:Save()
-            end
         end
     elseif type(uid) == "string" and #uid == 36 then
         if action == "Move" and type(destination) == "string" then
@@ -183,6 +187,7 @@ local function load(player: Player)
 
     profile:AddUserId(player.UserId)
     profile:Reconcile()
+    Sanctuary.pruneMissingTeamCats(profile.Data)
     local slot = 1
     while slots[slot] do
         slot += 1
@@ -190,10 +195,44 @@ local function load(player: Player)
     slots[slot] = true
     local plot = Alley.create(slot, player.DisplayName)
     plot.food.ObjectText = string.format("Food Bowl · %d Paw Coins", Sanctuary.refillCost)
-    local session = { profile = profile, plot = plot, incomeAt = os.time(), lastRequest = -math.huge }
+    local session = {
+        profile = profile,
+        plot = plot,
+        incomeAt = os.time(),
+        lastRequest = -math.huge,
+        lastThrottleNotice = -math.huge,
+    }
     sessions[player] = session
 
+    local function spawnAtPlot()
+        if active(player) ~= session or player.Parent ~= Players then
+            return
+        end
+        local loaded, err = pcall(function()
+            player:LoadCharacterAsync()
+        end)
+        if not loaded and active(player) == session and player.Parent == Players then
+            warn("Could not load sanctuary character:", err)
+            player:Kick("Your character could not load. Please rejoin.")
+        end
+    end
+
+    player.RespawnLocation = plot.spawn
+    local characterAdded = player.CharacterAdded:Connect(function(character)
+        local humanoid = character:WaitForChild("Humanoid", 10)
+        if humanoid and humanoid:IsA("Humanoid") then
+            if humanoid.Health <= 0 then
+                task.delay(Players.RespawnTime, spawnAtPlot)
+            else
+                humanoid.Died:Once(function()
+                    task.delay(Players.RespawnTime, spawnAtPlot)
+                end)
+            end
+        end
+    end)
+
     profile.OnSessionEnd:Connect(function()
+        characterAdded:Disconnect()
         sessions[player] = nil
         plot.model:Destroy()
         slots[slot] = nil
@@ -202,35 +241,28 @@ local function load(player: Player)
         end
     end)
 
-    local function connect(prompt: ProximityPrompt, action: (Sanctuary.PlayerData, number) -> string)
+    local function connect(prompt: ProximityPrompt, action: (Sanctuary.PlayerData) -> string)
         prompt.Triggered:Connect(function(requester)
             if requester ~= player or active(player) ~= session or not isNear(player, prompt) then
                 return
             end
-            local now = os.time()
-            settle(session, now)
-            snapshot(player, session, action(profile.Data, now))
+            settle(session, os.time())
+            snapshot(player, session, action(profile.Data))
         end)
     end
 
     connect(plot.lure, function(data)
-        local message, placed = Sanctuary.placeLure(data, workspace:GetServerTimeNow(), HttpService:GenerateGUID(false), function(min, max)
+        local message = Sanctuary.placeLure(data, workspace:GetServerTimeNow(), HttpService:GenerateGUID(false), function(min, max)
             return random:NextInteger(min, max)
         end)
-        if placed then
-            profile:Save()
-        end
         return message
     end)
     connect(plot.cardboard, Sanctuary.searchCardboard)
     connect(plot.food, Sanctuary.refillFood)
 
-    player.RespawnLocation = plot.spawn
-    if player.Character then
-        player.Character:PivotTo(plot.spawn.CFrame + Vector3.new(0, 4, 0))
-    end
     showCrew(session)
     snapshot(player, session)
+    spawnAtPlot()
 end
 
 Players.PlayerRemoving:Connect(function(player)

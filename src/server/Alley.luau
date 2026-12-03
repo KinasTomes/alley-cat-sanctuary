@@ -88,7 +88,7 @@ function Alley.showCat(plot: Plot, slot: number, breed: string, scale: number)
     local model = Instance.new("Model")
     model.Name = breed
     local origin = plot.origin + Vector3.new((slot - 2.5) * 5.5, 0.6, 11)
-    local color = colors[breed]
+    local color = colors[breed] or Color3.fromRGB(160, 160, 160)
     local function piece(name: string, offset: Vector3, size: Vector3, tint: Color3): Part
         local part = block(model, name, origin + offset * scale, size * scale, tint)
         part.CanCollide = false

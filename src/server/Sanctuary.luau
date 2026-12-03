@@ -95,7 +95,20 @@ function Sanctuary.catCount(data: PlayerData): number
     return count
 end
 
+function Sanctuary.pruneMissingTeamCats(data: PlayerData)
+    for _, team in { data.sanctuaryCrew, data.activeSquad } do
+        for index = #team, 1, -1 do
+            if not data.cats[team[index]] then
+                table.remove(team, index)
+            end
+        end
+    end
+end
+
 function Sanctuary.advanceIncome(data: PlayerData, elapsedSeconds: number)
+    if #data.sanctuaryCrew == 0 then
+        return
+    end
     local fed = math.min(elapsedSeconds, data.sanctuary.foodSeconds)
     data.sanctuary.foodSeconds -= fed
 

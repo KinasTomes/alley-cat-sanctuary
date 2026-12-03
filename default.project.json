@@ -2,6 +2,9 @@
   "name": "Alley Cat Sanctuary",
   "tree": {
     "$className": "DataModel",
+    "Players": {
+      "$properties": { "CharacterAutoLoads": false }
+    },
     "ReplicatedStorage": {
       "SanctuaryRemote": { "$className": "RemoteEvent" }
     },

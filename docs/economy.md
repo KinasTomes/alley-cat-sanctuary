@@ -37,7 +37,7 @@ Sanctuary Buff = Tier Buff × (1 + Furniture Mood + Weather Mood + Lazy Mood). T
 ## 3. Cơ chế đốt tiền chống lạm phát (Money Sinks)
 
 * **Tiêu hao mồi.** Săn ngoài map tiêu hao một mồi đúng cấp hoặc cao hơn khi bắt đầu lượt, kể cả khi thất bại. Xem [điều kiện vùng](progression.md).
-* **Duy trì tâm trạng (Soft Upkeep):** Bát ăn đầy (`foodLevel = 100`) duy trì được 4 tiếng và vơi dần theo thời gian (cả online lẫn offline). Hết đồ ăn mèo **không chết hay bỏ đi**, chỉ giảm tốc độ kiếm xu đi 50% (online còn 50%, offline từ 30% xuống 15%) -> tạo áp lực chi tiêu nhỏ liên tục để giữ tối đa sản lượng.
+* **Duy trì tâm trạng (Soft Upkeep):** Bát ăn đầy (`foodLevel = 100`) duy trì được 4 tiếng. Bát chỉ vơi khi Sanctuary Crew có mèo, kể cả trong giai đoạn có thu nhập offline. Hết đồ ăn mèo **không chết hay bỏ đi**, chỉ giảm tốc độ kiếm xu đi 50% (online còn 50%, offline từ 30% xuống 15%).
 * **Thương nhân lưu động (Traveling Merchant):** Xuất hiện 10 phút mỗi giờ, bán mồi độc quyền hoặc đồ trang trí hiếm với giá cao để hút Paw Coins từ người chơi endgame.
 * **Thuế giao dịch (Trading Tax):** Thu phí 5% Paw Coins trên các giao dịch bằng tiền tại Trading Plaza.
 

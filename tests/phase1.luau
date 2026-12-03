@@ -97,6 +97,20 @@ test("crew and squad limits, exclusive assignment, and reserve release", functio
     assert(released and not data.cats["5"])
 end)
 
+test("loading a roster removes references to missing cats from both teams", function()
+    local data = Sanctuary.newProfile()
+    data.cats.home = { uid = "home", breedId = "Tabby", weight = 3, locked = false, caughtAt = 1 }
+    data.cats.squad = { uid = "squad", breedId = "Tabby", weight = 3, locked = true, caughtAt = 2 }
+    data.sanctuaryCrew = { "missing", "home", "gone", "other" }
+    data.activeSquad = { "missing", "gone", "squad" }
+    Sanctuary.pruneMissingTeamCats(data)
+    assert(#data.sanctuaryCrew == 1 and data.sanctuaryCrew[1] == "home")
+    assert(#data.activeSquad == 1 and data.activeSquad[1] == "squad")
+    assert(Sanctuary.catCount(data) == 2)
+    Sanctuary.advanceIncome(data, 60)
+    assert(data.currencies.pawCoins == 10)
+end)
+
 test("all 100 weight rolls match the design distribution", function()
     local distribution: { [number]: number } = {}
     local incomeSum = 0
@@ -133,8 +147,10 @@ test("fractional income, hunger boundary, refill price, and non-crew cats", func
     Sanctuary.refillFood(data)
     assert(data.currencies.pawCoins == 0 and data.sanctuary.foodSeconds == 14400)
     Sanctuary.moveCat(data, "normal", "Squad")
+    data.meta.coinRemainderUnits = 60
     Sanctuary.advanceIncome(data, 60)
-    assert(data.currencies.pawCoins == 0 and data.sanctuary.foodSeconds == 14340)
+    assert(data.currencies.pawCoins == 0 and data.sanctuary.foodSeconds == 14400)
+    assert(data.meta.coinRemainderUnits == 60)
 end)
 
 print(string.format("%d Phase 1 checks passed.", cases))

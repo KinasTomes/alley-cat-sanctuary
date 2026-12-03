@@ -134,13 +134,14 @@ catStack.Parent = catsList
 
 local loaded = false
 local readyAt: number? = nil
+local feedbackUntil = 0
 local confirmUid: string?
 local confirmButton: TextButton?
 
 local function renderLure()
     local deadline = readyAt
     if deadline then
-        local remaining = math.max(0, math.ceil(deadline - workspace:GetServerTimeNow()))
+        local remaining = math.max(0, math.ceil(deadline + 0.1 - workspace:GetServerTimeNow()))
         collect.Visible = remaining == 0
         lure.Text = if remaining > 0 then string.format("Lure bowl  •  %ds", remaining) else "Lure bowl  •  Cat ready"
     else
@@ -149,6 +150,14 @@ local function renderLure()
             lure.Text = "Place bait at the lure bowl."
         end
     end
+end
+
+local function showFeedback(message: string)
+    feedback.Text = message
+    feedback.Visible = true
+    rosterFeedback.Text = message
+    rosterFeedback.Visible = true
+    feedbackUntil = os.clock() + 4
 end
 
 local function setRoster(open: boolean)
@@ -192,10 +201,7 @@ local function showRoster(data: RosterView)
     index.Text = "Cat Index  •  " .. (if #data.index > 0 then table.concat(data.index, ", ") else "Empty")
     toggle.Text = string.format("Roster  •  %d/%d Crew", data.crewCount, data.crewLimit)
     if data.message then
-        feedback.Text = data.message
-        feedback.Visible = true
-        rosterFeedback.Visible = true
-        rosterFeedback.Text = data.message
+        showFeedback(data.message)
     end
     confirmUid = nil
     confirmButton = nil
@@ -266,6 +272,8 @@ remote.OnClientEvent:Connect(function(kind, payload)
     elseif kind == "Roster" then
         showRoster(payload)
         renderLure()
+    elseif kind == "Feedback" then
+        showFeedback(payload)
     end
 end)
 
@@ -276,5 +284,9 @@ end
 
 while gui.Parent do
     renderLure()
+    if feedback.Visible and os.clock() >= feedbackUntil then
+        feedback.Visible = false
+        rosterFeedback.Visible = false
+    end
     task.wait(0.2)
 end
