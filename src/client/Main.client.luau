@@ -22,16 +22,16 @@ local function round(parent: GuiObject)
     corner.Parent = parent
 end
 
-local function label(parent: Instance, name: string, height: number, size: number): TextLabel
+local function label(parent: Instance, text: string, height: number, size: number, name: string?): TextLabel
     local result = Instance.new("TextLabel")
-    result.Name = name
+    result.Name = name or text
     result.BackgroundTransparency = 1
     result.Size = UDim2.new(1, 0, 0, height)
     result.Font = Enum.Font.GothamMedium
     result.TextSize = size
     result.TextColor3 = cream
     result.TextXAlignment = Enum.TextXAlignment.Left
-    result.Text = name
+    result.Text = text
     result.Parent = parent
     return result
 end
@@ -67,6 +67,7 @@ constraint.MaxSize = Vector2.new(370, constraint.MaxSize.Y)
 constraint.Parent = panel
 
 local card = Instance.new("Frame")
+card.Name = "HudCard"
 card.BackgroundColor3 = brown
 card.Size = UDim2.new(1, 0, 0, 0)
 card.AutomaticSize = Enum.AutomaticSize.Y
@@ -80,27 +81,29 @@ padding.PaddingBottom = UDim.new(0, 9)
 padding.Parent = card
 stack(card, 4)
 
-local title = label(card, "The Alley", 25, 20)
+local title = label(card, "The Alley", 25, 20, "TitleLabel")
 title.LayoutOrder = 1
-local wallet = label(card, "Loading your sanctuary…", 20, 15)
+local wallet = label(card, "Loading your sanctuary…", 20, 15, "WalletLabel")
 wallet.LayoutOrder = 2
-local food = label(card, "", 18, 13)
+local food = label(card, "", 18, 13, "FoodLabel")
 food.LayoutOrder = 3
-local baitLabel = label(card, "", 18, 13)
+local baitLabel = label(card, "", 18, 13, "BaitLabel")
 baitLabel.LayoutOrder = 4
 local chooseBait = button(card, "Select bait", 32)
+chooseBait.Name = "ChooseBaitButton"
 chooseBait.LayoutOrder = 5
 chooseBait.Visible = false
-local objective = label(card, "", 0, 13)
+local objective = label(card, "", 0, 13, "ObjectiveLabel")
 objective.LayoutOrder = 12
 objective.AutomaticSize = Enum.AutomaticSize.Y
 objective.TextWrapped = true
 local lureControls = {}
 for slot = 1, 2 do
-    local lure = label(card, "", 19, 14)
+    local lure = label(card, "", 19, 14, "LureLabel" .. slot)
     lure.LayoutOrder = 4 + slot * 2
     lure.Visible = false
     local collect = button(card, "Collect from bowl " .. slot, 34)
+    collect.Name = "CollectButton" .. slot
     collect.LayoutOrder = lure.LayoutOrder + 1
     collect.Visible = false
     collect.Activated:Connect(function()
@@ -109,9 +112,10 @@ for slot = 1, 2 do
     table.insert(lureControls, { label = lure, collect = collect })
 end
 local toggle = button(card, "Open roster", 36)
+toggle.Name = "ToggleRosterButton"
 toggle.LayoutOrder = 10
 toggle.Visible = false
-local feedback = label(card, "", 0, 13)
+local feedback = label(card, "", 0, 13, "FeedbackLabel")
 feedback.LayoutOrder = 11
 feedback.AutomaticSize = Enum.AutomaticSize.Y
 feedback.TextWrapped = true
@@ -132,18 +136,20 @@ listPadding.PaddingRight = UDim.new(0, 18)
 listPadding.Parent = roster
 stack(roster, 5)
 local closeRoster = button(roster, "Close roster", 36)
-local counts = label(roster, "", 20, 14)
+closeRoster.Name = "CloseRosterButton"
+local counts = label(roster, "", 20, 14, "CountsLabel")
 counts.LayoutOrder = 1
-local index = label(roster, "", 0, 13)
+local index = label(roster, "", 0, 13, "IndexLabel")
 index.LayoutOrder = 2
 index.AutomaticSize = Enum.AutomaticSize.Y
 index.TextWrapped = true
 local catsList = Instance.new("Frame")
+catsList.Name = "CatsList"
 catsList.BackgroundTransparency = 1
 catsList.Size = UDim2.new(1, 0, 0, 0)
 catsList.AutomaticSize = Enum.AutomaticSize.Y
 catsList.Parent = roster
-local rosterFeedback = label(roster, "", 0, 13)
+local rosterFeedback = label(roster, "", 0, 13, "RosterFeedbackLabel")
 rosterFeedback.AutomaticSize = Enum.AutomaticSize.Y
 rosterFeedback.TextWrapped = true
 rosterFeedback.LayoutOrder = 3

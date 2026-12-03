@@ -78,13 +78,16 @@ function Alley.create(index: number, owner: string): Plot
     secondPrompt.MaxActivationDistance = 6
     secondPrompt.KeyboardKeyCode = Enum.KeyCode.F
     local foodPrompt = prompt(food, "Refill Food", "Food Bowl")
+    foodPrompt.MaxActivationDistance = 6
     local cardboardPrompt = prompt(box, "Search for Sardine", "Cardboard Pile")
     cardboardPrompt.HoldDuration = 1
+    local upgradePrompt = prompt(shelter, "Upgrade sanctuary", "Cozy Hideout")
+    upgradePrompt.MaxActivationDistance = 7
     model.Parent = workspace
     return {
         model = model, origin = origin, spawn = spawn, lures = { firstPrompt, secondPrompt },
         cardboard = cardboardPrompt, food = foodPrompt, shelter = shelter,
-        upgrade = prompt(shelter, "Upgrade sanctuary", "Cozy Hideout"),
+        upgrade = upgradePrompt,
     }
 end
 
