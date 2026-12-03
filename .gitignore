@@ -1,0 +1,28 @@
+# Roblox Studio & Rojo build artifacts
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+*.rbxl.lock
+*.rbxlx.lock
+sourcemap.json
+
+# Wally packages (installed via `wally install`)
+Packages/
+ServerPackages/
+DevPackages/
+
+# Python virtual environments & cache (for balance scripts)
+.venv/
+__pycache__/
+*.pyc
+
+# Environment & secrets (Open Cloud API keys, etc.)
+.env
+.env.local
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*.log
