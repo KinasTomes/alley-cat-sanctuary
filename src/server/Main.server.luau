@@ -47,15 +47,20 @@ local function status(player: Player, session: Session)
     end
     remote:FireClient(player, "Status", {
         coins = data.currencies.pawCoins,
+        catnip = data.currencies.goldenCatnip,
         sardines = data.inventory.bait.DriedSardine,
         mackerel = data.inventory.bait.FreshMackerel,
         salmon = data.inventory.bait.SmokedSalmon,
+        tuna = data.inventory.bait.BluefinTuna or 0,
+        koi = data.inventory.bait.GoldenKoi or 0,
         selectedBait = session.selectedBait,
         foodSeconds = data.sanctuary.foodSeconds,
         scrap = data.inventory.scrap,
         tier = data.sanctuary.tier,
         park = data.unlockedZones.CityPark,
         oldTown = data.unlockedZones.OldTown,
+        pier = data.unlockedZones.FishermansPier,
+        rooftops = data.unlockedZones.MansionRooftops,
         bowls = bowls,
     })
 end
@@ -86,6 +91,7 @@ local function snapshot(player: Player, session: Session, message: string?)
             uid = uid,
             name = Sanctuary.breedName(cat.breedId),
             weight = cat.weight,
+            trait = Sanctuary.traitName(cat.trait),
             team = team,
             locked = cat.locked,
         })
@@ -107,6 +113,16 @@ local function snapshot(player: Player, session: Session, message: string?)
     })
 end
 
+local function applySquadMovement(player: Player, data: Sanctuary.PlayerData)
+    local character = player.Character
+    local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+    if humanoid then
+        humanoid.WalkSpeed = if Sanctuary.hasNimble(data) then 18.4 else 16
+        humanoid.UseJumpPower = true
+        humanoid.JumpPower = if Sanctuary.hasHighJumper(data) then 68 else 50
+    end
+end
+
 local function showCats(player: Player, session: Session)
     local data = session.profile.Data
     local function visuals(team: { string })
@@ -114,7 +130,7 @@ local function showCats(player: Player, session: Session)
         for _, uid in team do
             local cat = data.cats[uid]
             if cat then
-                table.insert(members, { id = cat.uid, breed = cat.breedId, scale = Sanctuary.catScale(cat.weight) })
+                table.insert(members, { id = cat.uid, breed = cat.breedId, scale = Sanctuary.catScale(cat.weight), trait = cat.trait })
             end
         end
         return members
@@ -123,6 +139,18 @@ local function showCats(player: Player, session: Session)
     player:SetAttribute("CatVisuals", HttpService:JSONEncode({
         crew = visuals(data.sanctuaryCrew), squad = visuals(data.activeSquad),
     }))
+    applySquadMovement(player, data)
+end
+
+local function setDecorVisible(model: Model, visible: boolean)
+    for _, part in model:GetDescendants() do
+        if part:IsA("BasePart") then
+            part.Transparency = if visible then 0 else 1
+            if part.Name ~= "Royal Carpet" then
+                part.CanCollide = visible
+            end
+        end
+    end
 end
 
 local function showPlotLevel(plot: Alley.Plot, bowls: number)
@@ -135,13 +163,9 @@ local function showPlotLevel(plot: Alley.Plot, bowls: number)
             part.CanCollide = enabled
         end
     end
-    local hasTree = bowls >= 3
-    for _, part in plot.catTree:GetDescendants() do
-        if part:IsA("BasePart") then
-            part.Transparency = if hasTree then 0 else 1
-            part.CanCollide = hasTree
-        end
-    end
+    setDecorVisible(plot.catTree, bowls >= 3)
+    setDecorVisible(plot.villaTrim, bowls >= 4)
+    setDecorVisible(plot.mansionTrim, bowls >= 5)
 end
 
 local function updatePlot(session: Session)
@@ -155,7 +179,13 @@ local function updatePlot(session: Session)
         plot.upgrade.ObjectText = string.format("%s · %d coins + %d Scrap", upgrade.name, upgrade.coins, upgrade.scrap)
     end
     showPlotLevel(plot, tier.bowls)
-    if data.sanctuary.tier >= 2 then
+    if data.sanctuary.tier >= 5 then
+        plot.shelter.Color = Color3.fromRGB(244, 232, 204)
+        plot.shelter.Material = Enum.Material.Marble
+    elseif data.sanctuary.tier >= 4 then
+        plot.shelter.Color = Color3.fromRGB(232, 214, 186)
+        plot.shelter.Material = Enum.Material.SmoothPlastic
+    elseif data.sanctuary.tier >= 2 then
         plot.shelter.Color = Color3.fromRGB(165, 108, 67)
         plot.shelter.Material = Enum.Material.WoodPlanks
     end
@@ -227,7 +257,7 @@ remote.OnServerEvent:Connect(function(player: Player, action: unknown, uid: unkn
     if action == "Sync" then
         settle(session, now)
     elseif action == "SelectBait" then
-        if uid == "DriedSardine" or uid == "FreshMackerel" or uid == "SmokedSalmon" then
+        if uid == "DriedSardine" or uid == "FreshMackerel" or uid == "SmokedSalmon" or uid == "BluefinTuna" or uid == "GoldenKoi" then
             local item = Sanctuary.bait[uid]
             if item.zone > Sanctuary.zone(data) then
                 message = "Unlock its zone to select " .. item.name .. "."
@@ -343,6 +373,7 @@ local function load(player: Player)
     local characterAdded = player.CharacterAdded:Connect(function(character)
         local humanoid = character:WaitForChild("Humanoid", 10)
         if humanoid and humanoid:IsA("Humanoid") then
+            applySquadMovement(player, profile.Data)
             if humanoid.Health <= 0 then
                 task.delay(Players.RespawnTime, spawnAtPlot)
             else
@@ -392,7 +423,7 @@ local function load(player: Player)
         connect(prompt, function(data)
             local message = Sanctuary.placeLure(data, workspace:GetServerTimeNow(), HttpService:GenerateGUID(false), function(min, max)
                 return random:NextInteger(min, max)
-            end, bowlSlot, session.selectedBait)
+            end, bowlSlot, session.selectedBait, true)
             return message
         end)
     end
@@ -434,6 +465,9 @@ task.spawn(function()
         for player, session in sessions do
             if session.profile:IsActive() and player.Parent == Players then
                 settle(session, now)
+                if Sanctuary.tryMidasDrop(session.profile.Data, now, function(min, max) return random:NextInteger(min, max) end) then
+                    remote:FireClient(player, "Feedback", "Midas Paw found 1 Golden Catnip!")
+                end
                 status(player, session)
             end
         end

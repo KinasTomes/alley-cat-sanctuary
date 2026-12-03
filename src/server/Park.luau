@@ -33,6 +33,8 @@ function Park.start(
     local city = Alley.getCity()
     city.enter.ObjectText = string.format("City Park · Level 2 + %d coins to unlock", Sanctuary.parkCoins)
     city.enterTown.ObjectText = string.format("Old Town · %d coins + %d breeds", Sanctuary.oldTownCoins, Sanctuary.oldTownBreeds)
+    city.enterPier.ObjectText = string.format("Fisherman's Pier · Level 4 + %d coins", Sanctuary.pierCoins)
+    city.enterRooftops.ObjectText = string.format("Mansion Rooftops · %d coins + High Jumper", Sanctuary.rooftopsCoins)
     local random = Random.new()
     local activities: { [Player]: Activity } = {}
     local castAt: { [Player]: number } = {}
@@ -92,6 +94,32 @@ function Park.start(
         end
     end)
 
+    connect(city.enterPier, function(player, data)
+        local message, open = Sanctuary.unlockPier(data)
+        if open and player.Character then
+            player.Character:PivotTo(city.pierEntry)
+        end
+        publish(player, message)
+    end)
+    connect(city.exitPier, function(player, data)
+        if data.unlockedZones.FishermansPier and player.Character then
+            player.Character:PivotTo(city.townEntry)
+        end
+    end)
+
+    connect(city.enterRooftops, function(player, data)
+        local message, open = Sanctuary.unlockRooftops(data)
+        if open and player.Character then
+            player.Character:PivotTo(city.rooftopsEntry)
+        end
+        publish(player, message)
+    end)
+    connect(city.exitRooftops, function(player, data)
+        if data.unlockedZones.MansionRooftops and player.Character then
+            player.Character:PivotTo(city.pierEntry)
+        end
+    end)
+
     local function shop(prompt: ProximityPrompt, kind: Sanctuary.Bait)
         local item = Sanctuary.bait[kind]
         prompt.ObjectText = string.format("%s · %d Paw Coins", prompt.ObjectText, item.price)
@@ -101,8 +129,9 @@ function Park.start(
     end
     shop(city.shopDried, "DriedSardine")
     shop(city.shopMackerel, "FreshMackerel")
-
     shop(city.shopSalmon, "SmokedSalmon")
+    shop(city.shopTuna, "BluefinTuna")
+    shop(city.shopKoi, "GoldenKoi")
 
     local sources = city.scraps
     table.insert(sources, city.chest)
@@ -127,8 +156,9 @@ function Park.start(
                 or (prompt == city.chest and not data.unlockedZones.OldTown) then
                 return
             end
+            local cooldown = if Sanctuary.hasNimble(data) then SCRAP_COOLDOWN * 0.85 else SCRAP_COOLDOWN
             local picked = scrapsAt[player] or {}
-            local untilRestock = (picked[prompt] or -math.huge) + SCRAP_COOLDOWN - now
+            local untilRestock = (picked[prompt] or -math.huge) + cooldown - now
             if untilRestock > 0 then
                 tell(player, string.format("Search again in %ds.", math.ceil(untilRestock)))
                 return
@@ -141,24 +171,28 @@ function Park.start(
         end)
     end
 
-    connect(city.fish, function(player, data)
-        if not data.unlockedZones.CityPark or activities[player] then
-            return
-        end
-        local now = time()
-        local remaining = (castAt[player] or -math.huge) + CAST_COOLDOWN - now
-        if remaining > 0 then
-            tell(player, string.format("You can cast again in %ds.", math.ceil(remaining)))
-            return
-        end
-        castAt[player] = now
-        local run = Activities.fishing(now + START_DELAY, random:NextNumber(0.65, 1.35))
-        local id = HttpService:GenerateGUID(false)
-        activities[player] = { kind = "Fishing", zone = 2, id = id, prompt = city.fish, run = run }
-        remote:FireClient(player, "FishStart", {
-            id = id, starts = run.starts, ends = run.ends, target = run.target, window = run.window,
-        })
-    end)
+    local function connectFishing(prompt: ProximityPrompt, reqZone: number)
+        connect(prompt, function(player, data)
+            if Sanctuary.zone(data) < reqZone or activities[player] then
+                return
+            end
+            local now = time()
+            local remaining = (castAt[player] or -math.huge) + CAST_COOLDOWN - now
+            if remaining > 0 then
+                tell(player, string.format("You can cast again in %ds.", math.ceil(remaining)))
+                return
+            end
+            castAt[player] = now
+            local run = Activities.fishing(now + START_DELAY, random:NextNumber(0.65, 1.35))
+            local id = HttpService:GenerateGUID(false)
+            activities[player] = { kind = "Fishing", zone = reqZone, id = id, prompt = prompt, run = run }
+            remote:FireClient(player, "FishStart", {
+                id = id, starts = run.starts, ends = run.ends, target = run.target, window = run.window,
+            })
+        end)
+    end
+    connectFishing(city.fish, 2)
+    connectFishing(city.pierFish, 4)
 
     local function spawnWild(zone: number, now: number)
         local area = city.wildZones[zone]
@@ -168,8 +202,8 @@ function Park.start(
         end
         local cat = Sanctuary.rollCat(zone, "wild", HttpService:GenerateGUID(false), function(min, max)
             return random:NextInteger(min, max)
-        end)
-        local model = CatModel.create(cat.breedId, Sanctuary.catScale(cat.weight))
+        end, true)
+        local model = CatModel.create(cat.breedId, Sanctuary.catScale(cat.weight), cat.trait)
         local spot = area.spots[random:NextInteger(1, #area.spots)]
         model:SetAttribute("WildId", cat.uid)
         model:SetAttribute("WildZone", zone)
@@ -185,7 +219,7 @@ function Park.start(
             if wild[zone] ~= encounter or startedAt >= encounter.ends or Sanctuary.zone(data) < zone or activities[player] then
                 return
             end
-            local rarity = if Sanctuary.isRare(cat.breedId) then 3 elseif Sanctuary.isUncommon(cat.breedId) then 2 else 1
+            local rarity = Sanctuary.breedRarity(cat.breedId)
             local run = Activities.taming(startedAt + START_DELAY, random:NextNumber(0, 2 * math.pi), rarity, cat.weight)
             if run.ends > encounter.ends then
                 tell(player, "This cat is leaving. Look for the next one.")
@@ -200,7 +234,8 @@ function Park.start(
             end
             local baitItem = Sanctuary.bait[assert(bait)]
             local baitBonus = math.max(0, baitItem.zone - zone) * 0.04
-            run.halfWidth += baitBonus
+            local charmBonus = if Sanctuary.hasCharm(data) then 0.02 else 0
+            run.halfWidth += baitBonus + charmBonus
             player:SetAttribute("ClaimedWildId" .. zone, cat.uid)
             local id = HttpService:GenerateGUID(false)
             activities[player] = { kind = "Taming", zone = zone, id = id, prompt = prompt, run = run, cat = cat }
@@ -230,8 +265,18 @@ function Park.start(
         local now = time()
         if action == "FishTap" and activity.kind == "Fishing" and now >= activity.run.starts then
             if Activities.hitFish(activity.run, now) then
-                data.inventory.bait.FreshMackerel += 1
-                finish(player, "Caught one Fresh Mackerel.")
+                if activity.zone >= 4 then
+                    if random:NextInteger(1, 4) == 1 then
+                        data.inventory.bait.BluefinTuna = (data.inventory.bait.BluefinTuna or 0) + 1
+                        finish(player, "Caught one Bluefin Tuna.")
+                    else
+                        data.inventory.bait.SmokedSalmon = (data.inventory.bait.SmokedSalmon or 0) + 1
+                        finish(player, "Caught one Smoked Salmon.")
+                    end
+                else
+                    data.inventory.bait.FreshMackerel += 1
+                    finish(player, "Caught one Fresh Mackerel.")
+                end
             else
                 finish(player, "The fish got away.")
             end

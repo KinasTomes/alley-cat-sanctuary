@@ -27,7 +27,7 @@ Dự án được chia làm 4 giai đoạn chính để đảm bảo tiến đ�
 ## Phase 3: Progression & Events (Giữ chân người chơi)
 **Mục tiêu:** Tạo chiều sâu, cảm giác cày cuốc nâng cấp và yếu tố bất ngờ.
 - [x] Mở Old Town (Z3) và Sanctuary Lv.3. Thêm mèo Rare, Smoked Salmon, Cat Tree và rương ẩn.
-- [ ] Mở Z4–Z5, Trait và các cấp Sanctuary còn lại. Dùng tài nguyên đổi giao diện (Hộp giấy -> Nhà cây -> Biệt thự). Mở rộng thêm slot mèo và bát thức ăn.
+- [x] Mở Z4–Z5, Trait và các cấp Sanctuary còn lại. Dùng tài nguyên đổi giao diện (Hộp giấy -> Nhà cây -> Biệt thự). Mở rộng thêm slot mèo và bát thức ăn.
 - [ ] Môi trường động (WorldState): Chu kỳ ngày/đêm và thời tiết (Mưa, Tuyết).
 - [ ] Biến dị (Mutations): Cập nhật thuật toán cho phép rớt mèo đột biến theo thời tiết.
 - [ ] Server Events: Code thông báo và hiệu ứng cho sự kiện "Xe chở cá lật", "Đêm trăng máu".

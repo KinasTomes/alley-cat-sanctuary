@@ -3,11 +3,54 @@
 local templates = game:GetService("ReplicatedStorage"):WaitForChild("CatTemplates")
 local CatModel = {}
 
-function CatModel.create(breed: string, scale: number): Model
-    local template = (templates:FindFirstChild(breed) or templates:WaitForChild("Default")) :: Model
+local FALLBACK_COLORS: { [string]: Color3 } = {
+    Sphynx = Color3.fromRGB(224, 186, 174),
+    Bengal = Color3.fromRGB(214, 146, 72),
+    Munchkin = Color3.fromRGB(196, 168, 134),
+    NorwegianForest = Color3.fromRGB(222, 226, 232),
+    SavannahF1 = Color3.fromRGB(226, 182, 98),
+    Lykoi = Color3.fromRGB(76, 74, 84),
+    Sokoke = Color3.fromRGB(134, 92, 62),
+    Peterbald = Color3.fromRGB(204, 178, 168),
+}
+
+function CatModel.create(breed: string, scale: number, trait: string?): Model
+    local found = templates:FindFirstChild(breed)
+    local template = (found or templates:WaitForChild("Default")) :: Model
     local model = template:Clone()
     model.Name = breed
+    if not found then
+        local tint = FALLBACK_COLORS[breed]
+        if tint then
+            for _, part in model:GetDescendants() do
+                if part:IsA("BasePart") and part.Name ~= "Eye" then
+                    part.Color = tint
+                end
+            end
+        end
+    end
     model:ScaleTo(scale)
+    if trait == "Chonky" then
+        local body = model:FindFirstChild("Body")
+        if body and body:IsA("BasePart") then
+            body.Size = Vector3.new(body.Size.X * 1.35, body.Size.Y, body.Size.Z * 1.1)
+        end
+    elseif trait == "OddEyed" then
+        local eyeIndex = 0
+        for _, part in model:GetDescendants() do
+            if part:IsA("BasePart") and part.Name == "Eye" then
+                eyeIndex += 1
+                part.Material = Enum.Material.Neon
+                part.Color = if eyeIndex == 1 then Color3.fromRGB(92, 224, 255) else Color3.fromRGB(255, 212, 76)
+            end
+        end
+    elseif trait == "MidasPaw" then
+        local tail = model:FindFirstChild("Tail")
+        if tail and tail:IsA("BasePart") then
+            tail.Material = Enum.Material.Neon
+            tail.Color = Color3.fromRGB(255, 215, 72)
+        end
+    end
     return model
 end
 

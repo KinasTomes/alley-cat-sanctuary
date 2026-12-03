@@ -20,7 +20,7 @@ local toggle = card.ToggleRosterButton :: TextButton
 local feedback = card.FeedbackLabel :: TextLabel
 
 local lureControls = {}
-for slot = 1, 3 do
+for slot = 1, 5 do
     local lure = card["LureLabel" .. slot] :: TextLabel
     local collect = card["CollectButton" .. slot] :: TextButton
     collect.Activated:Connect(function()
@@ -43,6 +43,8 @@ type Bowl = { readyAt: number? }
 local bowls: { Bowl } = {}
 local selectedBait = "DriedSardine"
 local oldTown = false
+local pier = false
+local rooftops = false
 local feedbackUntil = 0
 local confirmUid: string?
 local confirmButton: TextButton?
@@ -91,13 +93,22 @@ closeRoster.Activated:Connect(function()
     setRoster(false)
 end)
 chooseBait.Activated:Connect(function()
-    local nextBait = if selectedBait == "DriedSardine" then "FreshMackerel"
-        elseif selectedBait == "FreshMackerel" and oldTown then "SmokedSalmon"
-        else "DriedSardine"
+    local available = { "DriedSardine", "FreshMackerel" }
+    if oldTown then
+        table.insert(available, "SmokedSalmon")
+    end
+    if pier then
+        table.insert(available, "BluefinTuna")
+    end
+    if rooftops then
+        table.insert(available, "GoldenKoi")
+    end
+    local idx = table.find(available, selectedBait) or 1
+    local nextBait = available[(idx % #available) + 1]
     remote:FireServer("SelectBait", nextBait)
 end)
 
-type CatView = { uid: string, name: string, weight: number, team: string, locked: boolean }
+type CatView = { uid: string, name: string, weight: number, trait: string?, team: string, locked: boolean }
 type RosterView = {
     cats: { CatView },
     index: { string },
@@ -109,8 +120,9 @@ type RosterView = {
     message: string?,
 }
 type Status = {
-    coins: number, sardines: number, mackerel: number, salmon: number, foodSeconds: number,
-    scrap: number, tier: number, park: boolean, oldTown: boolean, selectedBait: string, bowls: { Bowl },
+    coins: number, catnip: number?, sardines: number, mackerel: number, salmon: number, tuna: number?, koi: number?,
+    foodSeconds: number, scrap: number, tier: number, park: boolean, oldTown: boolean, pier: boolean?, rooftops: boolean?,
+    selectedBait: string, bowls: { Bowl },
 }
 
 local function showRoster(data: RosterView)
@@ -145,7 +157,8 @@ local function showRoster(data: RosterView)
         row.Visible = true
         row.Parent = catsList
         local summary = row.Summary :: TextLabel
-        summary.Text = string.format("%s  •  %.1f kg  •  %s", cat.name, cat.weight, cat.team)
+        local traitTag = if cat.trait then "  •  " .. cat.trait else ""
+        summary.Text = string.format("%s  •  %.1f kg%s  •  %s", cat.name, cat.weight, traitTag, cat.team)
 
         local actions = {}
         for _, team in { "Crew", "Squad", "Reserve" } do
@@ -280,18 +293,34 @@ remote.OnClientEvent:Connect(function(kind, payload)
     if kind == "Status" then
         local data: Status = payload
         title.Text = string.format("Sanctuary  ·  Lv.%d", data.tier)
-        wallet.Text = string.format("Paw Coins  %d   /   Scrap  %d", data.coins, data.scrap)
+        local catnipTag = if (data.catnip or 0) > 0 then string.format("   /   Catnip  %d", data.catnip or 0) else ""
+        wallet.Text = string.format("Paw Coins  %d   /   Scrap  %d%s", data.coins, data.scrap, catnipTag)
         baitLabel.Text = string.format("Sardine  %d   /   Mackerel  %d", data.sardines, data.mackerel)
         selectedBait = data.selectedBait
         oldTown = data.oldTown
+        pier = data.pier == true
+        rooftops = data.rooftops == true
         if oldTown then
             baitLabel.Text ..= string.format("   /   Salmon  %d", data.salmon)
         end
+        if pier then
+            baitLabel.Text ..= string.format("   /   Tuna  %d", data.tuna or 0)
+        end
+        if rooftops then
+            baitLabel.Text ..= string.format("   /   Koi  %d", data.koi or 0)
+        end
         chooseBait.Visible = data.park
-        chooseBait.Text = if selectedBait == "DriedSardine" then "Bait: Dried Sardine"
-            elseif selectedBait == "FreshMackerel" then "Bait: Fresh Mackerel"
-            else "Bait: Smoked Salmon"
-        objective.Text = if oldTown then "Buy Smoked Salmon at the Old Town café to lure or tame Rare cats."
+        local baitLabels = {
+            DriedSardine = "Bait: Dried Sardine",
+            FreshMackerel = "Bait: Fresh Mackerel",
+            SmokedSalmon = "Bait: Smoked Salmon",
+            BluefinTuna = "Bait: Bluefin Tuna",
+            GoldenKoi = "Bait: Golden Koi",
+        }
+        chooseBait.Text = baitLabels[selectedBait] or "Bait: Dried Sardine"
+        objective.Text = if rooftops then "Hunt Legendary cats on Mansion Rooftops with Golden Koi."
+            elseif pier then "Catch Bengal at Fisherman's Pier and save 2.5M coins for Mansion Rooftops."
+            elseif oldTown then "Upgrade to Sanctuary Lv.4 and save 250K coins to unlock Fisherman's Pier."
             elseif data.park then "Fish and collect 6 breeds to unlock Old Town at the park gate."
             elseif data.tier == 1 then "Find Scrap crates on the street and upgrade at your shelter."
             else "Unlock City Park at the gate at the far end of the street."

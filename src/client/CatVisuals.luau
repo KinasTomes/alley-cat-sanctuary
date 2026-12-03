@@ -12,7 +12,7 @@ local folder = Instance.new("Folder")
 folder.Name = "Local Cat Models"
 folder.Parent = workspace
 
-type Cat = { id: string, breed: string, scale: number }
+type Cat = { id: string, breed: string, scale: number, trait: string? }
 type Visual = { model: Model, slot: number, squad: boolean, initialized: boolean }
 type PlayerVisuals = { cats: { [string]: Visual }, squadCount: number, connections: { RBXScriptConnection } }
 local players: { [Player]: PlayerVisuals } = {}
@@ -30,7 +30,7 @@ local function update(player: Player, visuals: PlayerVisuals)
                 seen[cat.id] = true
                 local visual = visuals.cats[cat.id]
                 if not visual then
-                    local model = CatModel.create(cat.breed, cat.scale)
+                    local model = CatModel.create(cat.breed, cat.scale, cat.trait)
                     visual = { model = model, slot = slot, squad = team == "squad", initialized = false }
                     visuals.cats[cat.id] = visual
                 end
@@ -87,7 +87,7 @@ local function updateWild(model: Instance)
 end
 
 CollectionService:GetInstanceAddedSignal("WildCat"):Connect(updateWild)
-for zone = 2, 3 do
+for zone = 2, 5 do
     localPlayer:GetAttributeChangedSignal("ClaimedWildId" .. zone):Connect(function()
         for _, model in CollectionService:GetTagged("WildCat") do
             updateWild(model)

@@ -27,7 +27,11 @@ function Activities.taming(
     starts: number, phase: number, difficulty: boolean | number, weight: number, extraHalfWidth: number?
 ): Taming
     local level = if type(difficulty) == "number" then difficulty elseif difficulty then 2 else 1
-    local frequency = if level >= 3 then 0.55 elseif level == 2 then 0.45 else 0.35
+    local frequency = if level >= 5 then 0.72
+        elseif level == 4 then 0.64
+        elseif level == 3 then 0.55
+        elseif level == 2 then 0.45
+        else 0.35
     return {
         starts = starts, ends = starts + TAMING_SECONDS, phase = phase,
         frequency = frequency,
