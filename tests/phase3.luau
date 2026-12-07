@@ -66,7 +66,8 @@ local ok, _, bait = Sanctuary.offerWildBait(data, claimed, 1, 3, "FreshMackerel"
 assert(ok and bait == "SmokedSalmon" and data.inventory.bait.SmokedSalmon == 1)
 assert(data.inventory.bait.FreshMackerel == 1 and not Sanctuary.offerWildBait(data, claimed, 1, 3))
 local otherSpot = {}
-assert(Sanctuary.offerWildBait(data, otherSpot, 1, 2, "SmokedSalmon"))
+local otherAccepted = Sanctuary.offerWildBait(data, otherSpot, 1, 2, "SmokedSalmon")
+assert(otherAccepted)
 assert(data.inventory.bait.SmokedSalmon == 0)
 assert(not Sanctuary.offerWildBait(data, {}, 1, 3, "FreshMackerel"))
 print("PASS bait grade and independent encounter claims")

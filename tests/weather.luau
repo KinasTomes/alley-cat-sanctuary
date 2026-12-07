@@ -12,7 +12,7 @@ assert(WorldClock.clockTime(1200) == 6 and WorldClock.phase(1200) == "Day")
 assert(WorldClock.clockTime(2400) == 6)
 print("PASS day lasts 12 minutes, night 8 minutes and the clock wraps")
 
-local counts = { Sunny = 0, Rain = 0, Snow = 0, Fog = 0 }
+local counts: { [string]: number } = { Sunny = 0, Rain = 0, Snow = 0, Fog = 0 }
 for roll = 1, 100 do
     local weather = WorldClock.rollWeather(roll)
     counts[weather] += 1
