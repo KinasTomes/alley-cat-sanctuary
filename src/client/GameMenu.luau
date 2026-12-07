@@ -75,6 +75,12 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent)
     local pass = addButton("Roblox · Auto-collect ready cats", function() remote:FireServer("ShopPrompt", "AutoCollect") end)
     local product = addButton("Roblox · Golden Catnip", function() remote:FireServer("ShopPrompt", "Catnip") end)
     pass.Visible, product.Visible = false, false
+    local decor = {}
+    for index = 1, 5 do
+        local control = addButton("", function() remote:FireServer("BuyFurniture", index) end)
+        control.Visible = false
+        table.insert(decor, control)
+    end
     addLine("Leaderboards")
     local standings = { "Paw Coins", "Heaviest Cat", "Breeds Discovered" }
     for metric, name in standings do
@@ -156,6 +162,12 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent)
             collar.Text = if payload.collar then "Gold Collar · equipped"
                 else string.format("Gold Collar · %d Golden Catnip", payload.collarPrice)
             collar.Interactable = not payload.collar
+            for id, item in payload.furniture do
+                local control = decor[id]
+                control.Visible, control.Interactable = payload.tier >= id, not item.owned
+                local offer = if item.owned then "placed" else string.format("%d coins + %d Scrap", item.coins, item.scrap)
+                control.Text = string.format("%s · +%d%% Mood\n%s", item.name, item.mood, offer)
+            end
             pass.Visible, product.Visible = payload.passEnabled and not payload.autoCollect, payload.productEnabled
             if product.Visible then product.Text = string.format("Roblox · %d Golden Catnip", payload.catnipAmount) end
         elseif kind == "Feedback" and panel.Visible then

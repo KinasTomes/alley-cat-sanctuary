@@ -25,6 +25,14 @@ local UPGRADES = {
     { name = "Royal Cat Mansion", coins = 1200000, scrap = 250 },
 }
 
+local FURNITURE = {
+    { name = "Cardboard Cushion", coins = 50, scrap = 15, mood = 5 },
+    { name = "Cozy Pet Bed", coins = 800, scrap = 40, mood = 8 },
+    { name = "Wooden Cat Tree", coins = 10000, scrap = 90, mood = 12 },
+    { name = "Fisherman Hammock", coins = 110000, scrap = 180, mood = 15 },
+    { name = "Royal Velvet Throne", coins = 1300000, scrap = 350, mood = 20 },
+}
+
 export type Bait = "DriedSardine" | "FreshMackerel" | "SmokedSalmon" | "BluefinTuna" | "GoldenKoi"
 export type Trait = "Chonky" | "Lazy" | "Nimble" | "OddEyed" | "MidasPaw"
 
@@ -131,6 +139,7 @@ export type PlayerData = {
     sanctuary: {
         tier: number,
         foodSeconds: number,
+        furniture: { [string]: boolean },
         lureBowls: { [string]: Bowl },
         lure: Bowl?, -- Phase 1 field, consumed by migration.
     },
@@ -157,6 +166,7 @@ export type PlayerData = {
 
 local Sanctuary = {
     catLimit = CAT_LIMIT,
+    furniture = FURNITURE,
     bait = BAIT,
     upgradeScrap = UPGRADE_SCRAP,
     parkCoins = PARK_COINS,
@@ -179,7 +189,7 @@ function Sanctuary.newProfile(): PlayerData
         cats = {},
         activeSquad = {},
         sanctuaryCrew = {},
-        sanctuary = { tier = 1, foodSeconds = FOOD_SECONDS, lureBowls = {} },
+        sanctuary = { tier = 1, foodSeconds = FOOD_SECONDS, lureBowls = {}, furniture = {} },
         unlockedZones = {
             TheAlley = true,
             CityPark = false,
@@ -350,7 +360,11 @@ function Sanctuary.advanceIncome(data: PlayerData, elapsedSeconds: number, weath
     end
 
     local lazyMoodPct = math.min(LAZY_MOOD_CAP, lazyCount * LAZY_MOOD_PER_CAT)
-    local sanctuaryBuff = Sanctuary.tier(data).buff * (100 + lazyMoodPct + (weatherMoodPct or 0)) / 100
+    local furnishings = 0
+    for index, item in FURNITURE do
+        if data.sanctuary.furniture[tostring(index)] then furnishings += item.mood end
+    end
+    local sanctuaryBuff = Sanctuary.tier(data).buff * (100 + lazyMoodPct + furnishings + (weatherMoodPct or 0)) / 100
 
     -- Weight and tier are integer percentages, with hungry income divided by two.
     local earned = rate * sanctuaryBuff * (elapsedSeconds + fed) * (if offline then 0.3 else 1) / COIN_UNITS
@@ -436,6 +450,20 @@ end
 
 Sanctuary.collarPrice = 10
 Sanctuary.catnipProductAmount = 50
+
+function Sanctuary.buyFurniture(data: PlayerData, index: number): string
+    local item = FURNITURE[index]
+    if not item or data.sanctuary.tier < index then return "Upgrade your sanctuary to unlock this furniture." end
+    local key = tostring(index)
+    if data.sanctuary.furniture[key] then return "You already own " .. item.name .. "." end
+    if data.currencies.pawCoins < item.coins or data.inventory.scrap < item.scrap then
+        return string.format("%s needs %d Paw Coins and %d Scrap.", item.name, item.coins, item.scrap)
+    end
+    data.currencies.pawCoins -= item.coins
+    data.inventory.scrap -= item.scrap
+    data.sanctuary.furniture[key] = true
+    return string.format("Placed %s. Crew Mood +%d%%.", item.name, item.mood)
+end
 
 function Sanctuary.buyCollar(data: PlayerData): string
     if data.meta.goldCollar then return "Your cats already wear the Gold Collar." end

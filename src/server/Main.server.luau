@@ -103,7 +103,13 @@ local function status(player: Player, session: Session)
         local lure = data.sanctuary.lureBowls[tostring(slot)]
         table.insert(bowls, { readyAt = if lure then lure.readyAt else nil })
     end
+    local decor = {}
+    for id, item in Sanctuary.furniture do
+        table.insert(decor, { name = item.name, coins = item.coins, scrap = item.scrap,
+            mood = item.mood, owned = data.sanctuary.furniture[tostring(id)] == true })
+    end
     remote:FireClient(player, "Status", {
+        furniture = decor,
         passEnabled = commerce.passEnabled,
         productEnabled = commerce.productEnabled,
         autoCollect = commerce.ownsPass(player),
@@ -360,6 +366,12 @@ remote.OnServerEvent:Connect(function(player: Player, action: unknown, uid: unkn
         settle(session, now)
     elseif action == "ShopPrompt" then
         commerce.prompt(player, uid)
+    elseif action == "BuyFurniture" and type(uid) == "number" and uid % 1 == 0 and uid >= 1 and uid <= #Sanctuary.furniture then
+        if session.plot then
+            settle(session, now)
+            message = Sanctuary.buyFurniture(data, uid)
+            Alley.showFurniture(session.plot, data.sanctuary.furniture)
+        end
     elseif action == "BuyCollar" then
         message = Sanctuary.buyCollar(data)
         showCats(player, session)
@@ -540,6 +552,8 @@ local function load(player: Player)
             plot.food.Enabled = false
             showPlotLevel(plot, 0)
             plot.spawn.Enabled = false
+            local decor = plot.model:FindFirstChild("Purchased Furnishings")
+            if decor then decor:Destroy() end
             plot.shelter.Color = assert(shelterColor)
             plot.shelter.Material = assert(shelterMaterial)
             slots[slot] = nil
@@ -581,6 +595,7 @@ local function load(player: Player)
         connect(plot.food, Sanctuary.refillFood)
 
         updatePlot(session)
+        Alley.showFurniture(plot, profile.Data.sanctuary.furniture)
     end
     showCats(player, session)
     snapshot(player, session)

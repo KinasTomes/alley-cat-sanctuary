@@ -3,6 +3,7 @@
 local Alley = {}
 
 export type Plot = {
+    model: Model,
     origin: Vector3,
     spawn: SpawnLocation,
     lures: { ProximityPrompt },
@@ -34,6 +35,7 @@ for _, model in city.Plots:GetChildren() do
     if slot and model:IsA("Model") then
         local shelter = model["Cardboard Shelter"] :: Part
         local plot: Plot = {
+            model = model,
             origin = model:GetPivot().Position,
             spawn = model["Sanctuary Spawn"] :: SpawnLocation,
             lures = {
@@ -117,6 +119,40 @@ function Alley.wildPrompt(parent: Instance, spot: BasePart): ProximityPrompt
     control.Enabled = true
     marker.Parent = parent
     return control
+end
+
+function Alley.showFurniture(plot: Plot, owned: { [string]: boolean })
+    local original = plot.model:FindFirstChild("Purchased Furnishings")
+    if original then original:Destroy() end
+    local folder = Instance.new("Folder")
+    folder.Name = "Purchased Furnishings"
+    folder.Parent = plot.model
+    local palette = {
+        Color3.fromRGB(211, 166, 126), Color3.fromRGB(151, 180, 155), Color3.fromRGB(135, 92, 72),
+        Color3.fromRGB(133, 161, 176), Color3.fromRGB(147, 89, 121),
+    }
+    local function prop(name: string, pos: Vector3, size: Vector3, color: Color3, material: Enum.Material)
+        local part = Instance.new("Part")
+        part.Name, part.Position, part.Size = name, plot.origin + pos, size
+        part.Color, part.Material = color, material
+        part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery = true, false, false, false
+        part.Parent = folder
+    end
+    for index, tint in palette do
+        if owned[tostring(index)] then
+            local x = (index - 3) * 4.9
+            local y = if index >= 3 then 1.6 else 0.72
+            prop("Seat", Vector3.new(x, y, -13.5), Vector3.new(2.7, 0.38, 2.1), tint, Enum.Material.Fabric)
+            if index >= 2 then
+                prop("Back rest", Vector3.new(x, y + 0.57, -14.45), Vector3.new(2.6, 1.0, 0.24), tint, Enum.Material.Fabric)
+            end
+            if index >= 3 then
+                for _, side in { -1, 1 } do
+                    prop("Furniture Post", Vector3.new(x + side, 1.05, -13.5), Vector3.new(0.27, 1.1, 1.9), tint, Enum.Material.WoodPlanks)
+                end
+            end
+        end
+    end
 end
 
 return Alley
