@@ -24,6 +24,14 @@ local worldState = ReplicatedStorage:WaitForChild("WorldState")
 local cycleStartedAt = os.time()
 local weather: WorldClock.Weather = "Sunny"
 local weatherEndsAt = cycleStartedAt + weatherRandom:NextInteger(600, 900)
+local nextEventAt = cycleStartedAt + weatherRandom:NextInteger(1200, 1800)
+local event, eventEndsAt = "", 0
+
+local function rollContext(now: number): Sanctuary.RollContext
+    return { weather = weather, night = WorldClock.phase(now - cycleStartedAt) == "Night", event = event }
+end
+
+worldState:SetAttribute("ActiveEvent", "")
 worldState:SetAttribute("CycleStartedAt", cycleStartedAt)
 worldState:SetAttribute("TimeOfDay", "Day")
 worldState:SetAttribute("Weather", weather)
@@ -33,6 +41,8 @@ type Session = {
     profile: typeof(assert(store:StartSessionAsync("", {}))),
     plot: Alley.Plot,
     incomeAt: number,
+    offlineCoins: number,
+    offlineSeconds: number,
     lastRequest: number,
     lastThrottleNotice: number,
     selectedBait: Sanctuary.Bait,
@@ -45,6 +55,7 @@ local function settleIncome(session: Session, now: number)
     if now > session.incomeAt then
         Sanctuary.advanceIncome(session.profile.Data, now - session.incomeAt, WorldClock.weatherMood(weather))
         session.incomeAt = now
+        session.profile.Data.meta.settledAt = now
     end
 end
 
@@ -76,6 +87,8 @@ local function status(player: Player, session: Session)
         table.insert(bowls, { readyAt = if lure then lure.readyAt else nil })
     end
     remote:FireClient(player, "Status", {
+        offlineCoins = session.offlineCoins,
+        offlineSeconds = session.offlineSeconds,
         coins = data.currencies.pawCoins,
         catnip = data.currencies.goldenCatnip,
         sardines = data.inventory.bait.DriedSardine,
@@ -122,6 +135,7 @@ local function snapshot(player: Player, session: Session, message: string?)
             name = Sanctuary.breedName(cat.breedId),
             weight = cat.weight,
             trait = Sanctuary.traitName(cat.trait),
+            mutation = cat.mutation,
             team = team,
             locked = cat.locked,
         })
@@ -131,9 +145,18 @@ local function snapshot(player: Player, session: Session, message: string?)
         table.insert(index, Sanctuary.breedName(breedId))
     end
     table.sort(index)
+    local variants, colossal = {}, {}
+    for key in data.catIndex.mutations do
+        local breed, mutation = string.match(key, "^([^|]+)|(.+)$")
+        if breed and mutation then table.insert(variants, mutation .. " " .. Sanctuary.breedName(breed)) end
+    end
+    for breed in data.catIndex.colossal do table.insert(colossal, Sanctuary.breedName(breed)) end
+    table.sort(variants)
+    table.sort(colossal)
     remote:FireClient(player, "Roster", {
         cats = cats,
         index = index,
+        discovery = Sanctuary.indexProgress(data), variants = variants, colossal = colossal,
         crewCount = #data.sanctuaryCrew,
         crewLimit = Sanctuary.tier(data).crew,
         squadCount = #data.activeSquad,
@@ -147,6 +170,8 @@ local function applySquadMovement(player: Player, data: Sanctuary.PlayerData)
     local character = player.Character
     local humanoid = character and character:FindFirstChildOfClass("Humanoid")
     if humanoid then
+        local title = Sanctuary.indexProgress(data).title
+        humanoid.DisplayName = if title ~= "" then player.DisplayName .. " · " .. title else player.DisplayName
         humanoid.WalkSpeed = if Sanctuary.hasNimble(data) then 18.4 else 16
         humanoid.UseJumpPower = true
         humanoid.JumpPower = if Sanctuary.hasHighJumper(data) then 68 else 50
@@ -160,7 +185,7 @@ local function showCats(player: Player, session: Session)
         for _, uid in team do
             local cat = data.cats[uid]
             if cat then
-                table.insert(members, { id = cat.uid, breed = cat.breedId, scale = Sanctuary.catScale(cat.weight), trait = cat.trait })
+                table.insert(members, { id = cat.uid, breed = cat.breedId, scale = Sanctuary.catScale(cat.weight), trait = cat.trait, mutation = cat.mutation, collar = data.meta.goldCollar })
             end
         end
         return members
@@ -242,7 +267,7 @@ for _, plot in Alley.allPlots() do
     showPlotLevel(plot, 0)
 end
 
-local park = Park.start(remote, function(player)
+local park = Park.start(remote, rollContext, function(player)
     local session = active(player)
     if session then
         settle(session, os.time())
@@ -286,6 +311,12 @@ remote.OnServerEvent:Connect(function(player: Player, action: unknown, uid: unkn
     local changed = false
     if action == "Sync" then
         settle(session, now)
+    elseif action == "DismissOffline" then
+        session.offlineCoins = 0
+        session.offlineSeconds = 0
+    elseif action == "ClaimIndex" then
+        message = Sanctuary.claimIndex(data)
+        applySquadMovement(player, data)
     elseif action == "SelectBait" then
         if uid == "DriedSardine" or uid == "FreshMackerel" or uid == "SmokedSalmon" or uid == "BluefinTuna" or uid == "GoldenKoi" then
             local item = Sanctuary.bait[uid]
@@ -359,6 +390,11 @@ local function load(player: Player)
     profile:Reconcile()
     Sanctuary.migrateProfile(profile.Data)
     Sanctuary.pruneMissingTeamCats(profile.Data)
+    for _, cat in profile.Data.cats do
+        Sanctuary.recordCat(profile.Data, cat)
+    end
+    local joinedAt = os.time()
+    local offlineCoins, offlineSeconds = Sanctuary.settleOffline(profile.Data, joinedAt)
     local slot = 1
     while slots[slot] do
         slot += 1
@@ -375,7 +411,9 @@ local function load(player: Player)
     local session: Session = {
         profile = profile,
         plot = plot,
-        incomeAt = os.time(),
+        incomeAt = joinedAt,
+        offlineCoins = offlineCoins,
+        offlineSeconds = offlineSeconds,
         lastRequest = -math.huge,
         lastThrottleNotice = -math.huge,
         selectedBait = "DriedSardine",
@@ -451,9 +489,11 @@ local function load(player: Player)
 
     for bowlSlot, prompt in plot.lures do
         connect(prompt, function(data)
+            local context = rollContext(os.time())
+            context.luck = Sanctuary.indexProgress(data).luck
             local message = Sanctuary.placeLure(data, workspace:GetServerTimeNow(), HttpService:GenerateGUID(false), function(min, max)
                 return random:NextInteger(min, max)
-            end, bowlSlot, session.selectedBait, true)
+            end, bowlSlot, session.selectedBait, true, context)
             return message
         end)
     end
@@ -494,6 +534,16 @@ task.spawn(function()
         local now = os.time()
         updateWeather(now)
         worldState:SetAttribute("TimeOfDay", WorldClock.phase(now - cycleStartedAt))
+        if event ~= "" and now >= eventEndsAt then
+            event = ""
+            worldState:SetAttribute("ActiveEvent", event)
+            nextEventAt = now + weatherRandom:NextInteger(1200, 1800) - 300
+        elseif event == "" and now >= nextEventAt then
+            event = WorldClock.eventFor(weatherRandom:NextInteger(1, 2))
+            eventEndsAt = now + 300
+            worldState:SetAttribute("EventEndsAt", eventEndsAt)
+            worldState:SetAttribute("ActiveEvent", event)
+        end
         for player, session in sessions do
             if session.profile:IsActive() and player.Parent == Players then
                 settleIncome(session, now)

@@ -35,4 +35,12 @@ function WorldClock.weatherMood(weather: Weather): number
     return if weather == "Sunny" then 10 else 0
 end
 
+function WorldClock.merchantOpen(now: number): boolean
+    return now % 3600 < 600
+end
+
+function WorldClock.eventFor(roll: number): string
+    return if roll == 1 then "FishTruckSpill" else "BloodMoon"
+end
+
 return WorldClock

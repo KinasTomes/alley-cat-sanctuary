@@ -14,7 +14,7 @@ local FALLBACK_COLORS: { [string]: Color3 } = {
     Peterbald = Color3.fromRGB(204, 178, 168),
 }
 
-function CatModel.create(breed: string, scale: number, trait: string?): Model
+function CatModel.create(breed: string, scale: number, trait: string?, mutation: string?, collar: boolean?): Model
     local found = templates:FindFirstChild(breed)
     local template = (found or templates:WaitForChild("Default")) :: Model
     local model = template:Clone()
@@ -49,6 +49,37 @@ function CatModel.create(breed: string, scale: number, trait: string?): Model
         if tail and tail:IsA("BasePart") then
             tail.Material = Enum.Material.Neon
             tail.Color = Color3.fromRGB(255, 215, 72)
+        end
+    end
+    if mutation then
+        local style = {
+            Drenched = { color = Color3.fromRGB(105, 178, 222), material = Enum.Material.SmoothPlastic },
+            Frosted = { color = Color3.fromRGB(196, 238, 255), material = Enum.Material.Ice },
+            Gilded = { color = Color3.fromRGB(240, 185, 74), material = Enum.Material.Metal },
+            Spectral = { color = Color3.fromRGB(171, 148, 252), material = Enum.Material.ForceField },
+        }
+        local look = style[mutation]
+        if look then
+            for _, part in model:GetDescendants() do
+                if part:IsA("BasePart") and (part.Name == "Body" or part.Name == "Tail") then
+                    part.Material = look.material
+                    part.Color = part.Color:Lerp(look.color, 0.62)
+                end
+            end
+        end
+    end
+    if collar then
+        local head = model:FindFirstChild("Head")
+        if head and head:IsA("BasePart") then
+            local tag = Instance.new("Part")
+            tag.Name = "Gold Collar Tag"
+            tag.Shape = Enum.PartType.Ball
+            tag.Size = Vector3.new(0.21, 0.22, 0.1) * scale
+            tag.Position = head.Position + Vector3.new(0, -0.42, -0.54) * scale
+            tag.Material = Enum.Material.Metal
+            tag.Color = Color3.fromRGB(255, 197, 78)
+            tag.Anchored, tag.CanCollide, tag.CanTouch, tag.CanQuery = true, false, false, false
+            tag.Parent = model
         end
     end
     return model

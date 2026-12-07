@@ -7,7 +7,7 @@ local UserInputService = game:GetService("UserInputService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local remote = ReplicatedStorage:WaitForChild("SanctuaryRemote") :: RemoteEvent
 require(script.Parent.CatVisuals)
-local gui = Players.LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("Sanctuary") :: ScreenGui
+local gui = Players.LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("Sanctuary") :: typeof(game:GetService("StarterGui").Sanctuary)
 local panel = gui["Sanctuary Panel"]
 local card = panel.HudCard
 local title = card.TitleLabel :: TextLabel
@@ -29,14 +29,37 @@ for slot = 1, 5 do
     table.insert(lureControls, { label = lure, collect = collect })
 end
 
-local roster = panel["Cat Roster"] :: ScrollingFrame
+local roster = panel["Cat Roster"]
 local closeRoster = roster.CloseRosterButton :: TextButton
 local counts = roster.CountsLabel :: TextLabel
 local index = roster.IndexLabel :: TextLabel
 local catsList = roster.CatsList
 local rosterFeedback = roster.RosterFeedbackLabel :: TextLabel
 local catStack = catsList.UIListLayout
-local rowTemplate = gui.CatRow :: Frame
+local rowTemplate = gui.CatRow
+local indexMode = 1
+local indexTab = closeRoster:Clone()
+indexTab.Name, indexTab.Text, indexTab.LayoutOrder = "IndexTab", "Cat Index · Breeds", 1
+indexTab.Parent = roster
+local claimIndex = closeRoster:Clone()
+claimIndex.Name, claimIndex.Text, claimIndex.LayoutOrder = "ClaimIndex", "Claim Index reward", 2
+claimIndex.Visible = false
+claimIndex.Parent = roster
+index.LayoutOrder = 3
+catsList.LayoutOrder = 6
+local welcome = card.FeedbackLabel:Clone() :: TextLabel
+welcome.Name, welcome.LayoutOrder, welcome.Visible = "OfflineSummary", 20, false
+welcome.Parent = card
+local dismiss = (card.ToggleRosterButton :: TextButton):Clone()
+dismiss.Name, dismiss.Text, dismiss.LayoutOrder, dismiss.Visible = "DismissOffline", "Dismiss offline summary", 21, false
+dismiss.Parent = card
+dismiss.Activated:Connect(function()
+    dismiss.Visible, welcome.Visible = false, false
+    remote:FireServer("DismissOffline")
+end)
+claimIndex.Activated:Connect(function()
+    remote:FireServer("ClaimIndex")
+end)
 
 local loaded = false
 type Bowl = { readyAt: number? }
@@ -108,10 +131,11 @@ chooseBait.Activated:Connect(function()
     remote:FireServer("SelectBait", nextBait)
 end)
 
-type CatView = { uid: string, name: string, weight: number, trait: string?, team: string, locked: boolean }
+type CatView = { mutation: string?, uid: string, name: string, weight: number, trait: string?, team: string, locked: boolean }
 type RosterView = {
     cats: { CatView },
-    index: { string },
+    index: { string }, variants: { string }, colossal: { string },
+    discovery: { breeds: number, total: number, title: string, canClaim: boolean, nextReward: { pct: number, catnip: number }? },
     crewCount: number,
     crewLimit: number,
     squadCount: number,
@@ -122,15 +146,35 @@ type RosterView = {
 type Status = {
     coins: number, catnip: number?, sardines: number, mackerel: number, salmon: number, tuna: number?, koi: number?,
     foodSeconds: number, scrap: number, tier: number, park: boolean, oldTown: boolean, pier: boolean?, rooftops: boolean?,
-    selectedBait: string, bowls: { Bowl },
+    selectedBait: string, bowls: { Bowl }, offlineCoins: number, offlineSeconds: number,
 }
+
+local currentRoster: RosterView? = nil
+local function renderIndex(data: RosterView)
+    local tab = ({ "Breeds", "Mutations", "Colossal" })[indexMode]
+    local list = if indexMode == 1 then data.index elseif indexMode == 2 then data.variants else data.colossal
+    local header = string.format("Breeds discovered: %d/%d", data.discovery.breeds, data.discovery.total)
+    if data.discovery.title ~= "" then header ..= " · " .. data.discovery.title end
+    indexTab.Text = "Cat Index · " .. tab .. "  ↻"
+    index.Text = header .. "\n" .. (if #list > 0 then table.concat(list, ", ") else "None discovered yet")
+    local reward = data.discovery.nextReward
+    if reward and not data.discovery.canClaim then
+        index.Text ..= string.format("\nNext reward at %d%%: %d Golden Catnip", reward.pct, reward.catnip)
+    end
+    claimIndex.Visible = data.discovery.canClaim
+end
+indexTab.Activated:Connect(function()
+    indexMode = indexMode % 3 + 1
+    if currentRoster then renderIndex(currentRoster) end
+end)
 
 local function showRoster(data: RosterView)
     loaded = true
     toggle.Visible = true
     counts.Text = string.format("Crew %d/%d   Squad %d/%d   Owned %d/%d",
         data.crewCount, data.crewLimit, data.squadCount, data.squadLimit, #data.cats, data.catLimit)
-    index.Text = "Cat Index  •  " .. (if #data.index > 0 then table.concat(data.index, ", ") else "Empty")
+    currentRoster = data
+    renderIndex(data)
     toggle.Text = string.format("Roster  •  %d/%d Crew", data.crewCount, data.crewLimit)
     if data.message then
         showFeedback(data.message)
@@ -158,7 +202,7 @@ local function showRoster(data: RosterView)
         row.Parent = catsList
         local summary = row.Summary :: TextLabel
         local traitTag = if cat.trait then "  •  " .. cat.trait else ""
-        summary.Text = string.format("%s  •  %.1f kg%s  •  %s", cat.name, cat.weight, traitTag, cat.team)
+        summary.Text = string.format("%s  •  %.1f kg%s  •  %s", (cat.mutation and cat.mutation .. " " or "") .. cat.name, cat.weight, traitTag, cat.team)
 
         local actions = {}
         for _, team in { "Crew", "Squad", "Reserve" } do
@@ -200,12 +244,12 @@ end
 type FishView = { id: string, starts: number, ends: number, target: number, window: number }
 type TameView = { id: string, starts: number, ends: number, breed: string, width: number }
 
-local challenge = panel["Park Activity"] :: Frame
+local challenge = panel["Park Activity"]
 local challengeTitle = challenge.ChallengeTitle :: TextLabel
 local hint = challenge.Hint :: TextLabel
 local meter = challenge.Meter :: Frame
-local zone = meter.Zone :: Frame
-local mark = meter.Mark :: Frame
+local zone = meter:WaitForChild("Zone") :: Frame
+local mark = meter:WaitForChild("Mark") :: Frame
 local timing = challenge.Timing :: TextLabel
 local challengeButton = challenge.ChallengeButton :: TextButton
 
@@ -292,6 +336,12 @@ end)
 remote.OnClientEvent:Connect(function(kind, payload)
     if kind == "Status" then
         local data: Status = payload
+        if data.offlineCoins > 0 and not welcome.Visible and not welcome:GetAttribute("Shown") then
+            welcome.Text = string.format("Welcome back! Your Crew earned %d Paw Coins over %dm offline.",
+                data.offlineCoins, math.ceil(data.offlineSeconds / 60))
+            welcome:SetAttribute("Shown", true)
+            welcome.Visible, dismiss.Visible = true, true
+        end
         title.Text = string.format("Sanctuary  ·  Lv.%d", data.tier)
         local catnipTag = if (data.catnip or 0) > 0 then string.format("   /   Catnip  %d", data.catnip or 0) else ""
         wallet.Text = string.format("Paw Coins  %d   /   Scrap  %d%s", data.coins, data.scrap, catnipTag)

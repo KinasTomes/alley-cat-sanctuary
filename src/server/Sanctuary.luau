@@ -28,7 +28,7 @@ local UPGRADES = {
 export type Bait = "DriedSardine" | "FreshMackerel" | "SmokedSalmon" | "BluefinTuna" | "GoldenKoi"
 export type Trait = "Chonky" | "Lazy" | "Nimble" | "OddEyed" | "MidasPaw"
 
-local BAIT: { [Bait]: { name: string, zone: number, price: number, stock: number } } = {
+local BAIT: { [string]: { name: string, zone: number, price: number, stock: number } } = {
     DriedSardine = { name = "Dried Sardine", zone = 1, price = 50, stock = 30 },
     FreshMackerel = { name = "Fresh Mackerel", zone = 2, price = 600, stock = 20 },
     SmokedSalmon = { name = "Smoked Salmon", zone = 3, price = 6200, stock = 12 },
@@ -68,10 +68,23 @@ local BREEDS: { { ids: { string }, income: number, lure: number, wild: number } 
     { ids = { "SavannahF1", "Sokoke", "Peterbald" }, income = 1800, lure = 0, wild = 3.7 },
 }
 local EVENT_LEGENDARIES = { "Lykoi" }
+local SECRETS = { "MaleCalico", "Chimera", "KhaoManee" }
+local MUTATIONS: { [string]: number } = { Drenched = 180, Frosted = 220, Gilded = 400, Spectral = 350 }
+local OFFLINE_CAP = 8 * 60 * 60
+local INDEX_REWARDS = {
+    { pct = 25, catnip = 5, title = "Alley Friend", luck = 1.05 },
+    { pct = 50, catnip = 10, title = "Cat Caretaker", luck = 1.08 },
+    { pct = 75, catnip = 15, title = "Sanctuary Keeper", luck = 1.12 },
+    { pct = 100, catnip = 25, title = "Cat Archivist", luck = 1.15 },
+}
+local BREED_TOTAL = #EVENT_LEGENDARIES + #SECRETS
+for _, group in BREEDS do
+    BREED_TOTAL += #group.ids
+end
 local BREED_NAMES = {
     OrangeCat = "Orange Cat", BritishShorthair = "British Shorthair",
     MaineCoon = "Maine Coon", RussianBlue = "Russian Blue", ScottishFold = "Scottish Fold",
-    NorwegianForest = "Norwegian Forest", SavannahF1 = "Savannah F1",
+    NorwegianForest = "Norwegian Forest", SavannahF1 = "Savannah F1", MaleCalico = "Male Calico", KhaoManee = "Khao Manee",
 }
 local breedIncome: { [string]: number } = {}
 for _, rarity in BREEDS do
@@ -83,6 +96,10 @@ for _, id in EVENT_LEGENDARIES do
     breedIncome[id] = BREEDS[5].income
 end
 
+for _, id in SECRETS do
+    breedIncome[id] = 8000
+end
+
 -- Weight bounds are in tenths of a kilogram; income multipliers are percentages.
 local WEIGHTS = {
     { min = 15, max = 25, chance = 10, income = 120, scale = 0.75 },
@@ -92,7 +109,10 @@ local WEIGHTS = {
     { min = 151, max = 200, chance = 1, income = 500, scale = 2.3 },
 }
 
-export type Cat = { uid: string, breedId: string, weight: number, trait: Trait?, locked: boolean, caughtAt: number }
+export type RollContext = {
+    weather: string?, night: boolean?, event: string?, luck: number?,
+}
+export type Cat = { mutation: string?, uid: string, breedId: string, weight: number, trait: Trait?, locked: boolean, caughtAt: number }
 export type Bowl = { readyAt: number, result: Cat }
 export type PlayerData = {
     schemaVersion: number,
@@ -119,9 +139,15 @@ export type PlayerData = {
         FishermansPier: boolean,
         MansionRooftops: boolean,
     },
-    catIndex: { breeds: { [string]: boolean } },
+    catIndex: {
+        breeds: { [string]: boolean }, mutations: { [string]: boolean },
+        colossal: { [string]: boolean }, claimed: { [string]: boolean },
+    },
     meta: {
         coinRemainderUnits: number,
+        settledAt: number, heaviestTenths: number,
+        receipts: { [string]: boolean },
+        goldCollar: boolean,
         dailyCatnipDrops: { dayIndex: number, count: number },
     },
 }
@@ -158,8 +184,8 @@ function Sanctuary.newProfile(): PlayerData
             FishermansPier = false,
             MansionRooftops = false,
         },
-        catIndex = { breeds = {} },
-        meta = { coinRemainderUnits = 0, dailyCatnipDrops = { dayIndex = 0, count = 0 } },
+        catIndex = { breeds = {}, mutations = {}, colossal = {}, claimed = {} },
+        meta = { coinRemainderUnits = 0, settledAt = 0, heaviestTenths = 0, receipts = {}, goldCollar = false, dailyCatnipDrops = { dayIndex = 0, count = 0 } },
     }
 end
 
@@ -246,6 +272,8 @@ function Sanctuary.breedRarity(breedId: string): number
             return rarity
         end
     end
+    if table.find(EVENT_LEGENDARIES, breedId) then return 5 end
+    if table.find(SECRETS, breedId) then return 6 end
     return 1
 end
 
@@ -297,7 +325,7 @@ function Sanctuary.pruneMissingTeamCats(data: PlayerData)
     end
 end
 
-function Sanctuary.advanceIncome(data: PlayerData, elapsedSeconds: number, weatherMoodPct: number?)
+function Sanctuary.advanceIncome(data: PlayerData, elapsedSeconds: number, weatherMoodPct: number?, offline: boolean?)
     if #data.sanctuaryCrew == 0 then
         return
     end
@@ -313,7 +341,8 @@ function Sanctuary.advanceIncome(data: PlayerData, elapsedSeconds: number, weath
             if cat.trait == "Lazy" then
                 lazyCount += 1
             end
-            rate += breedIncome[cat.breedId] * weightTier(cat.weight).income * personalPct / 100
+            local mutationPct = if cat.mutation then MUTATIONS[cat.mutation] or 100 else 100
+            rate += (breedIncome[cat.breedId] or 10) * weightTier(cat.weight).income * personalPct * mutationPct / 10000
         end
     end
 
@@ -321,8 +350,14 @@ function Sanctuary.advanceIncome(data: PlayerData, elapsedSeconds: number, weath
     local sanctuaryBuff = Sanctuary.tier(data).buff * (100 + lazyMoodPct + (weatherMoodPct or 0)) / 100
 
     -- Weight and tier are integer percentages, with hungry income divided by two.
-    local units = data.meta.coinRemainderUnits + rate * sanctuaryBuff * (elapsedSeconds + fed)
-    data.currencies.pawCoins += math.floor(units / COIN_UNITS)
+    local earned = rate * sanctuaryBuff * (elapsedSeconds + fed) * (if offline then 0.3 else 1) / COIN_UNITS
+    local whole = math.floor(earned)
+    local units = data.meta.coinRemainderUnits + (earned - whole) * COIN_UNITS
+    -- Snap numerical noise near exact coin-unit boundaries without discarding true fractional units.
+    if math.abs(units - math.round(units)) < 1e-5 then
+        units = math.round(units)
+    end
+    data.currencies.pawCoins += whole + math.floor(units / COIN_UNITS)
     data.meta.coinRemainderUnits = units % COIN_UNITS
 end
 
@@ -340,44 +375,138 @@ function Sanctuary.rollTrait(nextInteger: (number, number) -> number, guaranteed
     return nil
 end
 
+function Sanctuary.settleOffline(data: PlayerData, now: number): (number, number)
+    local last = data.meta.settledAt
+    data.meta.settledAt = math.max(last, now)
+    if last <= 0 then return 0, 0 end
+    local elapsed = math.clamp(now - last, 0, OFFLINE_CAP)
+    local before = data.currencies.pawCoins
+    Sanctuary.advanceIncome(data, elapsed, 0, true)
+    return data.currencies.pawCoins - before, elapsed
+end
+
+function Sanctuary.rollMutation(context: RollContext, roll: number): string?
+    local weather = context.weather
+    if weather == "Rain" then
+        if roll <= 12 then return "Drenched" end
+        roll -= 12
+    elseif weather == "Snow" then
+        if roll <= 10 then return "Frosted" end
+        roll -= 10
+    end
+    if roll <= 2 then return "Gilded" end
+    roll -= 2
+    if roll <= (if context.event == "BloodMoon" then 15 elseif context.night then 5 else 0) then
+        return "Spectral"
+    end
+    return nil
+end
+
+local function countSeen(entries: { [string]: boolean }): number
+    local count = 0
+    for _, seen in entries do
+        if seen then count += 1 end
+    end
+    return count
+end
+
+function Sanctuary.indexProgress(data: PlayerData)
+    local breeds = 0
+    for id in breedIncome do
+        if data.catIndex.breeds[id] then breeds += 1 end
+    end
+    local nextReward
+    local title, luck = "", 1
+    for _, reward in INDEX_REWARDS do
+        if data.catIndex.claimed[tostring(reward.pct)] then
+            title, luck = reward.title, reward.luck
+        elseif not nextReward then
+            nextReward = reward
+        end
+    end
+    return {
+        breeds = breeds, total = BREED_TOTAL, mutations = countSeen(data.catIndex.mutations),
+        colossal = countSeen(data.catIndex.colossal), title = title, luck = luck,
+        nextReward = nextReward, canClaim = nextReward ~= nil and breeds * 100 >= nextReward.pct * BREED_TOTAL,
+    }
+end
+
+function Sanctuary.claimIndex(data: PlayerData): string
+    local progress = Sanctuary.indexProgress(data)
+    local reward = progress.nextReward
+    if not reward or not progress.canClaim then
+        return "Keep discovering cats to unlock the next reward."
+    end
+    data.catIndex.claimed[tostring(reward.pct)] = true
+    data.currencies.goldenCatnip += reward.catnip
+    return string.format("Unlocked %s and earned %d Golden Catnip.", reward.title, reward.catnip)
+end
+
+function Sanctuary.recordCat(data: PlayerData, cat: Cat)
+    data.catIndex.breeds[cat.breedId] = true
+    if cat.mutation then data.catIndex.mutations[cat.breedId .. "|" .. cat.mutation] = true end
+    if cat.weight >= 15.1 then data.catIndex.colossal[cat.breedId] = true end
+    data.meta.heaviestTenths = math.max(data.meta.heaviestTenths, math.round(cat.weight * 10))
+end
+
 function Sanctuary.rollCat(
-    zone: number, method: "lure" | "wild", uid: string, nextInteger: (number, number) -> number, withTrait: boolean?
+    zone: number, method: "lure" | "wild", uid: string, nextInteger: (number, number) -> number, withTrait: boolean?, context: RollContext?
 ): Cat
-    local group = BREEDS[1]
+    local ids = BREEDS[1].ids
     if zone > 1 then
+        local unit = if zone >= 5 and method == "wild" then 10 elseif zone >= 3 and method == "lure" then 2 else 1
+        local boost = if context and context.luck then 1 + 0.5 * (context.luck - 1) else 1
+        if boost ~= 1 then unit *= 1000 end
         local total = 0
-        -- Scale fractional rarity weights to integers:
-        -- Z3 lure uses x2 (8.5 -> 17), Z4+ lure uses x2 (8.5 -> 17, 1.5 -> 3), Z5 wild uses x10 (3.7 -> 37).
-        local unit = if zone >= 5 and method == "wild" then 10
-            elseif zone >= 3 and method == "lure" then 2
-            else 1
-        for index = 1, math.min(zone, #BREEDS) do
-            total += math.round(BREEDS[index][method] * unit)
+        local pool: { { ids: { string }, weight: number } } = {}
+        local function add(groupIds: { string }, weight: number, rarity: number)
+            local scaled = math.round(weight * unit * (if rarity >= 3 then boost else 1))
+            if scaled > 0 then
+                total += scaled
+                table.insert(pool, { ids = groupIds, weight = scaled })
+            end
+        end
+        local event = context and context.event
+        local spill = method == "wild" and zone == 4 and event == "FishTruckSpill"
+        for index = if spill then 4 else 1, math.min(zone, #BREEDS) do
+            local group = BREEDS[index]
+            local groupIds = group.ids
+            if index == 5 and event == "BloodMoon" then
+                groupIds = table.clone(groupIds)
+                table.insert(groupIds, EVENT_LEGENDARIES[1])
+            end
+            add(groupIds, if method == "lure" then group.lure else group.wild, index)
+        end
+        if spill then add(BREEDS[5].ids, BREEDS[5].wild, 5) end
+        if zone == 5 and method == "wild" and context and (event == "BloodMoon" or context.weather == "Fog") then
+            local secretIds = if event == "BloodMoon" and context.weather ~= "Fog" then { SECRETS[1], SECRETS[2] } else SECRETS
+            add(secretIds, 0.3, 6)
         end
         local pick = nextInteger(1, total)
-        for index = 1, math.min(zone, #BREEDS) do
-            group = BREEDS[index]
-            pick -= math.round(group[method] * unit)
+        for _, entry in pool do
+            pick -= entry.weight
             if pick <= 0 then
+                ids = entry.ids
                 break
             end
         end
     end
-    local breedId = group.ids[nextInteger(1, #group.ids)]
+    local breedId = ids[nextInteger(1, #ids)]
 
     local roll = nextInteger(1, 100)
     for _, tier in WEIGHTS do
         roll -= tier.chance
         if roll <= 0 then
             local trait: Trait? = if withTrait then Sanctuary.rollTrait(nextInteger, false) else nil
-            return { uid = uid, breedId = breedId, weight = nextInteger(tier.min, tier.max) / 10, trait = trait, locked = false, caughtAt = 0 }
+            local mutation = if context then Sanctuary.rollMutation(context, nextInteger(1, 100)) else nil
+            return { mutation = mutation, uid = uid, breedId = breedId, weight = nextInteger(tier.min, tier.max) / 10, trait = trait, locked = false, caughtAt = 0 }
         end
     end
     error("Weight chances must cover every roll")
 end
 
 function Sanctuary.placeLure(
-    data: PlayerData, now: number, uid: string, nextInteger: (number, number) -> number, slot: number?, kind: Bait?, withTrait: boolean?
+    data: PlayerData, now: number, uid: string, nextInteger: (number, number) -> number, slot: number?, kind: Bait?, withTrait: boolean?, context: RollContext?
 ): (string, boolean)
     local index = slot or 1
     local bait: Bait = kind or "DriedSardine"
@@ -399,7 +528,7 @@ function Sanctuary.placeLure(
     end
 
     local zone = math.min(Sanctuary.zone(data), BAIT[bait].zone)
-    local cat = Sanctuary.rollCat(zone, "lure", uid, nextInteger, withTrait)
+    local cat = Sanctuary.rollCat(zone, "lure", uid, nextInteger, withTrait, context)
     data.inventory.bait[bait] -= 1
     data.sanctuary.lureBowls[key] = { readyAt = now + LURE_SECONDS, result = cat }
     return "Bait placed.", true
@@ -412,15 +541,13 @@ function Sanctuary.adoptCat(data: PlayerData, cat: Cat, now: number): (string, b
     local adopted = table.clone(cat)
     adopted.caughtAt = math.floor(now)
     data.cats[cat.uid] = adopted
-    data.catIndex.breeds[cat.breedId] = true
+    Sanctuary.recordCat(data, adopted)
     if #data.sanctuaryCrew < Sanctuary.tier(data).crew then
         table.insert(data.sanctuaryCrew, cat.uid)
     end
+    local description = (cat.mutation and cat.mutation .. " " or "") .. Sanctuary.breedName(cat.breedId)
     local traitLabel = Sanctuary.traitName(cat.trait)
-    if traitLabel then
-        return string.format("%s joined your sanctuary (%.1f kg, %s).", Sanctuary.breedName(cat.breedId), cat.weight, traitLabel), true
-    end
-    return string.format("%s joined your sanctuary (%.1f kg).", Sanctuary.breedName(cat.breedId), cat.weight), true
+    return string.format("%s joined your sanctuary (%.1f kg%s).", description, cat.weight, traitLabel and ", " .. traitLabel or ""), true
 end
 
 -- Disabled until the Golden Catnip drop rate is finalized in docs/progression.md.
@@ -446,13 +573,13 @@ function Sanctuary.offerWildBait(
 ): (boolean, string?, Bait?)
     local encounterZone = zone or 2
     if claimed[userId] or Sanctuary.zone(data) < encounterZone then
-        return false, nil
+        return false, nil, nil
     end
     if Sanctuary.catCount(data) >= CAT_LIMIT then
-        return false, "The roster is full. Release a reserve cat first."
+        return false, "The roster is full. Release a reserve cat first.", nil
     end
-    local minimum = WILD_BAIT[encounterZone]
-    local bait = selected or minimum
+    local minimum = WILD_BAIT[encounterZone] :: Bait
+    local bait: string = if selected then selected else minimum
     if (bait == "GoldenKoi" and encounterZone < 5)
         or BAIT[bait].zone < encounterZone
         or BAIT[bait].zone > Sanctuary.zone(data)
@@ -461,11 +588,11 @@ function Sanctuary.offerWildBait(
         bait = minimum
     end
     if (data.inventory.bait[bait] or 0) < 1 then
-        return false, "This cat needs one " .. BAIT[minimum].name .. "."
+        return false, "This cat needs one " .. BAIT[minimum].name .. ".", nil
     end
     claimed[userId] = true
     data.inventory.bait[bait] -= 1
-    return true, nil, bait
+    return true, nil, bait :: Bait
 end
 
 function Sanctuary.upgrade(data: PlayerData): string

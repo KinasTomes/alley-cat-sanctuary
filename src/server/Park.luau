@@ -7,6 +7,7 @@ local Activities = require(script.Parent.Activities)
 local Alley = require(script.Parent.Alley)
 local Sanctuary = require(script.Parent.Sanctuary)
 local CatModel = require(ReplicatedStorage.Shared.CatModel)
+local WorldClock = require(ReplicatedStorage.Shared.WorldClock)
 
 local Park = {}
 local SCRAP_COOLDOWN = 10
@@ -25,6 +26,7 @@ type Wild = {
 
 function Park.start(
     remote: RemoteEvent,
+    world: (number) -> Sanctuary.RollContext,
     getData: (Player) -> Sanctuary.PlayerData?,
     isNear: (Player, ProximityPrompt) -> boolean,
     selectedBait: (Player) -> Sanctuary.Bait,
@@ -41,6 +43,11 @@ function Park.start(
     local scrapsAt: { [Player]: { [ProximityPrompt]: number } } = {}
     local searchStarted: { [Player]: { [ProximityPrompt]: number } } = {}
     local wild: { [number]: Wild } = {}
+    local eventParts = Instance.new("Folder")
+    eventParts.Name = "Event Scenery"
+    eventParts.Parent = city.root
+    local shownEvent = ""
+    local scheduledRefresh: { [number]: boolean } = {}
 
     local function time(): number
         return workspace:GetServerTimeNow()
@@ -58,7 +65,7 @@ function Park.start(
 
     local function connect(prompt: ProximityPrompt, run: (Player, Sanctuary.PlayerData) -> ())
         prompt.Triggered:Connect(function(player)
-            if not isNear(player, prompt) then
+            if not prompt.Enabled or not isNear(player, prompt) then
                 return
             end
             local data = getData(player)
@@ -124,6 +131,10 @@ function Park.start(
         local item = Sanctuary.bait[kind]
         prompt.ObjectText = string.format("%s · %d Paw Coins", prompt.ObjectText, item.price)
         connect(prompt, function(player, data)
+            if kind == "GoldenKoi" and not WorldClock.merchantOpen(os.time()) then
+                tell(player, "The merchant opens for the first 10 minutes of each UTC hour.")
+                return
+            end
             publish(player, Sanctuary.buyBait(data, kind, os.time()))
         end)
     end
@@ -194,29 +205,31 @@ function Park.start(
     connectFishing(city.fish, 2)
     connectFishing(city.pierFish, 4)
 
-    local function spawnWild(zone: number, now: number)
+    local function spawnWild(zone: number, now: number, bonus: boolean?)
+        local key = if bonus then 6 else zone
         local area = city.wildZones[zone]
-        local previous = wild[zone]
+        local previous = wild[key]
         if previous then
             previous.model:Destroy()
         end
         local cat = Sanctuary.rollCat(zone, "wild", HttpService:GenerateGUID(false), function(min, max)
             return random:NextInteger(min, max)
-        end, true)
-        local model = CatModel.create(cat.breedId, Sanctuary.catScale(cat.weight), cat.trait)
-        local spot = area.spots[random:NextInteger(1, #area.spots)]
+        end, true, world(math.floor(now)))
+        local model = CatModel.create(cat.breedId, Sanctuary.catScale(cat.weight), cat.trait, cat.mutation)
+        local spill = zone == 4 and world(math.floor(now)).event == "FishTruckSpill"
+        local spot = area.spots[if spill then (if bonus then 2 else 1) else random:NextInteger(1, #area.spots)]
         model:SetAttribute("WildId", cat.uid)
-        model:SetAttribute("WildZone", zone)
+        model:SetAttribute("WildZone", key)
         model:PivotTo(spot.CFrame)
         local prompt = Alley.wildPrompt(model, spot)
-        prompt.ObjectText = Sanctuary.breedName(cat.breedId)
+        prompt.ObjectText = (cat.mutation and cat.mutation .. " " or "") .. Sanctuary.breedName(cat.breedId)
         CollectionService:AddTag(model, "WildCat")
         model.Parent = area.root
         local encounter: Wild = { cat = cat, model = model, ends = now + random:NextInteger(180, 300), claimed = {} }
-        wild[zone] = encounter
+        wild[key] = encounter
         connect(prompt, function(player, data)
             local startedAt = time()
-            if wild[zone] ~= encounter or startedAt >= encounter.ends or Sanctuary.zone(data) < zone or activities[player] then
+            if wild[key] ~= encounter or startedAt >= encounter.ends or Sanctuary.zone(data) < zone or activities[player] then
                 return
             end
             local rarity = Sanctuary.breedRarity(cat.breedId)
@@ -232,11 +245,11 @@ function Park.start(
                 end
                 return
             end
-            local baitItem = Sanctuary.bait[assert(bait)]
+            local baitItem = Sanctuary.bait[assert(bait) :: Sanctuary.Bait]
             local baitBonus = math.max(0, baitItem.zone - zone) * 0.04
             local charmBonus = if Sanctuary.hasCharm(data) then 0.02 else 0
             run.halfWidth += baitBonus + charmBonus
-            player:SetAttribute("ClaimedWildId" .. zone, cat.uid)
+            player:SetAttribute("ClaimedWildId" .. key, cat.uid)
             local id = HttpService:GenerateGUID(false)
             activities[player] = { kind = "Taming", zone = zone, id = id, prompt = prompt, run = run, cat = cat }
             publish(player, "One " .. baitItem.name .. " offered.")
@@ -248,6 +261,51 @@ function Park.start(
     end
     for zone in city.wildZones do
         spawnWild(zone, time())
+    end
+
+    local function changeEvent(name: string)
+        eventParts:ClearAllChildren()
+        if shownEvent == "FishTruckSpill" or name == "FishTruckSpill" then
+            scheduledRefresh[4] = true
+        end
+        if shownEvent == "BloodMoon" or name == "BloodMoon" then
+            scheduledRefresh[5] = true
+        end
+        shownEvent = name
+        if name == "" then return end
+
+        local spot = city.wildZones[if name == "BloodMoon" then 5 else 4].spots[1].Position
+        local beacon = Instance.new("Part")
+        beacon.Name = "Event Beacon"
+        beacon.Anchored, beacon.CanCollide, beacon.CanQuery, beacon.CanTouch = true, false, false, false
+        beacon.Size = Vector3.new(0.65, 34, 0.65)
+        beacon.Position = spot + Vector3.new(0, 17, 5)
+        beacon.Material = Enum.Material.Neon
+        beacon.Color = if name == "BloodMoon" then Color3.fromRGB(255, 95, 125) else Color3.fromRGB(106, 245, 226)
+        beacon.Transparency = 0.35
+        beacon.Parent = eventParts
+        if name == "FishTruckSpill" then
+            for index = 1, 3 do
+                local crate = Instance.new("Part")
+                crate.Name = "Spilled Fish Box"
+                crate.Anchored = true
+                crate.Size = Vector3.new(2.2, 1.1, 1.4)
+                crate.CFrame = CFrame.new(spot + Vector3.new((index - 2) * 3, 0.6, 8)) * CFrame.Angles(0, index * 0.6, 0)
+                crate.Material = Enum.Material.WoodPlanks
+                crate.Color = Color3.fromRGB(104, 177, 176)
+                crate.Parent = eventParts
+                local prompt = Instance.new("ProximityPrompt")
+                prompt.ObjectText, prompt.ActionText = "Fish Truck Spill", "Pick up Bluefin Tuna"
+                prompt.Parent = crate
+                local claimed: { [number]: boolean } = {}
+                connect(prompt, function(player, data)
+                    if world(os.time()).event ~= name or Sanctuary.zone(data) < 4 or claimed[player.UserId] then return end
+                    claimed[player.UserId] = true
+                    data.inventory.bait.BluefinTuna += 1
+                    publish(player, "Picked up one Bluefin Tuna.")
+                end)
+            end
+        end
     end
 
     local function onAction(player: Player, action: string, id: unknown, value: unknown): boolean
@@ -324,9 +382,36 @@ function Park.start(
                     end
                 end
             end
-            for zone, encounter in wild do
+            local name = world(math.floor(now)).event or ""
+            if name ~= shownEvent then changeEvent(name) end
+            for key, encounter in wild do
                 if now >= encounter.ends then
+                    if key < 6 then
+                        spawnWild(key, now)
+                    elseif shownEvent == "FishTruckSpill" then
+                        spawnWild(4, now, true)
+                    end
+                end
+            end
+            for zone in scheduledRefresh do
+                local occupied = false
+                for _, activity in activities do
+                    if activity.kind == "Taming" and activity.zone == zone then
+                        occupied = true
+                        break
+                    end
+                end
+                if not occupied then
+                    scheduledRefresh[zone] = nil
                     spawnWild(zone, now)
+                    if zone == 4 then
+                        if shownEvent == "FishTruckSpill" then
+                            spawnWild(4, now, true)
+                        elseif wild[6] then
+                            wild[6].model:Destroy()
+                            wild[6] = nil
+                        end
+                    end
                 end
             end
         end

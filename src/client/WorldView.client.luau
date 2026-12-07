@@ -12,8 +12,8 @@ local atmosphere = Lighting:WaitForChild("WorldAtmosphere") :: Atmosphere
 local hud = Players.LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("Sanctuary")["Sanctuary Panel"].HudCard
 local label = hud.WeatherLabel :: TextLabel
 local particles = state:WaitForChild("WeatherParticles"):Clone() :: BasePart
-local rain = particles.Rain :: ParticleEmitter
-local snow = particles.Snow :: ParticleEmitter
+local rain = particles:WaitForChild("Rain") :: ParticleEmitter
+local snow = particles:WaitForChild("Snow") :: ParticleEmitter
 
 local looks = {
     Sunny = { name = "Sunny", light = 1, density = 0.18, haze = 0.4, color = Color3.fromRGB(216, 230, 255) },
@@ -37,6 +37,9 @@ local function updateWeather()
     local weather = state:GetAttribute("Weather")
     look = if weather == "Rain" then looks.Rain elseif weather == "Snow" then looks.Snow
         elseif weather == "Fog" then looks.Fog else looks.Sunny
+    if state:GetAttribute("ActiveEvent") == "BloodMoon" then
+        look = { name = look.name, light = 0.63, density = 0.35, haze = 2, color = Color3.fromRGB(220, 103, 120) }
+    end
     rain.Enabled = weather == "Rain"
     snow.Enabled = weather == "Snow"
     particleToken += 1
@@ -54,15 +57,17 @@ local function updateWeather()
     if transition then
         transition:Cancel()
     end
-    transition = TweenService:Create(atmosphere, TweenInfo.new(1.5), {
+    local nextTransition = TweenService:Create(atmosphere, TweenInfo.new(1.5), {
         Density = look.density,
         Haze = look.haze,
         Color = look.color,
     })
-    transition:Play()
+    transition = nextTransition
+    nextTransition:Play()
 end
 
 state:GetAttributeChangedSignal("Weather"):Connect(updateWeather)
+state:GetAttributeChangedSignal("ActiveEvent"):Connect(updateWeather)
 updateWeather()
 RunService.PreRender:Connect(function()
     if particles.Parent then
@@ -79,7 +84,10 @@ while hud.Parent do
         local sunlight = math.clamp((math.sin((hour - 6) * math.pi / 12) + 0.15) / 0.8, 0, 1)
         Lighting.Brightness = (0.35 + sunlight * 1.15) * look.light
         Lighting.OutdoorAmbient = Color3.fromRGB(70, 82, 113):Lerp(Color3.fromRGB(138, 143, 153), sunlight)
-        local text = WorldClock.phase(elapsed) .. "  •  " .. look.name
+        local eventName = state:GetAttribute("ActiveEvent")
+        local eventText = if eventName == "BloodMoon" then "Blood Moon · Rooftops"
+            elseif eventName == "FishTruckSpill" then "Fish Truck Spill · Pier" else ""
+        local text = if eventText ~= "" then eventText else WorldClock.phase(elapsed) .. "  •  " .. look.name
         if label.Text ~= text then
             label.Text = text
         end

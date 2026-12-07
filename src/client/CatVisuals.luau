@@ -12,7 +12,7 @@ local folder = Instance.new("Folder")
 folder.Name = "Local Cat Models"
 folder.Parent = workspace
 
-type Cat = { id: string, breed: string, scale: number, trait: string? }
+type Cat = { id: string, breed: string, scale: number, trait: string?, mutation: string?, collar: boolean? }
 type Visual = { model: Model, slot: number, squad: boolean, initialized: boolean }
 type PlayerVisuals = { cats: { [string]: Visual }, squadCount: number, connections: { RBXScriptConnection } }
 local players: { [Player]: PlayerVisuals } = {}
@@ -30,7 +30,7 @@ local function update(player: Player, visuals: PlayerVisuals)
                 seen[cat.id] = true
                 local visual = visuals.cats[cat.id]
                 if not visual then
-                    local model = CatModel.create(cat.breed, cat.scale, cat.trait)
+                    local model = CatModel.create(cat.breed, cat.scale, cat.trait, cat.mutation, cat.collar)
                     visual = { model = model, slot = slot, squad = team == "squad", initialized = false }
                     visuals.cats[cat.id] = visual
                 end
@@ -87,7 +87,7 @@ local function updateWild(model: Instance)
 end
 
 CollectionService:GetInstanceAddedSignal("WildCat"):Connect(updateWild)
-for zone = 2, 5 do
+for zone = 2, 6 do
     localPlayer:GetAttributeChangedSignal("ClaimedWildId" .. zone):Connect(function()
         for _, model in CollectionService:GetTagged("WildCat") do
             updateWild(model)
@@ -104,9 +104,9 @@ local chest = oldTown:WaitForChild("Hidden Chest") :: BasePart
 local highlight = chest:WaitForChild("Treasure Sense") :: Highlight
 
 RunService.RenderStepped:Connect(function(dt)
-    local character = localPlayer.Character
-    highlight.Enabled = localPlayer:GetAttribute("TreasureSense") == true and character ~= nil
-        and (chest.Position - character:GetPivot().Position).Magnitude <= 55
+    local localCharacter = localPlayer.Character
+    highlight.Enabled = localPlayer:GetAttribute("TreasureSense") == true and localCharacter ~= nil
+        and (chest.Position - localCharacter:GetPivot().Position).Magnitude <= 55
     local now = workspace:GetServerTimeNow()
     for player, visuals in players do
         local origin = player:GetAttribute("SanctuaryOrigin")
