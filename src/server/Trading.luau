@@ -10,7 +10,7 @@ local SaveBarrier = require(script.Parent.SaveBarrier)
 local Trading = {}
 local LOCK_SECONDS = 3
 local EXPIRES_SECONDS = 90
-local plazaCenter = CFrame.new(6, 105, -27)
+local plazaCenter = CFrame.new(-95, 4, -116)
 local tradeZone = 22
 
 local function numericAttribute(name: string): number?
@@ -60,6 +60,18 @@ function Trading.start(
         stand.Size, stand.CFrame = Vector3.new(10, 2.6, 3.5), floor.CFrame * CFrame.new(x, 1.8, -8)
         stand.Color, stand.Material = Color3.fromRGB(73, 112, 104), Enum.Material.WoodPlanks
         stand.Parent = plaza
+        local canopy = Instance.new("Part")
+        canopy.Name, canopy.Anchored, canopy.CanCollide = "Canopy", true, false
+        canopy.Size, canopy.CFrame = Vector3.new(11, 0.3, 5), stand.CFrame * CFrame.new(0, 3.7, 0)
+        canopy.Color, canopy.Material = Color3.fromRGB(176, 105, 100), Enum.Material.Fabric
+        canopy.Parent = plaza
+        for _, offset in { -4.2, 4.2 } do
+            local post = Instance.new("Part")
+            post.Name, post.Anchored, post.CanCollide = "Canopy Post", true, false
+            post.Size, post.CFrame = Vector3.new(0.22, 5.3, 0.22), stand.CFrame * CFrame.new(offset, 1.0, -1.3)
+            post.Color, post.Material = Color3.fromRGB(108, 80, 70), Enum.Material.Wood
+            post.Parent = plaza
+        end
     end
     plaza.Parent = workspace
     local worldMap = workspace:FindFirstChild("Alley District")

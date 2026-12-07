@@ -9,13 +9,19 @@
       "$properties": { "CharacterAutoLoads": false }
     },
     "Workspace": {
-      "Alley District": { "$path": "assets/AlleyDistrict.rbxmx" }
+      "Alley District": {
+        "$path": "assets/AlleyDistrict.rbxmx",
+        "Scenery": { "$path": "assets/DistrictScenery.rbxmx" }
+      }
     },
     "StarterGui": {
       "Sanctuary": { "$path": "assets/SanctuaryHud.rbxmx" }
     },
     "ReplicatedStorage": {
-      "CatTemplates": { "$path": "assets/CatTemplates.rbxmx" },
+      "CatTemplates": {
+        "$path": "assets/CatTemplates.rbxmx",
+        "Coats": { "$path": "assets/PolishedCoats.rbxmx" }
+      },
       "WorldState": { "$path": "assets/WorldState.rbxmx" },
       "SanctuaryRemote": { "$className": "RemoteEvent" },
       "Shared": { "$path": "src/shared" }

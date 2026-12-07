@@ -13,7 +13,10 @@ folder.Name = "Local Cat Models"
 folder.Parent = workspace
 
 type Cat = { id: string, breed: string, scale: number, trait: string?, mutation: string?, collar: boolean? }
-type Visual = { model: Model, slot: number, squad: boolean, initialized: boolean, collar: boolean? }
+type PosePart = { part: BasePart, rest: CFrame, swing: number }
+type Visual = {
+    cat: Cat, model: Model?, pose: { PosePart }?, slot: number, squad: boolean,
+}
 type PlayerVisuals = { cats: { [string]: Visual }, squadCount: number, connections: { RBXScriptConnection } }
 local players: { [Player]: PlayerVisuals } = {}
 
@@ -29,24 +32,21 @@ local function update(player: Player, visuals: PlayerVisuals)
             for slot, cat in cats do
                 seen[cat.id] = true
                 local visual: Visual? = visuals.cats[cat.id]
-                if visual and visual.collar ~= cat.collar then
-                    visual.model:Destroy()
+                if visual and visual.cat.collar ~= cat.collar then
+                    if visual.model then visual.model:Destroy() end
                     visual = nil
                 end
-                if not visual then
-                    local model = CatModel.create(cat.breed, cat.scale, cat.trait, cat.mutation, cat.collar)
-                    visual = { model = model, slot = slot, squad = team == "squad", initialized = false, collar = cat.collar }
-                    visuals.cats[cat.id] = visual
+                if visual then
+                    visual.slot, visual.squad = slot, team == "squad"
+                else
+                    visuals.cats[cat.id] = { cat = cat, slot = slot, squad = team == "squad" }
                 end
-                local modelVisual = assert(visual)
-                modelVisual.slot = slot
-                modelVisual.squad = team == "squad"
             end
         end
     end
     for uid, visual in visuals.cats do
         if not seen[uid] then
-            visual.model:Destroy()
+            if visual.model then visual.model:Destroy() end
             visuals.cats[uid] = nil
         end
     end
@@ -69,7 +69,7 @@ Players.PlayerRemoving:Connect(function(player)
             connection:Disconnect()
         end
         for _, visual in visuals.cats do
-            visual.model:Destroy()
+            if visual.model then visual.model:Destroy() end
         end
         players[player] = nil
     end
@@ -103,10 +103,20 @@ for _, model in CollectionService:GetTagged("WildCat") do
     updateWild(model)
 end
 
+local RENDER_DISTANCE = 110
+local POSE_STEP = 1 / 24
 local chest: BasePart? = nil
 local highlight: Highlight? = nil
 
-RunService.RenderStepped:Connect(function(dt)
+local accumulated = 0
+RunService.RenderStepped:Connect(function(frameTime)
+    accumulated += frameTime
+    if accumulated < POSE_STEP then return end
+    local dt = accumulated
+    accumulated = 0
+    local camera = workspace.CurrentCamera
+    if not camera then return end
+    local viewing = camera.CFrame.Position
     local localCharacter = localPlayer.Character
     local treasure = localPlayer:GetAttribute("TreasureSense") == true
     if treasure and not chest then
@@ -132,16 +142,19 @@ RunService.RenderStepped:Connect(function(dt)
         local alive = root and root:IsA("BasePart") and humanoid and humanoid.Health > 0
         for _, visual in visuals.cats do
             local goal: CFrame? = nil
-            if visual.squad and alive and root and root:IsA("BasePart") then
+            local walking = false
+            if visual.squad and alive and root and root:IsA("BasePart") and (root.Position - viewing).Magnitude < RENDER_DISTANCE then
+                walking = root.AssemblyLinearVelocity.Magnitude > 1
                 local timeOffset = now * 8 + visual.slot
-                local bob = if humanoid and humanoid.MoveDirection.Magnitude > 0 then math.abs(math.sin(timeOffset)) * 0.16 else 0
+                local bob = if walking then math.abs(math.sin(timeOffset)) * 0.16 else 0
                 local stride = (visual.slot - (visuals.squadCount + 1) / 2) * 3.25
                 local point = root.CFrame:PointToWorldSpace(Vector3.new(stride, 0, 3.75))
                 local ground = workspace:Raycast(point, Vector3.new(0, -12, 0))
                 local baseY = if ground then ground.Position.Y else point.Y - 3
                 local position = Vector3.new(point.X, baseY + bob, point.Z)
                 goal = CFrame.lookAlong(position, root.CFrame.LookVector)
-            elseif not visual.squad and typeof(origin) == "Vector3" then
+            elseif not visual.squad and typeof(origin) == "Vector3" and (origin - viewing).Magnitude < RENDER_DISTANCE then
+                walking = true
                 local angle = now * 0.58 + visual.slot
                 local row = math.floor((visual.slot - 1) / 7)
                 local column = (visual.slot - 1) % 7
@@ -149,17 +162,39 @@ RunService.RenderStepped:Connect(function(dt)
                 goal = CFrame.lookAlong(point, Vector3.new(-math.sin(angle), 0, math.cos(angle)))
             end
             if goal then
-                local current = visual.model:GetPivot()
-                if not visual.initialized or (current.Position - goal.Position).Magnitude > 30 then
-                    visual.model:PivotTo(goal)
+                local model = visual.model
+                if not model then
+                    local cat = visual.cat
+                    local created = CatModel.create(cat.breed, cat.scale, cat.trait, cat.mutation, cat.collar)
+                    local rest = created:GetPivot()
+                    local selected: { PosePart } = {}
+                    for _, part in created:GetChildren() do
+                        if part:IsA("BasePart") and (part.Name == "Leg" or part.Name == "Paw" or part.Name == "Tail Tip") then
+                            local relative = rest:ToObjectSpace(part.CFrame)
+                            local inverse = (relative.X < 0) ~= (relative.Z < 0)
+                            table.insert(selected, { part = part, rest = relative, swing = if inverse then -1 else 1 })
+                        end
+                    end
+                    visual.model, visual.pose = created, selected
+                    created:PivotTo(goal)
+                    created.Parent = folder
                 else
-                    visual.model:PivotTo(current:Lerp(goal, 1 - math.exp(-10 * dt)))
+                    local current = model:GetPivot()
+                    model:PivotTo(if (current.Position - goal.Position).Magnitude > 30 then goal else current:Lerp(goal, 1 - math.exp(-10 * dt)))
                 end
-                visual.model.Parent = folder
-                visual.initialized = true
-            elseif visual.initialized then
-                visual.model.Parent = nil
-                visual.initialized = false
+                local pivot = assert(visual.model):GetPivot()
+                local pose = visual.pose
+                if pose then
+                    for _, limb in pose do
+                        local tail = limb.part.Name == "Tail Tip"
+                        local sway = math.sin(now * (if tail then 3 else 9) + visual.slot) * limb.swing
+                        limb.part.CFrame = pivot * limb.rest * (if tail then CFrame.Angles(0, sway * 0.18, 0)
+                            elseif walking then CFrame.Angles(sway * 0.27, 0, 0) else CFrame.identity)
+                    end
+                end
+            elseif visual.model then
+                visual.model:Destroy()
+                visual.model, visual.pose = nil, nil
             end
         end
     end

@@ -29,14 +29,15 @@ Dự án được chia làm 4 giai đoạn chính để đảm bảo tiến đ�
 - [x] Mở Old Town (Z3) và Sanctuary Lv.3. Thêm mèo Rare, Smoked Salmon, Cat Tree và rương ẩn.
 - [x] Mở Z4–Z5, Trait và các cấp Sanctuary còn lại. Dùng tài nguyên đổi giao diện (Hộp giấy -> Nhà cây -> Biệt thự). Mở rộng thêm slot mèo và bát thức ăn.
 - [x] Môi trường động (WorldState). Chu kỳ ngày đêm, nắng, mưa, tuyết, sương và Mood khi trời nắng.
-- [ ] Biến dị (Mutations): Cập nhật thuật toán cho phép rớt mèo đột biến theo thời tiết.
-- [ ] Server Events: Code thông báo và hiệu ứng cho sự kiện "Xe chở cá lật", "Đêm trăng máu".
-- [ ] Tiến độ Offline: Ghi nhận thời gian thoát game để tính tiền AFK khi người chơi quay lại.
+- [x] Đột biến theo thời tiết, đêm và Blood Moon.
+- [x] Fish Truck Spill, Blood Moon, Beacon và lịch mở Traveling Merchant.
+- [x] Quyết toán thu nhập offline và thông báo khi quay lại.
 
-## Phase 4: Polish, Monetization & Social (Ra mắt thương mại)
-**Mục tiêu:** Hoàn thiện đồ họa, âm thanh, chống hack và kiếm tiền.
-- [ ] Đập đi xây lại Asset (Polish): Thay khối xám bằng 3D Model xịn, add Animation, UI/UX bóng bẩy, SFX (tiếng kêu, nhạc nền).
-- [ ] Sổ tay sưu tầm (Cat Index): UI hiển thị tiến độ sưu tầm, nhận thưởng.
-- [ ] Cửa hàng (Monetization): Code các Gamepass (Auto-Collect, Luck Pass) và Dev Products (Golden Catnip, Server Boost).
-- [ ] Khu Trading (Sub-place): Dựng khu vực để người chơi trao đổi mèo, tích hợp cơ chế đối soát sau gián đoạn.
-- [ ] Leaderboards: Bảng xếp hạng (Đại gia Paw Coins, Mèo nặng nhất server).
+## Phase 4 · Hoàn thiện và cộng đồng
+
+- [x] 21 mẫu mèo, cảnh quan cho 5 vùng, vật liệu, họa tiết và chuyển động trên client.
+- [x] File nguồn texture và âm thanh. Bản build có vật liệu Roblox, còn âm thanh gốc cần ID asset sau khi nhập vào experience.
+- [x] Cat Index, nội thất, cửa hàng mỹ phẩm, Auto-Collect và ba bảng xếp hạng.
+- [x] Trading Plaza, xác nhận hai bước, thuế và đối soát khi vào lại.
+- [ ] Chơi thử, kiểm tra hai client và dữ liệu thật trong experience test. Gắn ID âm thanh và sản phẩm nếu mở các tính năng này.
+- [ ] Quyết định riêng về vật phẩm trả phí thay đổi xác suất. Bản hiện tại chỉ hỗ trợ mua hàng có kết quả cố định.

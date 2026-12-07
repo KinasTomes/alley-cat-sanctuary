@@ -24,6 +24,28 @@ HUD hiển thị ngày hoặc đêm cùng thời tiết hiện tại. Mỗi vòn
 
 Trong Edit mode, chỉnh mưa và tuyết tại `ReplicatedStorage > WorldState > WeatherParticles` và chỉnh khí quyển tại `Lighting > WorldAtmosphere`. Đèn, HUD và hạt thời tiết cập nhật khi chạy game.
 
+## Bản hoàn thiện · Sự kiện và cộng đồng
+
+- **Fish Truck Spill** và **Blood Moon** luân phiên theo lượt roll toàn server. Xem thông báo trên HUD và cột sáng ở khu sự kiện. Có thể gặp biến thể Drenched, Frosted, Gilded và Spectral. Rooftops có mèo Secret khi có sương hoặc Blood Moon.
+- **Welcome back** hiện xu Crew đã kiếm khi vắng mặt, tính tối đa 8 giờ. Xu được cộng khi tải dữ liệu. Bát thức ăn và phần xu lẻ được lưu cùng ví.
+- Mở **Roster → Cat Index** để chuyển giữa giống, đột biến và Colossal. Mốc 25%, 50%, 75% và 100% của 21 giống cho lần lượt 5, 10, 15 và 25 Golden Catnip, danh hiệu và hệ số Luck 1,05 / 1,08 / 1,12 / 1,15 ở bát dụ.
+- Mở **Community** để mua nội thất bằng Paw Coins và Scrap, đổi Gold Collar bằng 10 Golden Catnip, hoặc xem bảng xếp hạng Paw Coins, mèo nặng nhất và tổng giống đã sưu tầm.
+- Trong **Community → Enter Plaza**, tìm người chơi cùng khu vực. Mỗi người có thể đề nghị một mèo dự bị chưa khóa và/hoặc Paw Coins. Sau khi bên kia chấp nhận lời mời, bấm **Update offer**, đợi 3 giây, bấm **Review offer** rồi **Confirm trade**. Thuế 5% trên mỗi khoản Paw Coins được làm tròn lên. Cả hai bên có thể nhận kết quả đúng một lần sau khi vào lại.
+
+### Asset và công cụ
+
+Mẫu mèo mới nằm ở `ReplicatedStorage > CatTemplates > Coats`. Cảnh quan mới nằm ở `Workspace > Alley District > Scenery`. Cả hai cây dùng hình khối, họa tiết và vật liệu Roblox có sẵn, nên hiện ngay trong Edit mode. Chạy `python3 tools/build_art.py` để xuất lại model XML từ nguồn.
+
+Ba bản texture PNG gốc nằm ở [art/textures](art/textures) và có thể nhập làm colormap. Bản build dùng vật liệu Roblox ngay cả khi chưa nhập PNG. Chạy `python3 tools/build_textures.py` với Pillow để tạo lại PNG.
+
+Ba bản âm thanh WAV gốc nằm ở [art/audio](art/audio). Sau khi nhập WAV vào experience, đặt các attribute Number `AmbienceSoundId`, `AdoptSoundId` và `EventSoundId` trên `ReplicatedStorage > WorldState` theo thứ tự nhạc nền, tiếng nhận mèo và tiếng báo sự kiện. Dùng `python3 tools/build_audio.py` để tạo lại WAV.
+
+### Kiểm thử sub-place và cấu hình thương mại
+
+Chạy `python3 tools/build_plaza.py` để tạo `AlleyCatTradingPlaza.rbxlx`. Có thể thử giao dịch hai client trong bản chính bằng Studio Mock, không cần teleport. Để kiểm tra teleport thật, publish hai file dưới hai place thuộc **cùng một experience test**, đặt `TradingPlazaPlaceId` và `SanctuaryPlaceId` dưới dạng attribute Number trên `Workspace`, rồi chạy trong Roblox app. Kiểm tra rời game giữa chừng bằng kho dữ liệu test riêng.
+
+Các mục mua bằng Robux chỉ hiện khi có `AutoCollectPassId` và/hoặc `CatnipProductId` hợp lệ trên `Workspace`. Developer Product cấp đúng 50 Golden Catnip và chỉ dùng cho mỹ phẩm cố định. Luck Pass, Premium Bait trả phí, mua lượt reroll và Server Boost tăng RNG chưa bật. [Quy định của Roblox về vật phẩm ngẫu nhiên trả phí](https://create.roblox.com/docs/production/monetization/paid-random-items).
+
 ## Mở trong Roblox Studio
 
 1. Mở `AlleyCatSanctuary.rbxlx` trong Roblox Studio. Nếu chưa có file place, tạo từ repo bằng `rojo build -o AlleyCatSanctuary.rbxlx`.
@@ -32,15 +54,13 @@ Trong Edit mode, chỉnh mưa và tuyết tại `ReplicatedStorage > WorldState 
 
 Trong Explorer, chỉnh map tại `Workspace > Alley District`, HUD tại `StarterGui > Sanctuary` và mẫu mèo tại `ReplicatedStorage > CatTemplates`. Để xem Roster hoặc Park Activity trong Edit mode, bật `Visible` của panel tương ứng và ẩn `HudCard` khi xem bố cục. Đưa các panel về trạng thái ban đầu trước khi chơi.
 
-Sau khi chỉnh asset trong Studio, lưu place. Để thay đổi theo vào bản `rojo build` tiếp theo, xuất ba cây tương ứng dưới dạng model XML (`.rbxmx`) vào `assets/`. Giữ tên các object mà script dùng để tìm prompt, điểm dịch chuyển và thành phần HUD.
+Sau khi chỉnh asset trong Studio, lưu place. Để thay đổi theo vào bản `rojo build` tiếp theo, xuất các cây tương ứng dưới dạng model XML (`.rbxmx`) vào `assets/`. Giữ tên các object mà script dùng để tìm prompt, điểm dịch chuyển và thành phần HUD.
 
 Để sửa code với Studio đang mở, chạy `rojo serve` rồi kết nối qua plugin Rojo. ProfileStore đã nằm trong `vendor/` cùng phiên bản nguồn và giấy phép, nên build chỉ cần Rojo.
 
 ## Kiểm tra
 
-- Chạy `luau tests/weather.luau` để kiểm tra chu kỳ, trọng số thời tiết và thu nhập Sunny.
-
-- Chạy `luau tests/phase1.luau`, `luau tests/phase2.luau` và `luau tests/phase3.luau` để kiểm tra logic trên Linux. Phase 2 có bài kiểm tra chuyển dữ liệu từ Phase 1, mở cổng, giá và tồn kho, hai bát, RNG và cách server chấm điểm.
+- Trên Linux, chạy `for test in tests/*.luau; do luau "$test" || break; done`. Bộ kiểm tra bao gồm chuyển dữ liệu, thu nhập, tỷ lệ, minigame, thưởng offline, hóa đơn và đối soát giao dịch. Roblox Studio vẫn cần để thử giao diện, mô hình, âm thanh và nhiều người chơi.
 - Khi mở profile mới trong Studio, lọc từ khóa `[Phase 2]` ở **Output** để ghi các mốc mèo đầu tiên, đủ Crew khởi đầu, đủ Scrap và mở City Park. Thoát trước khi mở cổng sẽ ghi thời gian đã chơi.
 - Để thử công viên nhanh, mở một bản sao riêng của file build trong Studio. Trong `ServerScriptService.Server.Sanctuary`, tạm đổi số dư trong `newProfile()` thành 4.000 Paw Coins và 50 Scrap rồi bấm **Play** với kho Mock. Dùng bản build gốc khi đo thời gian chơi từ đầu.
 - Studio mặc định dùng ProfileStore Mock. Kho này tồn tại trong một phiên server Studio, không lưu qua lần **Stop** rồi **Play**.

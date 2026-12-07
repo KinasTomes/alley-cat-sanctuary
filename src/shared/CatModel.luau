@@ -1,6 +1,7 @@
 --!strict
 
 local templates = game:GetService("ReplicatedStorage"):WaitForChild("CatTemplates")
+local polished = templates:WaitForChild("Coats")
 local CatModel = {}
 
 local FALLBACK_COLORS: { [string]: Color3 } = {
@@ -15,10 +16,12 @@ local FALLBACK_COLORS: { [string]: Color3 } = {
 }
 
 function CatModel.create(breed: string, scale: number, trait: string?, mutation: string?, collar: boolean?): Model
-    local found = templates:FindFirstChild(breed)
+    local coat = polished:FindFirstChild(breed)
+    local found = coat or templates:FindFirstChild(breed)
     local template = (found or templates:WaitForChild("Default")) :: Model
     local model = template:Clone()
     model.Name = breed
+    if coat then model.WorldPivot = CFrame.identity end
     if not found then
         local tint = FALLBACK_COLORS[breed]
         if tint then

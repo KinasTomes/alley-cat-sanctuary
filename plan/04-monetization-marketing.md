@@ -11,7 +11,7 @@ Tập trung vào tiện ích (Quality of Life) và hỗ trợ tân thủ:
 
 ## 2. Developer Products
 
-Salmon Rain theo [lịch sự kiện](../docs/world-systems.md). Golden Catnip, Premium Bait và Trait Reroll cần bảng giá và xác suất từng kết quả trước khi mở bán. Chưa bật mua hàng trong prototype.
+Salmon Rain theo [lịch sự kiện](../docs/world-systems.md). Golden Catnip, Premium Bait và Trait Reroll cần bảng giá và xác suất từng kết quả trước khi mở bán. Bản hiện tại có Auto-Collect và gói 50 Golden Catnip dùng để đổi mỹ phẩm cố định. Chỉ mở khi có ID Roblox phù hợp. Các sản phẩm thay đổi kết quả ngẫu nhiên chưa bật.
 
 ## 3. Alpha và truyền thông
 

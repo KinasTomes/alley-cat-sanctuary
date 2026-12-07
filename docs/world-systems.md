@@ -46,8 +46,8 @@ Cứ **20–30 phút** server tự kích hoạt Fish Truck Spill hoặc Blood Mo
 | :--- | :--- | :--- |
 | **Fish Truck Spill** *(Xe chở cá bị lật)* | Fisherman's Pier | Cá tươi rơi đầy đường (nhặt miễn phí thành Bait cao cấp) + xuất hiện đàn mèo Epic/Legendary để chơi Taming Minigame. |
 | **Blood Moon** *(Đêm Trăng Máu)* | Toàn map (trọng tâm Mansion Rooftops) | Bầu trời chuyển đỏ, mở khóa tỉ lệ xuất hiện **Lykoi**, **Male Calico**, **Chimera** và tăng đột biến **Spectral** lên 15%. |
-| **Traveling Merchant** *(Thương nhân lưu động)* | City Park / Old Town | *(Lịch cố định: 10 phút mỗi giờ)* Bán Mồi hiếm (High-tier Bait), đồ trang trí Sanctuary giới hạn bằng **Paw Coins** (van xả tiền Endgame). |
-| **Salmon Rain** *(Server Boost — Trả phí)* | Toàn map | Kích hoạt bằng Developer Product (15 phút): x4 Luck toàn server, mưa hiệu ứng cá hồi, hiển thị tên người tài trợ toàn server. |
+| **Traveling Merchant** *(Thương nhân lưu động)* | Mansion Rooftops | 10 phút đầu mỗi giờ UTC. Bán Golden Koi bằng Paw Coins. |
+| **Salmon Rain** *(Server Boost — Trả phí)* | Toàn map | Kích hoạt bằng Developer Product (15 phút). Ý tưởng x4 Luck chưa bật trong bản hiện tại. |
 
 ---
 
@@ -57,7 +57,7 @@ Giữ chân người chơi quay lại mỗi ngày mà không cần server chạy
 
 * **Tính toán:** Lưu `settledAt` cùng ví, phần dư và thức ăn mỗi lần quyết toán. Khi vào lại, cộng thưởng và cập nhật mốc trong cùng profile trước khi cho chơi. Profile mới lấy mốc hiện tại. Không tính lại khoảng đã xử lý. Khi đăng nhập lại:
   $$\text{OfflineSeconds} = \min(\max(0, \text{os.time()} - \text{settledAt}),\ 28800)$$
-  *(Trần tối đa 8 tiếng = 28,800 giây; có thể nâng lên 12 tiếng bằng cấp Sanctuary hoặc Gamepass).*
+  *(Trần hiện tại là 8 giờ, tương đương 28.800 giây).*
 * **Thu nhập Offline:** Chỉ nhận Paw Coins. Dùng Tier Buff, Furniture Mood và Lazy Mood tại lúc thoát, với Weather Mood bằng 0. Bát ăn đầy (`foodLevel = 100`) duy trì được 4 tiếng (`14,400 giây`) và tiếp tục vơi dần khi offline:
   * Thời gian còn thức ăn $t_{\text{fed}} = \min\left(\text{OfflineSeconds},\ \frac{\text{foodLevel}}{100} \times 14400\right)$ nhận **30%** tổng thu nhập/phút của **Sanctuary Crew**.
   * Thời gian sau khi cạn bát $t_{\text{hungry}} = \text{OfflineSeconds} - t_{\text{fed}}$ nhận **15%** tổng thu nhập/phút. Khi đăng nhập lại, `foodLevel` tự động trừ phần đã tiêu thụ.
@@ -71,7 +71,7 @@ Giữ chân người chơi quay lại mỗi ngày mà không cần server chạy
   * Ghi nhận mọi giống mèo từng sở hữu (tách tab Thường / Đột biến / Ngoại cỡ).
   * Mốc thưởng (25%, 50%, 75%, 100%): tặng **Golden Catnip**, danh hiệu (Title) hiển thị trên đầu nhân vật, và buff vĩnh viễn (+5% đến +15% Luck).
 * **Luồng Giao dịch (Anti-Scam Trading):**
-  * Hai người chơi gửi yêu cầu Trade -> Mở giao diện đặt mèo hoặc **Paw Coins** (áp dụng **5% Trading Tax** trên phần Paw Coins).
+  * Hai người chơi gửi lời mời giao dịch, mỗi bên có thể đặt một mèo dự bị chưa khóa và Paw Coins. Thuế 5% làm tròn lên theo mỗi khoản Paw Coins.
   * **Xác nhận 2 bước:** Khi có bất kỳ thay đổi nào trên bàn trade, nút *Accept* bị khóa 3 giây để chống lừa đảo đổi đồ phút chót.
   * Server xác thực quyền sở hữu, khóa tài sản, đối soát theo mã giao dịch và ghi nhận **Trade Log** để chống nhân bản (dupe).
 * **Bảng xếp hạng (Leaderboards):** Đặt tại khu trung tâm của Main Game & Trading Plaza, cập nhật định kỳ qua `OrderedDataStore` cho 3 mục: *Top Paw Coins*, *Heaviest Cat (Con mèo nặng nhất)*, và *Most Cat Index*.
