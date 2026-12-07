@@ -8,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local remote = ReplicatedStorage:WaitForChild("SanctuaryRemote") :: RemoteEvent
 require(script.Parent.CatVisuals)
 local gui = Players.LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("Sanctuary") :: typeof(game:GetService("StarterGui").Sanctuary)
+require(script.Parent.GameMenu).start(gui, remote)
 local panel = gui["Sanctuary Panel"]
 local card = panel.HudCard
 local title = card.TitleLabel :: TextLabel

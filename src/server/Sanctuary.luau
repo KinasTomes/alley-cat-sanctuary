@@ -431,6 +431,26 @@ function Sanctuary.indexProgress(data: PlayerData)
     }
 end
 
+Sanctuary.collarPrice = 10
+Sanctuary.catnipProductAmount = 50
+
+function Sanctuary.buyCollar(data: PlayerData): string
+    if data.meta.goldCollar then return "Your cats already wear the Gold Collar." end
+    if data.currencies.goldenCatnip < Sanctuary.collarPrice then
+        return "The Gold Collar costs " .. Sanctuary.collarPrice .. " Golden Catnip."
+    end
+    data.currencies.goldenCatnip -= Sanctuary.collarPrice
+    data.meta.goldCollar = true
+    return "Gold Collar equipped on your cats."
+end
+
+function Sanctuary.grantCatnipReceipt(data: PlayerData, receiptId: string): boolean
+    if data.meta.receipts[receiptId] then return false end
+    data.currencies.goldenCatnip += Sanctuary.catnipProductAmount
+    data.meta.receipts[receiptId] = true
+    return true
+end
+
 function Sanctuary.claimIndex(data: PlayerData): string
     local progress = Sanctuary.indexProgress(data)
     local reward = progress.nextReward

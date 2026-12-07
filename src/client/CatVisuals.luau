@@ -13,7 +13,7 @@ folder.Name = "Local Cat Models"
 folder.Parent = workspace
 
 type Cat = { id: string, breed: string, scale: number, trait: string?, mutation: string?, collar: boolean? }
-type Visual = { model: Model, slot: number, squad: boolean, initialized: boolean }
+type Visual = { model: Model, slot: number, squad: boolean, initialized: boolean, collar: boolean? }
 type PlayerVisuals = { cats: { [string]: Visual }, squadCount: number, connections: { RBXScriptConnection } }
 local players: { [Player]: PlayerVisuals } = {}
 
@@ -28,14 +28,19 @@ local function update(player: Player, visuals: PlayerVisuals)
             local cats: { Cat } = if team == "crew" then data.crew else data.squad
             for slot, cat in cats do
                 seen[cat.id] = true
-                local visual = visuals.cats[cat.id]
+                local visual: Visual? = visuals.cats[cat.id]
+                if visual and visual.collar ~= cat.collar then
+                    visual.model:Destroy()
+                    visual = nil
+                end
                 if not visual then
                     local model = CatModel.create(cat.breed, cat.scale, cat.trait, cat.mutation, cat.collar)
-                    visual = { model = model, slot = slot, squad = team == "squad", initialized = false }
+                    visual = { model = model, slot = slot, squad = team == "squad", initialized = false, collar = cat.collar }
                     visuals.cats[cat.id] = visual
                 end
-                visual.slot = slot
-                visual.squad = team == "squad"
+                local modelVisual = assert(visual)
+                modelVisual.slot = slot
+                modelVisual.squad = team == "squad"
             end
         end
     end

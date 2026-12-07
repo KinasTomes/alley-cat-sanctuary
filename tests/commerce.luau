@@ -1,0 +1,13 @@
+--!strict
+local Sanctuary = require("../src/server/Sanctuary")
+local data = Sanctuary.newProfile()
+Sanctuary.buyCollar(data)
+assert(not data.meta.goldCollar and data.currencies.goldenCatnip == 0)
+assert(Sanctuary.grantCatnipReceipt(data, "first"))
+assert(not Sanctuary.grantCatnipReceipt(data, "first"))
+assert(data.currencies.goldenCatnip == 50)
+Sanctuary.buyCollar(data)
+Sanctuary.buyCollar(data)
+assert(data.meta.goldCollar and data.currencies.goldenCatnip == 40)
+assert(Sanctuary.grantCatnipReceipt(data, "second") and data.currencies.goldenCatnip == 90)
+print("PASS idempotent receipts and deterministic collar purchase")

@@ -9,6 +9,9 @@ local ProfileStore = require(script.Parent.Parent.ProfileStore)
 local Sanctuary = require(script.Parent.Sanctuary)
 local Alley = require(script.Parent.Alley)
 local Park = require(script.Parent.Park)
+local Commerce = require(script.Parent.Commerce)
+local SaveBarrier = require(script.Parent.SaveBarrier)
+local Rankings = require(script.Parent.Rankings)
 local WorldClock = require(ReplicatedStorage.Shared.WorldClock)
 local remote = ReplicatedStorage:WaitForChild("SanctuaryRemote") :: RemoteEvent
 
@@ -16,7 +19,8 @@ local TICK_SECONDS = 5
 local template = Sanctuary.newProfile()
 local studio = RunService:IsStudio()
 local useMock = studio and workspace:GetAttribute("UseStudioDataStore") ~= true
-local profiles = ProfileStore.New(if studio then "AlleyCatSanctuary_Studio_v1" else "AlleyCatSanctuary_v1", template)
+local storeName = if studio then "AlleyCatSanctuary_Studio_v1" else "AlleyCatSanctuary_v1"
+local profiles = ProfileStore.New(storeName, template)
 local store = if useMock then profiles.Mock else profiles
 local random = Random.new()
 local weatherRandom = Random.new()
@@ -79,6 +83,17 @@ local function settle(session: Session, now: number)
     settleIncome(session, now)
 end
 
+local function toast(player: Player, message: string)
+    remote:FireClient(player, "Feedback", message)
+end
+
+local commerce = Commerce.start(function(player)
+    local session = sessions[player]
+    if session and session.profile:IsActive() then return (session.profile :: any) :: SaveBarrier.Profile end
+    return nil
+end, toast)
+local rankings = Rankings.start(useMock, storeName)
+
 local function status(player: Player, session: Session)
     local data = session.profile.Data
     local bowls = {}
@@ -87,6 +102,12 @@ local function status(player: Player, session: Session)
         table.insert(bowls, { readyAt = if lure then lure.readyAt else nil })
     end
     remote:FireClient(player, "Status", {
+        passEnabled = commerce.passEnabled,
+        productEnabled = commerce.productEnabled,
+        autoCollect = commerce.ownsPass(player),
+        collar = data.meta.goldCollar,
+        collarPrice = Sanctuary.collarPrice,
+        catnipAmount = Sanctuary.catnipProductAmount,
         offlineCoins = session.offlineCoins,
         offlineSeconds = session.offlineSeconds,
         coins = data.currencies.pawCoins,
@@ -311,6 +332,13 @@ remote.OnServerEvent:Connect(function(player: Player, action: unknown, uid: unkn
     local changed = false
     if action == "Sync" then
         settle(session, now)
+    elseif action == "ShopPrompt" then
+        commerce.prompt(player, uid)
+    elseif action == "BuyCollar" then
+        message = Sanctuary.buyCollar(data)
+        showCats(player, session)
+    elseif action == "Rankings" and type(uid) == "number" and (uid == 1 or uid == 2 or uid == 3) then
+        remote:FireClient(player, "Rankings", { metric = uid, entries = rankings.get(uid) })
     elseif action == "DismissOffline" then
         session.offlineCoins = 0
         session.offlineSeconds = 0
@@ -422,6 +450,11 @@ local function load(player: Player)
     sessions[player] = session
     player:SetAttribute("SanctuaryOrigin", plot.origin)
     park.restore(player)
+    commerce.join(player)
+    rankings.queue(player, profile.Data)
+    profile.OnAfterSave:Connect(function(saved)
+        rankings.queue(player, saved)
+    end)
 
     local function spawnAtPlot()
         if active(player) ~= session or player.Parent ~= Players then
@@ -455,6 +488,7 @@ local function load(player: Player)
     profile.OnSessionEnd:Connect(function()
         characterAdded:Disconnect()
         park.remove(player)
+        commerce.remove(player)
         player:SetAttribute("CatVisuals", nil)
         player:SetAttribute("TreasureSense", nil)
         player:SetAttribute("SanctuaryOrigin", nil)
@@ -550,6 +584,18 @@ task.spawn(function()
                 if Sanctuary.tryMidasDrop(session.profile.Data, now, function(min, max) return random:NextInteger(min, max) end) then
                     remote:FireClient(player, "Feedback", "Midas Paw found 1 Golden Catnip!")
                 end
+                if commerce.ownsPass(player) then
+                    local lastMessage
+                    for slot = 1, Sanctuary.tier(session.profile.Data).bowls do
+                        local message, caught = Sanctuary.collectLure(session.profile.Data, workspace:GetServerTimeNow(), slot)
+                        if caught then lastMessage = message end
+                    end
+                    if lastMessage then
+                        showCats(player, session)
+                        snapshot(player, session, lastMessage)
+                    end
+                end
+                rankings.tick(player, session.profile.Data)
                 status(player, session)
             end
         end
