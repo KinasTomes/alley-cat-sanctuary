@@ -103,15 +103,26 @@ for _, model in CollectionService:GetTagged("WildCat") do
     updateWild(model)
 end
 
-local alleyDistrict = workspace:WaitForChild("Alley District")
-local oldTown = alleyDistrict:WaitForChild("Old Town")
-local chest = oldTown:WaitForChild("Hidden Chest") :: BasePart
-local highlight = chest:WaitForChild("Treasure Sense") :: Highlight
+local chest: BasePart? = nil
+local highlight: Highlight? = nil
 
 RunService.RenderStepped:Connect(function(dt)
     local localCharacter = localPlayer.Character
-    highlight.Enabled = localPlayer:GetAttribute("TreasureSense") == true and localCharacter ~= nil
-        and (chest.Position - localCharacter:GetPivot().Position).Magnitude <= 55
+    local treasure = localPlayer:GetAttribute("TreasureSense") == true
+    if treasure and not chest then
+        local district = workspace:FindFirstChild("Alley District")
+        local town = district and district:FindFirstChild("Old Town")
+        local target = town and town:FindFirstChild("Hidden Chest")
+        if target and target:IsA("BasePart") then
+            chest = target
+            local effect = target:FindFirstChild("Treasure Sense")
+            if effect and effect:IsA("Highlight") then highlight = effect end
+        end
+    end
+    if chest and highlight then
+        highlight.Enabled = treasure and localCharacter ~= nil
+            and (chest.Position - localCharacter:GetPivot().Position).Magnitude <= 55
+    end
     local now = workspace:GetServerTimeNow()
     for player, visuals in players do
         local origin = player:GetAttribute("SanctuaryOrigin")

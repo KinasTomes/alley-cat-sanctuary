@@ -113,6 +113,8 @@ export type RollContext = {
     weather: string?, night: boolean?, event: string?, luck: number?,
 }
 export type Cat = { mutation: string?, uid: string, breedId: string, weight: number, trait: Trait?, locked: boolean, caughtAt: number }
+export type TradeAsset = { coins: number, cat: Cat? }
+export type PendingTrade = { id: string, outgoing: TradeAsset, incoming: TradeAsset }
 export type Bowl = { readyAt: number, result: Cat }
 export type PlayerData = {
     schemaVersion: number,
@@ -148,6 +150,7 @@ export type PlayerData = {
         settledAt: number, heaviestTenths: number,
         receipts: { [string]: boolean },
         goldCollar: boolean,
+        pendingTrade: PendingTrade?,
         dailyCatnipDrops: { dayIndex: number, count: number },
     },
 }
@@ -778,6 +781,40 @@ function Sanctuary.releaseCat(data: PlayerData, uid: string): (string, boolean)
     end
     data.cats[uid] = nil
     return "Cat released.", true
+end
+
+function Sanctuary.tradeTax(coins: number): number
+    return math.ceil(coins * 5 / 100)
+end
+
+function Sanctuary.tradeOffer(data: PlayerData, coins: unknown, uid: unknown): TradeAsset?
+    if type(coins) ~= "number" or coins < 0 or coins > 1e12 or coins % 1 ~= 0 or coins > data.currencies.pawCoins then
+        return nil
+    end
+    if uid == nil then return { coins = coins } end
+    if type(uid) ~= "string" or #uid > 36 then return nil end
+    local cat = data.cats[uid]
+    if not cat or cat.locked or table.find(data.activeSquad, uid) or table.find(data.sanctuaryCrew, uid) then
+        return nil
+    end
+    return { coins = coins, cat = table.clone(cat) }
+end
+
+function Sanctuary.reserveTrade(data: PlayerData, id: string, outgoing: TradeAsset, incoming: TradeAsset)
+    assert(not data.meta.pendingTrade)
+    data.meta.pendingTrade = { id = id, outgoing = outgoing, incoming = incoming }
+    data.currencies.pawCoins -= outgoing.coins
+    if outgoing.cat then data.cats[outgoing.cat.uid] = nil end
+end
+
+function Sanctuary.finishTrade(data: PlayerData, id: string, commit: boolean): Cat?
+    local pending: PendingTrade? = data.meta.pendingTrade
+    if not pending or pending.id ~= id then return nil end
+    local received = if commit then pending.incoming else pending.outgoing
+    data.currencies.pawCoins += received.coins - (if commit then Sanctuary.tradeTax(received.coins) else 0)
+    if received.cat then data.cats[received.cat.uid] = received.cat end
+    data.meta.pendingTrade = nil
+    return if commit then received.cat else nil
 end
 
 return Sanctuary

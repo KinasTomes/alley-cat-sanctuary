@@ -12,6 +12,7 @@ local Park = require(script.Parent.Park)
 local Commerce = require(script.Parent.Commerce)
 local SaveBarrier = require(script.Parent.SaveBarrier)
 local Rankings = require(script.Parent.Rankings)
+local Trading = require(script.Parent.Trading)
 local WorldClock = require(ReplicatedStorage.Shared.WorldClock)
 local remote = ReplicatedStorage:WaitForChild("SanctuaryRemote") :: RemoteEvent
 
@@ -43,7 +44,8 @@ worldState:SetAttribute("WeatherEndsAt", weatherEndsAt)
 
 type Session = {
     profile: typeof(assert(store:StartSessionAsync("", {}))),
-    plot: Alley.Plot,
+    plot: Alley.Plot?,
+    trading: boolean,
     incomeAt: number,
     offlineCoins: number,
     offlineSeconds: number,
@@ -89,7 +91,7 @@ end
 
 local commerce = Commerce.start(function(player)
     local session = sessions[player]
-    if session and session.profile:IsActive() then return (session.profile :: any) :: SaveBarrier.Profile end
+    if session and not session.trading and session.profile:IsActive() then return (session.profile :: any) :: SaveBarrier.Profile end
     return nil
 end, toast)
 local rankings = Rankings.start(useMock, storeName)
@@ -247,7 +249,7 @@ end
 local function updatePlot(session: Session)
     local data = session.profile.Data
     local tier = Sanctuary.tier(data)
-    local plot = session.plot
+    local plot = assert(session.plot)
     plot.food.ObjectText = string.format("Food Bowl · %d Paw Coins", tier.refill)
     local upgrade = Sanctuary.nextUpgrade(data)
     plot.upgrade.Enabled = upgrade ~= nil
@@ -278,7 +280,7 @@ end
 
 local function active(player: Player): Session?
     local session = sessions[player]
-    if session and session.profile:IsActive() then
+    if session and not session.trading and session.profile:IsActive() then
         return session
     end
     return nil
@@ -288,7 +290,30 @@ for _, plot in Alley.allPlots() do
     showPlotLevel(plot, 0)
 end
 
-local park = Park.start(remote, rollContext, function(player)
+local dedicatedPlaza = Trading.isDedicatedPlaza()
+local trade = Trading.start(remote, useMock, storeName, function(player)
+    local session = active(player)
+    if session then
+        settle(session, os.time())
+        return (session.profile :: any) :: SaveBarrier.Profile
+    end
+    return nil
+end, function(player, busy)
+    local session = sessions[player]
+    if session then session.trading = busy end
+end, function(player, message)
+    local session = active(player)
+    if session and player.Parent == Players then
+        showCats(player, session)
+        snapshot(player, session, message)
+    end
+end)
+
+if dedicatedPlaza then
+    workspace:WaitForChild("Alley District").Parent = game:GetService("ServerStorage")
+end
+
+local park = if dedicatedPlaza then nil else Park.start(remote, rollContext, function(player)
     local session = active(player)
     if session then
         settle(session, os.time())
@@ -313,7 +338,7 @@ remote.OnServerEvent:Connect(function(player: Player, action: unknown, uid: unkn
     if not session or type(action) ~= "string" then
         return
     end
-    if park.onAction(player, action, uid, destination) then
+    if park and park.onAction(player, action, uid, destination) then
         return
     end
     local receivedAt = os.clock()
@@ -325,6 +350,7 @@ remote.OnServerEvent:Connect(function(player: Player, action: unknown, uid: unkn
         return
     end
     session.lastRequest = receivedAt
+    if trade.onAction(player, action, uid, destination) then return end
 
     local now = os.time()
     local data = session.profile.Data
@@ -356,7 +382,7 @@ remote.OnServerEvent:Connect(function(player: Player, action: unknown, uid: unkn
             end
         end
     elseif action == "Collect" and type(uid) == "number" and uid % 1 == 0 then
-        local lure = session.plot.lures[uid]
+        local lure = session.plot and session.plot.lures[uid]
         if not lure or uid > Sanctuary.tier(data).bowls or not isNear(player, lure) then
             message = "Walk to your lure bowl to collect."
         else
@@ -418,6 +444,15 @@ local function load(player: Player)
     profile:Reconcile()
     Sanctuary.migrateProfile(profile.Data)
     Sanctuary.pruneMissingTeamCats(profile.Data)
+    if not trade.recover((profile :: any) :: SaveBarrier.Profile) then
+        profile:EndSession()
+        if player.Parent == Players then player:Kick("Trade recovery could not reach storage. Please rejoin.") end
+        return
+    end
+    if player.Parent ~= Players or not profile:IsActive() then
+        if profile:IsActive() then profile:EndSession() end
+        return
+    end
     for _, cat in profile.Data.cats do
         Sanctuary.recordCat(profile.Data, cat)
     end
@@ -427,18 +462,20 @@ local function load(player: Player)
     while slots[slot] do
         slot += 1
     end
-    local plot = Alley.getPlot(slot)
-    if not plot then
+    local plot = if dedicatedPlaza then nil else Alley.getPlot(slot)
+    if not plot and not dedicatedPlaza then
         profile:EndSession()
         player:Kick("All sanctuary plots are occupied.")
         return
     end
-    slots[slot] = true
-    local shelterColor, shelterMaterial = plot.shelter.Color, plot.shelter.Material
+    if plot then slots[slot] = true end
+    local shelterColor = plot and plot.shelter.Color
+    local shelterMaterial = plot and plot.shelter.Material
     local plotConnections: { RBXScriptConnection } = {}
     local session: Session = {
         profile = profile,
         plot = plot,
+        trading = false,
         incomeAt = joinedAt,
         offlineCoins = offlineCoins,
         offlineSeconds = offlineSeconds,
@@ -448,12 +485,12 @@ local function load(player: Player)
         playtest = if studio and profile.SessionLoadCount == 1 then { startedAt = os.clock(), marks = {} } else nil,
     }
     sessions[player] = session
-    player:SetAttribute("SanctuaryOrigin", plot.origin)
-    park.restore(player)
+    player:SetAttribute("SanctuaryOrigin", if plot then plot.origin else nil)
+    if park then park.restore(player) end
     commerce.join(player)
     rankings.queue(player, profile.Data)
     profile.OnAfterSave:Connect(function(saved)
-        rankings.queue(player, saved)
+        if not saved.meta.pendingTrade then rankings.queue(player, saved) end
     end)
 
     local function spawnAtPlot()
@@ -469,8 +506,8 @@ local function load(player: Player)
         end
     end
 
-    plot.spawn.Enabled = true
-    player.RespawnLocation = plot.spawn
+    if plot then plot.spawn.Enabled = true end
+    player.RespawnLocation = if plot then plot.spawn else trade.spawn
     local characterAdded = player.CharacterAdded:Connect(function(character)
         local humanoid = character:WaitForChild("Humanoid", 10)
         if humanoid and humanoid:IsA("Humanoid") then
@@ -487,7 +524,8 @@ local function load(player: Player)
 
     profile.OnSessionEnd:Connect(function()
         characterAdded:Disconnect()
-        park.remove(player)
+        if park then park.remove(player) end
+        trade.remove(player)
         commerce.remove(player)
         player:SetAttribute("CatVisuals", nil)
         player:SetAttribute("TreasureSense", nil)
@@ -496,14 +534,16 @@ local function load(player: Player)
         for _, connection in plotConnections do
             connection:Disconnect()
         end
-        plot.upgrade.Enabled = false
-        plot.cardboard.Enabled = false
-        plot.food.Enabled = false
-        showPlotLevel(plot, 0)
-        plot.spawn.Enabled = false
-        plot.shelter.Color = shelterColor
-        plot.shelter.Material = shelterMaterial
-        slots[slot] = nil
+        if plot then
+            plot.upgrade.Enabled = false
+            plot.cardboard.Enabled = false
+            plot.food.Enabled = false
+            showPlotLevel(plot, 0)
+            plot.spawn.Enabled = false
+            plot.shelter.Color = assert(shelterColor)
+            plot.shelter.Material = assert(shelterMaterial)
+            slots[slot] = nil
+        end
         if player.Parent == Players then
             player:Kick("Your sanctuary session ended. Please rejoin.")
         end
@@ -521,33 +561,35 @@ local function load(player: Player)
         table.insert(plotConnections, connection)
     end
 
-    for bowlSlot, prompt in plot.lures do
-        connect(prompt, function(data)
-            local context = rollContext(os.time())
-            context.luck = Sanctuary.indexProgress(data).luck
-            local message = Sanctuary.placeLure(data, workspace:GetServerTimeNow(), HttpService:GenerateGUID(false), function(min, max)
-                return random:NextInteger(min, max)
-            end, bowlSlot, session.selectedBait, true, context)
+    if plot then
+        for bowlSlot, prompt in plot.lures do
+            connect(prompt, function(data)
+                local context = rollContext(os.time())
+                context.luck = Sanctuary.indexProgress(data).luck
+                local message = Sanctuary.placeLure(data, workspace:GetServerTimeNow(), HttpService:GenerateGUID(false), function(min, max)
+                    return random:NextInteger(min, max)
+                end, bowlSlot, session.selectedBait, true, context)
+                return message
+            end)
+        end
+        connect(plot.upgrade, function(data)
+            local message = Sanctuary.upgrade(data)
+            updatePlot(session)
             return message
         end)
-    end
-    connect(plot.upgrade, function(data)
-        local message = Sanctuary.upgrade(data)
-        updatePlot(session)
-        return message
-    end)
-    connect(plot.cardboard, Sanctuary.searchCardboard)
-    connect(plot.food, Sanctuary.refillFood)
+        connect(plot.cardboard, Sanctuary.searchCardboard)
+        connect(plot.food, Sanctuary.refillFood)
 
-    updatePlot(session)
+        updatePlot(session)
+    end
     showCats(player, session)
     snapshot(player, session)
     spawnAtPlot()
 end
 
 Players.PlayerRemoving:Connect(function(player)
-    local session = active(player)
-    if session then
+    local session = sessions[player]
+    if session and session.profile:IsActive() then
         local playtest = session.playtest
         if playtest and not playtest.marks.CityPark then
             print(string.format("[Phase 2] %s left before City Park %.1fs", player.Name, os.clock() - playtest.startedAt))
@@ -579,12 +621,12 @@ task.spawn(function()
             worldState:SetAttribute("ActiveEvent", event)
         end
         for player, session in sessions do
-            if session.profile:IsActive() and player.Parent == Players then
+            if not session.trading and session.profile:IsActive() and player.Parent == Players then
                 settleIncome(session, now)
                 if Sanctuary.tryMidasDrop(session.profile.Data, now, function(min, max) return random:NextInteger(min, max) end) then
                     remote:FireClient(player, "Feedback", "Midas Paw found 1 Golden Catnip!")
                 end
-                if commerce.ownsPass(player) then
+                if session.plot and commerce.ownsPass(player) then
                     local lastMessage
                     for slot = 1, Sanctuary.tier(session.profile.Data).bowls do
                         local message, caught = Sanctuary.collectLure(session.profile.Data, workspace:GetServerTimeNow(), slot)

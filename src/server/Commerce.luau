@@ -40,7 +40,7 @@ function Commerce.start(getProfile: (Player) -> SaveBarrier.Profile?, toast: (Pl
             if not profile or not player then return Enum.ProductPurchaseDecision.NotProcessedYet end
             local id = tostring(receipt.PurchaseId)
             local granted = Sanctuary.grantCatnipReceipt(profile.Data, id)
-            local saved = SaveBarrier.wait(profile, function(data) return data.meta.receipts[id] == true end)
+            local saved = SaveBarrier.wait(profile, function(data) return data.meta.receipts ~= nil and data.meta.receipts[id] == true end)
             if not saved then return Enum.ProductPurchaseDecision.NotProcessedYet end
             if granted and player.Parent == Players then toast(player, "Received " .. Sanctuary.catnipProductAmount .. " Golden Catnip.") end
             return Enum.ProductPurchaseDecision.PurchaseGranted
