@@ -34,6 +34,10 @@ Trong Edit mode, chỉnh mưa và tuyết tại `ReplicatedStorage > WorldState 
 
 ### Asset và công cụ
 
+Bộ thiết kế map P01 nằm ở [bản vẽ 2D](art/maps/design-v1/index.html), [thư viện component](art/maps/components-v1/index.html) và [bản review 3D](art/maps/review-v1/index.html). Mở `AlleyCatMapReview.rbxlx` để xem sáu khu độc lập. Trong place gameplay đang chỉnh, bản review nằm tại `Workspace > Map Design P01`, lệch +1800 stud theo X. Thư viện native nằm tại `ServerStorage > Shared Map Components`.
+
+Xuất lại theo thứ tự `python tools/build_map_plans.py`, chạy `tools/build_map_components.py`, `tools/build_map_review.py` và `tools/render_map_review.py` bằng Blender background. `tools/check_map_components.py` kiểm tra FBX sau khi nhập lại. Asset XML được lưu ở `assets/MapComponentsNative.rbxmx` và `assets/MapDesignReview.rbxmx`. Bản review chưa nối prompt, teleport, mèo và dữ liệu gameplay vào bố cục mới. Build mặc định vẫn dùng map gameplay hiện tại.
+
 Mẫu mèo mới nằm ở `ReplicatedStorage > CatTemplates > Coats`. Cảnh quan mới nằm ở `Workspace > Alley District > Scenery`. Cả hai cây dùng hình khối, họa tiết và vật liệu Roblox có sẵn, nên hiện ngay trong Edit mode. Chạy `python3 tools/build_art.py` để xuất lại model XML từ nguồn.
 
 Ba bản texture PNG gốc nằm ở [art/textures](art/textures) và có thể nhập làm colormap. Bản build dùng vật liệu Roblox ngay cả khi chưa nhập PNG. Chạy `python3 tools/build_textures.py` với Pillow để tạo lại PNG.

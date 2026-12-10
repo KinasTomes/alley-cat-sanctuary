@@ -39,17 +39,22 @@ PALETTE=set()
 class Geometry:
     def __init__(self):
         self.v=[]; self.f=[]; self.colors=[]
-    def mesh(self,vertices,faces,color):
+        self.native=[]
+    def mesh(self,vertices,faces,color,primitive=None):
         start=len(self.v)
         self.v.extend(Vector(p) for p in vertices)
         self.f.extend(tuple(start+i for i in f) for f in faces)
         self.colors.extend([color]*len(faces))
         PALETTE.add(color)
+        self.native.append(primitive or dict(shape="mesh",vertices=[list(v) for v in vertices],faces=faces,color=color))
+    def primitive(self,shape,pos,size,color,rotation):
+        transform=Matrix.Translation(Vector(pos))@(rotation.to_4x4() if rotation else Matrix.Identity(4))
+        return dict(shape=shape,matrix=[list(r) for r in transform@Matrix.Diagonal((*size,1))],color=color)
     def box(self,pos,size,color,rotation=None):
         verts=[Vector((x*size[0]/2,y*size[1]/2,z*size[2]/2)) for x,y,z in
                ((-1,-1,-1),(1,-1,-1),(1,1,-1),(-1,1,-1),(-1,-1,1),(1,-1,1),(1,1,1),(-1,1,1))]
         verts=[(rotation@v if rotation else v)+Vector(pos) for v in verts]
-        self.mesh(verts,[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],color)
+        self.mesh(verts,[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],color,self.primitive("block",pos,size,color,rotation))
     def sphere(self,pos,size,color,rotation=None):
         vs=[]
         sides,rings=16,9
@@ -68,7 +73,7 @@ class Geometry:
         for i in range(sides):
             k=(i+1)%sides
             fs.extend(((low,k,i),(high,(rings-2)*sides+i,(rings-2)*sides+k)))
-        self.mesh([(rotation@v if rotation else v)+Vector(pos) for v in vs],fs,color)
+        self.mesh([(rotation@v if rotation else v)+Vector(pos) for v in vs],fs,color,self.primitive("ball",pos,size,color,rotation))
     def cylinder(self,pos,size,color,rotation=None):
         vs=[]
         for x in (-size[0]/2,size[0]/2):
@@ -77,14 +82,14 @@ class Geometry:
                 vs.append(Vector((x,math.cos(t)*size[1]/2,math.sin(t)*size[2]/2)))
         fs=[tuple(reversed(range(20))),tuple(range(20,40))]
         fs.extend((i,(i+1)%20,(i+1)%20+20,i+20) for i in range(20))
-        self.mesh([(rotation@v if rotation else v)+Vector(pos) for v in vs],fs,color)
+        self.mesh([(rotation@v if rotation else v)+Vector(pos) for v in vs],fs,color,self.primitive("cylinder",pos,size,color,rotation))
     def source(self,n):
         if n["wedge"]:
             # Roblox wedge rises toward +Z.
             x,y,z=(v/2 for v in n["size"])
             vs=[(-x,-y,-z),(x,-y,-z),(x,-y,z),(-x,-y,z),(-x,y,z),(x,y,z)]
             self.mesh([n["rotation"]@Vector(v)+Vector(n["pos"]) for v in vs],
-                      [(0,3,2,1),(3,4,5,2),(0,1,5,4),(0,4,3),(1,2,5)],n["color"])
+                      [(0,3,2,1),(3,4,5,2),(0,1,5,4),(0,4,3),(1,2,5)],n["color"],self.primitive("wedge",n["pos"],n["size"],n["color"],n["rotation"]))
         else:
             op={"0":self.sphere,"2":self.cylinder}.get(n["shape"],self.box)
             op(n["pos"],n["size"],n["color"],n["rotation"])
@@ -94,6 +99,7 @@ class Geometry:
         size=high-low
         assert min(size)>0
         center=(low+high)/2
+        self.native_normalizer=Matrix.Diagonal((1/size.x,1/size.y,1/size.z,1))@Matrix.Translation(Vector((-center.x,-low.y,-center.z)))
         self.v=[Vector(((v.x-center.x)/size.x,(v.y-low.y)/size.y,(v.z-center.z)/size.z)) for v in self.v]
         return self
 
@@ -282,7 +288,7 @@ RECIPES={
  "TABLE":[("CUSHION",(-.0,3.7,0),(4.4,.3,4.4))]+
          [("BENCH",(x,0,z),(2.4,2.5,1.4)) for x,z in ((-3,0),(3,0),(0,-3),(0,3))]+[("SURFACE",(0,0,0),(1,3.6,1))],
  "THRONE":[("CUSHION",(0,.7,0),(6,1.5,4.5)),("BENCH",(0,0,-1.2),(7,5,2.8))],
- "BRIDGE":[("DECK",(0,0,0),(12,1,28)),("RAIL",(-5.6,1,0),(28,1,1)),("RAIL",(5.6,1,0),(28,1,1))],
+ "BRIDGE":[("DECK",(0,0,0),(12,1,28)),("RAIL",(-5.6,1,0),(22,3,1)),("RAIL",(5.6,1,0),(22,3,1))],
  "LEADERBOARD":[("SIGN",(x,0,0),(9.7,14,4)) for x in (-10,0,10)],
 }
 
@@ -364,6 +370,7 @@ def bounds(objects):
     return Vector(tuple(min(p[k] for p in coords) for k in range(3))),Vector(tuple(max(p[k] for p in coords) for k in range(3)))
 
 COMPONENTS=[]
+native_components={}
 for index,row in enumerate(schedule):
     code=row["Asset ID"]; master=ALIASES[code]
     w,d,h=(float(row[k]) for k in ("W X (stud)","D Z (stud)","H Y (stud)"))
@@ -374,7 +381,6 @@ for index,row in enumerate(schedule):
         if recipe=="BRIDGE":
             for obj in objects[1:]:
                 obj.rotation_euler.z=math.pi/2
-                obj.scale=(28,1,3)
         bpy.context.view_layer.update()
         lo,hi=bounds(objects);size=hi-lo; center=(lo+hi)/2; center.z=lo.z
         factor=Vector((w/size.x,d/size.y,h/size.z))
@@ -405,6 +411,19 @@ for index,row in enumerate(schedule):
                 notes=row["Ghi chú dựng"],reuse_of=master if master in FAMILIES else recipe)
     manifest["components"].append(record)
     COMPONENTS.append((record,objects))
+    conversion=Matrix(((1,0,0,0),(0,0,1,0),(0,-1,0,0),(0,0,0,1)))
+    native_components[code]=[]
+    for obj in objects:
+        family_name=obj["master"]
+        geo=FAMILIES[family_name]["geo"]
+        transform=conversion@obj.matrix_world@conversion.inverted()@geo.native_normalizer
+        for primitive in geo.native:
+            piece=dict(primitive,master=family_name)
+            if piece["shape"]=="mesh":
+                piece["vertices"]=[list(transform@Vector(v)) for v in piece["vertices"]]
+            else:
+                piece["matrix"]=[list(r) for r in transform@Matrix(piece["matrix"])]
+            native_components[code].append(piece)
     for obj in objects:
         obj.select_set(False)
         obj.location.x+=(index%6)*100
@@ -486,6 +505,7 @@ manifest["notes"]=[
  "These are source components. Collision hulls, LOD and instance placement in the Roblox place are not yet applied."
 ]
 (OUT/"components.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf8")
+(OUT/"native-components.json").write_text(json.dumps(native_components,separators=(",",":")),encoding="utf8")
 with (OUT/"reuse-map.csv").open("w",encoding="utf-8-sig",newline="") as file:
     writer=csv.writer(file);writer.writerow(["ID","Tên component","Mesh master","X","Z","Y","Dùng ở sheet","File FBX"])
     for rec in manifest["components"]:

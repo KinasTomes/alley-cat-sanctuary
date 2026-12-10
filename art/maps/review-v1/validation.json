@@ -1,0 +1,19 @@
+{
+  "revision": "P01",
+  "templates": 36,
+  "zones": 6,
+  "plots": 12,
+  "placed_components": 583,
+  "parts": 5705,
+  "orthogonal_approximations": [
+    "BOAT"
+  ],
+  "zones_by_parts": {
+    "The Alley": 2677,
+    "City Park": 397,
+    "Old Town": 356,
+    "Fishermans Pier": 254,
+    "Mansion Rooftops": 1801,
+    "Trading Plaza": 210
+  }
+}

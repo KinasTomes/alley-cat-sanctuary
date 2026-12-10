@@ -1,0 +1,9 @@
+{
+  "blocked": [],
+  "samples": 814,
+  "models": 630,
+  "parts": 5705,
+  "plots": 12,
+  "missingFloor": [],
+  "method": "Edit-mode raycasts and 2 x 4.5 x 2 stud overlap probe, allowing 0.7 stud step lips. Stairs are excluded from static body overlap. Roof jump ability has not been playtested."
+}

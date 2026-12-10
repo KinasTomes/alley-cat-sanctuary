@@ -23,7 +23,7 @@ F06,Bát ăn,BOWL,4.0,4.0,1.0,L-02=1,Models\F06-Food-Bowl.fbx
 F07,Cat Tree,CAT_TREE,6.0,6.0,9.0,L-02=1,Models\F07-Cat-Tree.fbx
 F08,Đệm / giường mèo,CUSHION,6.0,5.0,1.0,L-02=2,Models\F08-Cat-Bed.fbx
 F09,Võng / ngai mèo,BENCH + CUSHION,7.0,5.0,5.0,L-02=1,Models\F09-Royal-Seat.fbx
-D01,Sàn cầu gỗ,DECK,12.0,8.0,1.0,L-03=1; L-05=3; L-06=2,Models\D01-Timber-Deck.fbx
+D01,Sàn cầu gỗ,DECK,12.0,8.0,1.0,L-03=1; L-05=3; L-06=3,Models\D01-Timber-Deck.fbx
 D02,Lan can,RAIL,8.0,1.0,3.0,L-05=5,Models\D02-Railing.fbx
 D03,Cầu thang,STAIRS,10.0,18.0,4.0,L-06=1,Models\D03-Stairs.fbx
 D04,Cầu gỗ nhỏ,DECK + RAIL,12.0,28.0,2.0,L-03=2,Models\D04-Footbridge.fbx

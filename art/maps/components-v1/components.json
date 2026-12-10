@@ -528,7 +528,7 @@
       "size_y": 1.0,
       "size_z": 8.0,
       "model": "Models\\D01-Timber-Deck.fbx",
-      "maps": "L-03=1; L-05=3; L-06=2",
+      "maps": "L-03=1; L-05=3; L-06=3",
       "notes": "Tấm ván lặp; pillar mỗi 12 stud.",
       "reuse_of": "DECK"
     },

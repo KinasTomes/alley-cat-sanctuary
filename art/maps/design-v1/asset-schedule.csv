@@ -23,7 +23,7 @@ F06,Bát ăn,4,4,1,L-02=1,Tách vị trí khỏi dãy bát dụ.
 F07,Cat Tree,6,6,9,L-02=1,Ba tầng; không lấn hành lang giữa plot.
 F08,Đệm / giường mèo,6,5,1,L-02=2,Đổi mẫu theo tier đồ nội thất.
 F09,Võng / ngai mèo,7,5,5,L-02=1,Một vị trí trưng bày đồ cấp cao.
-D01,Sàn cầu gỗ,12,8,1,L-03=1; L-05=3; L-06=2,Tấm ván lặp; pillar mỗi 12 stud.
+D01,Sàn cầu gỗ,12,8,1,L-03=1; L-05=3; L-06=3,Tấm ván lặp; pillar mỗi 12 stud.
 D02,Lan can,8,1,3,L-05=5,Thẳng / góc; ngắt ở bến câu và bậc lên.
 D03,Cầu thang,10,18,4,L-06=1,Footprint và độ cao theo từng instance.
 D04,Cầu gỗ nhỏ,12,28,2,L-03=2,"Dầm, ván, tay vịn; pivot ở chân cầu."

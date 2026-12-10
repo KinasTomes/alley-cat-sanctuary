@@ -140,6 +140,8 @@ class Plan:
         self.ox = 98+(1070-width*self.scale)/2
         self.oy = 214+(744-depth*self.scale)/2
         self.markers, self.paths, self.items, self.transitions = [], [], [], []
+        self.surfaces=[]
+        self.in_asset=False
         self.sheet_header(subtitle)
         self.ground("ground", 0, 0, width, depth)
         for x in range(0, width+1, 20):
@@ -179,9 +181,13 @@ class Plan:
         return self.ox+x*self.scale, self.oy+z*self.scale
 
     def ground(self, kind, x, z, w, h, r=0):
+        if not self.in_asset:
+            self.surfaces.append(dict(kind=kind,points=[[x,z],[x+w,z],[x+w,z+h],[x,z+h]]))
         self.d.rect(*self.xy(x, z), w*self.scale, h*self.scale, C[kind], C["edge"], .75, r*self.scale)
 
     def polygon(self, kind, pts, sw=.9):
+        if not self.in_asset:
+            self.surfaces.append(dict(kind=kind,points=pts))
         self.d.poly([self.xy(*p) for p in pts], C[kind], C["edge"], sw)
 
     def walkway(self, points, width, label=None, y=None):
@@ -212,6 +218,7 @@ class Plan:
         d.text(a[0]-7, (a[1]+b[1])/2, label or f"{z2-z1} stud", 12, C["muted"], anchor="end")
 
     def item(self, asset, x, z, w=None, depth=None, height=None, y=None, tag=True, rotation=0, status="build"):
+        self.in_asset=True
         name, default, _ = ASSETS[asset]
         w, height, depth = w or default[0], height if height is not None else default[2], depth or default[1]
         y = self.base_y if y is None else y
@@ -330,6 +337,7 @@ class Plan:
             PLACEMENTS.append(row)
         if tag and self.scale*min(w,depth)>22:
             self.label(x,z+.9,asset,11,C["ink"])
+        self.in_asset=False
         return row
 
     def tree(self, x, z, size=12):
@@ -398,7 +406,7 @@ class Plan:
         self.data=dict(sheet=self.code,title=self.title,size_x=self.width,size_z=self.depth,
                        origin_x=self.origin[0],origin_z=self.origin[1],base_y=self.base_y,
                        placements=self.items,interactions=self.markers,circulation=self.paths,
-                       vertical_connections=self.transitions)
+                       vertical_connections=self.transitions,surfaces=self.surfaces)
         return self.data
 
 
@@ -431,7 +439,7 @@ def alley():
     p.item("S01",277,66,12,8,8)
     p.item("S03",201,88,8,2,7,tag=False)
     p.item("S04",201,266,22,3,10)
-    p.item("S05",391,110,14,4,12,tag=False)
+    p.item("S05",391,110,14,4,12,tag=False,rotation=90)
     for x,z in ((12,90),(113,90),(189,130),(211,130),(390,140),(390,262),(12,262),(194,258)):
         p.item("F02",x,z,tag=False)
     for x,z in ((15,63),(190,28),(211,28),(385,62),(11,161),(389,164),(187,222),(213,222),(60,268),(332,268)):
@@ -517,7 +525,7 @@ def park():
     p.item("D04",39,138,14,18,2,tag=False)
     p.item("B05",194,32,18,16,12)
     p.item("S03",25,94,6,2,7)
-    p.item("S05",230,72,14,4,12,tag=False)
+    p.item("S05",230,72,14,4,12,tag=False,rotation=90)
     p.ground("grass",38,136,32,29,8)
     p.ground("grass",168,164,32,30,8)
     for x,z in ((17,24),(39,24),(64,22),(88,15),(154,16),(224,26),(223,48),(15,65),(17,157),(23,192),
@@ -573,7 +581,7 @@ def town():
         p.tree(x,z,10)
     p.item("F01",129,140,tag=False)
     p.item("F01",154,140,tag=False)
-    p.item("S05",250,170,14,4,12,tag=False)
+    p.item("S05",250,170,14,4,12,tag=False,rotation=90)
     p.label(137,121,"QUẢNG TRƯỜNG",13)
     p.dim_h(100,174,156,"74")
     p.dim_v(82,150,178,"68")
@@ -674,6 +682,7 @@ def rooftops():
     p.item("S01",159,178,12,8,7,y=28)
     p.item("E03",231,61,28,28,.2,y=40,tag=False)
     p.item("S05",40,211,14,4,12,y=28,tag=False)
+    p.item("D01",40,213,14,14,1,y=28,tag=False)
     p.walkway([(40,220),(40,196),(84,196),(84,178),(149,178),(149,154)],8,y=28)
     p.walkway([(149,136),(149,98)],8,y=32)
     p.transitions.extend([
