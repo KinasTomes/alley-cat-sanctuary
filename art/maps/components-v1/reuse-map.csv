@@ -1,0 +1,37 @@
+﻿ID,Tên component,Mesh master,X,Z,Y,Dùng ở sheet,File FBX
+B01,Nhà phố module,HOUSE + WINDOW,32.0,24.0,24.0,L-01=8; L-04=8; L-05=1,Models\B01-Townhouse.fbx
+B02,Cat café,HOUSE + WINDOW,44.0,32.0,18.0,L-04=1,Models\B02-Cat-Cafe.fbx
+B03,Kho cảng,HOUSE + VENT + WINDOW,66.0,34.0,22.0,L-05=1,Models\B03-Harbor-Warehouse.fbx
+B04,Nhà Sanctuary,PET_HOME,14.0,14.0,12.0,L-02=1,Models\B04-Sanctuary-Home.fbx
+B05,Chòi công viên,PAVILION,18.0,16.0,12.0,L-03=1,Models\B05-Park-Pavilion.fbx
+B06,Nhà kỹ thuật mái,HOUSE + VENT,24.0,16.0,12.0,L-06=2,Models\B06-Roof-Utility.fbx
+P01,Lô Sanctuary,SURFACE,48.0,48.0,0.6,L-01=12,Models\P01-Sanctuary-Plot.fbx
+T01,Cây tán tròn,TREE,12.0,12.0,20.0,L-01=10; L-03=19; L-04=7; L-07=10,Models\T01-Round-Tree.fbx
+T02,Bồn cây,PLANTER,12.0,4.0,2.0,L-02=2; L-03=3; L-04=1; L-06=2; L-07=4,Models\T02-Planter.fbx
+T03,Hàng rào bụi,PLANTER,12.0,3.0,3.0,L-04=1,Models\T03-Hedge.fbx
+S01,Quầy mồi / bán cá,MARKET,12.0,8.0,7.0,L-01=2; L-04=1; L-05=2; L-06=1,Models\S01-Bait-Stall.fbx
+S02,Kiosk giao dịch,MARKET,16.0,10.0,9.0,L-07=8,Models\S02-Trade-Kiosk.fbx
+S03,Bảng chỉ dẫn,SIGN,6.0,2.0,7.0,L-01=1; L-02=1; L-03=1; L-05=1; L-07=1,Models\S03-Wayfinding-Sign.fbx
+S04,Bảng xếp hạng,SIGN,30.0,4.0,14.0,L-01=1; L-07=1,Models\S04-Leaderboards.fbx
+S05,Cổng khu,GATE,14.0,4.0,12.0,L-01=1; L-03=1; L-04=1; L-05=1; L-06=1,Models\S05-Zone-Gate.fbx
+F01,Ghế công viên,BENCH,8.0,3.0,3.0,L-01=2; L-03=5; L-04=2; L-05=2; L-07=6,Models\F01-Park-Bench.fbx
+F02,Đèn đường,LAMP,2.0,2.0,14.0,L-01=8; L-03=7; L-04=6; L-05=7; L-07=6,Models\F02-Street-Lantern.fbx
+F03,Bàn café + ghế,BENCH + CUSHION + SURFACE,8.0,8.0,4.0,L-04=2,Models\F03-Cafe-Table-Set.fbx
+F04,Thùng carton / Scrap,BOX,6.0,5.0,4.0,L-01=3; L-02=1,Models\F04-Scrap-Cartons.fbx
+F05,Bát dụ mèo,BOWL,3.0,3.0,1.0,L-02=5,Models\F05-Lure-Bowl.fbx
+F06,Bát ăn,BOWL,4.0,4.0,1.0,L-02=1,Models\F06-Food-Bowl.fbx
+F07,Cat Tree,CAT_TREE,6.0,6.0,9.0,L-02=1,Models\F07-Cat-Tree.fbx
+F08,Đệm / giường mèo,CUSHION,6.0,5.0,1.0,L-02=2,Models\F08-Cat-Bed.fbx
+F09,Võng / ngai mèo,BENCH + CUSHION,7.0,5.0,5.0,L-02=1,Models\F09-Royal-Seat.fbx
+D01,Sàn cầu gỗ,DECK,12.0,8.0,1.0,L-03=1; L-05=3; L-06=2,Models\D01-Timber-Deck.fbx
+D02,Lan can,RAIL,8.0,1.0,3.0,L-05=5,Models\D02-Railing.fbx
+D03,Cầu thang,STAIRS,10.0,18.0,4.0,L-06=1,Models\D03-Stairs.fbx
+D04,Cầu gỗ nhỏ,DECK + RAIL,12.0,28.0,2.0,L-03=2,Models\D04-Footbridge.fbx
+R01,Mái biệt thự,DECK,82.0,54.0,2.0,L-06=6,Models\R01-Roof-Deck.fbx
+R02,Ống thông gió,VENT,6.0,6.0,6.0,L-06=5,Models\R02-Vent.fbx
+E01,Xe chở cá,TRUCK,22.0,10.0,10.0,L-05=1,Models\E01-Fish-Truck.fbx
+E02,Thùng cá,BOX,4.0,4.0,3.0,L-05=7,Models\E02-Fish-Crate.fbx
+E03,Vòng sàn sự kiện,EVENT_RING,28.0,28.0,0.2,L-06=1,Models\E03-Event-Ring.fbx
+E04,Rương ẩn,CHEST,4.0,3.0,3.0,L-04=1,Models\E04-Hidden-Chest.fbx
+E05,Thuyền neo,BOAT,10.0,26.0,6.0,L-05=3,Models\E05-Fishing-Skiff.fbx
+H01,Plot Crew lawn,SURFACE,30.0,16.0,0.2,L-02=1,Models\H01-Crew-Lawn.fbx

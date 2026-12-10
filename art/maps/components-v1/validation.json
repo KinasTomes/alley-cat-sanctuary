@@ -1,0 +1,187 @@
+{
+  "component_count": 36,
+  "master_count": 24,
+  "largest_component_triangles": 1764,
+  "components": [
+    {
+      "code": "B01",
+      "meshes": 6,
+      "triangles": 284
+    },
+    {
+      "code": "B02",
+      "meshes": 3,
+      "triangles": 176
+    },
+    {
+      "code": "B03",
+      "meshes": 4,
+      "triangles": 272
+    },
+    {
+      "code": "B04",
+      "meshes": 1,
+      "triangles": 108
+    },
+    {
+      "code": "B05",
+      "meshes": 1,
+      "triangles": 78
+    },
+    {
+      "code": "B06",
+      "meshes": 2,
+      "triangles": 200
+    },
+    {
+      "code": "P01",
+      "meshes": 1,
+      "triangles": 12
+    },
+    {
+      "code": "T01",
+      "meshes": 1,
+      "triangles": 268
+    },
+    {
+      "code": "T02",
+      "meshes": 1,
+      "triangles": 780
+    },
+    {
+      "code": "T03",
+      "meshes": 1,
+      "triangles": 780
+    },
+    {
+      "code": "S01",
+      "meshes": 1,
+      "triangles": 168
+    },
+    {
+      "code": "S02",
+      "meshes": 1,
+      "triangles": 168
+    },
+    {
+      "code": "S03",
+      "meshes": 1,
+      "triangles": 36
+    },
+    {
+      "code": "S04",
+      "meshes": 3,
+      "triangles": 108
+    },
+    {
+      "code": "S05",
+      "meshes": 1,
+      "triangles": 72
+    },
+    {
+      "code": "F01",
+      "meshes": 1,
+      "triangles": 48
+    },
+    {
+      "code": "F02",
+      "meshes": 1,
+      "triangles": 36
+    },
+    {
+      "code": "F03",
+      "meshes": 6,
+      "triangles": 228
+    },
+    {
+      "code": "F04",
+      "meshes": 1,
+      "triangles": 24
+    },
+    {
+      "code": "F05",
+      "meshes": 1,
+      "triangles": 444
+    },
+    {
+      "code": "F06",
+      "meshes": 1,
+      "triangles": 444
+    },
+    {
+      "code": "F07",
+      "meshes": 1,
+      "triangles": 48
+    },
+    {
+      "code": "F08",
+      "meshes": 1,
+      "triangles": 24
+    },
+    {
+      "code": "F09",
+      "meshes": 2,
+      "triangles": 72
+    },
+    {
+      "code": "D01",
+      "meshes": 1,
+      "triangles": 108
+    },
+    {
+      "code": "D02",
+      "meshes": 1,
+      "triangles": 828
+    },
+    {
+      "code": "D03",
+      "meshes": 1,
+      "triangles": 108
+    },
+    {
+      "code": "D04",
+      "meshes": 3,
+      "triangles": 1764
+    },
+    {
+      "code": "R01",
+      "meshes": 1,
+      "triangles": 108
+    },
+    {
+      "code": "R02",
+      "meshes": 1,
+      "triangles": 96
+    },
+    {
+      "code": "E01",
+      "meshes": 1,
+      "triangles": 752
+    },
+    {
+      "code": "E02",
+      "meshes": 1,
+      "triangles": 24
+    },
+    {
+      "code": "E03",
+      "meshes": 1,
+      "triangles": 512
+    },
+    {
+      "code": "E04",
+      "meshes": 1,
+      "triangles": 84
+    },
+    {
+      "code": "E05",
+      "meshes": 1,
+      "triangles": 524
+    },
+    {
+      "code": "H01",
+      "meshes": 1,
+      "triangles": 12
+    }
+  ]
+}

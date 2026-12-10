@@ -1,0 +1,710 @@
+{
+  "units": "stud",
+  "model_front": "+Z Roblox; -Y Blender",
+  "pivot": "footprint center at ground",
+  "master_count": 24,
+  "masters": {
+    "TREE": {
+      "status": "reuse",
+      "source": [
+        "assets/AlleyDistrict.rbxmx :: Tree Canopy",
+        "assets/AlleyDistrict.rbxmx :: Tree Trunk"
+      ]
+    },
+    "PLANTER": {
+      "status": "reuse",
+      "source": [
+        "assets/DistrictScenery.rbxmx :: Plant Canopy",
+        "assets/DistrictScenery.rbxmx :: Terracotta Planter"
+      ]
+    },
+    "BENCH": {
+      "status": "reuse",
+      "source": [
+        "assets/DistrictScenery.rbxmx :: Bench Back",
+        "assets/DistrictScenery.rbxmx :: Bench Foot",
+        "assets/DistrictScenery.rbxmx :: Bench Seat"
+      ]
+    },
+    "LAMP": {
+      "status": "reuse",
+      "source": [
+        "assets/DistrictScenery.rbxmx :: Lantern Cap",
+        "assets/DistrictScenery.rbxmx :: Lantern Glass",
+        "assets/DistrictScenery.rbxmx :: Lantern Post"
+      ]
+    },
+    "MARKET": {
+      "status": "reuse",
+      "source": [
+        "assets/AlleyDistrict.rbxmx :: Bait Stall",
+        "assets/DistrictScenery.rbxmx :: Bait Stall Sign",
+        "assets/DistrictScenery.rbxmx :: Market Post",
+        "assets/DistrictScenery.rbxmx :: Striped Canopy"
+      ]
+    },
+    "SIGN": {
+      "status": "adapt",
+      "source": [
+        "assets/DistrictScenery.rbxmx :: Park Welcome Sign"
+      ]
+    },
+    "WINDOW": {
+      "status": "reuse",
+      "source": [
+        "assets/DistrictScenery.rbxmx :: Window Frame",
+        "assets/DistrictScenery.rbxmx :: Window Mullion",
+        "assets/DistrictScenery.rbxmx :: Window Pane"
+      ]
+    },
+    "CAT_TREE": {
+      "status": "reuse",
+      "source": [
+        "assets/AlleyDistrict.rbxmx :: Plots/Plot 1/Cat Tree"
+      ]
+    },
+    "PET_HOME": {
+      "status": "adapt",
+      "source": [
+        "assets/AlleyDistrict.rbxmx :: Cardboard Shelter / Villa Roof / Villa Porch"
+      ]
+    },
+    "BOX": {
+      "status": "reuse",
+      "source": [
+        "assets/AlleyDistrict.rbxmx :: Cardboard Pile",
+        "assets/AlleyDistrict.rbxmx :: Small Box"
+      ]
+    },
+    "CHEST": {
+      "status": "adapt",
+      "source": [
+        "assets/AlleyDistrict.rbxmx :: Hidden Chest"
+      ]
+    },
+    "BOAT": {
+      "status": "reuse",
+      "source": [
+        "assets/DistrictScenery.rbxmx :: Fishing Skiff Gunwale",
+        "assets/DistrictScenery.rbxmx :: Fishing Skiff Hull",
+        "assets/DistrictScenery.rbxmx :: Oar"
+      ]
+    },
+    "DECK": {
+      "status": "adapt",
+      "source": [
+        "assets/AlleyDistrict.rbxmx :: Pier Deck",
+        "assets/DistrictScenery.rbxmx :: Dock Seam"
+      ]
+    },
+    "RAIL": {
+      "status": "adapt",
+      "source": [
+        "assets/DistrictScenery.rbxmx :: Roof parapet / Parapet finial"
+      ]
+    },
+    "HOUSE": {
+      "status": "new shell / reused facade pattern",
+      "source": [
+        "tools/build_art.py :: Street Facade / Window Frame / Window Pane / Cornice"
+      ]
+    },
+    "PAVILION": {
+      "status": "new",
+      "source": []
+    },
+    "GATE": {
+      "status": "new / shared post vocabulary",
+      "source": []
+    },
+    "SURFACE": {
+      "status": "native primitive",
+      "source": []
+    },
+    "BOWL": {
+      "status": "refined source shape",
+      "source": [
+        "assets/AlleyDistrict.rbxmx :: Lure Bowl / Food Bowl"
+      ]
+    },
+    "CUSHION": {
+      "status": "new",
+      "source": []
+    },
+    "STAIRS": {
+      "status": "new",
+      "source": []
+    },
+    "VENT": {
+      "status": "new",
+      "source": []
+    },
+    "TRUCK": {
+      "status": "new",
+      "source": []
+    },
+    "EVENT_RING": {
+      "status": "new",
+      "source": []
+    }
+  },
+  "components": [
+    {
+      "code": "B01",
+      "name": "Nhà phố module",
+      "label": "Townhouse",
+      "masters": [
+        "HOUSE",
+        "WINDOW"
+      ],
+      "size_x": 32.0,
+      "size_y": 24.0,
+      "size_z": 24.0,
+      "model": "Models\\B01-Townhouse.fbx",
+      "maps": "L-01=8; L-04=8; L-05=1",
+      "notes": "Tường, mái dốc, mặt tiền; cửa nhìn ra phố.",
+      "reuse_of": "HOUSE"
+    },
+    {
+      "code": "B02",
+      "name": "Cat café",
+      "label": "Cat Cafe",
+      "masters": [
+        "HOUSE",
+        "WINDOW"
+      ],
+      "size_x": 44.0,
+      "size_y": 18.0,
+      "size_z": 32.0,
+      "model": "Models\\B02-Cat-Cafe.fbx",
+      "maps": "L-04=1",
+      "notes": "Cửa 6 stud, quầy salmon và mái hiên riêng.",
+      "reuse_of": "HOUSE"
+    },
+    {
+      "code": "B03",
+      "name": "Kho cảng",
+      "label": "Harbor Warehouse",
+      "masters": [
+        "HOUSE",
+        "VENT",
+        "WINDOW"
+      ],
+      "size_x": 66.0,
+      "size_y": 22.0,
+      "size_z": 34.0,
+      "model": "Models\\B03-Harbor-Warehouse.fbx",
+      "maps": "L-05=1",
+      "notes": "Khung thép, mái tôn, cửa cuốn mở ra sân xe.",
+      "reuse_of": "HOUSE"
+    },
+    {
+      "code": "B04",
+      "name": "Nhà Sanctuary",
+      "label": "Sanctuary Home",
+      "masters": [
+        "PET_HOME"
+      ],
+      "size_x": 14.0,
+      "size_y": 12.0,
+      "size_z": 14.0,
+      "model": "Models\\B04-Sanctuary-Home.fbx",
+      "maps": "L-02=1",
+      "notes": "5 cấp ngoại hình trong cùng footprint.",
+      "reuse_of": "PET_HOME"
+    },
+    {
+      "code": "B05",
+      "name": "Chòi công viên",
+      "label": "Park Pavilion",
+      "masters": [
+        "PAVILION"
+      ],
+      "size_x": 18.0,
+      "size_y": 12.0,
+      "size_z": 16.0,
+      "model": "Models\\B05-Park-Pavilion.fbx",
+      "maps": "L-03=1",
+      "notes": "Mái nhẹ, bốn trụ; mặt đất thông thoáng.",
+      "reuse_of": "PAVILION"
+    },
+    {
+      "code": "B06",
+      "name": "Nhà kỹ thuật mái",
+      "label": "Roof Utility",
+      "masters": [
+        "HOUSE",
+        "VENT"
+      ],
+      "size_x": 24.0,
+      "size_y": 12.0,
+      "size_z": 16.0,
+      "model": "Models\\B06-Roof-Utility.fbx",
+      "maps": "L-06=2",
+      "notes": "Cửa lên mái; tách khỏi vùng lấy đà.",
+      "reuse_of": "HOUSE"
+    },
+    {
+      "code": "P01",
+      "name": "Lô Sanctuary",
+      "label": "Sanctuary Plot",
+      "masters": [
+        "SURFACE"
+      ],
+      "size_x": 48.0,
+      "size_y": 0.6,
+      "size_z": 48.0,
+      "model": "Models\\P01-Sanctuary-Plot.fbx",
+      "maps": "L-01=12",
+      "notes": "Xem sheet L-02; lặp 12 lần ở The Alley.",
+      "reuse_of": "SURFACE"
+    },
+    {
+      "code": "T01",
+      "name": "Cây tán tròn",
+      "label": "Round Tree",
+      "masters": [
+        "TREE"
+      ],
+      "size_x": 12.0,
+      "size_y": 20.0,
+      "size_z": 12.0,
+      "model": "Models\\T01-Round-Tree.fbx",
+      "maps": "L-01=10; L-03=19; L-04=7; L-07=10",
+      "notes": "3 biến thể tán; pivot ở gốc.",
+      "reuse_of": "TREE"
+    },
+    {
+      "code": "T02",
+      "name": "Bồn cây",
+      "label": "Planter",
+      "masters": [
+        "PLANTER"
+      ],
+      "size_x": 12.0,
+      "size_y": 2.0,
+      "size_z": 4.0,
+      "model": "Models\\T02-Planter.fbx",
+      "maps": "L-02=2; L-03=3; L-04=1; L-06=2; L-07=4",
+      "notes": "Viền gạch, đất, bụi; scale chiều dài.",
+      "reuse_of": "PLANTER"
+    },
+    {
+      "code": "T03",
+      "name": "Hàng rào bụi",
+      "label": "Hedge",
+      "masters": [
+        "PLANTER"
+      ],
+      "size_x": 12.0,
+      "size_y": 3.0,
+      "size_z": 3.0,
+      "model": "Models\\T03-Hedge.fbx",
+      "maps": "L-04=1",
+      "notes": "Module thẳng và góc, giữ lối đi hở.",
+      "reuse_of": "PLANTER"
+    },
+    {
+      "code": "S01",
+      "name": "Quầy mồi / bán cá",
+      "label": "Bait Stall",
+      "masters": [
+        "MARKET"
+      ],
+      "size_x": 12.0,
+      "size_y": 7.0,
+      "size_z": 8.0,
+      "model": "Models\\S01-Bait-Stall.fbx",
+      "maps": "L-01=2; L-04=1; L-05=2; L-06=1",
+      "notes": "Đổi bảng hiệu và vật liệu theo khu.",
+      "reuse_of": "MARKET"
+    },
+    {
+      "code": "S02",
+      "name": "Kiosk giao dịch",
+      "label": "Trade Kiosk",
+      "masters": [
+        "MARKET"
+      ],
+      "size_x": 16.0,
+      "size_y": 9.0,
+      "size_z": 10.0,
+      "model": "Models\\S02-Trade-Kiosk.fbx",
+      "maps": "L-07=8",
+      "notes": "Mái vải, quầy thấp, khoảng đứng trước quầy.",
+      "reuse_of": "MARKET"
+    },
+    {
+      "code": "S03",
+      "name": "Bảng chỉ dẫn",
+      "label": "Wayfinding Sign",
+      "masters": [
+        "SIGN"
+      ],
+      "size_x": 6.0,
+      "size_y": 7.0,
+      "size_z": 2.0,
+      "model": "Models\\S03-Wayfinding-Sign.fbx",
+      "maps": "L-01=1; L-02=1; L-03=1; L-05=1; L-07=1",
+      "notes": "Mặt hướng đường tiếp cận.",
+      "reuse_of": "SIGN"
+    },
+    {
+      "code": "S04",
+      "name": "Bảng xếp hạng",
+      "label": "Leaderboards",
+      "masters": [
+        "SIGN"
+      ],
+      "size_x": 30.0,
+      "size_y": 14.0,
+      "size_z": 4.0,
+      "model": "Models\\S04-Leaderboards.fbx",
+      "maps": "L-01=1; L-07=1",
+      "notes": "3 bảng hiển thị; vị trí đọc đứng ngoài luồng chính.",
+      "reuse_of": "SIGN"
+    },
+    {
+      "code": "S05",
+      "name": "Cổng khu",
+      "label": "Zone Gate",
+      "masters": [
+        "GATE"
+      ],
+      "size_x": 14.0,
+      "size_y": 12.0,
+      "size_z": 4.0,
+      "model": "Models\\S05-Zone-Gate.fbx",
+      "maps": "L-01=1; L-03=1; L-04=1; L-05=1; L-06=1",
+      "notes": "Khoảng thông thủy 10 stud.",
+      "reuse_of": "GATE"
+    },
+    {
+      "code": "F01",
+      "name": "Ghế công viên",
+      "label": "Park Bench",
+      "masters": [
+        "BENCH"
+      ],
+      "size_x": 8.0,
+      "size_y": 3.0,
+      "size_z": 3.0,
+      "model": "Models\\F01-Park-Bench.fbx",
+      "maps": "L-01=2; L-03=5; L-04=2; L-05=2; L-07=6",
+      "notes": "Thanh gỗ và khung; mặt ghế hướng vào cảnh quan.",
+      "reuse_of": "BENCH"
+    },
+    {
+      "code": "F02",
+      "name": "Đèn đường",
+      "label": "Street Lantern",
+      "masters": [
+        "LAMP"
+      ],
+      "size_x": 2.0,
+      "size_y": 14.0,
+      "size_z": 2.0,
+      "model": "Models\\F02-Street-Lantern.fbx",
+      "maps": "L-01=8; L-03=7; L-04=6; L-05=7; L-07=6",
+      "notes": "Chân 2 stud; đèn không che điểm tương tác.",
+      "reuse_of": "LAMP"
+    },
+    {
+      "code": "F03",
+      "name": "Bàn café + ghế",
+      "label": "Cafe Table Set",
+      "masters": [
+        "BENCH",
+        "CUSHION",
+        "SURFACE"
+      ],
+      "size_x": 8.0,
+      "size_y": 4.0,
+      "size_z": 8.0,
+      "model": "Models\\F03-Cafe-Table-Set.fbx",
+      "maps": "L-04=2",
+      "notes": "Một cụm 4 ghế; giữ khoảng đi giữa các cụm.",
+      "reuse_of": "TABLE"
+    },
+    {
+      "code": "F04",
+      "name": "Thùng carton / Scrap",
+      "label": "Scrap Cartons",
+      "masters": [
+        "BOX"
+      ],
+      "size_x": 6.0,
+      "size_y": 4.0,
+      "size_z": 5.0,
+      "model": "Models\\F04-Scrap-Cartons.fbx",
+      "maps": "L-01=3; L-02=1",
+      "notes": "Có silhouette riêng và mặt gắn prompt.",
+      "reuse_of": "BOX"
+    },
+    {
+      "code": "F05",
+      "name": "Bát dụ mèo",
+      "label": "Lure Bowl",
+      "masters": [
+        "BOWL"
+      ],
+      "size_x": 3.0,
+      "size_y": 1.0,
+      "size_z": 3.0,
+      "model": "Models\\F05-Lure-Bowl.fbx",
+      "maps": "L-02=5",
+      "notes": "Pivot chạm sàn; prompt trên bát.",
+      "reuse_of": "BOWL"
+    },
+    {
+      "code": "F06",
+      "name": "Bát ăn",
+      "label": "Food Bowl",
+      "masters": [
+        "BOWL"
+      ],
+      "size_x": 4.0,
+      "size_y": 1.0,
+      "size_z": 4.0,
+      "model": "Models\\F06-Food-Bowl.fbx",
+      "maps": "L-02=1",
+      "notes": "Tách vị trí khỏi dãy bát dụ.",
+      "reuse_of": "BOWL"
+    },
+    {
+      "code": "F07",
+      "name": "Cat Tree",
+      "label": "Cat Tree",
+      "masters": [
+        "CAT_TREE"
+      ],
+      "size_x": 6.0,
+      "size_y": 9.0,
+      "size_z": 6.0,
+      "model": "Models\\F07-Cat-Tree.fbx",
+      "maps": "L-02=1",
+      "notes": "Ba tầng; không lấn hành lang giữa plot.",
+      "reuse_of": "CAT_TREE"
+    },
+    {
+      "code": "F08",
+      "name": "Đệm / giường mèo",
+      "label": "Cat Bed",
+      "masters": [
+        "CUSHION"
+      ],
+      "size_x": 6.0,
+      "size_y": 1.0,
+      "size_z": 5.0,
+      "model": "Models\\F08-Cat-Bed.fbx",
+      "maps": "L-02=2",
+      "notes": "Đổi mẫu theo tier đồ nội thất.",
+      "reuse_of": "CUSHION"
+    },
+    {
+      "code": "F09",
+      "name": "Võng / ngai mèo",
+      "label": "Royal Seat",
+      "masters": [
+        "BENCH",
+        "CUSHION"
+      ],
+      "size_x": 7.0,
+      "size_y": 5.0,
+      "size_z": 5.0,
+      "model": "Models\\F09-Royal-Seat.fbx",
+      "maps": "L-02=1",
+      "notes": "Một vị trí trưng bày đồ cấp cao.",
+      "reuse_of": "THRONE"
+    },
+    {
+      "code": "D01",
+      "name": "Sàn cầu gỗ",
+      "label": "Timber Deck",
+      "masters": [
+        "DECK"
+      ],
+      "size_x": 12.0,
+      "size_y": 1.0,
+      "size_z": 8.0,
+      "model": "Models\\D01-Timber-Deck.fbx",
+      "maps": "L-03=1; L-05=3; L-06=2",
+      "notes": "Tấm ván lặp; pillar mỗi 12 stud.",
+      "reuse_of": "DECK"
+    },
+    {
+      "code": "D02",
+      "name": "Lan can",
+      "label": "Railing",
+      "masters": [
+        "RAIL"
+      ],
+      "size_x": 8.0,
+      "size_y": 3.0,
+      "size_z": 1.0,
+      "model": "Models\\D02-Railing.fbx",
+      "maps": "L-05=5",
+      "notes": "Thẳng / góc; ngắt ở bến câu và bậc lên.",
+      "reuse_of": "RAIL"
+    },
+    {
+      "code": "D03",
+      "name": "Cầu thang",
+      "label": "Stairs",
+      "masters": [
+        "STAIRS"
+      ],
+      "size_x": 10.0,
+      "size_y": 4.0,
+      "size_z": 18.0,
+      "model": "Models\\D03-Stairs.fbx",
+      "maps": "L-06=1",
+      "notes": "Footprint và độ cao theo từng instance.",
+      "reuse_of": "STAIRS"
+    },
+    {
+      "code": "D04",
+      "name": "Cầu gỗ nhỏ",
+      "label": "Footbridge",
+      "masters": [
+        "DECK",
+        "RAIL"
+      ],
+      "size_x": 12.0,
+      "size_y": 2.0,
+      "size_z": 28.0,
+      "model": "Models\\D04-Footbridge.fbx",
+      "maps": "L-03=2",
+      "notes": "Dầm, ván, tay vịn; pivot ở chân cầu.",
+      "reuse_of": "BRIDGE"
+    },
+    {
+      "code": "R01",
+      "name": "Mái biệt thự",
+      "label": "Roof Deck",
+      "masters": [
+        "DECK"
+      ],
+      "size_x": 82.0,
+      "size_y": 2.0,
+      "size_z": 54.0,
+      "model": "Models\\R01-Roof-Deck.fbx",
+      "maps": "L-06=6",
+      "notes": "Mặt chơi phẳng; diềm mái tách mesh.",
+      "reuse_of": "DECK"
+    },
+    {
+      "code": "R02",
+      "name": "Ống thông gió",
+      "label": "Vent",
+      "masters": [
+        "VENT"
+      ],
+      "size_x": 6.0,
+      "size_y": 6.0,
+      "size_z": 6.0,
+      "model": "Models\\R02-Vent.fbx",
+      "maps": "L-06=5",
+      "notes": "Không đặt trong vùng chạy đà.",
+      "reuse_of": "VENT"
+    },
+    {
+      "code": "E01",
+      "name": "Xe chở cá",
+      "label": "Fish Truck",
+      "masters": [
+        "TRUCK"
+      ],
+      "size_x": 22.0,
+      "size_y": 10.0,
+      "size_z": 10.0,
+      "model": "Models\\E01-Fish-Truck.fbx",
+      "maps": "L-05=1",
+      "notes": "Khoang chở và thùng cá; đỗ ngoài đường chính.",
+      "reuse_of": "TRUCK"
+    },
+    {
+      "code": "E02",
+      "name": "Thùng cá",
+      "label": "Fish Crate",
+      "masters": [
+        "BOX"
+      ],
+      "size_x": 4.0,
+      "size_y": 3.0,
+      "size_z": 4.0,
+      "model": "Models\\E02-Fish-Crate.fbx",
+      "maps": "L-05=7",
+      "notes": "3 mẫu vỡ / đóng / mở.",
+      "reuse_of": "BOX"
+    },
+    {
+      "code": "E03",
+      "name": "Vòng sàn sự kiện",
+      "label": "Event Ring",
+      "masters": [
+        "EVENT_RING"
+      ],
+      "size_x": 28.0,
+      "size_y": 0.2,
+      "size_z": 28.0,
+      "model": "Models\\E03-Event-Ring.fbx",
+      "maps": "L-06=1",
+      "notes": "Hoa văn sàn; tâm đặt beacon / spawn.",
+      "reuse_of": "EVENT_RING"
+    },
+    {
+      "code": "E04",
+      "name": "Rương ẩn",
+      "label": "Hidden Chest",
+      "masters": [
+        "CHEST"
+      ],
+      "size_x": 4.0,
+      "size_y": 3.0,
+      "size_z": 3.0,
+      "model": "Models\\E04-Hidden-Chest.fbx",
+      "maps": "L-04=1",
+      "notes": "Giữ mặt trước có khoảng tiếp cận 6 stud.",
+      "reuse_of": "CHEST"
+    },
+    {
+      "code": "E05",
+      "name": "Thuyền neo",
+      "label": "Fishing Skiff",
+      "masters": [
+        "BOAT"
+      ],
+      "size_x": 10.0,
+      "size_y": 6.0,
+      "size_z": 26.0,
+      "model": "Models\\E05-Fishing-Skiff.fbx",
+      "maps": "L-05=3",
+      "notes": "Chỉ trang trí; đặt ngoài mép cầu.",
+      "reuse_of": "BOAT"
+    },
+    {
+      "code": "H01",
+      "name": "Plot Crew lawn",
+      "label": "Crew Lawn",
+      "masters": [
+        "SURFACE"
+      ],
+      "size_x": 30.0,
+      "size_y": 0.2,
+      "size_z": 16.0,
+      "model": "Models\\H01-Crew-Lawn.fbx",
+      "maps": "L-02=1",
+      "notes": "Thảm nghỉ cho Crew; nối từ hành lang chính.",
+      "reuse_of": "SURFACE"
+    }
+  ],
+  "notes": [
+    "Review scenes are uniformly scaled display copies. Components 1-to-1 and FBX use the listed stud dimensions.",
+    "B01/B02/B03/B06 share HOUSE mesh with different WINDOW/VENT assemblies. Cafe signage and zone paint are pending review.",
+    "S01/S02 share MARKET. F05/F06 share BOWL. P01/H01 share SURFACE. D01/R01 share DECK.",
+    "T02/T03 share PLANTER. D04 combines DECK and RAIL; S04 combines three SIGN objects.",
+    "F09 uses one royal seat composition. Hammock and further tier shells remain optional variants for later review.",
+    "These are source components. Collision hulls, LOD and instance placement in the Roblox place are not yet applied."
+  ]
+}
