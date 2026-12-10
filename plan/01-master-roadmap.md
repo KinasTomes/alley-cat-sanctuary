@@ -2,6 +2,8 @@
 
 Bản chuẩn cho thứ tự triển khai. Dùng [gameplay](../docs/gameplay.md) cho luật chơi, [progression](../docs/progression.md) cho RNG và giới hạn, [economy](../docs/economy.md) cho giá và thu nhập, [world](../docs/world-systems.md) cho thời gian, [tech spec](../docs/tech-spec.md) cho dữ liệu.
 
+Bản review map P01 đã có nguồn 3D và asset native. Thứ tự công việc tiếp theo được đề xuất trong [nháp tích hợp map vào gameplay](05-map-gameplay-integration.md).
+
 Các thông số thiết kế kế thừa từ Git `67dcbd9` trong bảng và mục tương ứng, chưa được xác nhận bằng playtest. Các quy tắc mới về mồi, kho và lọc vùng là lựa chọn cho prototype. Chạy `python3 balance.py` sau khi chỉnh bảng và xem [báo cáo](../docs/balance.md). Các tính năng chưa có hệ số cụ thể như Premium Bait, bonus kỹ năng, Pity, buff Index, tăng slot trả phí và nâng trần offline chỉ là đề xuất, chưa bật.
 
 Dự án được chia làm 4 giai đoạn chính để đảm bảo tiến độ, có thể test sớm (Playable build) và không bị ngợp khối lượng công việc.
