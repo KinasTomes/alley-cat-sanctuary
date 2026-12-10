@@ -136,6 +136,7 @@ RunService.RenderStepped:Connect(function(frameTime)
     local now = workspace:GetServerTimeNow()
     for player, visuals in players do
         local origin = player:GetAttribute("SanctuaryOrigin")
+        local crewOrigin = player:GetAttribute("SanctuaryCrewOrigin")
         local character = player.Character
         local root = character and character:FindFirstChild("HumanoidRootPart")
         local humanoid = character and character:FindFirstChildOfClass("Humanoid")
@@ -159,6 +160,9 @@ RunService.RenderStepped:Connect(function(frameTime)
                 local row = math.floor((visual.slot - 1) / 7)
                 local column = (visual.slot - 1) % 7
                 local point = origin + Vector3.new((column - 3) * 3.4 + math.cos(angle), 0.58, 11 - row * 3.5 + math.sin(angle) * 1.45)
+                if typeof(crewOrigin) == "Vector3" then
+                    point = crewOrigin + Vector3.new((column - 3) * 3.4 + math.cos(angle), 0, 3.5 - row * 3.5 + math.sin(angle) * 1.45)
+                end
                 goal = CFrame.lookAlong(point, Vector3.new(-math.sin(angle), 0, math.cos(angle)))
             end
             if goal then

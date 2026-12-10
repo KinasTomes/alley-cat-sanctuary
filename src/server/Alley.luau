@@ -5,6 +5,7 @@ local Alley = {}
 export type Plot = {
     model: Model,
     origin: Vector3,
+    crewOrigin: Vector3?,
     spawn: SpawnLocation,
     lures: { ProximityPrompt },
     upgrade: ProximityPrompt,
@@ -34,9 +35,11 @@ for _, model in city.Plots:GetChildren() do
     local slot = tonumber(model.Name:match("^Plot (%d+)$"))
     if slot and model:IsA("Model") then
         local shelter = model["Cardboard Shelter"] :: Part
+        local crewOrigin = model:FindFirstChild("Crew Origin")
         local plot: Plot = {
             model = model,
             origin = model:GetPivot().Position,
+            crewOrigin = if crewOrigin and crewOrigin:IsA("BasePart") then crewOrigin.Position else nil,
             spawn = model["Sanctuary Spawn"] :: SpawnLocation,
             lures = {
                 prompt(model["Lure Bowl"]),
@@ -122,6 +125,17 @@ function Alley.wildPrompt(parent: Instance, spot: BasePart): ProximityPrompt
 end
 
 function Alley.showFurniture(plot: Plot, owned: { [string]: boolean })
+    local placed = plot.model:FindFirstChild("Furniture")
+    if placed then
+        for _, model in placed:GetChildren() do
+            for _, part in model:GetDescendants() do
+                if part:IsA("BasePart") and part.Name ~= "Pivot" then
+                    part.Transparency = if owned[model.Name] then 0 else 1
+                end
+            end
+        end
+        return
+    end
     local original = plot.model:FindFirstChild("Purchased Furnishings")
     if original then original:Destroy() end
     local folder = Instance.new("Folder")
@@ -150,6 +164,17 @@ function Alley.showFurniture(plot: Plot, owned: { [string]: boolean })
                 for _, side in { -1, 1 } do
                     prop("Furniture Post", Vector3.new(x + side, 1.05, -13.5), Vector3.new(0.27, 1.1, 1.9), tint, Enum.Material.WoodPlanks)
                 end
+            end
+        end
+    end
+end
+
+function Alley.syncShelterStyle(plot: Plot)
+    local visual = plot.shelter:FindFirstChild("Visual")
+    if visual then
+        for _, part in visual:GetDescendants() do
+            if part:IsA("BasePart") and part.Name == "Wall" then
+                part.Color, part.Material = plot.shelter.Color, plot.shelter.Material
             end
         end
     end

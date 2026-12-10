@@ -1,0 +1,14 @@
+{
+  "plots": 1,
+  "bowls": 5,
+  "furniture": 5,
+  "profile_schema_changed": false,
+  "district": "assets/AlleyDistrictP01.rbxmx",
+  "project": "p01-gameplay.project.json",
+  "place": "AlleyCatSanctuary-P01.rbxlx",
+  "crew_origin": [
+    43,
+    0.8,
+    447
+  ]
+}

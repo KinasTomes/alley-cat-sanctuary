@@ -38,6 +38,14 @@ Bộ thiết kế map P01 nằm ở [bản vẽ 2D](art/maps/design-v1/index.htm
 
 Xuất lại theo thứ tự `python tools/build_map_plans.py`, chạy `tools/build_map_components.py`, `tools/build_map_review.py` và `tools/render_map_review.py` bằng Blender background. `tools/check_map_components.py` kiểm tra FBX sau khi nhập lại. Asset XML được lưu ở `assets/MapComponentsNative.rbxmx` và `assets/MapDesignReview.rbxmx`. Bản review chưa nối prompt, teleport, mèo và dữ liệu gameplay vào bố cục mới. Build mặc định vẫn dùng map gameplay hiện tại.
 
+### Bản test gameplay P01
+
+Chạy `python tools/build_map_gameplay.py` để tạo `AlleyCatSanctuary-P01.rbxlx`. Script cần Rojo trong PATH hoặc `.tools/rojo.exe`, lấy hình học từ bộ review và tạo `assets/AlleyDistrictP01.rbxmx` cùng `p01-gameplay.project.json`. Sau khi chỉ sửa Luau, dùng `rojo build p01-gameplay.project.json -o AlleyCatSanctuary-P01.rbxlx`. Tất cả file build nằm trong repo.
+
+Bản này có The Alley theo mặt bằng mới và một plot hoạt động. Mười một lô còn lại mới là mặt bằng dự phòng, nên chỉ dùng một người chơi để thử vòng lấy mồi, dụ/nhận mèo, bát ăn và nâng nhà. City Park cùng các khu tiếp theo vẫn dùng asset và cơ chế hiện có. Crew có điểm nghỉ riêng trên thảm, còn prompt nằm trên các Part điều khiển ẩn để thay model mà giữ logic cũ. Chạy `python tests/map_gameplay.py` để kiểm tra cấu trúc và vị trí. Build mặc định không chuyển sang P01.
+
+Trong phiên Studio đã tích hợp, bản trước nằm tại `ServerStorage > Before P01 Integration`; file backup nằm ở `AlleyCatSanctuary-BeforeP01.rbxlx`. File backup và place build được bỏ qua bởi Git; nguồn XML và cấu hình project được lưu trong repo để tái tạo.
+
 Mẫu mèo mới nằm ở `ReplicatedStorage > CatTemplates > Coats`. Cảnh quan mới nằm ở `Workspace > Alley District > Scenery`. Cả hai cây dùng hình khối, họa tiết và vật liệu Roblox có sẵn, nên hiện ngay trong Edit mode. Chạy `python3 tools/build_art.py` để xuất lại model XML từ nguồn.
 
 Ba bản texture PNG gốc nằm ở [art/textures](art/textures) và có thể nhập làm colormap. Bản build dùng vật liệu Roblox ngay cả khi chưa nhập PNG. Chạy `python3 tools/build_textures.py` với Pillow để tạo lại PNG.

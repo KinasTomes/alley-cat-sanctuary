@@ -1,0 +1,61 @@
+{
+  "name": "Alley Cat Sanctuary - P01 Gameplay",
+  "tree": {
+    "$className": "DataModel",
+    "Lighting": {
+      "WorldAtmosphere": {
+        "$path": "assets/WorldAtmosphere.rbxmx"
+      }
+    },
+    "Players": {
+      "$properties": {
+        "CharacterAutoLoads": false
+      }
+    },
+    "Workspace": {
+      "Alley District": {
+        "$path": "assets/AlleyDistrictP01.rbxmx",
+        "Scenery": {
+          "$path": "assets/DistrictScenery.rbxmx"
+        }
+      }
+    },
+    "StarterGui": {
+      "Sanctuary": {
+        "$path": "assets/SanctuaryHud.rbxmx"
+      }
+    },
+    "ReplicatedStorage": {
+      "CatTemplates": {
+        "$path": "assets/CatTemplates.rbxmx",
+        "Coats": {
+          "$path": "assets/PolishedCoats.rbxmx"
+        }
+      },
+      "WorldState": {
+        "$path": "assets/WorldState.rbxmx"
+      },
+      "SanctuaryRemote": {
+        "$className": "RemoteEvent"
+      },
+      "Shared": {
+        "$path": "src/shared"
+      }
+    },
+    "ServerScriptService": {
+      "Server": {
+        "$path": "src/server"
+      },
+      "ProfileStore": {
+        "$path": "vendor/ProfileStore"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Client": {
+          "$path": "src/client"
+        }
+      }
+    }
+  }
+}

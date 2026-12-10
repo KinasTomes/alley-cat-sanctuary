@@ -1,0 +1,28 @@
+{
+  "mode": "Studio Mock, one player",
+  "spawn": [44, 0.8, 414],
+  "plot_pivot": [44, 0.6, 436],
+  "crew_origin": [43, 0.8, 447],
+  "character_spawned": true,
+  "navigation_to_bowl_and_shelter": true,
+  "floor_probes_passed": 5,
+  "shelter_wall_parts_styled": 6,
+  "furniture_slots_checked": 5,
+  "tier_1_bowl_visibility": "slot 1 has 25 visible parts; slots 2-5 are hidden and disabled",
+  "profile_schema_changed": false,
+  "prompt_hud_loop_verified": true,
+  "crew_render_verified": true,
+  "verified_actions": [
+    "Starter profile placed bait, waited 10 seconds, and collected a Frosted Tabby with the real HUD button",
+    "A zero-bait test profile recovered one Dried Sardine from the cardboard prompt",
+    "Upgrade prompt deducted 1500 Paw Coins and 50 Scrap and opened bowl 2",
+    "Slots 1-2 showed 25 visual parts each; slots 3-5 stayed hidden and disabled; all control hubs stayed invisible",
+    "Food prompt deducted the Level 2 refill price of 3000 Paw Coins and restored four hours of food",
+    "A second HUD collection added a Tuxedo to Crew at ground Y 0.8",
+    "Character reset returned to Sanctuary Spawn and retained Level 2 and the Crew cat in the same session"
+  ],
+  "funded_fixture": {"pawCoins": 6000, "scrap": 50, "sardines": 0, "foodSeconds": 0},
+  "fixture_scope": "Temporary Studio-only source edit for a Mock session; reverted before saving or building",
+  "normal_profile_restored": true,
+  "not_verified": ["Two-client ownership", "Real datastore persistence", "High Jumper route", "Dedicated hammock visual"]
+}

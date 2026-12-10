@@ -1,6 +1,15 @@
 # Nháp triển khai sau bản review map P01
 
-Ngày 10/12/2026. Bản nháp để chốt thứ tự làm, chưa bắt đầu chuyển gameplay.
+Ngày 10/12/2026. Đã bắt đầu bước 1 bằng bản build test riêng; build mặc định chưa chuyển layout.
+
+## Tiến độ bước 1
+
+- Đã có `AlleyCatSanctuary-P01.rbxlx`, tái tạo qua `python tools/build_map_gameplay.py` hoặc cấu hình `p01-gameplay.project.json` sau khi đã sinh XML.
+- The Alley và một plot đã nối spawn, năm bát dụ, bát ăn, nhà trú, Cat Tree, trang trí theo cấp và năm vị trí nội thất. Crew dùng điểm nghỉ riêng để nằm trên thảm mới.
+- Đã build được cả cấu hình mặc định và P01, chạy toàn bộ kiểm tra Luau hiện có, kiểm tra cú pháp ba script sửa đổi và năm kiểm tra Python về cấu trúc map.
+- Trong Studio, nhân vật spawn đúng vị trí và đi được tới bát/nhà trú. Kiểm tra engine xác nhận sáu phần tường đồng bộ màu/vật liệu, năm món nội thất bật/tắt theo sở hữu và bát khóa theo cấp.
+- Đã chơi thử trọn vòng qua prompt và nút nhận trên HUD. Hồ sơ mặc định đặt mồi và nhận một Frosted Tabby, Crew xuất hiện trên thảm ở Y 0,8. Một phiên Mock có tài nguyên test xác nhận lấy mồi khi hết mồi, nâng Lv.2 trừ 1.500 xu + 50 Scrap, mở bát thứ hai và nạp thức ăn trừ 3.000 xu. Reset nhân vật vẫn về đúng spawn và giữ cấp/mèo trong phiên.
+- Thiết lập tài nguyên test đã được gỡ, hồ sơ khởi đầu và giá trong repo giữ nguyên. Bước 1 đã qua kiểm tra một người chơi. Chưa nhân 12 plot, thử dữ liệu thật hoặc đổi build mặc định. Ngoại hình võng còn dùng tạm model giường.
 
 ## Hiện trạng
 

@@ -229,10 +229,12 @@ end
 local function setDecorVisible(model: Model, visible: boolean)
     for _, part in model:GetDescendants() do
         if part:IsA("BasePart") then
-            part.Transparency = if visible then 0 else 1
-            if part.Name ~= "Royal Carpet" then
-                part.CanCollide = visible
+            if part:GetAttribute("PlotVisibleTransparency") == nil then
+                part:SetAttribute("PlotVisibleTransparency", part.Transparency)
+                part:SetAttribute("PlotVisibleCollision", part.CanCollide)
             end
+            part.Transparency = if visible then part:GetAttribute("PlotVisibleTransparency") :: number else 1
+            part.CanCollide = visible and part:GetAttribute("PlotVisibleCollision") == true
         end
     end
 end
@@ -241,8 +243,11 @@ local function showPlotLevel(plot: Alley.Plot, bowls: number)
     for slot, lure in plot.lures do
         local enabled = slot <= bowls
         lure.Enabled = enabled
-        if slot > 1 then
-            local part = lure.Parent :: BasePart
+        local part = lure.Parent :: BasePart
+        local visual = part:FindFirstChild("Visual")
+        if visual and visual:IsA("Model") then
+            setDecorVisible(visual, enabled)
+        elseif slot > 1 then
             part.Transparency = if enabled then 0 else 1
             part.CanCollide = enabled
         end
@@ -273,6 +278,7 @@ local function updatePlot(session: Session)
         plot.shelter.Color = Color3.fromRGB(165, 108, 67)
         plot.shelter.Material = Enum.Material.WoodPlanks
     end
+    Alley.syncShelterStyle(plot)
 end
 
 local function isNear(player: Player, prompt: ProximityPrompt): boolean
@@ -294,6 +300,7 @@ end
 
 for _, plot in Alley.allPlots() do
     showPlotLevel(plot, 0)
+    Alley.showFurniture(plot, {})
 end
 
 local dedicatedPlaza = Trading.isDedicatedPlaza()
@@ -498,6 +505,7 @@ local function load(player: Player)
     }
     sessions[player] = session
     player:SetAttribute("SanctuaryOrigin", if plot then plot.origin else nil)
+    player:SetAttribute("SanctuaryCrewOrigin", if plot then plot.crewOrigin else nil)
     if park then park.restore(player) end
     commerce.join(player)
     rankings.queue(player, profile.Data)
@@ -542,6 +550,7 @@ local function load(player: Player)
         player:SetAttribute("CatVisuals", nil)
         player:SetAttribute("TreasureSense", nil)
         player:SetAttribute("SanctuaryOrigin", nil)
+        player:SetAttribute("SanctuaryCrewOrigin", nil)
         sessions[player] = nil
         for _, connection in plotConnections do
             connection:Disconnect()
@@ -556,6 +565,8 @@ local function load(player: Player)
             if decor then decor:Destroy() end
             plot.shelter.Color = assert(shelterColor)
             plot.shelter.Material = assert(shelterMaterial)
+            Alley.syncShelterStyle(plot)
+            Alley.showFurniture(plot, {})
             slots[slot] = nil
         end
         if player.Parent == Players then
