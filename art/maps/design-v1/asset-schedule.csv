@@ -1,0 +1,37 @@
+﻿Asset ID,Tên model,W X (stud),D Z (stud),H Y (stud),Số lượng theo sheet,Ghi chú dựng
+B01,Nhà phố module,32,24,24,L-01=8; L-04=8; L-05=1,"Tường, mái dốc, mặt tiền; cửa nhìn ra phố."
+B02,Cat café,44,32,18,L-04=1,"Cửa 6 stud, quầy salmon và mái hiên riêng."
+B03,Kho cảng,66,34,22,L-05=1,"Khung thép, mái tôn, cửa cuốn mở ra sân xe."
+B04,Nhà Sanctuary,14,14,12,L-02=1,5 cấp ngoại hình trong cùng footprint.
+B05,Chòi công viên,18,16,12,L-03=1,"Mái nhẹ, bốn trụ; mặt đất thông thoáng."
+B06,Nhà kỹ thuật mái,24,16,12,L-06=2,Cửa lên mái; tách khỏi vùng lấy đà.
+P01,Lô Sanctuary,48,48,0.6,L-01=12,Xem sheet L-02; lặp 12 lần ở The Alley.
+T01,Cây tán tròn,12,12,20,L-01=10; L-03=19; L-04=7; L-07=10,3 biến thể tán; pivot ở gốc.
+T02,Bồn cây,12,4,2,L-02=2; L-03=3; L-04=1; L-06=2; L-07=4,"Viền gạch, đất, bụi; scale chiều dài."
+T03,Hàng rào bụi,12,3,3,L-04=1,"Module thẳng và góc, giữ lối đi hở."
+S01,Quầy mồi / bán cá,12,8,7,L-01=2; L-04=1; L-05=2; L-06=1,Đổi bảng hiệu và vật liệu theo khu.
+S02,Kiosk giao dịch,16,10,9,L-07=8,"Mái vải, quầy thấp, khoảng đứng trước quầy."
+S03,Bảng chỉ dẫn,6,2,7,L-01=1; L-02=1; L-03=1; L-05=1; L-07=1,Mặt hướng đường tiếp cận.
+S04,Bảng xếp hạng,30,4,14,L-01=1; L-07=1,3 bảng hiển thị; vị trí đọc đứng ngoài luồng chính.
+S05,Cổng khu,14,4,12,L-01=1; L-03=1; L-04=1; L-05=1; L-06=1,Khoảng thông thủy 10 stud.
+F01,Ghế công viên,8,3,3,L-01=2; L-03=5; L-04=2; L-05=2; L-07=6,Thanh gỗ và khung; mặt ghế hướng vào cảnh quan.
+F02,Đèn đường,2,2,14,L-01=8; L-03=7; L-04=6; L-05=7; L-07=6,Chân 2 stud; đèn không che điểm tương tác.
+F03,Bàn café + ghế,8,8,4,L-04=2,Một cụm 4 ghế; giữ khoảng đi giữa các cụm.
+F04,Thùng carton / Scrap,6,5,4,L-01=3; L-02=1,Có silhouette riêng và mặt gắn prompt.
+F05,Bát dụ mèo,3,3,1,L-02=5,Pivot chạm sàn; prompt trên bát.
+F06,Bát ăn,4,4,1,L-02=1,Tách vị trí khỏi dãy bát dụ.
+F07,Cat Tree,6,6,9,L-02=1,Ba tầng; không lấn hành lang giữa plot.
+F08,Đệm / giường mèo,6,5,1,L-02=2,Đổi mẫu theo tier đồ nội thất.
+F09,Võng / ngai mèo,7,5,5,L-02=1,Một vị trí trưng bày đồ cấp cao.
+D01,Sàn cầu gỗ,12,8,1,L-03=1; L-05=3; L-06=2,Tấm ván lặp; pillar mỗi 12 stud.
+D02,Lan can,8,1,3,L-05=5,Thẳng / góc; ngắt ở bến câu và bậc lên.
+D03,Cầu thang,10,18,4,L-06=1,Footprint và độ cao theo từng instance.
+D04,Cầu gỗ nhỏ,12,28,2,L-03=2,"Dầm, ván, tay vịn; pivot ở chân cầu."
+R01,Mái biệt thự,82,54,2,L-06=6,Mặt chơi phẳng; diềm mái tách mesh.
+R02,Ống thông gió,6,6,6,L-06=5,Không đặt trong vùng chạy đà.
+E01,Xe chở cá,22,10,10,L-05=1,Khoang chở và thùng cá; đỗ ngoài đường chính.
+E02,Thùng cá,4,4,3,L-05=7,3 mẫu vỡ / đóng / mở.
+E03,Vòng sàn sự kiện,28,28,0.2,L-06=1,Hoa văn sàn; tâm đặt beacon / spawn.
+E04,Rương ẩn,4,3,3,L-04=1,Giữ mặt trước có khoảng tiếp cận 6 stud.
+E05,Thuyền neo,10,26,6,L-05=3,Chỉ trang trí; đặt ngoài mép cầu.
+H01,Plot Crew lawn,30,16,0.2,L-02=1,Thảm nghỉ cho Crew; nối từ hành lang chính.

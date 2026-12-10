@@ -1,0 +1,328 @@
+<section id="alley-map-sketch">
+  <style>
+    #alley-map-sketch {
+      --ink: var(--foreground, #182123);
+      --paper: var(--background, #fafcfb);
+      --muted-map: var(--muted-foreground, #526365);
+      --edge: color-mix(in srgb, var(--ink) 35%, var(--paper));
+      --stone: color-mix(in srgb, var(--ink) 11%, var(--paper));
+      --roof: color-mix(in srgb, var(--orange, #c06935) 28%, var(--paper));
+      --plank: color-mix(in srgb, var(--orange, #c06935) 14%, var(--paper));
+      --green-map: color-mix(in srgb, var(--green, #479456) 18%, var(--paper));
+      --canopy: color-mix(in srgb, var(--green, #479456) 35%, var(--paper));
+      --water: color-mix(in srgb, var(--blue, #3484ba) 17%, var(--paper));
+      --water-line: color-mix(in srgb, var(--blue, #3484ba) 43%, var(--paper));
+      --height: color-mix(in srgb, var(--purple, #8263aa) 29%, var(--paper));
+      --route: color-mix(in srgb, var(--orange, #ba632c) 62%, var(--ink));
+      --portal: color-mix(in srgb, var(--purple, #8263aa) 68%, var(--ink));
+      color: var(--ink);
+    }
+    #alley-map-sketch [hidden] { display: none !important; }
+    #alley-map-sketch h2 { margin: 0; font-weight: 500; }
+    #alley-map-sketch .intro { margin: .28rem 0 .9rem; color: var(--muted-map); }
+    #alley-map-sketch .atlas { position: relative; margin-block: .25rem .65rem; }
+    #alley-map-sketch .atlas svg { display: block; width: 100%; height: auto; }
+    #alley-map-sketch .atlas .btn { position: absolute; transform: translate(-50%, -50%); white-space: normal; width: max-content; max-width: 32%; min-height: 44px; }
+    #alley-map-sketch .bar { display: flex; gap: .65rem; flex-wrap: wrap; align-items: end; margin-bottom: .75rem; }
+    #alley-map-sketch .bar label { display: grid; gap: .22rem; }
+    #alley-map-sketch .bar .form-select { width: 100%; }
+    #alley-map-sketch .bar label:nth-child(2) { flex: 1 1 170px; }
+    #alley-map-sketch .bar label:nth-child(3) { flex: 0 1 132px; }
+    #alley-map-sketch .detail { display: block; width: 100%; }
+    #alley-map-sketch .land { fill: var(--stone); stroke: var(--edge); vector-effect: non-scaling-stroke; stroke-width: 1; }
+    #alley-map-sketch .grass { fill: var(--green-map); stroke: var(--edge); vector-effect: non-scaling-stroke; stroke-width: .8; }
+    #alley-map-sketch .tree { fill: var(--canopy); stroke: var(--edge); vector-effect: non-scaling-stroke; stroke-width: .7; }
+    #alley-map-sketch .water { fill: var(--water); stroke: var(--water-line); vector-effect: non-scaling-stroke; stroke-width: 1; }
+    #alley-map-sketch .ripple { fill: none; stroke: var(--water-line); vector-effect: non-scaling-stroke; stroke-width: .9; }
+    #alley-map-sketch .roof { fill: var(--roof); stroke: var(--edge); vector-effect: non-scaling-stroke; stroke-width: .85; }
+    #alley-map-sketch .deck { fill: var(--plank); stroke: var(--edge); vector-effect: non-scaling-stroke; stroke-width: .85; }
+    #alley-map-sketch .high { fill: var(--height); stroke: var(--edge); vector-effect: non-scaling-stroke; stroke-width: .9; }
+    #alley-map-sketch .line { fill: none; stroke: var(--edge); vector-effect: non-scaling-stroke; stroke-width: .75; }
+    #alley-map-sketch .walkway { fill: none; stroke: var(--paper); stroke-linecap: round; stroke-linejoin: round; stroke-width: 22; opacity: .88; }
+    #alley-map-sketch .route, #alley-map-sketch .jump, #alley-map-sketch .portal { fill: none; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-width: 2; }
+    #alley-map-sketch .route { stroke: var(--route); }
+    #alley-map-sketch .jump, #alley-map-sketch .portal { stroke: var(--portal); stroke-dasharray: 5 5; }
+    #alley-map-sketch .pin-dot { fill: var(--ink); stroke: var(--paper); stroke-width: 1.4; }
+    #alley-map-sketch .pin-gate { fill: var(--route); }
+    #alley-map-sketch .pin-wild { fill: color-mix(in srgb, var(--green, #39794a) 47%, var(--ink)); }
+    #alley-map-sketch .pin-event { fill: var(--portal); }
+    #alley-map-sketch .pin-letter { fill: var(--paper); font-family: system-ui, sans-serif; font-weight: 500; }
+    #alley-map-sketch .description { margin: .5rem 0; color: var(--muted-map); }
+    #alley-map-sketch .key { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 199px), 1fr)); gap: .33rem .8rem; list-style: none; padding: 0; margin: .7rem 0 0; }
+    #alley-map-sketch .key li { display: flex; align-items: baseline; gap: .42rem; }
+    #alley-map-sketch .tag { flex: 0 0 1.3em; text-align: center; font-weight: 500; }
+    #alley-map-sketch .tag.gate { color: var(--route); }
+    #alley-map-sketch .tag.event { color: var(--portal); }
+    #alley-map-sketch .legend { display: flex; flex-wrap: wrap; gap: .55rem 1rem; margin: .65rem 0 0; color: var(--muted-map); }
+    #alley-map-sketch .legend span { display: inline-flex; gap: .35rem; align-items: center; }
+    #alley-map-sketch .legend i { width: 1.1em; border-top: 2px solid var(--route); }
+    #alley-map-sketch .legend .dashed { border-color: var(--portal); border-top-style: dashed; }
+  </style>
+  <h2>Alley Cat Sanctuary</h2>
+  <p class="intro text-small">Mặt bằng nhìn từ trên xuống · phác thảo bố cục</p>
+  <div data-atlas>
+    <div class="atlas" data-overview></div>
+    <div class="legend text-small" aria-label="Chú giải tuyến">
+      <span><i aria-hidden="true"></i>Thứ tự mở khu</span>
+      <span><i class="dashed" aria-hidden="true"></i>Dịch chuyển qua Community</span>
+    </div>
+  </div>
+  <div data-detail hidden>
+    <div class="bar">
+      <button type="button" class="btn" data-home>Tổng quan</button>
+      <label class="form-label">Khu vực<select class="form-select" data-area></select></label>
+      <label class="form-label">Bố cục<select class="form-select" data-mode>
+        <option value="draft">Phác thảo mới</option>
+        <option value="current">Map hiện tại</option>
+      </select></label>
+    </div>
+    <svg class="detail" role="img" aria-describedby="alley-map-detail-label" data-map></svg>
+    <p class="description text-small" id="alley-map-detail-label" aria-live="polite"></p>
+    <ol class="key" aria-label="Các điểm trên bản đồ" data-key></ol>
+    <div class="legend text-small" data-detail-legend hidden>
+      <span><i aria-hidden="true"></i>Lối đi đề xuất</span>
+      <span data-jump-legend hidden><i class="dashed" aria-hidden="true"></i>Đường nhảy qua mái</span>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.getElementById('alley-map-sketch');
+      const atlas = root.querySelector('[data-atlas]');
+      const overview = root.querySelector('[data-overview]');
+      const panel = root.querySelector('[data-detail]');
+      const area = root.querySelector('[data-area]');
+      const mode = root.querySelector('[data-mode]');
+      const map = root.querySelector('[data-map]');
+      const key = root.querySelector('[data-key]');
+      const description = root.querySelector('#alley-map-detail-label');
+      const legend = root.querySelector('[data-detail-legend]');
+      const jumpLegend = root.querySelector('[data-jump-legend]');
+
+      const rect = (kind, x, y, w, h, r = 0) => '<rect class="' + kind + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + r + '"/>';
+      const circle = (kind, x, y, r) => '<circle class="' + kind + '" cx="' + x + '" cy="' + y + '" r="' + r + '"/>';
+      const path = (kind, d) => '<path class="' + kind + '" d="' + d + '"/>';
+      const trees = (items) => items.map(p => circle('tree', ...p) + circle('grass', p[0]-2, p[1]-2, p[2]*.42)).join('');
+      const houses = (items) => items.map(([x,y,w,h]) => rect('roof',x,y,w,h,2) + path('line','M'+(x+5)+' '+(y+h/2)+'h'+(w-10))).join('');
+      const piers = (items) => items.map(([x,y,w,h]) => rect('deck',x,y,w,h,2) + path('line','M'+(x+8)+' '+(y+3)+'v'+(h-6)+'m'+(w-16)+' 0v-'+(h-6))).join('');
+      const ripples = (items) => items.map(([x,y,w]) => path('ripple','M'+x+' '+y+'q'+w/2+' -6 '+w+' 0m-12 8h7')).join('');
+      const route = d => path('walkway',d) + path('route',d);
+      const gate = (x,y,label) => [x,y,label,'gate'];
+      const wild = (x,y,label = 'Điểm mèo hoang') => [x,y,label,'wild'];
+      const event = (x,y,label) => [x,y,label,'event'];
+      const tileGrid = (x,y,cols,rows,dx,dy,w,h) => Array.from({length:cols*rows},(_,i) => rect('deck',x+(i%cols)*dx,y+Math.floor(i/cols)*dy,w,h,5)).join('');
+      const pin = (kind,x,y,r,label) => '<g><circle class="pin-dot pin-'+kind+'" cx="'+x+'" cy="'+y+'" r="'+r+'"/><text class="pin-letter" x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central">'+label+'</text></g>';
+
+      const areas = {
+        alley: {
+          name: 'The Alley',
+          current: [
+            '12 plot Sanctuary xếp theo lưới. Quầy mồi và cổng City Park nằm dọc phố.',
+            rect('land',28,33,544,294,10)+rect('deck',29,44,542,55,2)+tileGrid(61,112,5,2,100,70,90,60)+tileGrid(61,252,2,1,100,70,90,60)+houses([[65,36,72,13],[145,36,70,13],[235,36,60,13]]) ,
+            [[110,72,'Cụm thùng Scrap'],[380,72,'Quầy mồi'],gate(501,70,'Cổng City Park'),[215,199,'12 plot Sanctuary']]
+          ],
+          draft: [
+            'Phố chính nối quầy mồi với cổng City Park. Hai cụm sân Sanctuary gom 12 plot quanh một lối đi chung.',
+            rect('land',26,27,548,302,13)+rect('grass',50,121,501,177,16)+houses([[46,36,72,38],[135,36,77,38],[232,36,58,38],[317,36,66,38],[407,36,69,38]])+tileGrid(62,131,3,2,64,81,54,51)+tileGrid(347,131,3,2,64,81,54,51)+
+            route('M55 93H543 M301 93V294 M301 196H101Q54 196 54 226V280H253 M301 196H499Q547 196 547 226V280H347')+
+            trees([[80,113,9],[175,111,10],[233,269,12],[265,243,9],[332,260,11],[557,105,9],[519,310,10],[160,310,10]]),
+            [[115,88,'Thùng Scrap'],[393,86,'Quầy mồi'],gate(535,91,'Cổng City Park'),[176,149,'Sanctuary phía tây · 6 plot'],[395,149,'Sanctuary phía đông · 6 plot'],[301,171,'Sân chung'],event(303,294,'Bảng chỉ dẫn Trading Plaza · vào qua Community')]
+          ]
+        },
+        plot: {
+          name: 'Plot Sanctuary',
+          current: [
+            'Mặt bằng tiêu biểu của một plot. Các bát mở dần theo cấp Sanctuary.',
+            rect('land',87,38,426,266,9)+rect('roof',87,281,426,23)+rect('deck',147,237,277,38,4)+rect('roof',418,236,70,43,4)+rect('roof',103,169,43,31,3)+
+            [254,325,378].map(x=>circle('deck',x,183,10)).join('')+[220,349].map(x=>circle('deck',x,152,10)).join('')+circle('grass',446,183,13),
+            [gate(299,101,'Điểm vào plot'),[128,185,'Đống carton lấy mồi'],[310,183,'Dãy bát dụ mèo'],[446,183,'Bát ăn'],[293,255,'Thảm Crew'],[457,255,'Chỗ trú · nâng cấp']]
+          ],
+          draft: [
+            'Từ lối vào có thể chạm ngay tới carton và bát dụ. Sân nghỉ và chỗ nâng cấp nằm phía trong.',
+            rect('land',73,28,456,296,15)+rect('grass',90,61,422,242,12)+route('M299 31V268 M299 131H143 M299 131H452')+
+            rect('deck',139,75,142,87,11)+rect('deck',328,76,137,86,11)+rect('deck',166,211,255,68,15)+
+            houses([[391,228,97,67],[104,87,61,52]])+
+            [188,215,242].map(x=>circle('roof',x,128,9)).join('')+[200,230].map(x=>circle('roof',x,101,9)).join('')+circle('roof',406,119,13)+
+            trees([[104,211,18],[143,281,13],[476,193,14],[491,65,10],[335,291,12]]),
+            [gate(299,43,'Lối vào từ sân chung'),[131,112,'Đống carton lấy mồi'],[229,143,'5 vị trí bát dụ'],[407,119,'Bát ăn'],[259,243,'Sân nghỉ Crew'],[444,258,'Nhà trú · nâng cấp'],[471,181,'Cat Tree và đồ nội thất']]
+          ]
+        },
+        park: {
+          name: 'City Park',
+          current: [
+            'Đường vườn chạy dọc. Hồ và bến câu ở phía đông, cổng Old Town ở phía tây bắc.',
+            rect('grass',56,36,484,289,12)+rect('deck',272,59,62,244,4)+rect('water',352,105,143,114,4)+rect('deck',342,146,34,32,3)+
+            trees([[111,75,14],[142,237,15],[472,69,14],[477,258,14]])+ripples([[391,132,51],[413,186,39]]),
+            [gate(302,285,'Về The Alley'),gate(112,80,'Cổng Old Town'),[365,161,'Bến câu cá'],wild(205,127),wild(194,241)]
+          ],
+          draft: [
+            'Lối đi vòng quanh hồ nối bến câu, bụi cây có mèo và đường tắt tới cổng Old Town.',
+            rect('grass',31,26,537,303,23)+path('water','M250 102Q306 69 390 102Q458 142 432 203Q416 248 337 237Q273 241 240 205Q219 163 250 102Z')+
+            route('M297 301V269 C173 278 161 188 193 120 C232 55 375 46 455 111 C534 174 475 277 297 269 M194 120L99 64')+
+            piers([[400,151,66,24]])+trees([[62,106,15],[104,136,18],[134,173,11],[90,267,21],[142,289,16],[464,61,17],[506,102,14],[522,239,19],[475,287,13],[374,58,9]])+ripples([[279,133,67],[339,185,60],[262,207,27]]),
+            [gate(298,305,'Lối về The Alley'),gate(97,63,'Cổng Old Town'),[439,163,'Bến câu cá'],wild(126,214,'Mèo hoang ở bụi cây'),wild(484,97,'Mèo hoang ở vườn phía đông'),[297,159,'Hồ công viên']]
+          ]
+        },
+        town: {
+          name: 'Old Town',
+          current: [
+            'Café ở mép nam quảng trường. Cổng về Park và cổng Pier cùng nằm ở mép bắc.',
+            rect('land',53,37,494,290,9)+rect('deck',208,198,188,91,4)+houses([[218,249,170,67],[66,99,21,166],[513,99,21,166]])+trees([[400,238,16],[132,111,10]])+circle('roof',255,216,8)+circle('roof',348,216,8),
+            [gate(300,67,'Về City Park'),gate(440,67,"Cổng Fisherman's Pier"),[301,226,'Café · quầy Smoked Salmon'],[432,244,'Rương ẩn · Treasure Sense'],wild(176,200),wild(432,147)]
+          ],
+          draft: [
+            'Quảng trường dẫn thẳng ra cảng. Hẻm sau vườn café tạo một nhánh khám phá và quay về phố chính.',
+            rect('land',26,27,549,304,13)+houses([[55,48,115,64],[197,48,89,56],[308,48,123,58],[457,46,91,68],[61,224,106,69],[187,245,136,58],[459,228,84,71]])+
+            rect('deck',73,144,254,65,18)+rect('deck',104,200,106,46,5)+rect('grass',374,210,63,69,10)+rect('roof',346,260,38,29,3)+
+            route('M55 187H130Q197 115 296 167H543 M322 167V233Q322 303 421 301Q454 301 454 253V167')+
+            trees([[102,137,11],[226,219,12],[402,236,13],[428,264,11],[487,130,12],[525,204,11]])+circle('roof',159,209,8)+circle('roof',184,211,8),
+            [gate(55,187,'Lối về City Park'),[149,231,'Café · Smoked Salmon'],[235,154,'Quảng trường đá'],[402,254,'Rương ẩn · Treasure Sense'],wild(342,226,'Mèo hoang trong hẻm sau'),wild(479,126,'Mèo hoang gần lối cảng'),gate(541,167,'Cổng ra cảng')]
+          ]
+        },
+        pier: {
+          name: "Fisherman's Pier",
+          current: [
+            'Sàn cảng hình chữ nhật, bến câu phía đông, quầy Bluefin ở phía tây.',
+            rect('water',343,27,230,300,15)+rect('deck',56,48,391,269,7)+piers([[393,143,58,48]])+houses([[145,105,45,31],[245,112,32,25]])+ripples([[477,79,48],[489,185,49],[470,284,72]]),
+            [gate(88,242,'Về Old Town'),gate(251,64,'Cổng Rooftops'),[165,118,'Quầy Bluefin Tuna'],[418,165,'Điểm câu cá'],wild(206,224),wild(289,241),event(199,263,'Khu nhặt Bluefin khi có Fish Truck Spill')]
+          ],
+          draft: [
+            'Tách bến câu khỏi sân xe cá. Đường ven nước chạy qua chợ cá tới lối lên mái.',
+            rect('water',26,27,548,302,15)+path('land','M29 29H353V78H334V129H372V198H333V328H29Z')+
+            piers([[313,76,200,33],[336,143,191,38],[325,214,180,29]])+
+            houses([[67,42,85,44],[174,45,99,47],[65,227,83,65],[194,258,115,43]])+
+            rect('deck',151,129,113,67,12)+rect('roof',174,147,42,25,4)+rect('land',209,150,14,18,2)+
+            route('M51 119H272Q304 119 304 87V75 M51 119V213H281Q304 213 304 185V159H498')+
+            ripples([[376,45,53],[406,127,46],[461,195,55],[382,272,63],[488,294,39]]),
+            [gate(51,118,'Lối về Old Town'),[220,71,'Quầy Bluefin Tuna'],event(202,161,'Sân sự kiện Fish Truck Spill'),[487,164,'Bến câu cá'],wild(354,229,'Mèo hoang trên cầu gỗ'),wild(250,231,'Mèo hoang cạnh kho'),gate(305,75,'Lối lên Mansion Rooftops')]
+          ]
+        },
+        roofs: {
+          name: 'Mansion Rooftops',
+          current: [
+            'Sàn mái chính ở cao độ Y ≈ 28 stud. Quầy Golden Koi và hai điểm mèo nằm trên sàn.',
+            rect('high',78,38,444,285,7)+rect('deck',89,50,422,258,5)+path('line','M90 64H508M103 77V291M496 77V291M103 291H496')+houses([[154,102,58,40],[357,94,78,31],[353,213,56,32]]),
+            [gate(300,287,'Lối về Fisherman’s Pier'),event(191,139,'Quầy Golden Koi'),wild(211,213,'Điểm mèo hoang · gần cột sáng Blood Moon'),wild(403,126)]
+          ],
+          draft: [
+            'Tuyến thấp nối lối lên với quầy Golden Koi. Tuyến cao có hai nhịp nhảy dẫn sang sân Blood Moon.',
+            rect('land',30,31,542,297,14)+
+            rect('deck',58,200,166,99,9)+rect('deck',244,216,139,81,8)+rect('high',231,53,141,93,8)+rect('high',418,47,128,100,9)+rect('high',461,184,85,101,7)+rect('deck',70,62,101,85,8)+
+            rect('deck',222,241,24,23,3)+rect('deck',333,146,23,70,3)+
+            route('M80 260H352V123')+path('jump','M352 115Q388 77 457 91 M484 121Q520 150 503 207')+
+            houses([[93,214,83,31],[90,75,55,38],[267,69,58,25],[447,66,75,22]])+trees([[70,216,9],[266,275,9],[516,275,10]])+circle('deck',476,117,21),
+            [gate(80,260,'Lối về Fisherman’s Pier'),event(278,262,'Quầy Golden Koi'),[351,116,'Mái giữa · điểm lấy đà'],event(478,117,'Sân Blood Moon'),wild(505,226,'Mèo hoang ở mái cao'),wild(267,169,'Mèo hoang cạnh đường leo')]
+          ]
+        },
+        plaza: {
+          name: 'Trading Plaza',
+          current: [
+            'Place riêng. Sân chợ có hai quầy, với điểm đến và vùng giao dịch ở giữa.',
+            rect('deck',102,43,397,284,9)+circle('land',300,187,123)+houses([[157,127,76,27],[367,127,76,27]]),
+            [gate(300,187,'Điểm đến qua Community'),[195,141,'Quầy giao dịch phía tây'],[404,141,'Quầy giao dịch phía đông'],[300,257,'Vùng tìm người để giao dịch']]
+          ],
+          draft: [
+            'Sân giao dịch ở giữa. Quầy, bảng xếp hạng và góc chờ nằm quanh mép sân.',
+            rect('deck',36,29,528,300,16)+rect('land',54,44,492,273,14)+
+            circle('deck',300,163,94)+circle('land',300,163,72)+
+            houses([[80,105,93,40],[427,105,93,40],[79,201,93,39],[428,201,93,39],[243,50,114,28]])+
+            route('M299 299V242 M174 177H225 M374 177H427')+
+            trees([[62,71,12],[534,71,12],[63,286,13],[537,283,13],[192,284,10],[409,285,10]]),
+            [gate(300,292,'Điểm đến · Community'),[300,166,'Sân gặp và trao đổi mèo'],[129,125,'Quầy phía tây'],[473,125,'Quầy phía đông'],[301,65,'Bảng xếp hạng'],[472,220,'Góc chờ']]
+          ]
+        }
+      };
+
+      const nodes = [
+        ['alley',104,98,'The Alley','M40 26H166Q190 30 186 63L178 91H30Q19 66 21 46Z','land'],
+        ['park',300,98,'City Park','M237 25Q268 9 325 15Q369 22 372 51L361 92H234Q217 44 237 25Z','grass'],
+        ['town',496,98,'Old Town','M420 31L473 17L562 23L582 51L572 87H421Z','land'],
+        ['pier',496,237,'Bến cảng','M421 152H519V164H557V179H516V195H573V216H433Z','deck'],
+        ['roofs',300,237,'Rooftops','M227 183H268V150H313V165H357V148H374V216H230Z','high'],
+        ['plaza',104,237,'Trading Plaza','M34 151H172L186 164V212L167 225H35L24 211V164Z','deck']
+      ];
+
+      const atlasMarks =
+        path('water','M489 128Q558 116 600 137V263H547L559 217H517Z')+
+        path('route','M174 67H231 M369 67H425 M496 121V147 M420 189H374 M200 62l6 5-6 5 M398 62l6 5-6 5 M491 133l5 6 5-6 M402 184l-6 5 6 5')+
+        path('portal','M104 123V150')+
+        nodes.map(([, , , ,d,kind])=>path(kind,d)).join('')+
+        houses([[39,37,31,18],[78,37,31,18],[118,37,38,18],[42,67,25,17],[81,67,25,17],[120,67,29,17],[434,40,33,21],[479,32,35,22],[527,41,34,21]])+
+        path('water','M283 40Q314 22 337 37Q358 59 337 72Q302 82 282 66Z')+
+        trees([[251,44,10],[266,71,9],[354,37,7],[346,77,7]])+
+        circle('deck',496,68,14)+
+        piers([[502,165,51,13],[502,196,60,13]])+
+        houses([[236,186,33,19],[276,162,37,36],[318,182,35,23]])+
+        circle('land',104,185,23)+houses([[41,165,33,17],[135,165,32,17]])+
+        ripples([[563,151,25],[572,225,23]]);
+      overview.innerHTML = '<svg viewBox="0 0 600 262" role="img" aria-label="Tuyến mở khu đi từ The Alley qua City Park, Old Town, Fisherman’s Pier đến Mansion Rooftops. Trading Plaza là một place riêng đi qua Community.">'+atlasMarks+'</svg>'+
+        nodes.map(([id,x,y,label])=>'<button type="button" class="btn" data-zone="'+id+'" style="left:'+(x/6)+'%;top:'+(y/2.62)+'%">'+label+'</button>').join('');
+      area.innerHTML=Object.entries(areas).map(([id,item])=>'<option value="'+id+'">'+item.name+'</option>').join('');
+
+      let selected='alley';
+      let lastOverviewButton;
+      const letters='ABCDEFGH';
+      function draw() {
+        const item=areas[selected];
+        const [caption,paint,markers]=item[mode.value];
+        const width=Math.max(1,Math.round(map.getBoundingClientRect().width));
+        const scale=width/600;
+        const height=Math.ceil(352*scale);
+        map.setAttribute('viewBox','0 0 '+width+' '+height);
+        map.setAttribute('aria-label',item.name+' — '+(mode.value==='draft'?'Phác thảo mới':'Bố cục hiện tại'));
+        map.innerHTML='<g transform="scale('+scale+')">'+paint+'</g>'+
+          markers.map(([x,y,,kind='point'],i)=>pin(kind,x*scale,y*scale,scale<.62?8.7:10.5,letters[i])).join('');
+        key.innerHTML=markers.map(([, ,label,kind='point'],i)=>'<li><span class="tag '+kind+'">'+letters[i]+'</span><span>'+label+'</span></li>').join('');
+        description.textContent=caption;
+        legend.hidden=mode.value!=='draft';
+        jumpLegend.hidden=selected!=='roofs';
+      }
+      function showDetail(zone) {
+        selected=zone;
+        area.value=zone;
+        atlas.hidden=true;
+        panel.hidden=false;
+        draw();
+      }
+      function saveView() {
+        window.openai?.setWidgetState?.({ modelContent: { zone: panel.hidden ? null : selected, layout: mode.value } })?.catch(() => {});
+      }
+      function restoreView(state) {
+        const saved=state?.modelContent ?? state;
+        if (!saved || !['draft','current'].includes(saved.layout)) return;
+        mode.value=saved.layout;
+        if (Object.hasOwn(areas,saved.zone)) {
+          showDetail(saved.zone);
+        } else {
+          panel.hidden=true;
+          atlas.hidden=false;
+        }
+      }
+      overview.addEventListener('click', event => {
+        const button=event.target.closest('button[data-zone]');
+        if (!button) return;
+        lastOverviewButton=button;
+        showDetail(button.dataset.zone);
+        area.focus();
+        saveView();
+      });
+      root.querySelector('[data-home]').addEventListener('click', () => {
+        panel.hidden=true;
+        atlas.hidden=false;
+        (lastOverviewButton ?? overview.querySelector('button[data-zone]')).focus();
+        saveView();
+      });
+      area.addEventListener('change', () => {
+        selected=area.value;
+        draw();
+        saveView();
+      });
+      mode.addEventListener('change', () => {
+        draw();
+        saveView();
+      });
+      new ResizeObserver(() => { if (!panel.hidden) draw(); }).observe(panel);
+      restoreView(window.openai?.widgetState);
+      window.addEventListener('openai:set_globals', event => restoreView(event.detail?.globals?.widgetState));
+    })();
+  </script>
+</section>

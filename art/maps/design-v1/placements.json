@@ -1,0 +1,4846 @@
+{
+  "revision": "P01",
+  "units": "stud",
+  "status": "proposed layout for review",
+  "axes": {
+    "x": "right/east",
+    "z": "down/south",
+    "y": "up"
+  },
+  "pivot_rule": "placement x,z is footprint center; y is bottom surface; rotation_y in degrees",
+  "model_front": "+Z at rotation_y=0; rotation_y follows the right-hand rule around +Y",
+  "plot_rule": "L-01 P01 entries instantiate the entire L-02 layout. Plot furniture shown on L-01 is illustrative and not listed twice.",
+  "world_rule": "world x,z = local x,z + sheet origin; L-02 is a repeatable local detail; L-07 is another Place",
+  "sheets": [
+    {
+      "sheet": "L-00",
+      "title": "DISTRICT MASTERPLAN",
+      "size_x": 1260,
+      "size_z": 560,
+      "origin_x": 0,
+      "origin_z": 0,
+      "base_y": 0,
+      "placements": [],
+      "interactions": [
+        {
+          "id": "A",
+          "label": "The Alley - khởi đầu, 12 plot và quầy mồi.",
+          "kind": "interaction",
+          "x": 200,
+          "y": 0,
+          "z": 390
+        },
+        {
+          "id": "B",
+          "label": "City Park - hồ câu, mèo Uncommon.",
+          "kind": "interaction",
+          "x": 540,
+          "y": 0,
+          "z": 390
+        },
+        {
+          "id": "C",
+          "label": "Old Town - café, rương ẩn, mèo Rare.",
+          "kind": "interaction",
+          "x": 805,
+          "y": 0,
+          "z": 392
+        },
+        {
+          "id": "D",
+          "label": "Fisherman's Pier - cá, event, mèo Epic.",
+          "kind": "interaction",
+          "x": 1090,
+          "y": 0,
+          "z": 450
+        },
+        {
+          "id": "E",
+          "label": "Mansion Rooftops - High Jumper, Blood Moon.",
+          "kind": "interaction",
+          "x": 1100,
+          "y": 0,
+          "z": 150
+        },
+        {
+          "id": "F",
+          "label": "Trading Plaza - sub-place xã hội độc lập.",
+          "kind": "interaction",
+          "x": 170,
+          "y": 0,
+          "z": 143
+        }
+      ],
+      "circulation": [
+        {
+          "points": [
+            [
+              400,
+              390
+            ],
+            [
+              420,
+              390
+            ]
+          ],
+          "width": 12,
+          "y": 0
+        },
+        {
+          "points": [
+            [
+              660,
+              350
+            ],
+            [
+              680,
+              350
+            ]
+          ],
+          "width": 12,
+          "y": 0
+        },
+        {
+          "points": [
+            [
+              940,
+              450
+            ],
+            [
+              960,
+              450
+            ]
+          ],
+          "width": 12,
+          "y": 0
+        },
+        {
+          "points": [
+            [
+              0,
+              390
+            ],
+            [
+              400,
+              390
+            ]
+          ],
+          "width": 24,
+          "y": 0
+        },
+        {
+          "points": [
+            [
+              200,
+              390
+            ],
+            [
+              200,
+              540
+            ]
+          ],
+          "width": 16,
+          "y": 0
+        },
+        {
+          "points": [
+            [
+              680,
+              350
+            ],
+            [
+              770,
+              350
+            ],
+            [
+              810,
+              391
+            ],
+            [
+              868,
+              391
+            ],
+            [
+              888,
+              450
+            ],
+            [
+              940,
+              450
+            ]
+          ],
+          "width": 18,
+          "y": 0
+        }
+      ],
+      "vertical_connections": [
+        {
+          "kind": "gate teleport",
+          "start": [
+            1000,
+            0,
+            280
+          ],
+          "end": [
+            1000,
+            28,
+            260
+          ]
+        }
+      ],
+      "slug": "00-district-masterplan"
+    },
+    {
+      "sheet": "L-01",
+      "title": "THE ALLEY",
+      "size_x": 400,
+      "size_z": 280,
+      "origin_x": 0,
+      "origin_z": 280,
+      "base_y": 0,
+      "placements": [
+        {
+          "map": "L-01",
+          "instance": "L-01-001",
+          "asset": "B01",
+          "name": "Nhà phố module",
+          "x": 26,
+          "y": 0,
+          "z": 33,
+          "size_x": 38,
+          "size_y": 24,
+          "size_z": 30,
+          "rotation_y": 0,
+          "footprint_x": 38.0,
+          "footprint_z": 30.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-002",
+          "asset": "B01",
+          "name": "Nhà phố module",
+          "x": 74,
+          "y": 0,
+          "z": 33,
+          "size_x": 42,
+          "size_y": 28,
+          "size_z": 30,
+          "rotation_y": 0,
+          "footprint_x": 42.0,
+          "footprint_z": 30.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-003",
+          "asset": "B01",
+          "name": "Nhà phố module",
+          "x": 123,
+          "y": 0,
+          "z": 33,
+          "size_x": 36,
+          "size_y": 32,
+          "size_z": 30,
+          "rotation_y": 0,
+          "footprint_x": 36.0,
+          "footprint_z": 30.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-004",
+          "asset": "B01",
+          "name": "Nhà phố module",
+          "x": 170,
+          "y": 0,
+          "z": 33,
+          "size_x": 28,
+          "size_y": 24,
+          "size_z": 30,
+          "rotation_y": 0,
+          "footprint_x": 28.0,
+          "footprint_z": 30.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-005",
+          "asset": "B01",
+          "name": "Nhà phố module",
+          "x": 231,
+          "y": 0,
+          "z": 33,
+          "size_x": 36,
+          "size_y": 28,
+          "size_z": 30,
+          "rotation_y": 0,
+          "footprint_x": 36.0,
+          "footprint_z": 30.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-006",
+          "asset": "B01",
+          "name": "Nhà phố module",
+          "x": 278,
+          "y": 0,
+          "z": 33,
+          "size_x": 38,
+          "size_y": 32,
+          "size_z": 30,
+          "rotation_y": 0,
+          "footprint_x": 38.0,
+          "footprint_z": 30.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-007",
+          "asset": "B01",
+          "name": "Nhà phố module",
+          "x": 326,
+          "y": 0,
+          "z": 33,
+          "size_x": 38,
+          "size_y": 24,
+          "size_z": 30,
+          "rotation_y": 0,
+          "footprint_x": 38.0,
+          "footprint_z": 30.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-008",
+          "asset": "B01",
+          "name": "Nhà phố module",
+          "x": 373,
+          "y": 0,
+          "z": 33,
+          "size_x": 32,
+          "size_y": 28,
+          "size_z": 30,
+          "rotation_y": 0,
+          "footprint_x": 32.0,
+          "footprint_z": 30.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-009",
+          "asset": "P01",
+          "name": "Lô Sanctuary",
+          "x": 44,
+          "y": 0,
+          "z": 156,
+          "size_x": 48,
+          "size_y": 0.6,
+          "size_z": 48,
+          "rotation_y": 0,
+          "footprint_x": 48.0,
+          "footprint_z": 48.0,
+          "status": "plot footprint; use L-02"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-010",
+          "asset": "P01",
+          "name": "Lô Sanctuary",
+          "x": 100,
+          "y": 0,
+          "z": 156,
+          "size_x": 48,
+          "size_y": 0.6,
+          "size_z": 48,
+          "rotation_y": 0,
+          "footprint_x": 48.0,
+          "footprint_z": 48.0,
+          "status": "plot footprint; use L-02"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-011",
+          "asset": "P01",
+          "name": "Lô Sanctuary",
+          "x": 156,
+          "y": 0,
+          "z": 156,
+          "size_x": 48,
+          "size_y": 0.6,
+          "size_z": 48,
+          "rotation_y": 0,
+          "footprint_x": 48.0,
+          "footprint_z": 48.0,
+          "status": "plot footprint; use L-02"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-012",
+          "asset": "P01",
+          "name": "Lô Sanctuary",
+          "x": 244,
+          "y": 0,
+          "z": 156,
+          "size_x": 48,
+          "size_y": 0.6,
+          "size_z": 48,
+          "rotation_y": 0,
+          "footprint_x": 48.0,
+          "footprint_z": 48.0,
+          "status": "plot footprint; use L-02"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-013",
+          "asset": "P01",
+          "name": "Lô Sanctuary",
+          "x": 300,
+          "y": 0,
+          "z": 156,
+          "size_x": 48,
+          "size_y": 0.6,
+          "size_z": 48,
+          "rotation_y": 0,
+          "footprint_x": 48.0,
+          "footprint_z": 48.0,
+          "status": "plot footprint; use L-02"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-014",
+          "asset": "P01",
+          "name": "Lô Sanctuary",
+          "x": 356,
+          "y": 0,
+          "z": 156,
+          "size_x": 48,
+          "size_y": 0.6,
+          "size_z": 48,
+          "rotation_y": 0,
+          "footprint_x": 48.0,
+          "footprint_z": 48.0,
+          "status": "plot footprint; use L-02"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-015",
+          "asset": "P01",
+          "name": "Lô Sanctuary",
+          "x": 44,
+          "y": 0,
+          "z": 220,
+          "size_x": 48,
+          "size_y": 0.6,
+          "size_z": 48,
+          "rotation_y": 0,
+          "footprint_x": 48.0,
+          "footprint_z": 48.0,
+          "status": "plot footprint; use L-02"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-016",
+          "asset": "P01",
+          "name": "Lô Sanctuary",
+          "x": 100,
+          "y": 0,
+          "z": 220,
+          "size_x": 48,
+          "size_y": 0.6,
+          "size_z": 48,
+          "rotation_y": 0,
+          "footprint_x": 48.0,
+          "footprint_z": 48.0,
+          "status": "plot footprint; use L-02"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-017",
+          "asset": "P01",
+          "name": "Lô Sanctuary",
+          "x": 156,
+          "y": 0,
+          "z": 220,
+          "size_x": 48,
+          "size_y": 0.6,
+          "size_z": 48,
+          "rotation_y": 0,
+          "footprint_x": 48.0,
+          "footprint_z": 48.0,
+          "status": "plot footprint; use L-02"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-018",
+          "asset": "P01",
+          "name": "Lô Sanctuary",
+          "x": 244,
+          "y": 0,
+          "z": 220,
+          "size_x": 48,
+          "size_y": 0.6,
+          "size_z": 48,
+          "rotation_y": 0,
+          "footprint_x": 48.0,
+          "footprint_z": 48.0,
+          "status": "plot footprint; use L-02"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-019",
+          "asset": "P01",
+          "name": "Lô Sanctuary",
+          "x": 300,
+          "y": 0,
+          "z": 220,
+          "size_x": 48,
+          "size_y": 0.6,
+          "size_z": 48,
+          "rotation_y": 0,
+          "footprint_x": 48.0,
+          "footprint_z": 48.0,
+          "status": "plot footprint; use L-02"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-020",
+          "asset": "P01",
+          "name": "Lô Sanctuary",
+          "x": 356,
+          "y": 0,
+          "z": 220,
+          "size_x": 48,
+          "size_y": 0.6,
+          "size_z": 48,
+          "rotation_y": 0,
+          "footprint_x": 48.0,
+          "footprint_z": 48.0,
+          "status": "plot footprint; use L-02"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-021",
+          "asset": "F04",
+          "name": "Thùng carton / Scrap",
+          "x": 54,
+          "y": 0,
+          "z": 68,
+          "size_x": 6,
+          "size_y": 4,
+          "size_z": 5,
+          "rotation_y": 0,
+          "footprint_x": 6.0,
+          "footprint_z": 5.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-022",
+          "asset": "F04",
+          "name": "Thùng carton / Scrap",
+          "x": 134,
+          "y": 0,
+          "z": 68,
+          "size_x": 6,
+          "size_y": 4,
+          "size_z": 5,
+          "rotation_y": 0,
+          "footprint_x": 6.0,
+          "footprint_z": 5.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-023",
+          "asset": "F04",
+          "name": "Thùng carton / Scrap",
+          "x": 307,
+          "y": 0,
+          "z": 68,
+          "size_x": 6,
+          "size_y": 4,
+          "size_z": 5,
+          "rotation_y": 0,
+          "footprint_x": 6.0,
+          "footprint_z": 5.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-024",
+          "asset": "S01",
+          "name": "Quầy mồi / bán cá",
+          "x": 252,
+          "y": 0,
+          "z": 66,
+          "size_x": 16,
+          "size_y": 8,
+          "size_z": 8,
+          "rotation_y": 0,
+          "footprint_x": 16.0,
+          "footprint_z": 8.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-025",
+          "asset": "S01",
+          "name": "Quầy mồi / bán cá",
+          "x": 277,
+          "y": 0,
+          "z": 66,
+          "size_x": 12,
+          "size_y": 8,
+          "size_z": 8,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 8.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-026",
+          "asset": "S03",
+          "name": "Bảng chỉ dẫn",
+          "x": 201,
+          "y": 0,
+          "z": 88,
+          "size_x": 8,
+          "size_y": 7,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 8.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-027",
+          "asset": "S04",
+          "name": "Bảng xếp hạng",
+          "x": 201,
+          "y": 0,
+          "z": 266,
+          "size_x": 22,
+          "size_y": 10,
+          "size_z": 3,
+          "rotation_y": 0,
+          "footprint_x": 22.0,
+          "footprint_z": 3.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-028",
+          "asset": "S05",
+          "name": "Cổng khu",
+          "x": 391,
+          "y": 0,
+          "z": 110,
+          "size_x": 14,
+          "size_y": 12,
+          "size_z": 4,
+          "rotation_y": 0,
+          "footprint_x": 14.0,
+          "footprint_z": 4.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-029",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 12,
+          "y": 0,
+          "z": 90,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-030",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 113,
+          "y": 0,
+          "z": 90,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-031",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 189,
+          "y": 0,
+          "z": 130,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-032",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 211,
+          "y": 0,
+          "z": 130,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-033",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 390,
+          "y": 0,
+          "z": 140,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-034",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 390,
+          "y": 0,
+          "z": 262,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-035",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 12,
+          "y": 0,
+          "z": 262,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-036",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 194,
+          "y": 0,
+          "z": 258,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-037",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 15,
+          "y": 0,
+          "z": 63,
+          "size_x": 12,
+          "size_y": 20,
+          "size_z": 12,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 12.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-038",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 190,
+          "y": 0,
+          "z": 28,
+          "size_x": 12,
+          "size_y": 20,
+          "size_z": 12,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 12.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-039",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 211,
+          "y": 0,
+          "z": 28,
+          "size_x": 12,
+          "size_y": 20,
+          "size_z": 12,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 12.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-040",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 385,
+          "y": 0,
+          "z": 62,
+          "size_x": 12,
+          "size_y": 20,
+          "size_z": 12,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 12.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-041",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 11,
+          "y": 0,
+          "z": 161,
+          "size_x": 12,
+          "size_y": 20,
+          "size_z": 12,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 12.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-042",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 389,
+          "y": 0,
+          "z": 164,
+          "size_x": 12,
+          "size_y": 20,
+          "size_z": 12,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 12.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-043",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 187,
+          "y": 0,
+          "z": 222,
+          "size_x": 9,
+          "size_y": 15,
+          "size_z": 9,
+          "rotation_y": 0,
+          "footprint_x": 9.0,
+          "footprint_z": 9.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-044",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 213,
+          "y": 0,
+          "z": 222,
+          "size_x": 9,
+          "size_y": 15,
+          "size_z": 9,
+          "rotation_y": 0,
+          "footprint_x": 9.0,
+          "footprint_z": 9.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-045",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 60,
+          "y": 0,
+          "z": 268,
+          "size_x": 12,
+          "size_y": 20,
+          "size_z": 12,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 12.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-046",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 332,
+          "y": 0,
+          "z": 268,
+          "size_x": 12,
+          "size_y": 20,
+          "size_z": 12,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 12.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-047",
+          "asset": "F01",
+          "name": "Ghế công viên",
+          "x": 187,
+          "y": 0,
+          "z": 264,
+          "size_x": 8,
+          "size_y": 3,
+          "size_z": 3,
+          "rotation_y": 0,
+          "footprint_x": 8.0,
+          "footprint_z": 3.0,
+          "status": "build"
+        },
+        {
+          "map": "L-01",
+          "instance": "L-01-048",
+          "asset": "F01",
+          "name": "Ghế công viên",
+          "x": 216,
+          "y": 0,
+          "z": 264,
+          "size_x": 8,
+          "size_y": 3,
+          "size_z": 3,
+          "rotation_y": 0,
+          "footprint_x": 8.0,
+          "footprint_z": 3.0,
+          "status": "build"
+        }
+      ],
+      "interactions": [
+        {
+          "id": "A",
+          "label": "Sân hướng dẫn, bảng chỉ dẫn và hướng tới Sanctuary.",
+          "kind": "interaction",
+          "x": 200,
+          "y": 0,
+          "z": 110
+        },
+        {
+          "id": "B",
+          "label": "Hai quầy Dried Sardine / Fresh Mackerel.",
+          "kind": "interaction",
+          "x": 252,
+          "y": 0,
+          "z": 66
+        },
+        {
+          "id": "C",
+          "label": "Cổng City Park ở cuối trục phố.",
+          "kind": "interaction",
+          "x": 391,
+          "y": 0,
+          "z": 110
+        },
+        {
+          "id": "D",
+          "label": "Trục sân chung; nhánh vào 12 plot.",
+          "kind": "interaction",
+          "x": 200,
+          "y": 0,
+          "z": 223
+        },
+        {
+          "id": "E",
+          "label": "Bảng xếp hạng và chỉ dẫn vào Trading Plaza.",
+          "kind": "interaction",
+          "x": 201,
+          "y": 0,
+          "z": 266
+        }
+      ],
+      "circulation": [
+        {
+          "points": [
+            [
+              0,
+              110
+            ],
+            [
+              400,
+              110
+            ]
+          ],
+          "width": 24,
+          "y": 0
+        },
+        {
+          "points": [
+            [
+              200,
+              110
+            ],
+            [
+              200,
+              259
+            ]
+          ],
+          "width": 16,
+          "y": 0
+        },
+        {
+          "points": [
+            [
+              8,
+              188
+            ],
+            [
+              392,
+              188
+            ]
+          ],
+          "width": 12,
+          "y": 0
+        },
+        {
+          "points": [
+            [
+              8,
+              252
+            ],
+            [
+              392,
+              252
+            ]
+          ],
+          "width": 10,
+          "y": 0
+        },
+        {
+          "points": [
+            [
+              44,
+              132
+            ],
+            [
+              44,
+              157
+            ]
+          ],
+          "width": 5,
+          "y": 0
+        },
+        {
+          "points": [
+            [
+              100,
+              132
+            ],
+            [
+              100,
+              157
+            ]
+          ],
+          "width": 5,
+          "y": 0
+        },
+        {
+          "points": [
+            [
+              156,
+              132
+            ],
+            [
+              156,
+              157
+            ]
+          ],
+          "width": 5,
+          "y": 0
+        },
+        {
+          "points": [
+            [
+              244,
+              132
+            ],
+            [
+              244,
+              157
+            ]
+          ],
+          "width": 5,
+          "y": 0
+        },
+        {
+          "points": [
+            [
+              300,
+              132
+            ],
+            [
+              300,
+              157
+            ]
+          ],
+          "width": 5,
+          "y": 0
+        },
+        {
+          "points": [
+            [
+              356,
+              132
+            ],
+            [
+              356,
+              157
+            ]
+          ],
+          "width": 5,
+          "y": 0
+        },
+        {
+          "points": [
+            [
+              44,
+              196
+            ],
+            [
+              44,
+              221
+            ]
+          ],
+          "width": 5,
+          "y": 0
+        },
+        {
+          "points": [
+            [
+              100,
+              196
+            ],
+            [
+              100,
+              221
+            ]
+          ],
+          "width": 5,
+          "y": 0
+        },
+        {
+          "points": [
+            [
+              156,
+              196
+            ],
+            [
+              156,
+              221
+            ]
+          ],
+          "width": 5,
+          "y": 0
+        },
+        {
+          "points": [
+            [
+              244,
+              196
+            ],
+            [
+              244,
+              221
+            ]
+          ],
+          "width": 5,
+          "y": 0
+        },
+        {
+          "points": [
+            [
+              300,
+              196
+            ],
+            [
+              300,
+              221
+            ]
+          ],
+          "width": 5,
+          "y": 0
+        },
+        {
+          "points": [
+            [
+              356,
+              196
+            ],
+            [
+              356,
+              221
+            ]
+          ],
+          "width": 5,
+          "y": 0
+        }
+      ],
+      "vertical_connections": [],
+      "slug": "01-the-alley"
+    },
+    {
+      "sheet": "L-02",
+      "title": "SANCTUARY PLOT",
+      "size_x": 48,
+      "size_z": 48,
+      "origin_x": 0,
+      "origin_z": 0,
+      "base_y": 0,
+      "placements": [
+        {
+          "map": "L-02",
+          "instance": "L-02-001",
+          "asset": "B04",
+          "name": "Nhà Sanctuary",
+          "x": 37,
+          "y": 0,
+          "z": 11,
+          "size_x": 14,
+          "size_y": 12,
+          "size_z": 14,
+          "rotation_y": 0,
+          "footprint_x": 14.0,
+          "footprint_z": 14.0,
+          "status": "build"
+        },
+        {
+          "map": "L-02",
+          "instance": "L-02-002",
+          "asset": "F04",
+          "name": "Thùng carton / Scrap",
+          "x": 7,
+          "y": 0,
+          "z": 5,
+          "size_x": 6,
+          "size_y": 4,
+          "size_z": 5,
+          "rotation_y": 0,
+          "footprint_x": 6.0,
+          "footprint_z": 5.0,
+          "status": "build"
+        },
+        {
+          "map": "L-02",
+          "instance": "L-02-003",
+          "asset": "H01",
+          "name": "Plot Crew lawn",
+          "x": 23,
+          "y": 0,
+          "z": 35,
+          "size_x": 30,
+          "size_y": 0.2,
+          "size_z": 16,
+          "rotation_y": 0,
+          "footprint_x": 30.0,
+          "footprint_z": 16.0,
+          "status": "build"
+        },
+        {
+          "map": "L-02",
+          "instance": "L-02-004",
+          "asset": "F05",
+          "name": "Bát dụ mèo",
+          "x": 8,
+          "y": 0,
+          "z": 12,
+          "size_x": 3,
+          "size_y": 1,
+          "size_z": 3,
+          "rotation_y": 0,
+          "footprint_x": 3.0,
+          "footprint_z": 3.0,
+          "status": "build"
+        },
+        {
+          "map": "L-02",
+          "instance": "L-02-005",
+          "asset": "F05",
+          "name": "Bát dụ mèo",
+          "x": 14,
+          "y": 0,
+          "z": 12,
+          "size_x": 3,
+          "size_y": 1,
+          "size_z": 3,
+          "rotation_y": 0,
+          "footprint_x": 3.0,
+          "footprint_z": 3.0,
+          "status": "build"
+        },
+        {
+          "map": "L-02",
+          "instance": "L-02-006",
+          "asset": "F05",
+          "name": "Bát dụ mèo",
+          "x": 20,
+          "y": 0,
+          "z": 12,
+          "size_x": 3,
+          "size_y": 1,
+          "size_z": 3,
+          "rotation_y": 0,
+          "footprint_x": 3.0,
+          "footprint_z": 3.0,
+          "status": "build"
+        },
+        {
+          "map": "L-02",
+          "instance": "L-02-007",
+          "asset": "F05",
+          "name": "Bát dụ mèo",
+          "x": 11,
+          "y": 0,
+          "z": 18,
+          "size_x": 3,
+          "size_y": 1,
+          "size_z": 3,
+          "rotation_y": 0,
+          "footprint_x": 3.0,
+          "footprint_z": 3.0,
+          "status": "build"
+        },
+        {
+          "map": "L-02",
+          "instance": "L-02-008",
+          "asset": "F05",
+          "name": "Bát dụ mèo",
+          "x": 17,
+          "y": 0,
+          "z": 18,
+          "size_x": 3,
+          "size_y": 1,
+          "size_z": 3,
+          "rotation_y": 0,
+          "footprint_x": 3.0,
+          "footprint_z": 3.0,
+          "status": "build"
+        },
+        {
+          "map": "L-02",
+          "instance": "L-02-009",
+          "asset": "F06",
+          "name": "Bát ăn",
+          "x": 33,
+          "y": 0,
+          "z": 20,
+          "size_x": 4,
+          "size_y": 1,
+          "size_z": 4,
+          "rotation_y": 0,
+          "footprint_x": 4.0,
+          "footprint_z": 4.0,
+          "status": "build"
+        },
+        {
+          "map": "L-02",
+          "instance": "L-02-010",
+          "asset": "F07",
+          "name": "Cat Tree",
+          "x": 42,
+          "y": 0,
+          "z": 32,
+          "size_x": 6,
+          "size_y": 9,
+          "size_z": 6,
+          "rotation_y": 0,
+          "footprint_x": 6.0,
+          "footprint_z": 6.0,
+          "status": "build"
+        },
+        {
+          "map": "L-02",
+          "instance": "L-02-011",
+          "asset": "F08",
+          "name": "Đệm / giường mèo",
+          "x": 10,
+          "y": 0,
+          "z": 33,
+          "size_x": 6,
+          "size_y": 1,
+          "size_z": 5,
+          "rotation_y": 0,
+          "footprint_x": 6.0,
+          "footprint_z": 5.0,
+          "status": "build"
+        },
+        {
+          "map": "L-02",
+          "instance": "L-02-012",
+          "asset": "F08",
+          "name": "Đệm / giường mèo",
+          "x": 16,
+          "y": 0,
+          "z": 39,
+          "size_x": 6,
+          "size_y": 1,
+          "size_z": 5,
+          "rotation_y": 0,
+          "footprint_x": 6.0,
+          "footprint_z": 5.0,
+          "status": "build"
+        },
+        {
+          "map": "L-02",
+          "instance": "L-02-013",
+          "asset": "F09",
+          "name": "Võng / ngai mèo",
+          "x": 39,
+          "y": 0,
+          "z": 42,
+          "size_x": 7,
+          "size_y": 5,
+          "size_z": 5,
+          "rotation_y": 0,
+          "footprint_x": 7.0,
+          "footprint_z": 5.0,
+          "status": "build"
+        },
+        {
+          "map": "L-02",
+          "instance": "L-02-014",
+          "asset": "T02",
+          "name": "Bồn cây",
+          "x": 9,
+          "y": 0,
+          "z": 45,
+          "size_x": 14,
+          "size_y": 2,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 14.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-02",
+          "instance": "L-02-015",
+          "asset": "T02",
+          "name": "Bồn cây",
+          "x": 45,
+          "y": 0,
+          "z": 13,
+          "size_x": 2,
+          "size_y": 2,
+          "size_z": 16,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 16.0,
+          "status": "build"
+        },
+        {
+          "map": "L-02",
+          "instance": "L-02-016",
+          "asset": "S03",
+          "name": "Bảng chỉ dẫn",
+          "x": 28.5,
+          "y": 0,
+          "z": 2.5,
+          "size_x": 4,
+          "size_y": 5,
+          "size_z": 1,
+          "rotation_y": 0,
+          "footprint_x": 4.0,
+          "footprint_z": 1.0,
+          "status": "build"
+        }
+      ],
+      "interactions": [
+        {
+          "id": "A",
+          "label": "Lối vào plot, điểm đặt Sanctuary Spawn.",
+          "kind": "interaction",
+          "x": 24,
+          "y": 0,
+          "z": 1
+        },
+        {
+          "id": "B",
+          "label": "Đống carton lấy mồi cơ bản.",
+          "kind": "interaction",
+          "x": 7,
+          "y": 0,
+          "z": 5
+        },
+        {
+          "id": "C",
+          "label": "5 bát dụ; 2 vị trí nét đứt dự phòng.",
+          "kind": "interaction",
+          "x": 14,
+          "y": 0,
+          "z": 14
+        },
+        {
+          "id": "D",
+          "label": "Nhà trú nâng cấp 5 tier trong footprint 14 × 14.",
+          "kind": "interaction",
+          "x": 37,
+          "y": 0,
+          "z": 11
+        },
+        {
+          "id": "E",
+          "label": "Bát ăn ở sân bên cạnh nhà trú.",
+          "kind": "interaction",
+          "x": 33,
+          "y": 0,
+          "z": 20
+        },
+        {
+          "id": "F",
+          "label": "Thảm Crew 30 × 16, Cat Tree và nội thất.",
+          "kind": "interaction",
+          "x": 28,
+          "y": 0,
+          "z": 38
+        }
+      ],
+      "circulation": [
+        {
+          "points": [
+            [
+              24,
+              0
+            ],
+            [
+              24,
+              42
+            ]
+          ],
+          "width": 5,
+          "y": 0
+        },
+        {
+          "points": [
+            [
+              5,
+              24
+            ],
+            [
+              43,
+              24
+            ]
+          ],
+          "width": 4,
+          "y": 0
+        }
+      ],
+      "vertical_connections": [],
+      "slug": "02-sanctuary-plot"
+    },
+    {
+      "sheet": "L-03",
+      "title": "CITY PARK",
+      "size_x": 240,
+      "size_z": 220,
+      "origin_x": 420,
+      "origin_z": 280,
+      "base_y": 0,
+      "placements": [
+        {
+          "map": "L-03",
+          "instance": "L-03-001",
+          "asset": "D01",
+          "name": "Sàn cầu gỗ",
+          "x": 188,
+          "y": 0,
+          "z": 109,
+          "size_x": 40,
+          "size_y": 1,
+          "size_z": 14,
+          "rotation_y": 0,
+          "footprint_x": 40.0,
+          "footprint_z": 14.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-002",
+          "asset": "D04",
+          "name": "Cầu gỗ nhỏ",
+          "x": 73,
+          "y": 0,
+          "z": 124,
+          "size_x": 12,
+          "size_y": 2,
+          "size_z": 24,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 24.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-003",
+          "asset": "D04",
+          "name": "Cầu gỗ nhỏ",
+          "x": 39,
+          "y": 0,
+          "z": 138,
+          "size_x": 14,
+          "size_y": 2,
+          "size_z": 18,
+          "rotation_y": 0,
+          "footprint_x": 14.0,
+          "footprint_z": 18.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-004",
+          "asset": "B05",
+          "name": "Chòi công viên",
+          "x": 194,
+          "y": 0,
+          "z": 32,
+          "size_x": 18,
+          "size_y": 12,
+          "size_z": 16,
+          "rotation_y": 0,
+          "footprint_x": 18.0,
+          "footprint_z": 16.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-005",
+          "asset": "S03",
+          "name": "Bảng chỉ dẫn",
+          "x": 25,
+          "y": 0,
+          "z": 94,
+          "size_x": 6,
+          "size_y": 7,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 6.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-006",
+          "asset": "S05",
+          "name": "Cổng khu",
+          "x": 230,
+          "y": 0,
+          "z": 72,
+          "size_x": 14,
+          "size_y": 12,
+          "size_z": 4,
+          "rotation_y": 0,
+          "footprint_x": 14.0,
+          "footprint_z": 4.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-007",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 17,
+          "y": 0,
+          "z": 24,
+          "size_x": 14,
+          "size_y": 20,
+          "size_z": 14,
+          "rotation_y": 0,
+          "footprint_x": 14.0,
+          "footprint_z": 14.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-008",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 39,
+          "y": 0,
+          "z": 24,
+          "size_x": 14,
+          "size_y": 20,
+          "size_z": 14,
+          "rotation_y": 0,
+          "footprint_x": 14.0,
+          "footprint_z": 14.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-009",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 64,
+          "y": 0,
+          "z": 22,
+          "size_x": 14,
+          "size_y": 20,
+          "size_z": 14,
+          "rotation_y": 0,
+          "footprint_x": 14.0,
+          "footprint_z": 14.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-010",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 88,
+          "y": 0,
+          "z": 15,
+          "size_x": 12,
+          "size_y": 20,
+          "size_z": 12,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 12.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-011",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 154,
+          "y": 0,
+          "z": 16,
+          "size_x": 14,
+          "size_y": 20,
+          "size_z": 14,
+          "rotation_y": 0,
+          "footprint_x": 14.0,
+          "footprint_z": 14.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-012",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 224,
+          "y": 0,
+          "z": 26,
+          "size_x": 14,
+          "size_y": 20,
+          "size_z": 14,
+          "rotation_y": 0,
+          "footprint_x": 14.0,
+          "footprint_z": 14.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-013",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 223,
+          "y": 0,
+          "z": 48,
+          "size_x": 14,
+          "size_y": 20,
+          "size_z": 14,
+          "rotation_y": 0,
+          "footprint_x": 14.0,
+          "footprint_z": 14.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-014",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 15,
+          "y": 0,
+          "z": 65,
+          "size_x": 12,
+          "size_y": 20,
+          "size_z": 12,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 12.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-015",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 17,
+          "y": 0,
+          "z": 157,
+          "size_x": 12,
+          "size_y": 20,
+          "size_z": 12,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 12.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-016",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 23,
+          "y": 0,
+          "z": 192,
+          "size_x": 14,
+          "size_y": 20,
+          "size_z": 14,
+          "rotation_y": 0,
+          "footprint_x": 14.0,
+          "footprint_z": 14.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-017",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 58,
+          "y": 0,
+          "z": 199,
+          "size_x": 12,
+          "size_y": 20,
+          "size_z": 12,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 12.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-018",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 89,
+          "y": 0,
+          "z": 204,
+          "size_x": 14,
+          "size_y": 20,
+          "size_z": 14,
+          "rotation_y": 0,
+          "footprint_x": 14.0,
+          "footprint_z": 14.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-019",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 145,
+          "y": 0,
+          "z": 204,
+          "size_x": 14,
+          "size_y": 20,
+          "size_z": 14,
+          "rotation_y": 0,
+          "footprint_x": 14.0,
+          "footprint_z": 14.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-020",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 190,
+          "y": 0,
+          "z": 201,
+          "size_x": 12,
+          "size_y": 20,
+          "size_z": 12,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 12.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-021",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 219,
+          "y": 0,
+          "z": 184,
+          "size_x": 14,
+          "size_y": 20,
+          "size_z": 14,
+          "rotation_y": 0,
+          "footprint_x": 14.0,
+          "footprint_z": 14.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-022",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 225,
+          "y": 0,
+          "z": 155,
+          "size_x": 12,
+          "size_y": 20,
+          "size_z": 12,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 12.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-023",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 76,
+          "y": 0,
+          "z": 81,
+          "size_x": 12,
+          "size_y": 20,
+          "size_z": 12,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 12.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-024",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 66,
+          "y": 0,
+          "z": 151,
+          "size_x": 12,
+          "size_y": 20,
+          "size_z": 12,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 12.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-025",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 180,
+          "y": 0,
+          "z": 190,
+          "size_x": 14,
+          "size_y": 20,
+          "size_z": 14,
+          "rotation_y": 0,
+          "footprint_x": 14.0,
+          "footprint_z": 14.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-026",
+          "asset": "F01",
+          "name": "Ghế công viên",
+          "x": 69,
+          "y": 0,
+          "z": 52,
+          "size_x": 8,
+          "size_y": 3,
+          "size_z": 3,
+          "rotation_y": 0,
+          "footprint_x": 8.0,
+          "footprint_z": 3.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-027",
+          "asset": "F01",
+          "name": "Ghế công viên",
+          "x": 158,
+          "y": 0,
+          "z": 54,
+          "size_x": 8,
+          "size_y": 3,
+          "size_z": 3,
+          "rotation_y": 0,
+          "footprint_x": 8.0,
+          "footprint_z": 3.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-028",
+          "asset": "F01",
+          "name": "Ghế công viên",
+          "x": 203,
+          "y": 0,
+          "z": 87,
+          "size_x": 8,
+          "size_y": 3,
+          "size_z": 3,
+          "rotation_y": 0,
+          "footprint_x": 8.0,
+          "footprint_z": 3.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-029",
+          "asset": "F01",
+          "name": "Ghế công viên",
+          "x": 158,
+          "y": 0,
+          "z": 176,
+          "size_x": 8,
+          "size_y": 3,
+          "size_z": 3,
+          "rotation_y": 0,
+          "footprint_x": 8.0,
+          "footprint_z": 3.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-030",
+          "asset": "F01",
+          "name": "Ghế công viên",
+          "x": 78,
+          "y": 0,
+          "z": 173,
+          "size_x": 8,
+          "size_y": 3,
+          "size_z": 3,
+          "rotation_y": 0,
+          "footprint_x": 8.0,
+          "footprint_z": 3.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-031",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 34,
+          "y": 0,
+          "z": 80,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-032",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 79,
+          "y": 0,
+          "z": 47,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-033",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 174,
+          "y": 0,
+          "z": 52,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-034",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 213,
+          "y": 0,
+          "z": 101,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-035",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 199,
+          "y": 0,
+          "z": 158,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-036",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 115,
+          "y": 0,
+          "z": 183,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-037",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 45,
+          "y": 0,
+          "z": 155,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-038",
+          "asset": "T02",
+          "name": "Bồn cây",
+          "x": 54,
+          "y": 0,
+          "z": 140,
+          "size_x": 15,
+          "size_y": 2,
+          "size_z": 3,
+          "rotation_y": 0,
+          "footprint_x": 15.0,
+          "footprint_z": 3.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-039",
+          "asset": "T02",
+          "name": "Bồn cây",
+          "x": 178,
+          "y": 0,
+          "z": 184,
+          "size_x": 18,
+          "size_y": 2,
+          "size_z": 3,
+          "rotation_y": 0,
+          "footprint_x": 18.0,
+          "footprint_z": 3.0,
+          "status": "build"
+        },
+        {
+          "map": "L-03",
+          "instance": "L-03-040",
+          "asset": "T02",
+          "name": "Bồn cây",
+          "x": 202,
+          "y": 0,
+          "z": 49,
+          "size_x": 16,
+          "size_y": 2,
+          "size_z": 3,
+          "rotation_y": 0,
+          "footprint_x": 16.0,
+          "footprint_z": 3.0,
+          "status": "build"
+        }
+      ],
+      "interactions": [
+        {
+          "id": "A",
+          "label": "Lối về The Alley; nhìn thẳng thấy vòng hồ.",
+          "kind": "interaction",
+          "x": 2,
+          "y": 0,
+          "z": 110
+        },
+        {
+          "id": "B",
+          "label": "Cổng Old Town.",
+          "kind": "interaction",
+          "x": 230,
+          "y": 0,
+          "z": 72
+        },
+        {
+          "id": "C",
+          "label": "Bến câu 40 × 14; mặt thao tác nhìn vào hồ.",
+          "kind": "interaction",
+          "x": 195,
+          "y": 0,
+          "z": 109
+        },
+        {
+          "id": "D",
+          "label": "Mèo hoang trong bụi cây phía tây.",
+          "kind": "wild",
+          "x": 54,
+          "y": 0,
+          "z": 151
+        },
+        {
+          "id": "E",
+          "label": "Mèo hoang ở vườn phía nam.",
+          "kind": "wild",
+          "x": 184,
+          "y": 0,
+          "z": 178
+        }
+      ],
+      "circulation": [
+        {
+          "points": [
+            [
+              28,
+              110
+            ],
+            [
+              48,
+              66
+            ],
+            [
+              99,
+              42
+            ],
+            [
+              164,
+              42
+            ],
+            [
+              207,
+              76
+            ],
+            [
+              218,
+              130
+            ],
+            [
+              179,
+              171
+            ],
+            [
+              106,
+              187
+            ],
+            [
+              50,
+              165
+            ],
+            [
+              28,
+              110
+            ]
+          ],
+          "width": 12,
+          "y": 0
+        },
+        {
+          "points": [
+            [
+              0,
+              110
+            ],
+            [
+              28,
+              110
+            ]
+          ],
+          "width": 16,
+          "y": 0
+        },
+        {
+          "points": [
+            [
+              207,
+              76
+            ],
+            [
+              240,
+              70
+            ]
+          ],
+          "width": 16,
+          "y": 0
+        },
+        {
+          "points": [
+            [
+              50,
+              165
+            ],
+            [
+              73,
+              142
+            ],
+            [
+              73,
+              113
+            ],
+            [
+              99,
+              108
+            ]
+          ],
+          "width": 6,
+          "y": 0
+        }
+      ],
+      "vertical_connections": [],
+      "slug": "03-city-park"
+    },
+    {
+      "sheet": "L-04",
+      "title": "OLD TOWN",
+      "size_x": 260,
+      "size_z": 240,
+      "origin_x": 680,
+      "origin_z": 280,
+      "base_y": 0,
+      "placements": [
+        {
+          "map": "L-04",
+          "instance": "L-04-001",
+          "asset": "B01",
+          "name": "Nhà phố module",
+          "x": 44,
+          "y": 0,
+          "z": 34,
+          "size_x": 38,
+          "size_y": 24,
+          "size_z": 28,
+          "rotation_y": 0,
+          "footprint_x": 38.0,
+          "footprint_z": 28.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-002",
+          "asset": "B01",
+          "name": "Nhà phố module",
+          "x": 95,
+          "y": 0,
+          "z": 31,
+          "size_x": 36,
+          "size_y": 28,
+          "size_z": 28,
+          "rotation_y": 0,
+          "footprint_x": 36.0,
+          "footprint_z": 28.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-003",
+          "asset": "B01",
+          "name": "Nhà phố module",
+          "x": 150,
+          "y": 0,
+          "z": 30,
+          "size_x": 34,
+          "size_y": 24,
+          "size_z": 28,
+          "rotation_y": 0,
+          "footprint_x": 34.0,
+          "footprint_z": 28.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-004",
+          "asset": "B01",
+          "name": "Nhà phố module",
+          "x": 216,
+          "y": 0,
+          "z": 36,
+          "size_x": 43,
+          "size_y": 24,
+          "size_z": 35,
+          "rotation_y": 0,
+          "footprint_x": 43.0,
+          "footprint_z": 35.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-005",
+          "asset": "B01",
+          "name": "Nhà phố module",
+          "x": 225,
+          "y": 0,
+          "z": 97,
+          "size_x": 30,
+          "size_y": 28,
+          "size_z": 26,
+          "rotation_y": 0,
+          "footprint_x": 30.0,
+          "footprint_z": 26.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-006",
+          "asset": "B01",
+          "name": "Nhà phố module",
+          "x": 160,
+          "y": 0,
+          "z": 209,
+          "size_x": 38,
+          "size_y": 24,
+          "size_z": 28,
+          "rotation_y": 0,
+          "footprint_x": 38.0,
+          "footprint_z": 28.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-007",
+          "asset": "B01",
+          "name": "Nhà phố module",
+          "x": 216,
+          "y": 0,
+          "z": 210,
+          "size_x": 43,
+          "size_y": 24,
+          "size_z": 28,
+          "rotation_y": 0,
+          "footprint_x": 43.0,
+          "footprint_z": 28.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-008",
+          "asset": "B01",
+          "name": "Nhà phố module",
+          "x": 45,
+          "y": 0,
+          "z": 221,
+          "size_x": 38,
+          "size_y": 28,
+          "size_z": 18,
+          "rotation_y": 0,
+          "footprint_x": 38.0,
+          "footprint_z": 18.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-009",
+          "asset": "B02",
+          "name": "Cat café",
+          "x": 70,
+          "y": 0,
+          "z": 143,
+          "size_x": 44,
+          "size_y": 18,
+          "size_z": 32,
+          "rotation_y": 0,
+          "footprint_x": 44.0,
+          "footprint_z": 32.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-010",
+          "asset": "F03",
+          "name": "Bàn café + ghế",
+          "x": 58,
+          "y": 0,
+          "z": 114,
+          "size_x": 8,
+          "size_y": 4,
+          "size_z": 8,
+          "rotation_y": 0,
+          "footprint_x": 8.0,
+          "footprint_z": 8.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-011",
+          "asset": "F03",
+          "name": "Bàn café + ghế",
+          "x": 78,
+          "y": 0,
+          "z": 114,
+          "size_x": 8,
+          "size_y": 4,
+          "size_z": 8,
+          "rotation_y": 0,
+          "footprint_x": 8.0,
+          "footprint_z": 8.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-012",
+          "asset": "S01",
+          "name": "Quầy mồi / bán cá",
+          "x": 72,
+          "y": 0,
+          "z": 127,
+          "size_x": 12,
+          "size_y": 6,
+          "size_z": 6,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 6.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-013",
+          "asset": "T02",
+          "name": "Bồn cây",
+          "x": 87,
+          "y": 0,
+          "z": 181,
+          "size_x": 27,
+          "size_y": 3,
+          "size_z": 4,
+          "rotation_y": 0,
+          "footprint_x": 27.0,
+          "footprint_z": 4.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-014",
+          "asset": "T03",
+          "name": "Hàng rào bụi",
+          "x": 52,
+          "y": 0,
+          "z": 190,
+          "size_x": 3,
+          "size_y": 3,
+          "size_z": 23,
+          "rotation_y": 0,
+          "footprint_x": 3.0,
+          "footprint_z": 23.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-015",
+          "asset": "E04",
+          "name": "Rương ẩn",
+          "x": 64,
+          "y": 0,
+          "z": 187,
+          "size_x": 4,
+          "size_y": 3,
+          "size_z": 3,
+          "rotation_y": 0,
+          "footprint_x": 4.0,
+          "footprint_z": 3.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-016",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 120,
+          "y": 0,
+          "z": 94,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-017",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 164,
+          "y": 0,
+          "z": 94,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-018",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 103,
+          "y": 0,
+          "z": 171,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-019",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 191,
+          "y": 0,
+          "z": 150,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-020",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 22,
+          "y": 0,
+          "z": 133,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-021",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 123,
+          "y": 0,
+          "z": 224,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-022",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 111,
+          "y": 0,
+          "z": 84,
+          "size_x": 10,
+          "size_y": 15,
+          "size_z": 10,
+          "rotation_y": 0,
+          "footprint_x": 10.0,
+          "footprint_z": 10.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-023",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 161,
+          "y": 0,
+          "z": 84,
+          "size_x": 10,
+          "size_y": 15,
+          "size_z": 10,
+          "rotation_y": 0,
+          "footprint_x": 10.0,
+          "footprint_z": 10.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-024",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 179,
+          "y": 0,
+          "z": 145,
+          "size_x": 10,
+          "size_y": 15,
+          "size_z": 10,
+          "rotation_y": 0,
+          "footprint_x": 10.0,
+          "footprint_z": 10.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-025",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 194,
+          "y": 0,
+          "z": 59,
+          "size_x": 10,
+          "size_y": 15,
+          "size_z": 10,
+          "rotation_y": 0,
+          "footprint_x": 10.0,
+          "footprint_z": 10.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-026",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 9,
+          "y": 0,
+          "z": 213,
+          "size_x": 10,
+          "size_y": 15,
+          "size_z": 10,
+          "rotation_y": 0,
+          "footprint_x": 10.0,
+          "footprint_z": 10.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-027",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 111,
+          "y": 0,
+          "z": 221,
+          "size_x": 10,
+          "size_y": 15,
+          "size_z": 10,
+          "rotation_y": 0,
+          "footprint_x": 10.0,
+          "footprint_z": 10.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-028",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 242,
+          "y": 0,
+          "z": 143,
+          "size_x": 10,
+          "size_y": 15,
+          "size_z": 10,
+          "rotation_y": 0,
+          "footprint_x": 10.0,
+          "footprint_z": 10.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-029",
+          "asset": "F01",
+          "name": "Ghế công viên",
+          "x": 129,
+          "y": 0,
+          "z": 140,
+          "size_x": 8,
+          "size_y": 3,
+          "size_z": 3,
+          "rotation_y": 0,
+          "footprint_x": 8.0,
+          "footprint_z": 3.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-030",
+          "asset": "F01",
+          "name": "Ghế công viên",
+          "x": 154,
+          "y": 0,
+          "z": 140,
+          "size_x": 8,
+          "size_y": 3,
+          "size_z": 3,
+          "rotation_y": 0,
+          "footprint_x": 8.0,
+          "footprint_z": 3.0,
+          "status": "build"
+        },
+        {
+          "map": "L-04",
+          "instance": "L-04-031",
+          "asset": "S05",
+          "name": "Cổng khu",
+          "x": 250,
+          "y": 0,
+          "z": 170,
+          "size_x": 14,
+          "size_y": 12,
+          "size_z": 4,
+          "rotation_y": 0,
+          "footprint_x": 14.0,
+          "footprint_z": 4.0,
+          "status": "build"
+        }
+      ],
+      "interactions": [
+        {
+          "id": "A",
+          "label": "Lối về City Park.",
+          "kind": "interaction",
+          "x": 3,
+          "y": 0,
+          "z": 70
+        },
+        {
+          "id": "B",
+          "label": "Café, quầy Smoked Salmon và sân bàn ngoài trời.",
+          "kind": "interaction",
+          "x": 72,
+          "y": 0,
+          "z": 127
+        },
+        {
+          "id": "C",
+          "label": "Quảng trường nhìn được các hướng rẽ.",
+          "kind": "interaction",
+          "x": 137,
+          "y": 0,
+          "z": 115
+        },
+        {
+          "id": "D",
+          "label": "Rương ẩn sau hàng cây; lối vào rộng 8 stud.",
+          "kind": "interaction",
+          "x": 64,
+          "y": 0,
+          "z": 187
+        },
+        {
+          "id": "E",
+          "label": "Mèo hoang ở đầu hẻm.",
+          "kind": "wild",
+          "x": 194,
+          "y": 0,
+          "z": 163
+        },
+        {
+          "id": "F",
+          "label": "Cổng Fisherman's Pier.",
+          "kind": "interaction",
+          "x": 250,
+          "y": 0,
+          "z": 170
+        },
+        {
+          "id": "G",
+          "label": "Mèo hoang ở sân vườn café.",
+          "kind": "wild",
+          "x": 36,
+          "y": 0,
+          "z": 114
+        }
+      ],
+      "circulation": [
+        {
+          "points": [
+            [
+              0,
+              70
+            ],
+            [
+              90,
+              70
+            ],
+            [
+              126,
+              111
+            ],
+            [
+              188,
+              111
+            ],
+            [
+              208,
+              170
+            ],
+            [
+              260,
+              170
+            ]
+          ],
+          "width": 18,
+          "y": 0
+        },
+        {
+          "points": [
+            [
+              40,
+              91
+            ],
+            [
+              24,
+              91
+            ],
+            [
+              24,
+              202
+            ],
+            [
+              113,
+              202
+            ],
+            [
+              113,
+              171
+            ],
+            [
+              137,
+              150
+            ]
+          ],
+          "width": 8,
+          "y": 0
+        }
+      ],
+      "vertical_connections": [],
+      "slug": "04-old-town"
+    },
+    {
+      "sheet": "L-05",
+      "title": "FISHERMAN'S PIER",
+      "size_x": 300,
+      "size_z": 240,
+      "origin_x": 960,
+      "origin_z": 280,
+      "base_y": 0,
+      "placements": [
+        {
+          "map": "L-05",
+          "instance": "L-05-001",
+          "asset": "D01",
+          "name": "Sàn cầu gỗ",
+          "x": 222,
+          "y": 0,
+          "z": 40,
+          "size_x": 114,
+          "size_y": 1,
+          "size_z": 20,
+          "rotation_y": 0,
+          "footprint_x": 114.0,
+          "footprint_z": 20.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-002",
+          "asset": "D01",
+          "name": "Sàn cầu gỗ",
+          "x": 228,
+          "y": 0,
+          "z": 108,
+          "size_x": 126,
+          "size_y": 1,
+          "size_z": 20,
+          "rotation_y": 0,
+          "footprint_x": 126.0,
+          "footprint_z": 20.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-003",
+          "asset": "D01",
+          "name": "Sàn cầu gỗ",
+          "x": 222,
+          "y": 0,
+          "z": 184,
+          "size_x": 114,
+          "size_y": 1,
+          "size_z": 20,
+          "rotation_y": 0,
+          "footprint_x": 114.0,
+          "footprint_z": 20.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-004",
+          "asset": "B03",
+          "name": "Kho cảng",
+          "x": 105,
+          "y": 0,
+          "z": 50,
+          "size_x": 66,
+          "size_y": 22,
+          "size_z": 34,
+          "rotation_y": 0,
+          "footprint_x": 66.0,
+          "footprint_z": 34.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-005",
+          "asset": "B01",
+          "name": "Nhà phố module",
+          "x": 98,
+          "y": 0,
+          "z": 222,
+          "size_x": 46,
+          "size_y": 18,
+          "size_z": 24,
+          "rotation_y": 0,
+          "footprint_x": 46.0,
+          "footprint_z": 24.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-006",
+          "asset": "S01",
+          "name": "Quầy mồi / bán cá",
+          "x": 96,
+          "y": 0,
+          "z": 92,
+          "size_x": 20,
+          "size_y": 8,
+          "size_z": 10,
+          "rotation_y": 0,
+          "footprint_x": 20.0,
+          "footprint_z": 10.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-007",
+          "asset": "S01",
+          "name": "Quầy mồi / bán cá",
+          "x": 126,
+          "y": 0,
+          "z": 92,
+          "size_x": 20,
+          "size_y": 8,
+          "size_z": 10,
+          "rotation_y": 0,
+          "footprint_x": 20.0,
+          "footprint_z": 10.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-008",
+          "asset": "E01",
+          "name": "Xe chở cá",
+          "x": 125,
+          "y": 0,
+          "z": 148,
+          "size_x": 22,
+          "size_y": 10,
+          "size_z": 10,
+          "rotation_y": 0,
+          "footprint_x": 22.0,
+          "footprint_z": 10.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-009",
+          "asset": "D02",
+          "name": "Lan can",
+          "x": 222,
+          "y": 0,
+          "z": 30.5,
+          "size_x": 110,
+          "size_y": 3,
+          "size_z": 1,
+          "rotation_y": 0,
+          "footprint_x": 110.0,
+          "footprint_z": 1.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-010",
+          "asset": "D02",
+          "name": "Lan can",
+          "x": 222,
+          "y": 0,
+          "z": 49.5,
+          "size_x": 110,
+          "size_y": 3,
+          "size_z": 1,
+          "rotation_y": 0,
+          "footprint_x": 110.0,
+          "footprint_z": 1.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-011",
+          "asset": "D02",
+          "name": "Lan can",
+          "x": 222,
+          "y": 0,
+          "z": 98.5,
+          "size_x": 110,
+          "size_y": 3,
+          "size_z": 1,
+          "rotation_y": 0,
+          "footprint_x": 110.0,
+          "footprint_z": 1.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-012",
+          "asset": "D02",
+          "name": "Lan can",
+          "x": 222,
+          "y": 0,
+          "z": 174.5,
+          "size_x": 110,
+          "size_y": 3,
+          "size_z": 1,
+          "rotation_y": 0,
+          "footprint_x": 110.0,
+          "footprint_z": 1.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-013",
+          "asset": "D02",
+          "name": "Lan can",
+          "x": 222,
+          "y": 0,
+          "z": 193.5,
+          "size_x": 110,
+          "size_y": 3,
+          "size_z": 1,
+          "rotation_y": 0,
+          "footprint_x": 110.0,
+          "footprint_z": 1.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-014",
+          "asset": "E02",
+          "name": "Thùng cá",
+          "x": 78,
+          "y": 0,
+          "z": 178,
+          "size_x": 4,
+          "size_y": 3,
+          "size_z": 4,
+          "rotation_y": 0,
+          "footprint_x": 4.0,
+          "footprint_z": 4.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-015",
+          "asset": "E02",
+          "name": "Thùng cá",
+          "x": 123,
+          "y": 0,
+          "z": 174,
+          "size_x": 4,
+          "size_y": 3,
+          "size_z": 4,
+          "rotation_y": 0,
+          "footprint_x": 4.0,
+          "footprint_z": 4.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-016",
+          "asset": "E02",
+          "name": "Thùng cá",
+          "x": 135,
+          "y": 0,
+          "z": 153,
+          "size_x": 4,
+          "size_y": 3,
+          "size_z": 4,
+          "rotation_y": 0,
+          "footprint_x": 4.0,
+          "footprint_z": 4.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-017",
+          "asset": "E02",
+          "name": "Thùng cá",
+          "x": 155,
+          "y": 0,
+          "z": 58,
+          "size_x": 4,
+          "size_y": 3,
+          "size_z": 4,
+          "rotation_y": 0,
+          "footprint_x": 4.0,
+          "footprint_z": 4.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-018",
+          "asset": "E02",
+          "name": "Thùng cá",
+          "x": 158,
+          "y": 0,
+          "z": 71,
+          "size_x": 4,
+          "size_y": 3,
+          "size_z": 4,
+          "rotation_y": 0,
+          "footprint_x": 4.0,
+          "footprint_z": 4.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-019",
+          "asset": "E02",
+          "name": "Thùng cá",
+          "x": 189,
+          "y": 0,
+          "z": 42,
+          "size_x": 4,
+          "size_y": 3,
+          "size_z": 4,
+          "rotation_y": 0,
+          "footprint_x": 4.0,
+          "footprint_z": 4.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-020",
+          "asset": "E02",
+          "name": "Thùng cá",
+          "x": 198,
+          "y": 0,
+          "z": 40,
+          "size_x": 4,
+          "size_y": 3,
+          "size_z": 4,
+          "rotation_y": 0,
+          "footprint_x": 4.0,
+          "footprint_z": 4.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-021",
+          "asset": "E05",
+          "name": "Thuyền neo",
+          "x": 246,
+          "y": 0,
+          "z": 75,
+          "size_x": 10,
+          "size_y": 6,
+          "size_z": 26,
+          "rotation_y": 0,
+          "footprint_x": 10.0,
+          "footprint_z": 26.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-022",
+          "asset": "E05",
+          "name": "Thuyền neo",
+          "x": 226,
+          "y": 0,
+          "z": 148,
+          "size_x": 10,
+          "size_y": 6,
+          "size_z": 26,
+          "rotation_y": 0,
+          "footprint_x": 10.0,
+          "footprint_z": 26.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-023",
+          "asset": "E05",
+          "name": "Thuyền neo",
+          "x": 261,
+          "y": 0,
+          "z": 218,
+          "size_x": 10,
+          "size_y": 6,
+          "size_z": 26,
+          "rotation_y": 0,
+          "footprint_x": 10.0,
+          "footprint_z": 26.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-024",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 12,
+          "y": 0,
+          "z": 30,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-025",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 28,
+          "y": 0,
+          "z": 82,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-026",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 54,
+          "y": 0,
+          "z": 129,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-027",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 55,
+          "y": 0,
+          "z": 201,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-028",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 164,
+          "y": 0,
+          "z": 145,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-029",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 164,
+          "y": 0,
+          "z": 216,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-030",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 277,
+          "y": 0,
+          "z": 110,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-031",
+          "asset": "S05",
+          "name": "Cổng khu",
+          "x": 40,
+          "y": 0,
+          "z": 8,
+          "size_x": 14,
+          "size_y": 12,
+          "size_z": 4,
+          "rotation_y": 0,
+          "footprint_x": 14.0,
+          "footprint_z": 4.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-032",
+          "asset": "S03",
+          "name": "Bảng chỉ dẫn",
+          "x": 51,
+          "y": 0,
+          "z": 115,
+          "size_x": 6,
+          "size_y": 7,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 6.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-033",
+          "asset": "F01",
+          "name": "Ghế công viên",
+          "x": 84,
+          "y": 0,
+          "z": 120,
+          "size_x": 8,
+          "size_y": 3,
+          "size_z": 3,
+          "rotation_y": 0,
+          "footprint_x": 8.0,
+          "footprint_z": 3.0,
+          "status": "build"
+        },
+        {
+          "map": "L-05",
+          "instance": "L-05-034",
+          "asset": "F01",
+          "name": "Ghế công viên",
+          "x": 135,
+          "y": 0,
+          "z": 120,
+          "size_x": 8,
+          "size_y": 3,
+          "size_z": 3,
+          "rotation_y": 0,
+          "footprint_x": 8.0,
+          "footprint_z": 3.0,
+          "status": "build"
+        }
+      ],
+      "interactions": [
+        {
+          "id": "A",
+          "label": "Lối về Old Town.",
+          "kind": "interaction",
+          "x": 3,
+          "y": 0,
+          "z": 170
+        },
+        {
+          "id": "B",
+          "label": "Chợ cá và quầy Bluefin Tuna.",
+          "kind": "interaction",
+          "x": 110,
+          "y": 0,
+          "z": 92
+        },
+        {
+          "id": "C",
+          "label": "Sân Fish Truck Spill; thùng nhặt ở mép sân.",
+          "kind": "event",
+          "x": 105,
+          "y": 0,
+          "z": 169
+        },
+        {
+          "id": "D",
+          "label": "Bến câu chính; 16 stud mép tiếp cận nước.",
+          "kind": "interaction",
+          "x": 276,
+          "y": 0,
+          "z": 108
+        },
+        {
+          "id": "E",
+          "label": "Mèo hoang ở cầu gỗ phía bắc.",
+          "kind": "wild",
+          "x": 208,
+          "y": 0,
+          "z": 40
+        },
+        {
+          "id": "F",
+          "label": "Lối lên Mansion Rooftops.",
+          "kind": "interaction",
+          "x": 40,
+          "y": 0,
+          "z": 8
+        },
+        {
+          "id": "G",
+          "label": "Mèo hoang ở mép kho.",
+          "kind": "wild",
+          "x": 150,
+          "y": 0,
+          "z": 207
+        }
+      ],
+      "circulation": [
+        {
+          "points": [
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              170
+            ],
+            [
+              0,
+              170
+            ]
+          ],
+          "width": 18,
+          "y": 0
+        },
+        {
+          "points": [
+            [
+              40,
+              110
+            ],
+            [
+              165,
+              110
+            ]
+          ],
+          "width": 14,
+          "y": 0
+        },
+        {
+          "points": [
+            [
+              40,
+              198
+            ],
+            [
+              150,
+              198
+            ],
+            [
+              150,
+              208
+            ]
+          ],
+          "width": 10,
+          "y": 0
+        }
+      ],
+      "vertical_connections": [],
+      "slug": "05-fishermans-pier"
+    },
+    {
+      "sheet": "L-06",
+      "title": "MANSION ROOFTOPS",
+      "size_x": 280,
+      "size_z": 220,
+      "origin_x": 960,
+      "origin_z": 40,
+      "base_y": 28,
+      "placements": [
+        {
+          "map": "L-06",
+          "instance": "L-06-001",
+          "asset": "R01",
+          "name": "Mái biệt thự",
+          "x": 62,
+          "y": 28,
+          "z": 178,
+          "size_x": 100,
+          "size_y": 2,
+          "size_z": 56,
+          "rotation_y": 0,
+          "footprint_x": 100.0,
+          "footprint_z": 56.0,
+          "status": "build"
+        },
+        {
+          "map": "L-06",
+          "instance": "L-06-002",
+          "asset": "R01",
+          "name": "Mái biệt thự",
+          "x": 167,
+          "y": 28,
+          "z": 178,
+          "size_x": 90,
+          "size_y": 2,
+          "size_z": 48,
+          "rotation_y": 0,
+          "footprint_x": 90.0,
+          "footprint_z": 48.0,
+          "status": "build"
+        },
+        {
+          "map": "L-06",
+          "instance": "L-06-003",
+          "asset": "R01",
+          "name": "Mái biệt thự",
+          "x": 144,
+          "y": 32,
+          "z": 113,
+          "size_x": 100,
+          "size_y": 2,
+          "size_z": 46,
+          "rotation_y": 0,
+          "footprint_x": 100.0,
+          "footprint_z": 46.0,
+          "status": "build"
+        },
+        {
+          "map": "L-06",
+          "instance": "L-06-004",
+          "asset": "R01",
+          "name": "Mái biệt thự",
+          "x": 145,
+          "y": 36,
+          "z": 55,
+          "size_x": 82,
+          "size_y": 2,
+          "size_z": 54,
+          "rotation_y": 0,
+          "footprint_x": 82.0,
+          "footprint_z": 54.0,
+          "status": "build"
+        },
+        {
+          "map": "L-06",
+          "instance": "L-06-005",
+          "asset": "R01",
+          "name": "Mái biệt thự",
+          "x": 231,
+          "y": 40,
+          "z": 61,
+          "size_x": 74,
+          "size_y": 2,
+          "size_z": 66,
+          "rotation_y": 0,
+          "footprint_x": 74.0,
+          "footprint_z": 66.0,
+          "status": "build"
+        },
+        {
+          "map": "L-06",
+          "instance": "L-06-006",
+          "asset": "R01",
+          "name": "Mái biệt thự",
+          "x": 237,
+          "y": 40,
+          "z": 160,
+          "size_x": 56,
+          "size_y": 2,
+          "size_z": 46,
+          "rotation_y": 0,
+          "footprint_x": 56.0,
+          "footprint_z": 46.0,
+          "status": "build"
+        },
+        {
+          "map": "L-06",
+          "instance": "L-06-007",
+          "asset": "D01",
+          "name": "Sàn cầu gỗ",
+          "x": 117,
+          "y": 28,
+          "z": 178,
+          "size_x": 10,
+          "size_y": 1,
+          "size_z": 14,
+          "rotation_y": 0,
+          "footprint_x": 10.0,
+          "footprint_z": 14.0,
+          "status": "build"
+        },
+        {
+          "map": "L-06",
+          "instance": "L-06-008",
+          "asset": "D03",
+          "name": "Cầu thang",
+          "x": 149,
+          "y": 28,
+          "z": 145,
+          "size_x": 12,
+          "size_y": 4,
+          "size_z": 18,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 18.0,
+          "status": "build"
+        },
+        {
+          "map": "L-06",
+          "instance": "L-06-009",
+          "asset": "D01",
+          "name": "Sàn cầu gỗ",
+          "x": 231,
+          "y": 40,
+          "z": 115.5,
+          "size_x": 12,
+          "size_y": 1,
+          "size_z": 43,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 43.0,
+          "status": "build"
+        },
+        {
+          "map": "L-06",
+          "instance": "L-06-010",
+          "asset": "B06",
+          "name": "Nhà kỹ thuật mái",
+          "x": 45,
+          "y": 28,
+          "z": 165,
+          "size_x": 24,
+          "size_y": 12,
+          "size_z": 16,
+          "rotation_y": 0,
+          "footprint_x": 24.0,
+          "footprint_z": 16.0,
+          "status": "build"
+        },
+        {
+          "map": "L-06",
+          "instance": "L-06-011",
+          "asset": "B06",
+          "name": "Nhà kỹ thuật mái",
+          "x": 119,
+          "y": 32,
+          "z": 110,
+          "size_x": 22,
+          "size_y": 10,
+          "size_z": 14,
+          "rotation_y": 0,
+          "footprint_x": 22.0,
+          "footprint_z": 14.0,
+          "status": "build"
+        },
+        {
+          "map": "L-06",
+          "instance": "L-06-012",
+          "asset": "R02",
+          "name": "Ống thông gió",
+          "x": 189,
+          "y": 28,
+          "z": 171,
+          "size_x": 6,
+          "size_y": 6,
+          "size_z": 6,
+          "rotation_y": 0,
+          "footprint_x": 6.0,
+          "footprint_z": 6.0,
+          "status": "build"
+        },
+        {
+          "map": "L-06",
+          "instance": "L-06-013",
+          "asset": "R02",
+          "name": "Ống thông gió",
+          "x": 172,
+          "y": 32,
+          "z": 130,
+          "size_x": 6,
+          "size_y": 6,
+          "size_z": 6,
+          "rotation_y": 0,
+          "footprint_x": 6.0,
+          "footprint_z": 6.0,
+          "status": "build"
+        },
+        {
+          "map": "L-06",
+          "instance": "L-06-014",
+          "asset": "R02",
+          "name": "Ống thông gió",
+          "x": 173,
+          "y": 36,
+          "z": 45,
+          "size_x": 6,
+          "size_y": 6,
+          "size_z": 6,
+          "rotation_y": 0,
+          "footprint_x": 6.0,
+          "footprint_z": 6.0,
+          "status": "build"
+        },
+        {
+          "map": "L-06",
+          "instance": "L-06-015",
+          "asset": "R02",
+          "name": "Ống thông gió",
+          "x": 256,
+          "y": 40,
+          "z": 43,
+          "size_x": 6,
+          "size_y": 6,
+          "size_z": 6,
+          "rotation_y": 0,
+          "footprint_x": 6.0,
+          "footprint_z": 6.0,
+          "status": "build"
+        },
+        {
+          "map": "L-06",
+          "instance": "L-06-016",
+          "asset": "R02",
+          "name": "Ống thông gió",
+          "x": 251,
+          "y": 40,
+          "z": 171,
+          "size_x": 6,
+          "size_y": 6,
+          "size_z": 6,
+          "rotation_y": 0,
+          "footprint_x": 6.0,
+          "footprint_z": 6.0,
+          "status": "build"
+        },
+        {
+          "map": "L-06",
+          "instance": "L-06-017",
+          "asset": "S01",
+          "name": "Quầy mồi / bán cá",
+          "x": 159,
+          "y": 28,
+          "z": 178,
+          "size_x": 12,
+          "size_y": 7,
+          "size_z": 8,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 8.0,
+          "status": "build"
+        },
+        {
+          "map": "L-06",
+          "instance": "L-06-018",
+          "asset": "E03",
+          "name": "Vòng sàn sự kiện",
+          "x": 231,
+          "y": 40,
+          "z": 61,
+          "size_x": 28,
+          "size_y": 0.2,
+          "size_z": 28,
+          "rotation_y": 0,
+          "footprint_x": 28.0,
+          "footprint_z": 28.0,
+          "status": "build"
+        },
+        {
+          "map": "L-06",
+          "instance": "L-06-019",
+          "asset": "S05",
+          "name": "Cổng khu",
+          "x": 40,
+          "y": 28,
+          "z": 211,
+          "size_x": 14,
+          "size_y": 12,
+          "size_z": 4,
+          "rotation_y": 0,
+          "footprint_x": 14.0,
+          "footprint_z": 4.0,
+          "status": "build"
+        },
+        {
+          "map": "L-06",
+          "instance": "L-06-020",
+          "asset": "T02",
+          "name": "Bồn cây",
+          "x": 73,
+          "y": 28,
+          "z": 157,
+          "size_x": 19,
+          "size_y": 3,
+          "size_z": 3,
+          "rotation_y": 0,
+          "footprint_x": 19.0,
+          "footprint_z": 3.0,
+          "status": "build"
+        },
+        {
+          "map": "L-06",
+          "instance": "L-06-021",
+          "asset": "T02",
+          "name": "Bồn cây",
+          "x": 164,
+          "y": 28,
+          "z": 198,
+          "size_x": 18,
+          "size_y": 3,
+          "size_z": 3,
+          "rotation_y": 0,
+          "footprint_x": 18.0,
+          "footprint_z": 3.0,
+          "status": "build"
+        }
+      ],
+      "interactions": [
+        {
+          "id": "A",
+          "label": "Lối về Pier, mái vào Y +28.",
+          "kind": "interaction",
+          "x": 40,
+          "y": 28,
+          "z": 211
+        },
+        {
+          "id": "B",
+          "label": "Golden Koi; tuyến thấp rộng 8 stud.",
+          "kind": "interaction",
+          "x": 159,
+          "y": 28,
+          "z": 178
+        },
+        {
+          "id": "C",
+          "label": "Cầu thang rộng 12, tăng Y +28 lên +32.",
+          "kind": "interaction",
+          "x": 149,
+          "y": 28,
+          "z": 143
+        },
+        {
+          "id": "D",
+          "label": "Nhịp nhảy 8 stud, tăng cao 4 stud.",
+          "kind": "event",
+          "x": 149,
+          "y": 32,
+          "z": 87
+        },
+        {
+          "id": "E",
+          "label": "Sân Blood Moon Y +40 và điểm mèo hoang thứ nhất.",
+          "kind": "wild",
+          "x": 231,
+          "y": 40,
+          "z": 61
+        },
+        {
+          "id": "F",
+          "label": "Điểm mèo hiếm thứ hai trên mái cao.",
+          "kind": "wild",
+          "x": 237,
+          "y": 40,
+          "z": 161
+        }
+      ],
+      "circulation": [
+        {
+          "points": [
+            [
+              40,
+              220
+            ],
+            [
+              40,
+              196
+            ],
+            [
+              84,
+              196
+            ],
+            [
+              84,
+              178
+            ],
+            [
+              149,
+              178
+            ],
+            [
+              149,
+              154
+            ]
+          ],
+          "width": 8,
+          "y": 28
+        },
+        {
+          "points": [
+            [
+              149,
+              136
+            ],
+            [
+              149,
+              98
+            ]
+          ],
+          "width": 8,
+          "y": 32
+        }
+      ],
+      "vertical_connections": [
+        {
+          "kind": "stairs",
+          "start": [
+            149,
+            28,
+            154
+          ],
+          "end": [
+            149,
+            32,
+            136
+          ],
+          "width": 12
+        },
+        {
+          "kind": "jump",
+          "start": [
+            149,
+            32,
+            90
+          ],
+          "end": [
+            149,
+            36,
+            82
+          ],
+          "horizontal_gap": 8,
+          "landing_width": 16
+        },
+        {
+          "kind": "jump",
+          "start": [
+            186,
+            36,
+            55
+          ],
+          "end": [
+            194,
+            40,
+            55
+          ],
+          "horizontal_gap": 8,
+          "landing_width": 16
+        }
+      ],
+      "slug": "06-mansion-rooftops"
+    },
+    {
+      "sheet": "L-07",
+      "title": "TRADING PLAZA",
+      "size_x": 240,
+      "size_z": 240,
+      "origin_x": 0,
+      "origin_z": 0,
+      "base_y": 0,
+      "placements": [
+        {
+          "map": "L-07",
+          "instance": "L-07-001",
+          "asset": "S02",
+          "name": "Kiosk giao dịch",
+          "x": 37,
+          "y": 0,
+          "z": 64,
+          "size_x": 16,
+          "size_y": 9,
+          "size_z": 10,
+          "rotation_y": 90,
+          "footprint_x": 10.0,
+          "footprint_z": 16.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-002",
+          "asset": "S02",
+          "name": "Kiosk giao dịch",
+          "x": 37,
+          "y": 0,
+          "z": 98,
+          "size_x": 16,
+          "size_y": 9,
+          "size_z": 10,
+          "rotation_y": 90,
+          "footprint_x": 10.0,
+          "footprint_z": 16.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-003",
+          "asset": "S02",
+          "name": "Kiosk giao dịch",
+          "x": 37,
+          "y": 0,
+          "z": 153,
+          "size_x": 16,
+          "size_y": 9,
+          "size_z": 10,
+          "rotation_y": 90,
+          "footprint_x": 10.0,
+          "footprint_z": 16.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-004",
+          "asset": "S02",
+          "name": "Kiosk giao dịch",
+          "x": 37,
+          "y": 0,
+          "z": 187,
+          "size_x": 16,
+          "size_y": 9,
+          "size_z": 10,
+          "rotation_y": 90,
+          "footprint_x": 10.0,
+          "footprint_z": 16.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-005",
+          "asset": "S02",
+          "name": "Kiosk giao dịch",
+          "x": 203,
+          "y": 0,
+          "z": 64,
+          "size_x": 16,
+          "size_y": 9,
+          "size_z": 10,
+          "rotation_y": -90,
+          "footprint_x": 10.0,
+          "footprint_z": 16.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-006",
+          "asset": "S02",
+          "name": "Kiosk giao dịch",
+          "x": 203,
+          "y": 0,
+          "z": 98,
+          "size_x": 16,
+          "size_y": 9,
+          "size_z": 10,
+          "rotation_y": -90,
+          "footprint_x": 10.0,
+          "footprint_z": 16.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-007",
+          "asset": "S02",
+          "name": "Kiosk giao dịch",
+          "x": 203,
+          "y": 0,
+          "z": 153,
+          "size_x": 16,
+          "size_y": 9,
+          "size_z": 10,
+          "rotation_y": -90,
+          "footprint_x": 10.0,
+          "footprint_z": 16.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-008",
+          "asset": "S02",
+          "name": "Kiosk giao dịch",
+          "x": 203,
+          "y": 0,
+          "z": 187,
+          "size_x": 16,
+          "size_y": 9,
+          "size_z": 10,
+          "rotation_y": -90,
+          "footprint_x": 10.0,
+          "footprint_z": 16.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-009",
+          "asset": "S04",
+          "name": "Bảng xếp hạng",
+          "x": 120,
+          "y": 0,
+          "z": 25,
+          "size_x": 30,
+          "size_y": 14,
+          "size_z": 4,
+          "rotation_y": 0,
+          "footprint_x": 30.0,
+          "footprint_z": 4.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-010",
+          "asset": "S03",
+          "name": "Bảng chỉ dẫn",
+          "x": 143,
+          "y": 0,
+          "z": 211,
+          "size_x": 6,
+          "size_y": 7,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 6.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-011",
+          "asset": "F01",
+          "name": "Ghế công viên",
+          "x": 81,
+          "y": 0,
+          "z": 56,
+          "size_x": 8,
+          "size_y": 3,
+          "size_z": 3,
+          "rotation_y": 0,
+          "footprint_x": 8.0,
+          "footprint_z": 3.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-012",
+          "asset": "F01",
+          "name": "Ghế công viên",
+          "x": 159,
+          "y": 0,
+          "z": 56,
+          "size_x": 8,
+          "size_y": 3,
+          "size_z": 3,
+          "rotation_y": 0,
+          "footprint_x": 8.0,
+          "footprint_z": 3.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-013",
+          "asset": "F01",
+          "name": "Ghế công viên",
+          "x": 69,
+          "y": 0,
+          "z": 173,
+          "size_x": 8,
+          "size_y": 3,
+          "size_z": 3,
+          "rotation_y": 0,
+          "footprint_x": 8.0,
+          "footprint_z": 3.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-014",
+          "asset": "F01",
+          "name": "Ghế công viên",
+          "x": 171,
+          "y": 0,
+          "z": 173,
+          "size_x": 8,
+          "size_y": 3,
+          "size_z": 3,
+          "rotation_y": 0,
+          "footprint_x": 8.0,
+          "footprint_z": 3.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-015",
+          "asset": "F01",
+          "name": "Ghế công viên",
+          "x": 64,
+          "y": 0,
+          "z": 199,
+          "size_x": 8,
+          "size_y": 3,
+          "size_z": 3,
+          "rotation_y": 0,
+          "footprint_x": 8.0,
+          "footprint_z": 3.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-016",
+          "asset": "F01",
+          "name": "Ghế công viên",
+          "x": 177,
+          "y": 0,
+          "z": 199,
+          "size_x": 8,
+          "size_y": 3,
+          "size_z": 3,
+          "rotation_y": 0,
+          "footprint_x": 8.0,
+          "footprint_z": 3.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-017",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 17,
+          "y": 0,
+          "z": 20,
+          "size_x": 12,
+          "size_y": 20,
+          "size_z": 12,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 12.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-018",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 40,
+          "y": 0,
+          "z": 22,
+          "size_x": 12,
+          "size_y": 20,
+          "size_z": 12,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 12.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-019",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 70,
+          "y": 0,
+          "z": 20,
+          "size_x": 12,
+          "size_y": 20,
+          "size_z": 12,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 12.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-020",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 170,
+          "y": 0,
+          "z": 20,
+          "size_x": 12,
+          "size_y": 20,
+          "size_z": 12,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 12.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-021",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 200,
+          "y": 0,
+          "z": 22,
+          "size_x": 12,
+          "size_y": 20,
+          "size_z": 12,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 12.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-022",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 224,
+          "y": 0,
+          "z": 20,
+          "size_x": 12,
+          "size_y": 20,
+          "size_z": 12,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 12.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-023",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 18,
+          "y": 0,
+          "z": 212,
+          "size_x": 12,
+          "size_y": 20,
+          "size_z": 12,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 12.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-024",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 47,
+          "y": 0,
+          "z": 219,
+          "size_x": 12,
+          "size_y": 20,
+          "size_z": 12,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 12.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-025",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 193,
+          "y": 0,
+          "z": 219,
+          "size_x": 12,
+          "size_y": 20,
+          "size_z": 12,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 12.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-026",
+          "asset": "T01",
+          "name": "Cây tán tròn",
+          "x": 223,
+          "y": 0,
+          "z": 211,
+          "size_x": 12,
+          "size_y": 20,
+          "size_z": 12,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 12.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-027",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 69,
+          "y": 0,
+          "z": 81,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-028",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 173,
+          "y": 0,
+          "z": 81,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-029",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 69,
+          "y": 0,
+          "z": 158,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-030",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 173,
+          "y": 0,
+          "z": 158,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-031",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 102,
+          "y": 0,
+          "z": 213,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-032",
+          "asset": "F02",
+          "name": "Đèn đường",
+          "x": 138,
+          "y": 0,
+          "z": 213,
+          "size_x": 2,
+          "size_y": 14,
+          "size_z": 2,
+          "rotation_y": 0,
+          "footprint_x": 2.0,
+          "footprint_z": 2.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-033",
+          "asset": "T02",
+          "name": "Bồn cây",
+          "x": 72,
+          "y": 0,
+          "z": 37,
+          "size_x": 12,
+          "size_y": 2,
+          "size_z": 4,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 4.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-034",
+          "asset": "T02",
+          "name": "Bồn cây",
+          "x": 168,
+          "y": 0,
+          "z": 37,
+          "size_x": 12,
+          "size_y": 2,
+          "size_z": 4,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 4.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-035",
+          "asset": "T02",
+          "name": "Bồn cây",
+          "x": 20,
+          "y": 0,
+          "z": 133,
+          "size_x": 12,
+          "size_y": 2,
+          "size_z": 4,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 4.0,
+          "status": "build"
+        },
+        {
+          "map": "L-07",
+          "instance": "L-07-036",
+          "asset": "T02",
+          "name": "Bồn cây",
+          "x": 220,
+          "y": 0,
+          "z": 133,
+          "size_x": 12,
+          "size_y": 2,
+          "size_z": 4,
+          "rotation_y": 0,
+          "footprint_x": 12.0,
+          "footprint_z": 4.0,
+          "status": "build"
+        }
+      ],
+      "interactions": [
+        {
+          "id": "A",
+          "label": "Điểm đến từ Community; hướng nhìn vào sân.",
+          "kind": "interaction",
+          "x": 120,
+          "y": 0,
+          "z": 218
+        },
+        {
+          "id": "B",
+          "label": "Tâm sân, vùng giao dịch bán kính đề xuất 40 stud.",
+          "kind": "interaction",
+          "x": 120,
+          "y": 0,
+          "z": 120
+        },
+        {
+          "id": "C",
+          "label": "4 kiosk phía tây.",
+          "kind": "interaction",
+          "x": 37,
+          "y": 0,
+          "z": 98
+        },
+        {
+          "id": "D",
+          "label": "4 kiosk phía đông.",
+          "kind": "interaction",
+          "x": 203,
+          "y": 0,
+          "z": 98
+        },
+        {
+          "id": "E",
+          "label": "Cụm bảng xếp hạng.",
+          "kind": "interaction",
+          "x": 120,
+          "y": 0,
+          "z": 25
+        }
+      ],
+      "circulation": [
+        {
+          "points": [
+            [
+              120,
+              240
+            ],
+            [
+              120,
+              170
+            ]
+          ],
+          "width": 18,
+          "y": 0
+        },
+        {
+          "points": [
+            [
+              12,
+              120
+            ],
+            [
+              58,
+              120
+            ]
+          ],
+          "width": 14,
+          "y": 0
+        },
+        {
+          "points": [
+            [
+              182,
+              120
+            ],
+            [
+              228,
+              120
+            ]
+          ],
+          "width": 14,
+          "y": 0
+        }
+      ],
+      "vertical_connections": [],
+      "slug": "07-trading-plaza"
+    }
+  ]
+}
