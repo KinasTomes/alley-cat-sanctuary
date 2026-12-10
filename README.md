@@ -46,6 +46,8 @@ Bản này có The Alley theo mặt bằng mới và một plot hoạt động. 
 
 Trong phiên Studio đã tích hợp, bản trước nằm tại `ServerStorage > Before P01 Integration`; file backup nằm ở `AlleyCatSanctuary-BeforeP01.rbxlx`. File backup và place build được bỏ qua bởi Git; nguồn XML và cấu hình project được lưu trong repo để tái tạo.
 
+P01 dùng một mái dốc có hàng ngói nổi, khung cửa sâu, chân tường và tán cây nhiều cụm. Villa thêm gờ mái, Mansion thêm huy hiệu vương miện và thảm mỏng; các cấp dùng cùng bảng màu lì. Lối lát có dốc nối vỉa hè với sân và bậc vào nhà. Các chi tiết này được sinh từ `tools/build_map_gameplay.py`; `Matte Finish` giữ vật liệu tường khi nâng cấp. Bản trước lần chỉnh này được giữ ở `AlleyCatSanctuary-BeforeP01Style.rbxlx`.
+
 Mẫu mèo mới nằm ở `ReplicatedStorage > CatTemplates > Coats`. Cảnh quan mới nằm ở `Workspace > Alley District > Scenery`. Cả hai cây dùng hình khối, họa tiết và vật liệu Roblox có sẵn, nên hiện ngay trong Edit mode. Chạy `python3 tools/build_art.py` để xuất lại model XML từ nguồn.
 
 Ba bản texture PNG gốc nằm ở [art/textures](art/textures) và có thể nhập làm colormap. Bản build dùng vật liệu Roblox ngay cả khi chưa nhập PNG. Chạy `python3 tools/build_textures.py` với Pillow để tạo lại PNG.

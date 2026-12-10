@@ -75,6 +75,7 @@ for _, node in district:GetChildren() do
     end
 end
 district.Markers.AlleyEntry.Position = Vector3.new(table.unpack(batch.alley_entry))
+for key, value in batch.lighting or {} do game:GetService("Lighting")[key] = value end
 workspace.CurrentCamera.CFrame = CFrame.lookAt(Vector3.new(90,70,490),Vector3.new(44,0,436))
 game:GetService("ChangeHistoryService"):SetWaypoint("Installed playable P01 Alley and first plot")
 return {plots=#district.Plots:GetChildren(), descendants=#district:GetDescendants()}

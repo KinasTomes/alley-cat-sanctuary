@@ -172,9 +172,11 @@ end
 function Alley.syncShelterStyle(plot: Plot)
     local visual = plot.shelter:FindFirstChild("Visual")
     if visual then
+        local matte = plot.shelter:FindFirstChild("Matte Finish") ~= nil
         for _, part in visual:GetDescendants() do
             if part:IsA("BasePart") and part.Name == "Wall" then
-                part.Color, part.Material = plot.shelter.Color, plot.shelter.Material
+                part.Color = plot.shelter.Color
+                part.Material = if matte then Enum.Material.SmoothPlastic else plot.shelter.Material
             end
         end
     end

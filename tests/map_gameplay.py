@@ -21,6 +21,10 @@ def position(node):
     return tuple(float(frame.findtext(axis)) for axis in "XYZ")
 
 
+def size(node):
+    return tuple(float(node.findtext(f'Properties/Vector3[@name="size"]/{axis}')) for axis in "XYZ")
+
+
 class MapGameplay(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -80,6 +84,44 @@ class MapGameplay(unittest.TestCase):
         self.assertEqual(position(child(child(self.city, "Markers"), "AlleyEntry")), (378, 4, 390))
         for zone in ("Old Town", "Fisherman's Pier", "Mansion Rooftops"):
             self.assertIsNotNone(child(self.city, zone))
+
+    def test_upgrade_trims_do_not_stack_legacy_roofs_or_materials(self):
+        shelter = child(self.plot, "Cardboard Shelter")
+        self.assertEqual(child(shelter, "Matte Finish").findtext('Properties/bool[@name="Value"]'), "true")
+        visual = child(shelter, "Visual")
+        roofs = [n for n in visual.findall("Item") if name(n) == "Main roof slope"]
+        self.assertEqual(len(roofs), 2)
+        self.assertTrue(all(n.get("class") == "WedgePart" for n in roofs))
+        for trim in (child(self.plot, "Villa Trim"), child(self.plot, "Mansion Trim")):
+            for node in trim.findall("Item"):
+                self.assertNotIn("Roof", name(node))
+                self.assertEqual(node.findtext('Properties/token[@name="Material"]'), "272")
+                self.assertEqual(node.findtext('Properties/float[@name="Reflectance"]'), "0")
+                self.assertEqual(node.findtext('Properties/bool[@name="CanCollide"]'), "false")
+        carpet = child(child(self.plot, "Mansion Trim"), "Royal Carpet")
+        self.assertLess(size(carpet)[1], .1)
+
+    def test_entrance_and_door_remain_walkable(self):
+        paving = child(self.plot, "Paved Entrance")
+        ramp = child(paving, "Entrance ramp")
+        self.assertEqual((position(ramp)[2]-size(ramp)[2]/2, position(ramp)[2]+size(ramp)[2]/2), (402,412))
+        self.assertGreaterEqual(size(ramp)[0], 4.5)
+        self.assertEqual(ramp.findtext('Properties/bool[@name="CanCollide"]'), "true")
+        visual = child(child(self.plot, "Cardboard Shelter"), "Visual")
+        jambs = sorted((n for n in visual.findall("Item") if name(n) == "Door jamb"), key=lambda n: position(n)[0])
+        gap = position(jambs[1])[0]-size(jambs[1])[0]/2-position(jambs[0])[0]-size(jambs[0])[0]/2
+        self.assertGreaterEqual(gap, 4.5)
+        tops = [.6]+[position(child(visual, key))[1]+size(child(visual, key))[1]/2 for key in ("Door step low", "Door step high")]
+        self.assertTrue(all(0 < b-a <= .6 for a,b in zip(tops,tops[1:])))
+
+    def test_reused_trees_have_matte_clustered_canopies(self):
+        trees = [m for m in child(self.city, "P01 Scenery").findall("Item")
+                 if any(name(n) == "asset" and n.findtext('Properties/string[@name="Value"]') == "T01" for n in m.findall("Item"))]
+        self.assertTrue(trees)
+        for tree in trees:
+            canopy = [n for n in tree.findall("Item") if name(n).startswith("Canopy cluster")]
+            self.assertEqual(len(canopy), 5)
+            self.assertTrue(all(n.findtext('Properties/token[@name="Material"]') == "816" for n in canopy))
 
 
 if __name__ == "__main__":

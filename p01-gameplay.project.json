@@ -5,6 +5,12 @@
     "Lighting": {
       "WorldAtmosphere": {
         "$path": "assets/WorldAtmosphere.rbxmx"
+      },
+      "$properties": {
+        "EnvironmentSpecularScale": 0,
+        "EnvironmentDiffuseScale": 0,
+        "ShadowSoftness": 0.35,
+        "GlobalShadows": true
       }
     },
     "Players": {
