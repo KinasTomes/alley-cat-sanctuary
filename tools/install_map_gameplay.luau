@@ -15,15 +15,23 @@ if not backup then
     end
 end
 local enumTypes = {Material=Enum.Material,shape=Enum.PartType,TopSurface=Enum.SurfaceType,BottomSurface=Enum.SurfaceType,Face=Enum.NormalId,
+    AlphaMode=Enum.AlphaMode,RenderFidelity=Enum.RenderFidelity,CollisionFidelity=Enum.CollisionFidelity,
     KeyboardKeyCode=Enum.KeyCode,GamepadKeyCode=Enum.KeyCode,Exclusivity=Enum.ProximityPromptExclusivity}
 local names = {shape="Shape",size="Size"}
 local ids, pending = {}, {}
 local function create(record)
     local object
     if record.kind == "MeshPart" then
-        local library = storage:FindFirstChild("District Detail Masters") or workspace:FindFirstChild("District Detail Masters")
-        local master = library and library:FindFirstChild(record.props.Name[2], true)
-        assert(master and master:IsA("MeshPart"), "Insert district detail asset 88659027333136 before installing mesh scenery")
+        local master: MeshPart? = nil
+        for _, libraryName in {"District Detail Masters", "Botanical Neighborhood Masters"} do
+            local library = storage:FindFirstChild(libraryName) or workspace:FindFirstChild(libraryName)
+            local candidate = library and library:FindFirstChild(record.props.Name[2], true)
+            if candidate and candidate:IsA("MeshPart") and candidate.MeshId == record.props.MeshId[2] then
+                master = candidate
+                break
+            end
+        end
+        assert(master, "Insert detail asset 88659027333136 and botanical asset 128107469802878 before installing mesh scenery")
         object = master:Clone()
         object:ClearAllChildren()
     else

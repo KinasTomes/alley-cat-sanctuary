@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-12",
+  "main_place": "AlleyCatSanctuary.rbxlx",
+  "style_revision": "botanical-neighborhood-1",
+  "static_baseparts": 2325,
+  "static_meshparts": 86,
+  "botanical_tree_placements": 14,
+  "shared_roof_placements": 9,
+  "street_houses": 8,
+  "automated_checks": {
+    "map_tests_passed": 13,
+    "approved_cat_tests_passed": 5,
+    "studio_installer_compiled": true,
+    "main_xml_valid": true,
+    "duplicate_unique_ids": 0,
+    "existing_script_sources_preserved": true,
+    "approved_cat_templates_preserved": 21
+  },
+  "p01_playtest": {
+    "profile_storage": "Mock",
+    "routes": [
+      {"name": "plot ramp and shelter entrance", "waypoints_passed": 5},
+      {"name": "street and shop approach", "waypoints_passed": 3},
+      {"name": "park path", "waypoints_passed": 4},
+      {"name": "Old Town courtyard", "waypoints_passed": 2},
+      {"name": "pier deck", "waypoints_passed": 2},
+      {"name": "rooftop terrace", "waypoints_passed": 2}
+    ],
+    "waypoint_horizontal_tolerance_studs": 1.4,
+    "health_after_each_waypoint": 100,
+    "scene_meshparts_including_spawned_wild_cats": 90,
+    "successful_asset_callbacks": 180,
+    "asset_load_failures": 0,
+    "approved_cat_mesh_and_coat_loads_succeeded": 42,
+    "crew_and_squad_skin_and_bone_poses_verified": true,
+    "client_gameplay_errors": 0
+  },
+  "main_playtest": {
+    "character_loaded": true,
+    "street_walk_passed": true,
+    "health": 100,
+    "asset_load_failures": 0,
+    "client_gameplay_errors": 0,
+    "saved_to_local_main_place": true
+  },
+  "rollback_file": "AlleyCatSanctuary-BeforeNeighborhood.rbxlx",
+  "rollback_instance": "ServerStorage/Before Botanical Neighborhood",
+  "limits": ["No mobile or multi-client performance benchmark", "Unlock and purchase economy not fully retested", "No live experience published"]
+}

@@ -1,0 +1,62 @@
+{
+  "model_asset": "128107469802878",
+  "creator": 5529474915,
+  "test_universe": 10783782861,
+  "test_place": 105140881061800,
+  "upload_operation": "7647df70-2f24-404d-8257-d89a2089feaa",
+  "texture": "rbxassetid://71027657042785",
+  "previous_texture": "rbxassetid://111892620526927",
+  "warm_clay_upload_operation": "656e72dc-1d14-4cc1-a658-a0cbdaa827f5",
+  "imported_texture": "rbxassetid://131756300352695",
+  "image_upload_operation": "4cea2289-5136-42ab-ad94-f37e89e29ea3",
+  "meshes": {
+    "TownRoof": {
+      "mesh": "rbxassetid://102275982047236",
+      "meshSize": [
+        10.096799850463867,
+        1.8184921741485596,
+        7.358401298522949
+      ]
+    },
+    "SnowPine": {
+      "mesh": "rbxassetid://115047983485416",
+      "meshSize": [
+        2.6864712238311768,
+        5.494015216827393,
+        2.827772378921509
+      ]
+    },
+    "MapleGold": {
+      "mesh": "rbxassetid://100326821482899",
+      "meshSize": [
+        2.992830276489258,
+        3.6364309787750244,
+        2.7939248085021973
+      ]
+    },
+    "Pine": {
+      "mesh": "rbxassetid://100570310695989",
+      "meshSize": [
+        2.6864709854125977,
+        5.494015216827393,
+        2.827772378921509
+      ]
+    },
+    "MapleGreen": {
+      "mesh": "rbxassetid://80594817304688",
+      "meshSize": [
+        2.992830753326416,
+        3.6364309787750244,
+        2.7939252853393555
+      ]
+    },
+    "MaplePlum": {
+      "mesh": "rbxassetid://136356240182868",
+      "meshSize": [
+        3.005244255065918,
+        3.777858257293701,
+        2.7691187858581543
+      ]
+    }
+  }
+}

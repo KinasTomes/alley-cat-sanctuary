@@ -1,5 +1,6 @@
 """Check the generated P01 slice against the existing gameplay object contract."""
 import json
+import copy
 import math
 import struct
 import unittest
@@ -39,6 +40,7 @@ class MapGameplay(unittest.TestCase):
         self.assertEqual(len(refs), len(nodes))
         self.assertTrue(all(ref.text in refs | {"null", "nil"} for ref in self.root.iter("Ref")))
         self.assertFalse(any(node.get("class") in {"Script", "LocalScript", "ModuleScript"} for node in nodes))
+        self.assertFalse(list(self.root.iter("UniqueId")), "Portable map assets must not reuse Studio instance identities")
 
     def test_plot_supports_existing_interactions(self):
         self.assertEqual(len(child(self.city, "Plots").findall("Item")), 1)
@@ -115,14 +117,18 @@ class MapGameplay(unittest.TestCase):
         tops = [.6]+[position(child(visual, key))[1]+size(child(visual, key))[1]/2 for key in ("Door step low", "Door step high")]
         self.assertTrue(all(0 < b-a <= .6 for a,b in zip(tops,tops[1:])))
 
-    def test_reused_trees_have_matte_clustered_canopies(self):
+    def test_reused_trees_have_shared_botanical_meshes_and_separate_trunk_collision(self):
         trees = [m for m in child(self.city, "P01 Scenery").findall("Item")
                  if any(name(n) == "asset" and n.findtext('Properties/string[@name="Value"]') == "T01" for n in m.findall("Item"))]
         self.assertTrue(trees)
         for tree in trees:
-            canopy = [n for n in tree.findall("Item") if name(n).startswith("Canopy cluster")]
-            self.assertEqual(len(canopy), 5)
-            self.assertTrue(all(n.findtext('Properties/token[@name="Material"]') == "816" for n in canopy))
+            canopy = [n for n in tree.iter("Item") if n.get("class")=="MeshPart"]
+            self.assertEqual(len(canopy), 1)
+            self.assertEqual(canopy[0].findtext('Properties/bool[@name="CanCollide"]'),"false")
+            self.assertIsNotNone(child(canopy[0],"Neighborhood Master"))
+            trunk=next(n for n in tree.iter("Item") if name(n)=="Trunk collision")
+            self.assertEqual(trunk.findtext('Properties/bool[@name="CanCollide"]'),"true")
+            self.assertEqual(trunk.findtext('Properties/float[@name="Transparency"]'),"1")
 
     def test_other_zone_interactions_and_markers_survive_styling(self):
         original = ET.parse(ROOT / "assets/AlleyDistrict.rbxmx").getroot().find("Item")
@@ -133,7 +139,13 @@ class MapGameplay(unittest.TestCase):
                     continue
                 current = path + (name(n),)
                 if n.get("class") == "ProximityPrompt":
-                    found[current] = ET.tostring(n.find("Properties"))
+                    properties=copy.deepcopy(n.find("Properties"))
+                    for prop in list(properties):
+                        if prop.tag=="UniqueId":properties.remove(prop)
+                    for prop in properties.iter():
+                        prop.tail=None
+                        if prop.text and prop.text.isspace():prop.text=None
+                    found[current] = ET.tostring(properties)
                 found.update(interactions(n, current))
             return found
         # Referents are remapped, but all interaction properties and parent names stay intact.
@@ -141,6 +153,37 @@ class MapGameplay(unittest.TestCase):
         for zone in ("Old Town", "Fisherman's Pier", "Mansion Rooftops"):
             for marker in child(child(original, zone), "Markers").findall("Item"):
                 self.assertEqual(position(marker), position(child(child(child(self.city, zone), "Markers"), name(marker))))
+
+    def test_new_house_windows_attach_to_walls_and_roof_mesh_is_reused(self):
+        houses=[m for m in child(self.city,"P01 Scenery").findall("Item")
+                if any(name(n)=="Plaster walls" for n in m.findall("Item"))]
+        self.assertEqual(len(houses),8)
+        roofs=set()
+        for house in houses:
+            body=child(house,"Plaster walls");x,_,z=position(body);w,_,d=size(body)
+            windows=[p for p in house.findall("Item") if name(p)=="Window recess"]
+            self.assertEqual(len(windows),7)
+            for window in windows:
+                wx,_,wz=position(window)
+                gap=min(abs(abs(wx-x)-w/2),abs(abs(wz-z)-d/2))
+                self.assertLessEqual(gap,.201)
+            roof=child(house,"TownRoof")
+            self.assertEqual(roof.get("class"),"MeshPart")
+            roofs.add(roof.findtext('Properties/Content[@name="MeshId"]/url'))
+        self.assertEqual(len(roofs),1)
+
+    def test_botanical_export_budget_and_alpha_contract(self):
+        directory=ROOT/"art/maps/neighborhood-v1"
+        report=json.loads((directory/"mesh-validation.json").read_text())
+        self.assertEqual(report["mesh_count"],6)
+        for mesh in report["meshes"]:
+            self.assertLess(mesh["triangles"],20000)
+            self.assertTrue(all(v>0 for v in mesh["size_metres"]))
+        for mesh in self.city.iter("Item"):
+            if mesh.get("class")=="MeshPart" and name(mesh) in {"Pine","SnowPine"}:
+                appearance=child(mesh,"Botanical Cutouts")
+                self.assertEqual(appearance.findtext('Properties/token[@name="AlphaMode"]'),"1")
+                self.assertTrue(appearance.findtext('Properties/Content[@name="ColorMap"]/url').startswith('rbxassetid://'))
 
     def test_zone_gates_are_open_and_detail_previews_do_not_block_players(self):
         for parent, label in ((self.city,"Alley Gate"),(self.city,"Old Town Gate"),

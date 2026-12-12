@@ -9,6 +9,7 @@ from xml.etree.ElementTree import Element, ElementTree, SubElement, indent, pars
 
 from build_art import item, part, property_of
 from district_style import apply as style_district
+from neighborhood_style import apply as style_neighborhood
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "art/maps/gameplay-v1"
@@ -20,7 +21,7 @@ def studio_node(node):
             "AllowTeamChangeOnTouch", "TopSurface", "BottomSurface", "ActionText", "ObjectText", "ClickablePrompt",
             "RequiresLineOfSight", "HoldDuration", "MaxActivationDistance", "KeyboardKeyCode", "GamepadKeyCode", "Exclusivity",
             "Face", "PixelsPerStud", "Text", "TextColor3", "BackgroundTransparency", "TextScaled", "Size", "Brightness", "Range",
-            "MeshId", "TextureID"}
+            "MeshId", "TextureID", "ColorMap", "AlphaMode", "RenderFidelity", "CollisionFidelity"}
     props = {}
     for prop in node.find("Properties"):
         key = prop.get("name")
@@ -76,6 +77,11 @@ def rekey(root, prefix="P01"):
     assert len(mapping) == len(nodes), "Duplicate source referents"
     for node in nodes:
         node.set("referent", mapping[node.get("referent")])
+        # A rebuilt map must get fresh Studio identities when kept beside its backup.
+        properties=node.find("Properties")
+        for prop in list(properties):
+            if prop.tag=="UniqueId":
+                properties.remove(prop)
     for ref in root.iter("Ref"):
         if ref.text not in ("null", "nil", None):
             ref.text = mapping.get(ref.text, "null")
@@ -309,6 +315,7 @@ def build():
             set_property(node, "bool", "CanQuery", "false")
     move_part(child(child(district, "Markers"), "AlleyEntry"), (378, 4, 390))
     scenery = style_district(district)
+    style_neighborhood(district)
     rekey(source.getroot())
     indent(source)
     output = ROOT / "assets/AlleyDistrictP01.rbxmx"
@@ -331,7 +338,7 @@ def build():
         dict(district=studio_node(installed),lighting=lighting), separators=(",", ":")), encoding="utf8")
     report = dict(plots=1, bowls=bowls, furniture=5, profile_schema_changed=False,
                   district="assets/AlleyDistrictP01.rbxmx", project=project_path.name,
-                  place="AlleyCatSanctuary-P01.rbxlx", crew_origin=[43,.8,447],style_revision="district-relief-2")
+                  place="AlleyCatSanctuary-P01.rbxlx", crew_origin=[43,.8,447],style_revision="botanical-neighborhood-1")
     (OUT / "build-validation.json").write_text(json.dumps(report, indent=2)+"\n", encoding="utf8")
     rojo = shutil.which("rojo") or str(ROOT / ".tools/rojo.exe")
     subprocess.run([rojo, "build", str(project_path), "-o", str(ROOT / report["place"])], cwd=ROOT, check=True)

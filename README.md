@@ -48,6 +48,8 @@ Trong phiên Studio đã tích hợp, bản trước nằm tại `ServerStorage 
 
 P01 dùng một mái dốc có hàng ngói nổi, khung cửa sâu, chân tường và tán cây nhiều cụm. Villa thêm gờ mái, Mansion thêm huy hiệu vương miện và thảm mỏng; các cấp dùng cùng bảng màu lì. Lối lát có dốc nối vỉa hè với sân và bậc vào nhà. Các chi tiết này được sinh từ `tools/build_map_gameplay.py`; `Matte Finish` giữ vật liệu tường khi nâng cấp. Bản trước lần chỉnh này được giữ ở `AlleyCatSanctuary-BeforeP01Style.rbxlx`.
 
+Lượt chỉnh cây và nhà tiếp theo dùng [bộ botanical neighborhood](art/maps/neighborhood-v1/README.md): 14 cây có thân/cành/lá, 8 mặt tiền có cửa chớp và ban công xen kẽ, 9 mái dùng chung mesh ngói đất nung. Đã ráp vào `AlleyCatSanctuary.rbxlx` và bản P01; bản cũ giữ ở `AlleyCatSanctuary-BeforeNeighborhood.rbxlx` và `ServerStorage > Before Botanical Neighborhood`. Dùng `p01-gameplay.project.json` để build lại map này; `default.project.json` vẫn trỏ map mặc định cũ.
+
 Mẫu mèo đã duyệt nằm ở `ReplicatedStorage > CatTemplates > Coats`, dùng 21 mesh và coat từ Blender, chung cấu trúc 23 xương. Cả build mặc định và P01 lấy `assets/ApprovedCats.rbxmx`; xem [nguồn và cách rebuild mèo](art/models/cat-variants/README.md). Cảnh quan nằm ở `Workspace > Alley District > Scenery`. `tools/build_art.py` vẫn tạo bộ mèo hình khối cũ để tham khảo, không ghi đè thư viện đang dùng.
 
 Ba bản texture PNG gốc nằm ở [art/textures](art/textures) và có thể nhập làm colormap. Bản build dùng vật liệu Roblox ngay cả khi chưa nhập PNG. Chạy `python3 tools/build_textures.py` với Pillow để tạo lại PNG.
