@@ -1,6 +1,7 @@
 --!strict
 -- Shared menu shell. Gameplay remains in Main and GameMenu.
 local Interface = {}
+local Icons = require(script.Parent.Icons)
 local tweenService = game:GetService("TweenService")
 local cream = Color3.new(1,1,1)
 local display = Font.new("rbxasset://fonts/families/Montserrat.json",Enum.FontWeight.Heavy)
@@ -27,11 +28,11 @@ end
 local ink = Color3.fromHex("191828")
 local green = Color3.fromHex("199865")
 local palettes = {
-    Cats = {accent="FF9D26", button="D9651F", hover="FA8725", icon="🐾"},
-    Sanctuary = {accent="FF617D", button="CB426E", hover="EF577D", icon="🐟"},
-    Shop = {accent="68EE37", button="139B54", hover="2CBB60", icon="🛒"},
-    Index = {accent="21CCFF", button="127CCB", hover="269DE5", icon="📘"},
-    Social = {accent="BF83FF", button="884ED0", hover="A264EE", icon="🏆"},
+    Cats = {accent="FF9D26", button="D9651F", hover="FA8725", icon="Cats"},
+    Sanctuary = {accent="FF617D", button="CB426E", hover="EF577D", icon="Sanctuary"},
+    Shop = {accent="68EE37", button="139B54", hover="2CBB60", icon="Shop"},
+    Index = {accent="21CCFF", button="127CCB", hover="269DE5", icon="Index"},
+    Social = {accent="BF83FF", button="884ED0", hover="A264EE", icon="Social"},
 }
 local function tween(target: Instance, properties)
     local motion = tweenService:Create(target,TweenInfo.new(.2,Enum.EasingStyle.Quart,Enum.EasingDirection.Out),properties)
@@ -224,10 +225,9 @@ function Interface.mount(gui: ScreenGui)
         Interface.outline(header,2)
         Interface.studs(header,18,header.BackgroundColor3,.27)
         for i=1,4 do
-            local paw = Interface.label(header,"🐾",30)
+            local paw = Icons.new(header,"Cats")
             paw.Position, paw.Size = UDim2.new(1,-66-i*53,0,0),UDim2.fromOffset(50,56)
-            paw.Rotation, paw.TextTransparency = -18,.79
-            paw.UIStroke:Destroy()
+            paw.Rotation, paw.ImageTransparency = -18,.85
         end
         local title = Instance.new("TextLabel")
         title.Name, title.Text, title.TextColor3 = "Heading", if name=="Index" then "Cat Index" else name, cream
@@ -267,9 +267,8 @@ function Interface.mount(gui: ScreenGui)
                     n.TextXAlignment = Enum.TextXAlignment.Center
                     corner(n,6)
                     Interface.outline(n,2,true)
-                    local icon = Interface.label(n,if n.Name=="FoodLabel" then "🍲" elseif n.Name=="BaitLabel" then "🐟" else "🐾",30)
+                    local icon = Icons.new(n,if n.Name=="FoodLabel" then "Food" elseif n.Name=="BaitLabel" then "Bait" else "Cats")
                     icon.Size = UDim2.fromOffset(54,60)
-                    icon.UIStroke:Destroy()
                     local padding = Instance.new("UIPadding")
                     padding.PaddingLeft,padding.Parent = UDim.new(0,50),n
                     icon.Position = UDim2.fromOffset(-50,0)
@@ -329,9 +328,8 @@ function Interface.mount(gui: ScreenGui)
         button.Text = ""
         local caption = Interface.label(button,if label=="Sanctuary" then "Care" else label,21)
         caption.Name = "Caption"
-        local icon = Interface.label(button,palettes[label].icon,26)
-        icon.Name, icon.Size = "Icon", UDim2.fromOffset(38,50)
-        icon.UIStroke:Destroy()
+        local icon = Icons.new(button,palettes[label].icon)
+        icon.Size,icon.Position = UDim2.fromOffset(52,52),UDim2.fromOffset(-9,-1)
         Interface.outline(button,3)
         local scale = Instance.new("UIScale")
         scale.Parent = button
@@ -366,11 +364,12 @@ function Interface.mount(gui: ScreenGui)
         for i,name in labels do
             local button = navButtons[name]
             local right = i>3
-            local offset = if compact then 0 else 32
+            local offset = if compact then 22 else 34
             button.Caption.Position = UDim2.fromOffset(offset,0)
             button.Caption.Size = UDim2.new(1,-offset,1,0)
-            button.Caption.TextSize = if compact then 15 else 21
-            button.Icon.Visible = not compact
+            button.Caption.TextSize = if compact then 12 else 21
+            button.Icon.Size = if compact then UDim2.fromOffset(30,38) else UDim2.fromOffset(52,52)
+            button.Icon.Position = if compact then UDim2.fromOffset(-2,6) else UDim2.fromOffset(-9,-1)
             button.Size = UDim2.fromOffset(if compact then width-8 elseif right then 116 else 130,50)
             button.Position = if compact then UDim2.new(.5,(i-3.5)*width+4,1,-60)
                 elseif right then UDim2.new(1,-132,.5,(i-5)*64+6)

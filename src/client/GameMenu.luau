@@ -2,6 +2,7 @@
 
 local GameMenu = {}
 local Interface = require(script.Parent.Interface)
+local Icons = require(script.Parent.Icons)
 local ink = Color3.fromHex("212238")
 
 function GameMenu.start(gui: ScreenGui, remote: RemoteEvent, ui)
@@ -123,9 +124,9 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent, ui)
     Interface.studs(collar,18,collar.BackgroundColor3,.31,184)
     local collarTitle = Interface.label(collar,"Gold Collar",19)
     collarTitle.Size = UDim2.new(1,0,0,32)
-    local collarArt = Interface.label(collar,"🏅",64)
-    collarArt.Size,collarArt.Position = UDim2.new(1,0,0,96),UDim2.fromOffset(0,32)
-    collarArt.UIStroke:Destroy()
+    local collarArt = Icons.new(collar,"Collar")
+    collarArt.Size,collarArt.Position = UDim2.new(1,0,0,96),UDim2.new(.5,0,0,32)
+    collarArt.AnchorPoint = Vector2.new(.5,0)
     local collarPrice = Interface.label(collar,"",16)
     collarPrice.Size,collarPrice.Position = UDim2.new(1,-12,0,44),UDim2.new(0,6,1,-50)
     collarPrice.BackgroundTransparency = 0
@@ -142,7 +143,6 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent, ui)
             control.Price.TextSize = if compact then 13 else 15
         end
         collarArt.Size = UDim2.new(1,0,0,height-88)
-        collarArt.TextSize = if compact then 46 else 64
     end
     shopWindow:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitShelf)
     fitShelf()
