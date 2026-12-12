@@ -2,7 +2,7 @@
 
 local GameMenu = {}
 local Interface = require(script.Parent.Interface)
-local ink, cream, moss = Color3.fromHex("F5EFE2"), Color3.fromHex("263D36"), Color3.fromHex("487A65")
+local ink = Color3.fromHex("212238")
 
 function GameMenu.start(gui: ScreenGui, remote: RemoteEvent, ui)
     local function round(parent: GuiObject)
@@ -15,7 +15,7 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent, ui)
         return Interface.button(parent, text, action)
     end
 
-    local _, shop = ui.window("Shop")
+    local shopWindow, shop = ui.window("Shop")
     local socialWindow, social = ui.window("Social")
     local function section(name: string): Frame
         local frame = Instance.new("Frame")
@@ -52,7 +52,7 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent, ui)
     local function addLine(text: string): TextLabel
         nextOrder += 1
         local label = Instance.new("TextLabel")
-        label.BackgroundTransparency, label.TextColor3 = 1, cream
+        label.BackgroundTransparency, label.TextColor3 = 1, Color3.fromHex("FFFFFF")
         label.Font, label.TextSize = Enum.Font.SourceSansSemibold, 17
         label.TextXAlignment, label.TextWrapped = Enum.TextXAlignment.Left, true
         label.Size, label.AutomaticSize = UDim2.new(1, 0, 0, 0), Enum.AutomaticSize.Y
@@ -61,7 +61,15 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent, ui)
         return label
     end
 
-    addLine("Upgrade your cats' home. Furniture unlocks as your sanctuary levels up.")
+    local banner = Interface.label(shop,"★   Sanctuary furniture   ★",25)
+    banner.Size,banner.TextColor3 = UDim2.new(1,0,0,38),Color3.fromHex("FFDF4B")
+    local shelf = Instance.new("Frame")
+    shelf.Name,shelf.BackgroundTransparency,shelf.Parent = "Furniture",1,shop
+    shelf.Size = UDim2.new(1,-6,0,382)
+    local grid = Instance.new("UIGridLayout")
+    grid.CellSize,grid.CellPadding = UDim2.new(1/3,-8,0,184),UDim2.fromOffset(10,10)
+    grid.SortOrder,grid.Parent = Enum.SortOrder.LayoutOrder,shelf
+    local colors = {"FFB53E","FF749F","34D9FE","9675FF","FFE142"}
     local collar = addButton("Gold Collar", function() remote:FireServer("BuyCollar") end)
     local pass = addButton("Roblox · Auto-collect ready cats", function() remote:FireServer("ShopPrompt", "AutoCollect") end)
     local product = addButton("Roblox · Golden Catnip", function() remote:FireServer("ShopPrompt", "Catnip") end)
@@ -70,12 +78,20 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent, ui)
     local decor = {}
     for index = 1, 5 do
         local control = addButton("", function() remote:FireServer("BuyFurniture", index) end)
-        control.Name, control.Size = "Furniture"..index, UDim2.new(1,0,0,78)
-        control.TextXAlignment = Enum.TextXAlignment.Left
-        local padding = Instance.new("UIPadding")
-        padding.PaddingLeft, padding.PaddingRight, padding.Parent = UDim.new(0,88), UDim.new(0,12), control
+        control.Name,control.Parent = "Furniture"..index,shelf
+        control.BackgroundColor3 = Color3.fromHex(colors[index])
+        Interface.gradient(control,"FFFFFF","958DD3",70)
+        Interface.outline(control,2)
+        local itemName = Interface.label(control,"",19)
+        itemName.Name,itemName.Size = "ItemName",UDim2.new(1,0,0,30)
+        local mood = Interface.label(control,"",15)
+        mood.Name,mood.Position,mood.Size = "Mood",UDim2.fromOffset(0,28),UDim2.new(1,0,0,18)
+        local price = Interface.label(control,"",16)
+        price.Name,price.BackgroundTransparency,price.TextWrapped = "Price",0,true
+        price.Size,price.Position = UDim2.new(1,-12,0,44),UDim2.new(0,6,1,-50)
+        round(price)
         local preview = Instance.new("ViewportFrame")
-        preview.Name, preview.Size, preview.Position = "Furniture Portrait", UDim2.fromOffset(66,66), UDim2.fromOffset(-76,6)
+        preview.Name, preview.Size, preview.Position = "Furniture Portrait", UDim2.new(1,0,0,88), UDim2.fromOffset(0,45)
         preview.BackgroundTransparency, preview.Parent = 1, control
         preview.Ambient, preview.LightColor = Color3.fromRGB(210,210,210), Color3.new(1,1,1)
         local district = workspace:FindFirstChild("Alley District")
@@ -87,7 +103,7 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent, ui)
             for _, n in model:GetDescendants() do
                 if n:IsA("BasePart") and n.Name~="Pivot" then n.Transparency=0 end
             end
-            model:PivotTo(CFrame.identity)
+            model:PivotTo(if index==5 then CFrame.Angles(0,math.pi,0) else CFrame.identity)
             model.Parent = preview
             local cf,size = model:GetBoundingBox()
             local camera = Instance.new("Camera")
@@ -99,7 +115,36 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent, ui)
         control.Visible = false
         table.insert(decor, control)
     end
-    addLine("Extras / Golden Catnip & Roblox purchases").LayoutOrder = 29
+    collar.Parent,collar.Text = shelf,""
+    collar.BackgroundColor3 = Color3.fromHex("50DAB5")
+    Interface.gradient(collar,"FFFFFF","90A4CD",70)
+    Interface.outline(collar,2)
+    local collarTitle = Interface.label(collar,"Gold Collar",19)
+    collarTitle.Size = UDim2.new(1,0,0,32)
+    local collarArt = Interface.label(collar,"🏅",64)
+    collarArt.Size,collarArt.Position = UDim2.new(1,0,0,96),UDim2.fromOffset(0,32)
+    collarArt.UIStroke:Destroy()
+    local collarPrice = Interface.label(collar,"",16)
+    collarPrice.Size,collarPrice.Position = UDim2.new(1,-12,0,44),UDim2.new(0,6,1,-50)
+    collarPrice.BackgroundTransparency = 0
+    round(collarPrice)
+    local function fitShelf()
+        local compact = shopWindow.AbsoluteSize.Y < 400
+        local height = if compact then 148 else 184
+        banner.Visible = not compact
+        shelf.Size = UDim2.new(1,-6,0,height*2+14)
+        grid.CellSize = UDim2.new(1/3,-8,0,height)
+        for _,control in decor do
+            control["Furniture Portrait"].Size = UDim2.new(1,0,0,height-96)
+            control.ItemName.TextSize = if compact then 16 else 19
+            control.Price.TextSize = if compact then 14 else 16
+        end
+        collarArt.Size = UDim2.new(1,0,0,height-88)
+    end
+    shopWindow:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitShelf)
+    fitShelf()
+    local extras = addLine("Extras / Roblox purchases")
+    extras.LayoutOrder,extras.Visible = 29,false
     panel = rankings
     addLine("Leaderboards")
     local standings = { "Paw Coins", "Heaviest Cat", "Breeds Discovered" }
@@ -141,7 +186,7 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent, ui)
     coins.LayoutOrder, coins.ZIndex = nextOrder, 4
     coins.Size, coins.TextSize, coins.Font = UDim2.new(1, 0, 0, 44), 17, Enum.Font.SourceSans
     coins.Text, coins.PlaceholderText, coins.ClearTextOnFocus = "0", "Paw Coins to offer", false
-    coins.BackgroundColor3, coins.TextColor3 = Color3.fromHex("E2DCCF"), cream
+    coins.BackgroundColor3, coins.TextColor3 = Color3.fromHex("E2DCCF"), ink
     coins.Parent = panel
     round(coins)
     local offer = addButton("Update offer", function()
@@ -180,17 +225,21 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent, ui)
 
     remote.OnClientEvent:Connect(function(kind, payload)
         if kind == "Status" then
-            collar.Text = if payload.collar then "Gold Collar · equipped"
-                else string.format("Gold Collar · %d Golden Catnip", payload.collarPrice)
+            collarPrice.Text = if payload.collar then "Equipped"
+                else string.format("%d Golden Catnip", payload.collarPrice)
             collar.Interactable = not payload.collar and (payload.catnip or 0)>=payload.collarPrice
+            collarPrice.BackgroundColor3 = Color3.fromHex(if collar.Interactable then "48D82C" else "454460")
             for id, item in payload.furniture do
                 local control = decor[id]
                 control.Visible, control.Interactable = true, payload.tier >= id and not item.owned and payload.coins>=item.coins and payload.scrap>=item.scrap
                 local offer = if item.owned then "placed" else string.format("%d coins + %d Scrap", item.coins, item.scrap)
-                control.Text = string.format("%s · +%d%% Mood\n%s", item.name, item.mood, offer)
-                if payload.tier < id then control.Text ..= string.format(" / Unlock at Lv.%d",id) end
+                control.ItemName.Text = item.name
+                control.Mood.Text = string.format("+%d%% Mood", item.mood)
+                control.Price.BackgroundColor3 = Color3.fromHex(if control.Interactable then "48D82C" else "454460")
+                control.Price.Text = if payload.tier < id then string.format("Level %d  •  %s",id,offer) else offer
             end
             pass.Visible, product.Visible = payload.passEnabled and not payload.autoCollect, payload.productEnabled
+            extras.Visible = pass.Visible or product.Visible
             if product.Visible then product.Text = string.format("Roblox · %d Golden Catnip", payload.catnipAmount) end
         elseif kind == "Feedback" and socialWindow.Visible then
             notice.Text, notice.Visible = payload, true

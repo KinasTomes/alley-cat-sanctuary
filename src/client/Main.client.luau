@@ -37,10 +37,6 @@ local catsList = roster.CatsList
 local rosterFeedback = roster.RosterFeedbackLabel :: TextLabel
 local catStack = catsList.UIListLayout
 local rowTemplate = gui.CatRow
-local indexMode = 1
-local indexTab = closeRoster:Clone()
-indexTab.Name, indexTab.Text, indexTab.LayoutOrder = "IndexTab", "Cat Index · Breeds", 1
-indexTab.Parent = roster
 local claimIndex = closeRoster:Clone()
 claimIndex.Name, claimIndex.Text, claimIndex.LayoutOrder = "ClaimIndex", "Claim Index reward", 2
 claimIndex.Visible = false
@@ -63,8 +59,7 @@ end)
 
 local Interface = require(script.Parent.Interface)
 local ui = Interface.mount(gui)
-indexTab.Parent, indexTab.Position, indexTab.Size = ui.windows.Cats, UDim2.fromOffset(110,6), UDim2.fromOffset(210,44)
-indexTab.TextSize = 15
+local updateIndex = require(script.Parent.CatIndex).mount(ui,claimIndex)
 require(script.Parent.GameMenu).start(gui, remote, ui)
 
 local loaded = false
@@ -164,7 +159,7 @@ local currentRoster: RosterView? = nil
 local teamFilter, searchText, page = "All", "", 1
 local tools = Instance.new("Frame")
 tools.Name, tools.BackgroundTransparency = "Roster Tools", 1
-tools.Size, tools.LayoutOrder, tools.Parent = UDim2.new(1,0,0,44), 4, roster
+tools.Size, tools.LayoutOrder, tools.Parent = UDim2.new(1,0,0,96), 4, roster
 local search = Instance.new("TextBox")
 search.Name, search.PlaceholderText, search.Text = "Search Cats", "Search breed, trait or mutation...", ""
 search.ClearTextOnFocus, search.TextSize, search.Font = false, 17, Enum.Font.SourceSans
@@ -174,51 +169,27 @@ local searchCorner = Instance.new("UICorner")
 searchCorner.CornerRadius, searchCorner.Parent = UDim.new(0,10), search
 local searchPadding = Instance.new("UIPadding")
 searchPadding.PaddingLeft, searchPadding.Parent = UDim.new(0,12), search
-search.Size, search.Parent = UDim2.new(.5,-5,1,0), tools
+search.Size, search.Parent = UDim2.new(1,0,0,44), tools
 local filters = Instance.new("Frame")
 filters.Name, filters.BackgroundTransparency = "Team Filters", 1
-filters.Size, filters.Position, filters.Parent = UDim2.new(.5,-5,1,0), UDim2.new(.5,5,0,0), tools
+filters.Size, filters.Position, filters.Parent = UDim2.new(1,0,0,44), UDim2.fromOffset(0,52), tools
 local empty = Instance.new("TextLabel")
 empty.Name, empty.Text, empty.BackgroundTransparency = "Empty Roster", "No cats here yet. Place bait in a bowl to welcome your first cat.", 1
-empty.TextColor3, empty.TextWrapped, empty.Font, empty.TextSize = Color3.fromHex("52665C"), true, Enum.Font.SourceSans, 18
+empty.TextColor3, empty.TextWrapped, empty.Font, empty.TextSize = Color3.fromHex("F1ECFF"), true, Enum.Font.SourceSans, 18
 empty.Size, empty.LayoutOrder, empty.Parent = UDim2.new(1,0,0,62), 6, roster
 local pages = Instance.new("Frame")
 pages.Name, pages.BackgroundTransparency = "Pages", 1
 pages.Size, pages.LayoutOrder, pages.Parent = UDim2.new(1,0,0,44), 8, roster
 local pageLabel = Instance.new("TextLabel")
 pageLabel.Size, pageLabel.Position, pageLabel.BackgroundTransparency = UDim2.new(.5,0,1,0), UDim2.fromScale(.25,0), 1
-pageLabel.TextColor3, pageLabel.TextSize, pageLabel.Parent = Color3.fromHex("263D36"), 16, pages
+pageLabel.TextColor3, pageLabel.TextSize, pageLabel.Parent = Color3.fromHex("FFFFFF"), 16, pages
 index.Visible = false
-local showingIndex = false
-local function renderIndex(data: RosterView)
-    local tab = ({ "Breeds", "Mutations", "Colossal" })[indexMode]
-    local list = if indexMode == 1 then data.index elseif indexMode == 2 then data.variants else data.colossal
-    local header = string.format("Breeds discovered: %d/%d", data.discovery.breeds, data.discovery.total)
-    if data.discovery.title ~= "" then header ..= " · " .. data.discovery.title end
-    indexTab.Text = "Cat Index / " .. tab .. " / Switch"
-    index.Text = header .. "\n" .. (if #list > 0 then table.concat(list, ", ") else "None discovered yet")
-    local reward = data.discovery.nextReward
-    if reward and not data.discovery.canClaim then
-        index.Text ..= string.format("\nNext reward at %d%%: %d Golden Catnip", reward.pct, reward.catnip)
-    end
-    claimIndex.Visible = data.discovery.canClaim
-end
-indexTab.Activated:Connect(function()
-    if not showingIndex then showingIndex,indexMode=true,1
-    elseif indexMode<3 then indexMode+=1
-    else showingIndex=false end
-    index.Visible = showingIndex
-    if currentRoster then renderIndex(currentRoster) end
-end)
-
 local function showRoster(data: RosterView)
     loaded = true
     toggle.Visible = true
     counts.Text = string.format("Crew %d/%d   Squad %d/%d   Owned %d/%d",
         data.crewCount, data.crewLimit, data.squadCount, data.squadLimit, #data.cats, data.catLimit)
     currentRoster = data
-    renderIndex(data)
-    toggle.Text = string.format("Cats\n%d/%d Crew", data.crewCount, data.crewLimit)
     if data.message then
         showFeedback(data.message)
     end
@@ -258,28 +229,14 @@ local function showRoster(data: RosterView)
         row.Visible = true
         row.Parent = catsList
         local summary = row.Summary :: TextLabel
-        row.Size, row.BackgroundColor3 = UDim2.new(1,0,0,110), Color3.fromHex("F5E8C8")
+        row.Size, row.BackgroundColor3 = UDim2.new(1,0,0,110), Color3.fromHex("42435D")
         row.BackgroundTransparency, row.BorderSizePixel = 0,0
         local radius = Instance.new("UICorner")
         radius.CornerRadius, radius.Parent = UDim.new(0,10), row
         summary.Position, summary.Size, summary.TextWrapped = UDim2.fromOffset(88,8), UDim2.new(1,-96,0,44), true
-        summary.TextColor3, summary.Font, summary.TextSize = Color3.fromHex("263D36"), Enum.Font.SourceSansSemibold, 17
-        local preview = Instance.new("ViewportFrame")
-        preview.Name, preview.Size, preview.Position = "Cat Portrait", UDim2.fromOffset(72,72), UDim2.fromOffset(8,10)
-        preview.BackgroundTransparency, preview.Parent = 1, row
-        preview.Ambient, preview.LightColor = Color3.fromRGB(210,210,210), Color3.new(1,1,1)
-        local template = ReplicatedStorage.CatTemplates.Coats:FindFirstChild((string.gsub(cat.name,"[^%w]","")))
-        if template and template:IsA("Model") then
-            local model = template:Clone()
-            model:PivotTo(CFrame.identity)
-            model.Parent = preview
-            local cf,size = model:GetBoundingBox()
-            local camera = Instance.new("Camera")
-            camera.FieldOfView = 40
-            local radius = math.max(size.X,size.Y,size.Z)
-            camera.CFrame = CFrame.lookAt(cf.Position+Vector3.new(radius*.6,radius*.28,-radius*1.35),cf.Position)
-            camera.Parent, preview.CurrentCamera = preview, camera
-        end
+        summary.TextColor3, summary.Font, summary.TextSize = Color3.fromHex("FFFFFF"), Enum.Font.SourceSansSemibold, 17
+        local preview = Interface.portrait(row,cat.name,false)
+        preview.Size,preview.Position = UDim2.fromOffset(78,78),UDim2.fromOffset(4,10)
         local traitTag = if cat.trait then "  •  " .. cat.trait else ""
         summary.Text = string.format("%s  •  %.1f kg%s  •  %s", (cat.mutation and cat.mutation .. " " or "") .. cat.name, cat.weight, traitTag, cat.team)
 
@@ -304,6 +261,7 @@ local function showRoster(data: RosterView)
             control:AddTag("SanctuaryButton")
             control:ResetPropertyToDefault("BackgroundColor3")
             control:ResetPropertyToDefault("TextColor3")
+            if action=="Release" then control.BackgroundColor3=Color3.fromHex("EA344A") end
             control.Activated:Connect(function()
                 if action ~= "Release" then
                     remote:FireServer("Move", cat.uid, action)
@@ -482,6 +440,7 @@ remote.OnClientEvent:Connect(function(kind, payload)
         bowls = data.bowls
         renderLure()
     elseif kind == "Roster" then
+        updateIndex(payload)
         showRoster(payload)
         renderLure()
     elseif kind == "Feedback" then

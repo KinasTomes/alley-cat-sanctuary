@@ -1,15 +1,45 @@
 --!strict
 -- Shared menu shell. Gameplay remains in Main and GameMenu.
 local Interface = {}
-local cream = Color3.fromHex("F5EFE2")
-local ink = Color3.fromHex("263D36")
-local green = Color3.fromHex("487A65")
+local tweenService = game:GetService("TweenService")
+local cream = Color3.fromHex("FFFDF7")
+local ink = Color3.fromHex("191828")
+local green = Color3.fromHex("199865")
 local palettes = {
-    Cats = {surface="FFF8E6", accent="F2C75D", button="966118", hover="AE792C", soft="F4E2B5"},
-    Sanctuary = {surface="F0FAF2", accent="91D3AB", button="327453", hover="438B67", soft="D4EAD9"},
-    Shop = {surface="F0F8FF", accent="8DC8F0", button="316E9D", hover="4389B9", soft="D7E9F5"},
-    Social = {surface="F8F2FF", accent="C6ADEE", button="76539E", hover="906AB8", soft="E7DCF3"},
+    Cats = {accent="FF9D26", button="D9651F", hover="FA8725", icon="🐾"},
+    Sanctuary = {accent="FF617D", button="CB426E", hover="EF577D", icon="🐟"},
+    Shop = {accent="68EE37", button="139B54", hover="2CBB60", icon="🛒"},
+    Index = {accent="21CCFF", button="127CCB", hover="269DE5", icon="📘"},
+    Social = {accent="BF83FF", button="884ED0", hover="A264EE", icon="🏆"},
 }
+local function tween(target: Instance, properties)
+    local motion = tweenService:Create(target,TweenInfo.new(.2,Enum.EasingStyle.Quart,Enum.EasingDirection.Out),properties)
+    motion:Play()
+    return motion
+end
+
+function Interface.outline(target: GuiObject, thickness: number, textOnly: boolean?)
+    local stroke = Instance.new("UIStroke")
+    stroke.Color, stroke.Thickness = ink, thickness
+    if not textOnly then stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border end
+    stroke.Parent = target
+    return stroke
+end
+
+function Interface.gradient(target: GuiObject, top: string, bottom: string, angle: number)
+    local gradient = Instance.new("UIGradient")
+    gradient.Color = ColorSequence.new(Color3.fromHex(top),Color3.fromHex(bottom))
+    gradient.Rotation, gradient.Parent = angle, target
+end
+
+function Interface.label(parent: Instance, value: string, size: number)
+    local label = Instance.new("TextLabel")
+    label.Text, label.Font, label.TextSize = value, Enum.Font.FredokaOne, size
+    label.BackgroundTransparency, label.TextColor3 = 1, cream
+    label.Size, label.Parent = UDim2.fromScale(1,1), parent
+    Interface.outline(label,math.max(1.5,size*.105),true)
+    return label
+end
 
 local function corner(object: GuiObject, radius: number)
     local c = object:FindFirstChildWhichIsA("UICorner") or Instance.new("UICorner")
@@ -27,6 +57,27 @@ function Interface.button(parent: Instance, text: string, action: () -> ()): Tex
     return button
 end
 
+function Interface.portrait(parent: Instance, name: string, hidden: boolean)
+    local preview = Instance.new("ViewportFrame")
+    preview.Name,preview.BackgroundTransparency,preview.Parent = "Cat Portrait",1,parent
+    preview.Ambient,preview.LightColor = Color3.fromRGB(215,215,215),cream
+    if hidden then preview.ImageColor3 = ink end
+    local coats = game:GetService("ReplicatedStorage").CatTemplates.Coats
+    local source = coats:FindFirstChild((name:gsub("[^%w]","")))
+    if source and source:IsA("Model") then
+        local model = source:Clone()
+        model:PivotTo(CFrame.identity)
+        model.Parent = preview
+        local cf,size = model:GetBoundingBox()
+        local camera = Instance.new("Camera")
+        camera.FieldOfView = 40
+        local radius = math.max(size.X,size.Y,size.Z)
+        camera.CFrame = CFrame.lookAt(cf.Position+Vector3.new(radius*.6,radius*.28,-radius*1.35),cf.Position)
+        camera.Parent, preview.CurrentCamera = preview, camera
+    end
+    return preview
+end
+
 function Interface.mount(gui: ScreenGui)
     gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
     gui.DisplayOrder = 10
@@ -41,22 +92,23 @@ function Interface.mount(gui: ScreenGui)
         r:SetProperties(properties)
     end
     rule(".SanctuaryButton", {BackgroundColor3=green, TextColor3=cream, TextSize=16,
-        Font=Enum.Font.SourceSansSemibold, BorderSizePixel=0})
-    rule(".SanctuaryButton::UICorner", {CornerRadius=UDim.new(0, 10)})
+        Font=Enum.Font.FredokaOne, BorderSizePixel=0})
+    rule(".SanctuaryButton::UICorner", {CornerRadius=UDim.new(0, 6)})
     rule(".SanctuaryButton:Hover", {BackgroundColor3=Color3.fromHex("60977D")})
     rule(".SanctuaryButton:Press", {BackgroundColor3=Color3.fromHex("315B4A")})
     rule(".SanctuaryButton:NonInteractable", {BackgroundColor3=Color3.fromHex("CBD1C2"), TextColor3=ink})
     rule(".ActiveNavigation", {BackgroundColor3=Color3.fromHex("C3A564"), TextColor3=ink})
     for name, palette in palettes do
         local nav, menu = ".Nav"..name, ".Menu"..name.." >> .SanctuaryButton"
-        rule(nav, {BackgroundColor3=Color3.fromHex(palette.accent), TextColor3=ink})
-        rule(nav..":Hover", {BackgroundColor3=Color3.fromHex(palette.soft)})
+        rule(nav, {BackgroundColor3=Color3.fromHex(palette.accent), TextColor3=cream})
+        rule(nav..":Hover", {BackgroundColor3=Color3.fromHex(palette.hover)})
         rule(nav..".ActiveNavigation", {BackgroundColor3=Color3.fromHex(palette.button), TextColor3=cream})
         rule(menu, {BackgroundColor3=Color3.fromHex(palette.button), TextColor3=cream})
         rule(menu..":Hover", {BackgroundColor3=Color3.fromHex(palette.hover)})
-        rule(menu..":NonInteractable", {BackgroundColor3=Color3.fromHex(palette.soft), TextColor3=ink})
+        rule(menu..":NonInteractable", {BackgroundColor3=Color3.fromHex("525572"), TextColor3=cream})
     end
 
+    rule(".SanctuaryButton::UIStroke", {Color=ink, Thickness=1.6})
     local panel = gui["Sanctuary Panel"]
     local card = panel.HudCard
     panel.Position, panel.Size = UDim2.fromOffset(12, 10), UDim2.new(1, -24, 1, -20)
@@ -71,12 +123,15 @@ function Interface.mount(gui: ScreenGui)
         end
     end
     card.TitleLabel.TextSize = 20
-    card.WalletLabel.TextSize = 17
+    card.WalletLabel.TextSize = 19
+    card.WalletLabel.Font, card.WalletLabel.TextColor3 = Enum.Font.FredokaOne, Color3.fromHex("97FF62")
+    Interface.outline(card.WalletLabel,2,true)
     card.WalletLabel.TextWrapped, card.WalletLabel.AutomaticSize = true, Enum.AutomaticSize.Y
     card.WeatherLabel.TextSize = 13
     card.WalletLabel.Text = "Loading sanctuary..."
     card.WeatherLabel.Text = "Day / Sunny"
 
+    local wallet = card.WalletLabel
     local shade = Instance.new("TextButton")
     shade.Name, shade.Text = "Modal Backdrop", ""
     shade.BackgroundColor3, shade.BackgroundTransparency = Color3.new(), .55
@@ -87,45 +142,87 @@ function Interface.mount(gui: ScreenGui)
     local navButtons = {}
     local api = {windows=windows, navButtons=navButtons, card=card}
 
+    local blur = Instance.new("BlurEffect")
+    blur.Name, blur.Size, blur.Parent = "Sanctuary Focus", 0, workspace.CurrentCamera
+    gui.Destroying:Connect(function() blur:Destroy() end)
+    local drawers = {Cats=true, Sanctuary=true}
+    local positions = {}
+    local motions = {}
     function api.close()
-        for _, window in windows do window.Visible = false end
-        for _, button in navButtons do button:RemoveTag("ActiveNavigation") end
-        shade.Visible, active = false, nil
+        local name = active
+        if not name then return end
+        active, shade.Visible = nil, false
+        tween(blur,{Size=0})
+        navButtons[name]:RemoveTag("ActiveNavigation")
+        local window = windows[name]
+        if drawers[name] then
+            local motion = tween(window,{Position=positions[name]+UDim2.fromOffset(window.AbsoluteSize.X+110,0)})
+            motions[name] = motion
+            motion.Completed:Once(function()
+                if motions[name]==motion then window.Visible=false end
+            end)
+        else
+            window.Visible = false
+        end
     end
     function api.open(name: string)
         local window = windows[name]
         assert(window, "Unknown sanctuary window: " .. name)
         if active == name then api.close() return end
         api.close()
-        window.Visible, shade.Visible, active = true, true, name
-        if navButtons[name] then navButtons[name]:AddTag("ActiveNavigation") end
+        active, shade.Visible = name, not drawers[name]
+        if shade.Visible then tween(blur,{Size=12}) end
+        navButtons[name]:AddTag("ActiveNavigation")
+        local goal = positions[name]
+        if not window.Visible then
+            window.Position = goal + (if drawers[name] then UDim2.fromOffset(window.AbsoluteSize.X+110,0) else UDim2.fromOffset(0,36))
+        end
+        window.Visible = true
+        motions[name] = tween(window,{Position=goal})
     end
     shade.Activated:Connect(api.close)
 
     function api.window(name: string): (Frame, ScrollingFrame)
         local palette = palettes[name]
         local window = Instance.new("Frame")
-        window.Name, window.BackgroundColor3 = name .. " Window", Color3.fromHex(palette.surface)
+        window.Name, window.BackgroundColor3 = name .. " Window", Color3.fromHex("292A40")
         window:AddTag("Menu"..name)
         window.AnchorPoint, window.Position = Vector2.new(.5,.5), UDim2.fromScale(.55,.5)
         window.ZIndex, window.Visible, window.Parent = 10, false, gui
         window.BorderSizePixel = 0
-        corner(window, 16)
+        corner(window, 9)
+        Interface.outline(window,4)
+        Interface.gradient(window,"FFFFFF","BEBAD9",90)
         local header = Instance.new("Frame")
         header.Name, header.BackgroundColor3 = "Color Header", Color3.fromHex(palette.accent)
         header.Size, header.BorderSizePixel, header.Parent = UDim2.new(1,0,0,56), 0, window
-        corner(header, 16)
+        corner(header, 8)
+        Interface.gradient(header,"FFFFFF","ACB1DA",75)
+        Interface.outline(header,2)
+        for i=1,4 do
+            local paw = Interface.label(header,"🐾",30)
+            paw.Position, paw.Size = UDim2.new(1,-66-i*53,0,0),UDim2.fromOffset(50,56)
+            paw.Rotation, paw.TextTransparency = -18,.79
+            paw.UIStroke:Destroy()
+        end
         local title = Instance.new("TextLabel")
-        title.Name, title.Text, title.TextColor3 = "Heading", string.upper(name), ink
-        title.TextSize, title.Font = 23, Enum.Font.SourceSansBold
+        title.Name, title.Text, title.TextColor3 = "Heading", if name=="Index" then "Cat Index" else name, cream
+        title.TextSize, title.Font = 29, Enum.Font.FredokaOne
+        Interface.outline(title,3,true)
         title.TextXAlignment, title.BackgroundTransparency = Enum.TextXAlignment.Left, 1
         title.Position, title.Size, title.Parent = UDim2.fromOffset(20,10), UDim2.new(1,-86,0,34), window
         local close = Interface.button(window, "X", api.close)
         close.Name, close.AnchorPoint = "Close", Vector2.new(1,0)
         close.Position, close.Size = UDim2.new(1,-10,0,6), UDim2.fromOffset(44,44)
+        close.BackgroundColor3, close.TextSize = Color3.fromHex("F33640"),26
+        Interface.outline(close,2)
+        if drawers[name] then
+            close.Text,close.AnchorPoint = ">",Vector2.new(1,.5)
+            close.Position = UDim2.new(0,-10,.5,0)
+        end
         local content = Instance.new("ScrollingFrame")
         content.Name, content.BackgroundTransparency = "Content", 1
-        content.Position, content.Size = UDim2.fromOffset(18,56), UDim2.new(1,-36,1,-70)
+        content.Position, content.Size = UDim2.fromOffset(12,66), UDim2.new(1,-24,1,-78)
         content.CanvasSize, content.AutomaticCanvasSize = UDim2.new(), Enum.AutomaticSize.Y
         content.ScrollBarThickness, content.BorderSizePixel, content.Parent = 5, 0, window
         local layout = Instance.new("UIListLayout")
@@ -139,7 +236,20 @@ function Interface.mount(gui: ScreenGui)
         if n:IsA("GuiObject") and n.Name ~= "TitleLabel" and n.Name ~= "WalletLabel" and n.Name ~= "WeatherLabel" and n.Name ~= "ObjectiveLabel" then
             n.Parent = careContent
             if n:IsA("TextLabel") then
-                n.TextColor3, n.TextWrapped, n.AutomaticSize = ink, true, Enum.AutomaticSize.Y
+                n.TextColor3, n.TextWrapped, n.AutomaticSize = cream, true, Enum.AutomaticSize.Y
+                if n.Name=="FoodLabel" or n.Name=="BaitLabel" or n.Name:match("^LureLabel") then
+                    n.Size,n.Font,n.TextSize = UDim2.new(1,-6,0,60),Enum.Font.FredokaOne,18
+                    n.BackgroundTransparency,n.BackgroundColor3 = 0,Color3.fromHex("444363")
+                    n.TextXAlignment = Enum.TextXAlignment.Center
+                    corner(n,6)
+                    Interface.outline(n,2,true)
+                    local icon = Interface.label(n,if n.Name=="FoodLabel" then "🍲" elseif n.Name=="BaitLabel" then "🐟" else "🐾",30)
+                    icon.Size = UDim2.fromOffset(54,60)
+                    icon.UIStroke:Destroy()
+                    local padding = Instance.new("UIPadding")
+                    padding.PaddingLeft,padding.Parent = UDim.new(0,50),n
+                    icon.Position = UDim2.fromOffset(-50,0)
+                end
             elseif n:IsA("TextButton") then
                 n.Size = UDim2.new(1,0,0,44)
                 n:AddTag("SanctuaryButton")
@@ -151,7 +261,7 @@ function Interface.mount(gui: ScreenGui)
     local guide = Instance.new("TextLabel")
     guide.Text = "At your shelter: upgrade at the door, refill the food bowl, or place bait in a lure bowl to attract a cat."
     guide.Name, guide.BackgroundTransparency = "Care Guide", 1
-    guide.TextColor3, guide.Font, guide.TextSize, guide.TextWrapped = ink, Enum.Font.SourceSans, 17, true
+    guide.TextColor3, guide.Font, guide.TextSize, guide.TextWrapped = cream, Enum.Font.SourceSans, 17, true
     guide.Size, guide.AutomaticSize, guide.LayoutOrder = UDim2.new(1,0,0,46), Enum.AutomaticSize.Y, -1
     guide.Parent = careContent
     local roster = panel["Cat Roster"]
@@ -169,7 +279,7 @@ function Interface.mount(gui: ScreenGui)
     if rosterLimit then rosterLimit:Destroy() end
     roster.CloseRosterButton.Visible = false
     for _, n in roster:GetDescendants() do
-        if n:IsA("TextLabel") then n.TextColor3, n.Font = ink, Enum.Font.SourceSans end
+        if n:IsA("TextLabel") then n.TextColor3, n.Font = cream, Enum.Font.SourceSans end
         if n:IsA("TextButton") then
             n:AddTag("SanctuaryButton")
             n:ResetPropertyToDefault("BackgroundColor3")
@@ -182,7 +292,7 @@ function Interface.mount(gui: ScreenGui)
     navigation.Name, navigation.BackgroundTransparency = "Navigation", 1
     navigation.ZIndex = 20
     navigation.Parent = gui
-    local labels = {"Cats", "Sanctuary", "Shop", "Social"}
+    local labels = {"Shop","Index","Social","Cats","Sanctuary"}
     for order, label in labels do
         local button = if label == "Cats" then toggle else Interface.button(navigation,label,function() api.open(label) end)
         button.Parent, button.LayoutOrder, button.ZIndex = navigation, order, 20
@@ -191,9 +301,17 @@ function Interface.mount(gui: ScreenGui)
         button:AddTag("SanctuaryButton")
         button:AddTag("Nav"..label)
         for _, prop in {"BackgroundColor3","TextColor3","Font","TextSize"} do button:ResetPropertyToDefault(prop) end
+        local icon = Interface.label(button,palettes[label].icon,26)
+        icon.Name, icon.Size = "Icon", UDim2.fromOffset(38,50)
+        icon.UIStroke:Destroy()
+        Interface.outline(button,3)
+        local scale = Instance.new("UIScale")
+        scale.Parent = button
+        button.MouseEnter:Connect(function() tween(scale,{Scale=1.04}) end)
+        button.MouseLeave:Connect(function() tween(scale,{Scale=1}) end)
+        button.MouseButton1Down:Connect(function() tween(scale,{Scale=.95}) end)
+        button.MouseButton1Up:Connect(function() tween(scale,{Scale=1}) end)
     end
-    local layout = Instance.new("UIListLayout")
-    layout.Padding, layout.SortOrder, layout.Parent = UDim.new(0,8), Enum.SortOrder.LayoutOrder, navigation
     local feedback = careContent.FeedbackLabel
     feedback.Parent, feedback.ZIndex = gui, 30
     feedback.BackgroundColor3, feedback.BackgroundTransparency = ink, .05
@@ -209,18 +327,37 @@ function Interface.mount(gui: ScreenGui)
     local function resize()
         local viewport = gui.AbsoluteSize
         local compact = viewport.X < 1000 or viewport.Y < 540
-        local portrait = viewport.X < viewport.Y
         card.Size = UDim2.fromOffset(math.min(330,viewport.X-24),0)
-        navigation.AnchorPoint = if compact then Vector2.new(.5,1) else Vector2.new(0,.5)
-        navigation.Position = if compact then UDim2.new(.5,0,1,if portrait then -140 else -10) else UDim2.new(0,16,.5,0)
-        navigation.Size = if compact then UDim2.fromOffset(math.min(392,viewport.X-24),50) else UDim2.fromOffset(108,232)
-        layout.FillDirection = if compact then Enum.FillDirection.Horizontal else Enum.FillDirection.Vertical
-        for _, button in navButtons do button.Size = if compact then UDim2.new(.25,-6,1,0) else UDim2.new(1,0,0,50) end
-        for _, window in windows do
-            window.AnchorPoint = if compact and not portrait then Vector2.new(.5,0) else Vector2.new(.5,.5)
-            window.Position = if compact and not portrait then UDim2.new(.5,0,0,8)
-                else UDim2.fromScale(if compact then .5 else .55,if portrait then .45 else .5)
-            window.Size = UDim2.fromOffset(math.min(760,viewport.X-(if compact then 24 else 170)), math.min(620,viewport.Y-(if portrait then 320 elseif compact then 80 else 60)))
+        wallet.Parent = if compact then card else gui
+        wallet.AnchorPoint = if compact then Vector2.zero else Vector2.new(0,1)
+        wallet.Position = if compact then UDim2.new() else UDim2.new(0,18,1,-18)
+        wallet.Size = if compact then UDim2.new(1,0,0,22) else UDim2.fromOffset(420,36)
+        wallet.TextSize = if compact then 17 else 26
+        navigation.Size = UDim2.fromScale(1,1)
+        local width = math.min(96,(viewport.X-20)/5)
+        for i,name in labels do
+            local button = navButtons[name]
+            local right = i>3
+            local label = if name=="Sanctuary" then "Care" else name
+            button.Text = if compact then label else "      "..label
+            button.TextSize = if compact then 16 else 22
+            button.Icon.Visible = not compact
+            button.Size = UDim2.fromOffset(if compact then width-8 elseif right then 116 else 130,50)
+            button.Position = if compact then UDim2.new(.5,(i-3.5)*width+4,1,-60)
+                elseif right then UDim2.new(1,-132,.5,(i-5)*64+6)
+                else UDim2.new(0,16,.5,(i-2)*64-25)
+        end
+        for name,window in windows do
+            local side = drawers[name]
+            local w = if compact then viewport.X-(if side then 82 else 24)
+                elseif side then 462 else math.min(920,viewport.X-330)
+            local h = math.min(if side then 486 else 600,viewport.Y-(if compact then 80 else 60))
+            window.AnchorPoint = Vector2.new(if side then 1 else .5,.5)
+            positions[name] = UDim2.new(if side then 1 else .5,if side then (if compact then -12 else -152) else 0,.5,if compact then -32 else 0)
+            if motions[name] then motions[name]:Cancel() end
+            motions[name] = nil
+            window.Position, window.Size = positions[name], UDim2.fromOffset(w,h)
+            window.Visible = name==active
         end
         feedback.Position = UDim2.new(.5,0,1,if compact then -70 else -18)
     end

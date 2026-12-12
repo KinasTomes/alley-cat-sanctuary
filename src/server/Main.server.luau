@@ -16,6 +16,16 @@ local Trading = require(script.Parent.Trading)
 local WorldClock = require(ReplicatedStorage.Shared.WorldClock)
 local remote = ReplicatedStorage:WaitForChild("SanctuaryRemote") :: RemoteEvent
 
+-- Share the existing rarity table with the collection view once per server.
+local templates = ReplicatedStorage:FindFirstChild("CatTemplates")
+local coats = templates and templates:FindFirstChild("Coats")
+if coats then
+    for _, coat in coats:GetChildren() do
+        coat:SetAttribute("IndexRarity", Sanctuary.breedRarity(coat.Name))
+        coat:SetAttribute("IndexName", Sanctuary.breedName(coat.Name))
+    end
+end
+
 local TICK_SECONDS = 5
 local template = Sanctuary.newProfile()
 local studio = RunService:IsStudio()
