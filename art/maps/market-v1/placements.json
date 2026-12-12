@@ -1,0 +1,29 @@
+{
+  "stalls": [
+    {
+      "counter": "Bait Stall",
+      "model": "L-01-024 S01 Bait Stall",
+      "origin": [
+        252.0,
+        0.0,
+        346.0
+      ],
+      "width": 13.2,
+      "parts": 138,
+      "meshes": 1
+    },
+    {
+      "counter": "Mackerel Counter",
+      "model": "L-01-025 S01 Bait Stall",
+      "origin": [
+        277.0,
+        0.0,
+        346.0
+      ],
+      "width": 10.8,
+      "parts": 131,
+      "meshes": 2
+    }
+  ],
+  "new_cloud_assets": 0
+}

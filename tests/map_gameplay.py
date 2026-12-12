@@ -205,6 +205,32 @@ class MapGameplay(unittest.TestCase):
             self.assertTrue(all(float(mesh.findtext(f'Properties/Vector3[@name="InitialSize"]/{axis}'))>0 for axis in "XYZ"))
             self.assertTrue(mesh.findtext('Properties/Content[@name="MeshId"]/url').startswith("rbxassetid://"))
 
+    def test_street_markets_keep_prompts_and_use_simple_collision(self):
+        stalls = [n for n in child(self.city, "P01 Scenery").findall("Item")
+                  if any(name(c) == "Market Counter" for c in n.findall("Item"))]
+        self.assertEqual(len(stalls), 2)
+        for stall in stalls:
+            key = child(stall, "Market Counter").findtext('Properties/string[@name="Value"]')
+            hub = child(self.city, key)
+            self.assertEqual(len([p for p in hub.findall("Item") if p.get("class") == "ProximityPrompt"]), 1)
+            self.assertEqual(hub.findtext('Properties/float[@name="Transparency"]'), "1")
+            collider = child(stall, "Counter collision")
+            self.assertEqual(collider.findtext('Properties/bool[@name="CanCollide"]'), "true")
+            self.assertEqual(collider.findtext('Properties/float[@name="Transparency"]'), "1")
+            self.assertLess(position(collider)[2]+size(collider)[2]/2, position(hub)[2])
+            parts = [p for p in stall.iter("Item") if p.get("class") in {"Part", "WedgePart", "MeshPart"}]
+            self.assertLess(len(parts), 175)
+            self.assertEqual([name(p) for p in parts if p.findtext('Properties/bool[@name="CanCollide"]') == "true"],
+                             ["Counter collision"])
+            guis = [p for p in stall.iter("Item") if p.get("class") == "SurfaceGui"]
+            self.assertEqual(len(guis), 3)
+            for gui in guis:
+                self.assertEqual(gui.findtext('Properties/token[@name="Face"]'), "2")
+                self.assertEqual(gui.findtext('Properties/token[@name="SizingMode"]'), "1")
+                caption = child(gui, "Caption")
+                self.assertEqual(caption.get("class"), "TextLabel")
+                self.assertTrue(caption.findtext('Properties/string[@name="Text"]'))
+
     def test_blender_export_has_eight_meshes_and_one_embedded_palette(self):
         directory=ROOT / "art/maps/district-style-v1"
         blob=(directory / "District-Details.glb").read_bytes()

@@ -6,7 +6,7 @@ The current local `AlleyCatSanctuary.rbxlx` and the P01 build use this pass. Eig
 
 Each pine uses 15,562 triangles, each maple 14,236, and the roof 9,888, all below Roblox's 20,000 triangle limit per mesh. Pine sprigs use closed thin cards, an original 1024px RGBA atlas, and `SurfaceAppearance.AlphaMode=Transparency` with part transparency 0. Maple leaves are solid geometry. Each tree has one small hidden trunk collider; foliage does not block players or raycasts.
 
-The complete gameplay scenery has 2,325 static BaseParts, including 86 MeshParts. The botanical pass adds 23 mesh placements: 14 trees and 9 roofs. Facade detail increases the instance count; this pass does not claim an FPS improvement. Mobile and multi-client performance have not been measured.
+After the botanical pass, gameplay scenery had 2,325 static BaseParts, including 86 MeshParts. The subsequent [street market pass](../market-v1/README.md) brings the current total to 2,564 BaseParts and 89 MeshParts. The botanical pass adds 23 mesh placements: 14 trees and 9 roofs. Facade detail increases the instance count; this pass does not claim an FPS improvement. Mobile and multi-client performance have not been measured.
 
 ## Rebuild
 

@@ -10,6 +10,7 @@ from xml.etree.ElementTree import Element, ElementTree, SubElement, indent, pars
 from build_art import item, part, property_of
 from district_style import apply as style_district
 from neighborhood_style import apply as style_neighborhood
+from market_style import apply as style_market
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "art/maps/gameplay-v1"
@@ -21,7 +22,7 @@ def studio_node(node):
             "AllowTeamChangeOnTouch", "TopSurface", "BottomSurface", "ActionText", "ObjectText", "ClickablePrompt",
             "RequiresLineOfSight", "HoldDuration", "MaxActivationDistance", "KeyboardKeyCode", "GamepadKeyCode", "Exclusivity",
             "Face", "PixelsPerStud", "Text", "TextColor3", "BackgroundTransparency", "TextScaled", "Size", "Brightness", "Range",
-            "MeshId", "TextureID", "ColorMap", "AlphaMode", "RenderFidelity", "CollisionFidelity"}
+            "MeshId", "TextureID", "ColorMap", "AlphaMode", "RenderFidelity", "CollisionFidelity", "Font", "LightInfluence", "SizingMode"}
     props = {}
     for prop in node.find("Properties"):
         key = prop.get("name")
@@ -316,10 +317,15 @@ def build():
     move_part(child(child(district, "Markers"), "AlleyEntry"), (378, 4, 390))
     scenery = style_district(district)
     style_neighborhood(district)
+    style_market(district)
     rekey(source.getroot())
     indent(source)
     output = ROOT / "assets/AlleyDistrictP01.rbxmx"
     source.write(output, encoding="utf-8", xml_declaration=True)
+    market_nodes = [studio_node(n) for n in visuals.findall("Item")
+                    if any(name(c) == "Market Counter" for c in n.findall("Item"))]
+    (ROOT / "art/maps/market-v1/studio-install.json").write_text(
+        json.dumps(market_nodes, separators=(",", ":")), encoding="utf8")
     project = json.loads((ROOT / "default.project.json").read_text())
     project["name"] = "Alley Cat Sanctuary - P01 Gameplay"
     project["tree"]["Workspace"]["Alley District"]["$path"] = "assets/AlleyDistrictP01.rbxmx"
@@ -338,7 +344,7 @@ def build():
         dict(district=studio_node(installed),lighting=lighting), separators=(",", ":")), encoding="utf8")
     report = dict(plots=1, bowls=bowls, furniture=5, profile_schema_changed=False,
                   district="assets/AlleyDistrictP01.rbxmx", project=project_path.name,
-                  place="AlleyCatSanctuary-P01.rbxlx", crew_origin=[43,.8,447],style_revision="botanical-neighborhood-1")
+                  place="AlleyCatSanctuary-P01.rbxlx", crew_origin=[43,.8,447],style_revision="stocked-street-markets-1")
     (OUT / "build-validation.json").write_text(json.dumps(report, indent=2)+"\n", encoding="utf8")
     rojo = shutil.which("rojo") or str(ROOT / ".tools/rojo.exe")
     subprocess.run([rojo, "build", str(project_path), "-o", str(ROOT / report["place"])], cwd=ROOT, check=True)

@@ -15,7 +15,7 @@ if not backup then
     end
 end
 local enumTypes = {Material=Enum.Material,shape=Enum.PartType,TopSurface=Enum.SurfaceType,BottomSurface=Enum.SurfaceType,Face=Enum.NormalId,
-    AlphaMode=Enum.AlphaMode,RenderFidelity=Enum.RenderFidelity,CollisionFidelity=Enum.CollisionFidelity,
+    AlphaMode=Enum.AlphaMode,RenderFidelity=Enum.RenderFidelity,CollisionFidelity=Enum.CollisionFidelity,Font=Enum.Font,SizingMode=Enum.SurfaceGuiSizingMode,
     KeyboardKeyCode=Enum.KeyCode,GamepadKeyCode=Enum.KeyCode,Exclusivity=Enum.ProximityPromptExclusivity}
 local names = {shape="Shape",size="Size"}
 local ids, pending = {}, {}
