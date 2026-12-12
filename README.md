@@ -40,6 +40,8 @@ Xuất lại theo thứ tự `python tools/build_map_plans.py`, chạy `tools/bu
 
 ### Bản test gameplay P01
 
+Lượt chỉnh hiện tại giữ cây, nhà và bố cục map, dùng [7 model Creator Store cho carton và đồ sân mèo](art/maps/sanctuary-props-v1/README.md). UI đã tách thành Cats, Sanctuary, Shop và Social; roster có tìm kiếm, lọc đội, ảnh mèo và phân trang, shop có ảnh đồ nội thất và điều kiện mua. Nguồn model sạch script nằm ở `assets/SanctuaryPropMasters.rbxmx`; backup đầy đủ trước lượt chỉnh là `AlleyCatSanctuary-BeforeCreatorStore-20261213.rbxlx`.
+
 Chạy `python tools/build_map_gameplay.py` để tạo `AlleyCatSanctuary-P01.rbxlx`. Script cần Rojo trong PATH hoặc `.tools/rojo.exe`, lấy hình học từ bộ review và tạo `assets/AlleyDistrictP01.rbxmx` cùng `p01-gameplay.project.json`. Sau khi chỉ sửa Luau, dùng `rojo build p01-gameplay.project.json -o AlleyCatSanctuary-P01.rbxlx`. Tất cả file build nằm trong repo.
 
 Bản này có The Alley theo mặt bằng mới và một plot hoạt động. Mười một lô còn lại mới là mặt bằng dự phòng, nên chỉ dùng một người chơi để thử vòng lấy mồi, dụ/nhận mèo, bát ăn và nâng nhà. City Park, Old Town, Fisherman’s Pier và Mansion Rooftops đã được chỉnh theo màu lì của P01, dùng chung 8 mesh Blender ở 63 vị trí; cơ chế tương tác giữ nguyên. Bộ model và hướng dẫn rebuild nằm trong `art/maps/district-style-v1/README.md`. Crew có điểm nghỉ riêng trên thảm, còn prompt nằm trên các Part điều khiển ẩn để thay model mà giữ logic cũ. Chạy `python tests/map_gameplay.py` để kiểm tra cấu trúc và vị trí. Build mặc định không chuyển sang P01.

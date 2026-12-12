@@ -11,6 +11,7 @@ from build_art import item, part, property_of
 from district_style import apply as style_district
 from neighborhood_style import apply as style_neighborhood
 from market_style import apply as style_market
+from sanctuary_props import apply as style_sanctuary_props
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "art/maps/gameplay-v1"
@@ -22,7 +23,8 @@ def studio_node(node):
             "AllowTeamChangeOnTouch", "TopSurface", "BottomSurface", "ActionText", "ObjectText", "ClickablePrompt",
             "RequiresLineOfSight", "HoldDuration", "MaxActivationDistance", "KeyboardKeyCode", "GamepadKeyCode", "Exclusivity",
             "Face", "PixelsPerStud", "Text", "TextColor3", "BackgroundTransparency", "TextScaled", "Size", "Brightness", "Range",
-            "MeshId", "TextureID", "ColorMap", "AlphaMode", "RenderFidelity", "CollisionFidelity", "Font", "LightInfluence", "SizingMode"}
+            "MeshId", "TextureID", "ColorMap", "AlphaMode", "RenderFidelity", "CollisionFidelity", "Font", "LightInfluence", "SizingMode",
+            "Disabled", "Scale", "Offset", "UsePartColor"}
     props = {}
     for prop in node.find("Properties"):
         key = prop.get("name")
@@ -318,6 +320,7 @@ def build():
     scenery = style_district(district)
     style_neighborhood(district)
     style_market(district)
+    style_sanctuary_props(district, source.getroot())
     rekey(source.getroot())
     indent(source)
     output = ROOT / "assets/AlleyDistrictP01.rbxmx"
@@ -330,6 +333,7 @@ def build():
     project["name"] = "Alley Cat Sanctuary - P01 Gameplay"
     project["tree"]["Workspace"]["Alley District"]["$path"] = "assets/AlleyDistrictP01.rbxmx"
     project["tree"]["Workspace"]["Alley District"]["Scenery"]["$path"] = "assets/DistrictSceneryP01.rbxmx"
+    project["tree"].setdefault("ServerStorage", {})["Sanctuary Prop Masters"] = {"$path":"assets/SanctuaryPropMasters.rbxmx"}
     lighting = {"EnvironmentSpecularScale":0,"EnvironmentDiffuseScale":0,"ShadowSoftness":.35,"GlobalShadows":True}
     project["tree"]["Lighting"]["$properties"] = lighting
     project_path = ROOT / "p01-gameplay.project.json"
@@ -344,7 +348,7 @@ def build():
         dict(district=studio_node(installed),lighting=lighting), separators=(",", ":")), encoding="utf8")
     report = dict(plots=1, bowls=bowls, furniture=5, profile_schema_changed=False,
                   district="assets/AlleyDistrictP01.rbxmx", project=project_path.name,
-                  place="AlleyCatSanctuary-P01.rbxlx", crew_origin=[43,.8,447],style_revision="stocked-street-markets-1")
+                  place="AlleyCatSanctuary-P01.rbxlx", crew_origin=[43,.8,447],style_revision="sanctuary-store-props-1")
     (OUT / "build-validation.json").write_text(json.dumps(report, indent=2)+"\n", encoding="utf8")
     rojo = shutil.which("rojo") or str(ROOT / ".tools/rojo.exe")
     subprocess.run([rojo, "build", str(project_path), "-o", str(ROOT / report["place"])], cwd=ROOT, check=True)

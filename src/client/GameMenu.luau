@@ -1,9 +1,10 @@
 --!strict
 
 local GameMenu = {}
-local ink, cream, moss = Color3.fromRGB(46, 38, 42), Color3.fromRGB(255, 244, 222), Color3.fromRGB(51, 104, 91)
+local Interface = require(script.Parent.Interface)
+local ink, cream, moss = Color3.fromHex("F5EFE2"), Color3.fromHex("263D36"), Color3.fromHex("487A65")
 
-function GameMenu.start(gui: ScreenGui, remote: RemoteEvent)
+function GameMenu.start(gui: ScreenGui, remote: RemoteEvent, ui)
     local function round(parent: GuiObject)
         local corner = Instance.new("UICorner")
         corner.CornerRadius = UDim.new(0, 9)
@@ -11,44 +12,34 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent)
     end
 
     local function button(parent: Instance, text: string, action: () -> ()): TextButton
-        local control = Instance.new("TextButton")
-        control.Size = UDim2.new(1, 0, 0, 38)
-        control.BackgroundColor3, control.TextColor3 = moss, cream
-        control.Font, control.TextSize, control.Text = Enum.Font.GothamMedium, 15, text
-        control.Parent = parent
-        round(control)
-        control.Activated:Connect(action)
-        return control
+        return Interface.button(parent, text, action)
     end
 
-    local panel = Instance.new("ScrollingFrame")
-    panel.Name = "Community Menu"
-    panel.AnchorPoint = Vector2.new(1, 1)
-    panel.Position = UDim2.new(1, -12, 1, -62)
-    panel.Size = UDim2.new(1, -24, 0.55, 0)
-    panel.CanvasSize = UDim2.new()
-    panel.AutomaticCanvasSize = Enum.AutomaticSize.Y
-    panel.BackgroundColor3, panel.ScrollBarThickness = ink, 5
-    panel.Visible = false
-    panel.ZIndex = 3
-    panel.Parent = gui
-    round(panel)
-    local limit = Instance.new("UISizeConstraint")
-    limit.MaxSize = Vector2.new(350, 450)
-    limit.Parent = panel
-    local padding = Instance.new("UIPadding")
-    padding.PaddingLeft, padding.PaddingRight = UDim.new(0, 12), UDim.new(0, 14)
-    padding.PaddingTop, padding.PaddingBottom = UDim.new(0, 12), UDim.new(0, 12)
-    padding.Parent = panel
-    local layout = Instance.new("UIListLayout")
-    layout.SortOrder, layout.Padding = Enum.SortOrder.LayoutOrder, UDim.new(0, 8)
-    layout.Parent = panel
-
-    local menuToggle = button(gui, "Community", function() panel.Visible = not panel.Visible end)
-    menuToggle.AnchorPoint = Vector2.new(1, 1)
-    menuToggle.Size = UDim2.fromOffset(132, 38)
-    menuToggle.Position = UDim2.new(1, -12, 1, -14)
-    menuToggle.ZIndex = 4
+    local _, shop = ui.window("Shop")
+    local socialWindow, social = ui.window("Social")
+    local function section(name: string): Frame
+        local frame = Instance.new("Frame")
+        frame.Name, frame.BackgroundTransparency = name, 1
+        frame.Size, frame.AutomaticSize, frame.Parent = UDim2.new(1,0,0,0), Enum.AutomaticSize.Y, social
+        frame.LayoutOrder = 1
+        local layout = Instance.new("UIListLayout")
+        layout.Padding, layout.SortOrder, layout.Parent = UDim.new(0,10), Enum.SortOrder.LayoutOrder, frame
+        return frame
+    end
+    local rankings, trading = section("Rankings"), section("Trading")
+    rankings.Visible = false
+    local tabs = Instance.new("Frame")
+    tabs.Name, tabs.BackgroundTransparency = "Social Tabs", 1
+    tabs.Size, tabs.LayoutOrder, tabs.Parent = UDim2.new(1,0,0,44), 0, social
+    local function socialTab(trade: boolean)
+        rankings.Visible, trading.Visible = not trade, trade
+        social.CanvasPosition = Vector2.zero
+    end
+    local rankTab = button(tabs,"Rankings",function() socialTab(false) end)
+    rankTab.Size = UDim2.new(.5,-5,1,0)
+    local tradeTab = button(tabs,"Trading",function() socialTab(true) end)
+    tradeTab.Size, tradeTab.Position = UDim2.new(.5,-5,1,0), UDim2.fromScale(.5,0)
+    local panel = shop :: Instance
 
     local nextOrder = 0
     local function addButton(text: string, action: () -> ()): TextButton
@@ -62,7 +53,7 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent)
         nextOrder += 1
         local label = Instance.new("TextLabel")
         label.BackgroundTransparency, label.TextColor3 = 1, cream
-        label.Font, label.TextSize = Enum.Font.Gotham, 15
+        label.Font, label.TextSize = Enum.Font.SourceSansSemibold, 17
         label.TextXAlignment, label.TextWrapped = Enum.TextXAlignment.Left, true
         label.Size, label.AutomaticSize = UDim2.new(1, 0, 0, 0), Enum.AutomaticSize.Y
         label.Text, label.ZIndex, label.LayoutOrder = text, 4, nextOrder
@@ -70,17 +61,46 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent)
         return label
     end
 
-    addLine("Sanctuary Shop")
+    addLine("Upgrade your cats' home. Furniture unlocks as your sanctuary levels up.")
     local collar = addButton("Gold Collar", function() remote:FireServer("BuyCollar") end)
     local pass = addButton("Roblox · Auto-collect ready cats", function() remote:FireServer("ShopPrompt", "AutoCollect") end)
     local product = addButton("Roblox · Golden Catnip", function() remote:FireServer("ShopPrompt", "Catnip") end)
+    collar.LayoutOrder, pass.LayoutOrder, product.LayoutOrder = 30,31,32
     pass.Visible, product.Visible = false, false
     local decor = {}
     for index = 1, 5 do
         local control = addButton("", function() remote:FireServer("BuyFurniture", index) end)
+        control.Name, control.Size = "Furniture"..index, UDim2.new(1,0,0,78)
+        control.TextXAlignment = Enum.TextXAlignment.Left
+        local padding = Instance.new("UIPadding")
+        padding.PaddingLeft, padding.PaddingRight, padding.Parent = UDim.new(0,88), UDim.new(0,12), control
+        local preview = Instance.new("ViewportFrame")
+        preview.Name, preview.Size, preview.Position = "Furniture Portrait", UDim2.fromOffset(66,66), UDim2.fromOffset(-76,6)
+        preview.BackgroundTransparency, preview.Parent = 1, control
+        preview.Ambient, preview.LightColor = Color3.fromRGB(210,210,210), Color3.new(1,1,1)
+        local district = workspace:FindFirstChild("Alley District")
+        local plot = district and district:FindFirstChild("Plots") and district.Plots:FindFirstChild("Plot 1")
+        local furniture = plot and plot:FindFirstChild("Furniture")
+        local source = furniture and furniture:FindFirstChild(tostring(index))
+        if source and source:IsA("Model") then
+            local model = source:Clone()
+            for _, n in model:GetDescendants() do
+                if n:IsA("BasePart") and n.Name~="Pivot" then n.Transparency=0 end
+            end
+            model:PivotTo(CFrame.identity)
+            model.Parent = preview
+            local cf,size = model:GetBoundingBox()
+            local camera = Instance.new("Camera")
+            camera.FieldOfView = 40
+            local radius = math.max(size.X,size.Y,size.Z)
+            camera.CFrame = CFrame.lookAt(cf.Position+Vector3.new(radius*.8,radius*.5,-radius*1.1),cf.Position)
+            camera.Parent, preview.CurrentCamera = preview, camera
+        end
         control.Visible = false
         table.insert(decor, control)
     end
+    addLine("Extras / Golden Catnip & Roblox purchases").LayoutOrder = 29
+    panel = rankings
     addLine("Leaderboards")
     local standings = { "Paw Coins", "Heaviest Cat", "Breeds Discovered" }
     for metric, name in standings do
@@ -90,6 +110,7 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent)
     local notice = addLine("")
     notice.Visible = false
 
+    panel = trading
     addLine("Trading Plaza")
     addButton("Enter Plaza", function() remote:FireServer("TradeEnter") end)
     addButton("Leave Plaza", function() remote:FireServer("TradeExit") end)
@@ -118,9 +139,9 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent)
     nextOrder += 1
     local coins = Instance.new("TextBox")
     coins.LayoutOrder, coins.ZIndex = nextOrder, 4
-    coins.Size, coins.TextSize, coins.Font = UDim2.new(1, 0, 0, 38), 15, Enum.Font.Gotham
+    coins.Size, coins.TextSize, coins.Font = UDim2.new(1, 0, 0, 44), 17, Enum.Font.SourceSans
     coins.Text, coins.PlaceholderText, coins.ClearTextOnFocus = "0", "Paw Coins to offer", false
-    coins.BackgroundColor3, coins.TextColor3 = Color3.fromRGB(87, 68, 66), cream
+    coins.BackgroundColor3, coins.TextColor3 = Color3.fromHex("E2DCCF"), cream
     coins.Parent = panel
     round(coins)
     local offer = addButton("Update offer", function()
@@ -137,8 +158,8 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent)
     join.Visible, cancel.Visible = false, false
 
     local function revealTrade()
-        panel.Visible = true
-        task.defer(function() panel.CanvasPosition = Vector2.new(0, panel.AbsoluteCanvasSize.Y) end)
+        if not socialWindow.Visible then ui.open("Social") end
+        socialTab(true)
     end
 
     task.spawn(function()
@@ -161,16 +182,17 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent)
         if kind == "Status" then
             collar.Text = if payload.collar then "Gold Collar · equipped"
                 else string.format("Gold Collar · %d Golden Catnip", payload.collarPrice)
-            collar.Interactable = not payload.collar
+            collar.Interactable = not payload.collar and (payload.catnip or 0)>=payload.collarPrice
             for id, item in payload.furniture do
                 local control = decor[id]
-                control.Visible, control.Interactable = payload.tier >= id, not item.owned
+                control.Visible, control.Interactable = true, payload.tier >= id and not item.owned and payload.coins>=item.coins and payload.scrap>=item.scrap
                 local offer = if item.owned then "placed" else string.format("%d coins + %d Scrap", item.coins, item.scrap)
                 control.Text = string.format("%s · +%d%% Mood\n%s", item.name, item.mood, offer)
+                if payload.tier < id then control.Text ..= string.format(" / Unlock at Lv.%d",id) end
             end
             pass.Visible, product.Visible = payload.passEnabled and not payload.autoCollect, payload.productEnabled
             if product.Visible then product.Text = string.format("Roblox · %d Golden Catnip", payload.catnipAmount) end
-        elseif kind == "Feedback" and panel.Visible then
+        elseif kind == "Feedback" and socialWindow.Visible then
             notice.Text, notice.Visible = payload, true
         elseif kind == "Rankings" then
             local lines = { standings[payload.metric] }
@@ -189,7 +211,7 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent)
             end
             table.sort(reserve, function(a, b) return a.uid < b.uid end)
             if catIndex > #reserve then catIndex = 0 end
-            if panel.Visible and payload.message then notice.Text, notice.Visible = payload.message, true end
+            if socialWindow.Visible and payload.message then notice.Text, notice.Visible = payload.message, true end
         elseif kind == "TradeList" then
             for _, row in peerRows:GetChildren() do
                 if row ~= peerLayout then row:Destroy() end
@@ -231,9 +253,10 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent)
             editor(false)
             revealTrade()
         elseif kind == "FishStart" or kind == "TameStart" then
-            panel.Visible = false
+            ui.close()
         end
     end)
+    ui.resize()
 end
 
 return GameMenu

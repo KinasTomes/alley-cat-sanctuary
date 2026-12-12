@@ -21,9 +21,14 @@ local names = {shape="Shape",size="Size"}
 local ids, pending = {}, {}
 local function create(record)
     local object
-    if record.kind == "MeshPart" then
+    if record.kind == "UnionOperation" then
+        local library = assert(storage:FindFirstChild("Sanctuary Prop Masters"), "Missing Creator Store prop masters")
+        local master = assert(library:FindFirstChild(record.props.Name[2], true), "Missing CSG prop master")
+        object = master:Clone()
+        object:ClearAllChildren()
+    elseif record.kind == "MeshPart" then
         local master: MeshPart? = nil
-        for _, libraryName in {"District Detail Masters", "Botanical Neighborhood Masters"} do
+        for _, libraryName in {"District Detail Masters", "Botanical Neighborhood Masters", "Sanctuary Prop Masters"} do
             local library = storage:FindFirstChild(libraryName) or workspace:FindFirstChild(libraryName)
             local candidate = library and library:FindFirstChild(record.props.Name[2], true)
             if candidate and candidate:IsA("MeshPart") and candidate.MeshId == record.props.MeshId[2] then

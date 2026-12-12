@@ -1,0 +1,84 @@
+{
+  "masters": {
+    "PetBed": {
+      "parts": 1,
+      "size": [
+        3.000000476837158,
+        1.2014399766921997,
+        2.641047239303589
+      ],
+      "asset": "74372495446189",
+      "creator": "cube3D",
+      "url": "https://create.roblox.com/store/asset/74372495446189"
+    },
+    "PetBowl": {
+      "parts": 1,
+      "size": [
+        3.836611747741699,
+        1.1501567363739014,
+        3.8583381175994873
+      ],
+      "asset": "5675676137",
+      "creator": "pijusnewnew",
+      "url": "https://create.roblox.com/store/asset/5675676137"
+    },
+    "Throne": {
+      "parts": 10,
+      "size": [
+        2.549994707107544,
+        5.4900054931640625,
+        2.8399853706359863
+      ],
+      "asset": "669146383",
+      "creator": "ssierck",
+      "url": "https://create.roblox.com/store/asset/669146383"
+    },
+    "Hammock": {
+      "creator": "Amongfse",
+      "parts": 1,
+      "url": "https://create.roblox.com/store/asset/104710947189377",
+      "asset": "104710947189377",
+      "size": [
+        5.753190994262695,
+        4.432469367980957,
+        11.632308006286621
+      ]
+    },
+    "CatTower": {
+      "parts": 31,
+      "size": [
+        3.6665401458740234,
+        7.630770683288574,
+        3.8143272399902344
+      ],
+      "asset": "9509788033",
+      "creator": "Pookalookie",
+      "url": "https://create.roblox.com/store/asset/9509788033"
+    },
+    "ClosedCarton": {
+      "parts": 1,
+      "size": [
+        2.0268590450286865,
+        1.8455593585968018,
+        2.784675359725952
+      ],
+      "asset": "12084344112",
+      "creator": "NickiBreeki",
+      "url": "https://create.roblox.com/store/asset/12084344112"
+    },
+    "OpenCarton": {
+      "parts": 9,
+      "size": [
+        6.392215728759766,
+        5.311293601989746,
+        7.308229923248291
+      ],
+      "asset": "249271009",
+      "creator": "KnightStudio",
+      "url": "https://create.roblox.com/store/asset/249271009"
+    }
+  },
+  "all_free": true,
+  "new_uploads": 0,
+  "scripts_in_kept_masters": 0
+}

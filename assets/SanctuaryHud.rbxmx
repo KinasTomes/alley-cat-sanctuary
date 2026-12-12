@@ -1,3 +1,4 @@
+<?xml version='1.0' encoding='utf8'?>
 <roblox version="4">
   <Item class="ScreenGui" referent="RBX8EAAD2801E204C1BB5F29727A03A2759">
     <Properties>
@@ -385,7 +386,7 @@
             <int name="MaxVisibleGraphemes">-1</int>
             <string name="OpenTypeFeatures" />
             <bool name="RichText">false</bool>
-            <string name="Text">Loading your sanctuaryâ¦</string>
+            <string name="Text">Loading sanctuary...</string>
             <Color3 name="TextColor3">
               <R>1</R>
               <G>0.952941179</G>
@@ -2381,7 +2382,7 @@
             <int name="MaxVisibleGraphemes">-1</int>
             <string name="OpenTypeFeatures" />
             <bool name="RichText">false</bool>
-            <string name="Text">Day  â¢  Sunny</string>
+            <string name="Text">Day / Sunny</string>
             <Color3 name="TextColor3">
               <R>0.87843138</R>
               <G>0.811764717</G>

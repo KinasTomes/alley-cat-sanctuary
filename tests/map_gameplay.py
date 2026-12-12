@@ -231,6 +231,23 @@ class MapGameplay(unittest.TestCase):
                 self.assertEqual(caption.get("class"), "TextLabel")
                 self.assertTrue(caption.findtext('Properties/string[@name="Text"]'))
 
+    def test_creator_store_props_are_script_free_and_binary_geometry_resolves(self):
+        masters=ET.parse(ROOT/"assets/SanctuaryPropMasters.rbxmx").getroot()
+        self.assertEqual(len(masters.find("Item").findall("Item")),7)
+        self.assertFalse(any(n.get("class") in {"Script","LocalScript","ModuleScript","PackageLink"}
+                             for n in masters.iter("Item")))
+        for root in (masters,self.root):
+            available={n.get("md5") for n in root.findall("SharedStrings/SharedString")}
+            required={p.text for n in root.iter("Item") for p in n.findall("Properties/SharedString")}
+            self.assertTrue(required<=available,"Native union geometry is missing a shared binary blob")
+        updates=json.loads((ROOT/"art/maps/sanctuary-props-v1/studio-install.json").read_text())
+        self.assertEqual(len(updates),16)
+        for key in ["Food Bowl"]+["Lure Bowl"+(f" {i}" if i>1 else "") for i in range(1,6)]:
+            visual=child(child(self.plot,key),"Visual")
+            self.assertEqual(len([n for n in visual.iter("Item") if n.get("class")=="UnionOperation"]),1)
+            self.assertTrue(all(n.findtext('Properties/bool[@name="CanCollide"]')=="false"
+                                for n in visual.iter("Item") if n.get("class") in {"Part","UnionOperation"}))
+
     def test_blender_export_has_eight_meshes_and_one_embedded_palette(self):
         directory=ROOT / "art/maps/district-style-v1"
         blob=(directory / "District-Details.glb").read_bytes()
