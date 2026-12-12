@@ -1,0 +1,2543 @@
+<?xml version='1.0' encoding='utf8'?>
+<roblox version="4">
+  <Item class="Folder" referent="StyledScenery0">
+    <Properties>
+      <string name="Name">Scenery</string>
+    </Properties>
+    <Item class="Folder" referent="StyledScenery1">
+      <Properties>
+        <string name="Name">City Park</string>
+      </Properties>
+      <Item class="Part" referent="StyledScenery2">
+        <Properties>
+          <string name="Name">Lily Pad</string>
+          <Color3uint8 name="Color3uint8">4284973417</Color3uint8>
+          <token name="Material">1280</token>
+          <token name="shape">2</token>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CanQuery">false</bool>
+          <Vector3 name="size">
+            <X>0.075</X>
+            <Y>1.06</Y>
+            <Z>1.15</Z>
+          </Vector3>
+          <CoordinateFrame name="CFrame">
+            <X>89.000000</X>
+            <Y>0.695000</Y>
+            <Z>-158.000000</Z>
+            <R00>0.000000</R00>
+            <R01>-1.000000</R01>
+            <R02>0.000000</R02>
+            <R10>1.000000</R10>
+            <R11>0.000000</R11>
+            <R12>0.000000</R12>
+            <R20>-0.000000</R20>
+            <R21>0.000000</R21>
+            <R22>1.000000</R22>
+          </CoordinateFrame>
+          <float name="Reflectance">0</float>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="StyledScenery3">
+        <Properties>
+          <string name="Name">Water Lily</string>
+          <Color3uint8 name="Color3uint8">4294229671</Color3uint8>
+          <token name="Material">272</token>
+          <token name="shape">0</token>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CanQuery">false</bool>
+          <Vector3 name="size">
+            <X>0.52</X>
+            <Y>0.23</Y>
+            <Z>0.52</Z>
+          </Vector3>
+          <CoordinateFrame name="CFrame">
+            <X>89.000000</X>
+            <Y>0.760000</Y>
+            <Z>-158.000000</Z>
+            <R00>1.000000</R00>
+            <R01>-0.000000</R01>
+            <R02>0.000000</R02>
+            <R10>0.000000</R10>
+            <R11>1.000000</R11>
+            <R12>0.000000</R12>
+            <R20>-0.000000</R20>
+            <R21>0.000000</R21>
+            <R22>1.000000</R22>
+          </CoordinateFrame>
+          <float name="Reflectance">0</float>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="StyledScenery4">
+        <Properties>
+          <string name="Name">Lily Pad</string>
+          <Color3uint8 name="Color3uint8">4284973417</Color3uint8>
+          <token name="Material">1280</token>
+          <token name="shape">2</token>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CanQuery">false</bool>
+          <Vector3 name="size">
+            <X>0.075</X>
+            <Y>1.06</Y>
+            <Z>1.15</Z>
+          </Vector3>
+          <CoordinateFrame name="CFrame">
+            <X>93.100000</X>
+            <Y>0.695000</Y>
+            <Z>-158.000000</Z>
+            <R00>0.000000</R00>
+            <R01>-1.000000</R01>
+            <R02>0.000000</R02>
+            <R10>1.000000</R10>
+            <R11>0.000000</R11>
+            <R12>0.000000</R12>
+            <R20>-0.000000</R20>
+            <R21>0.000000</R21>
+            <R22>1.000000</R22>
+          </CoordinateFrame>
+          <float name="Reflectance">0</float>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="StyledScenery5">
+        <Properties>
+          <string name="Name">Lily Pad</string>
+          <Color3uint8 name="Color3uint8">4284973417</Color3uint8>
+          <token name="Material">1280</token>
+          <token name="shape">2</token>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CanQuery">false</bool>
+          <Vector3 name="size">
+            <X>0.075</X>
+            <Y>1.06</Y>
+            <Z>1.15</Z>
+          </Vector3>
+          <CoordinateFrame name="CFrame">
+            <X>97.200000</X>
+            <Y>0.695000</Y>
+            <Z>-158.000000</Z>
+            <R00>0.000000</R00>
+            <R01>-1.000000</R01>
+            <R02>0.000000</R02>
+            <R10>1.000000</R10>
+            <R11>0.000000</R11>
+            <R12>0.000000</R12>
+            <R20>-0.000000</R20>
+            <R21>0.000000</R21>
+            <R22>1.000000</R22>
+          </CoordinateFrame>
+          <float name="Reflectance">0</float>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="StyledScenery6">
+        <Properties>
+          <string name="Name">Lily Pad</string>
+          <Color3uint8 name="Color3uint8">4284973417</Color3uint8>
+          <token name="Material">1280</token>
+          <token name="shape">2</token>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CanQuery">false</bool>
+          <Vector3 name="size">
+            <X>0.075</X>
+            <Y>1.06</Y>
+            <Z>1.15</Z>
+          </Vector3>
+          <CoordinateFrame name="CFrame">
+            <X>101.300000</X>
+            <Y>0.695000</Y>
+            <Z>-158.000000</Z>
+            <R00>0.000000</R00>
+            <R01>-1.000000</R01>
+            <R02>0.000000</R02>
+            <R10>1.000000</R10>
+            <R11>0.000000</R11>
+            <R12>0.000000</R12>
+            <R20>-0.000000</R20>
+            <R21>0.000000</R21>
+            <R22>1.000000</R22>
+          </CoordinateFrame>
+          <float name="Reflectance">0</float>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="StyledScenery7">
+        <Properties>
+          <string name="Name">Water Lily</string>
+          <Color3uint8 name="Color3uint8">4294229671</Color3uint8>
+          <token name="Material">272</token>
+          <token name="shape">0</token>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CanQuery">false</bool>
+          <Vector3 name="size">
+            <X>0.52</X>
+            <Y>0.23</Y>
+            <Z>0.52</Z>
+          </Vector3>
+          <CoordinateFrame name="CFrame">
+            <X>101.300000</X>
+            <Y>0.760000</Y>
+            <Z>-158.000000</Z>
+            <R00>1.000000</R00>
+            <R01>-0.000000</R01>
+            <R02>0.000000</R02>
+            <R10>0.000000</R10>
+            <R11>1.000000</R11>
+            <R12>0.000000</R12>
+            <R20>-0.000000</R20>
+            <R21>0.000000</R21>
+            <R22>1.000000</R22>
+          </CoordinateFrame>
+          <float name="Reflectance">0</float>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="StyledScenery8">
+        <Properties>
+          <string name="Name">Lily Pad</string>
+          <Color3uint8 name="Color3uint8">4284973417</Color3uint8>
+          <token name="Material">1280</token>
+          <token name="shape">2</token>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CanQuery">false</bool>
+          <Vector3 name="size">
+            <X>0.075</X>
+            <Y>1.06</Y>
+            <Z>1.15</Z>
+          </Vector3>
+          <CoordinateFrame name="CFrame">
+            <X>105.400000</X>
+            <Y>0.695000</Y>
+            <Z>-158.000000</Z>
+            <R00>0.000000</R00>
+            <R01>-1.000000</R01>
+            <R02>0.000000</R02>
+            <R10>1.000000</R10>
+            <R11>0.000000</R11>
+            <R12>0.000000</R12>
+            <R20>-0.000000</R20>
+            <R21>0.000000</R21>
+            <R22>1.000000</R22>
+          </CoordinateFrame>
+          <float name="Reflectance">0</float>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="StyledScenery9">
+        <Properties>
+          <string name="Name">Lily Pad</string>
+          <Color3uint8 name="Color3uint8">4284973417</Color3uint8>
+          <token name="Material">1280</token>
+          <token name="shape">2</token>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CanQuery">false</bool>
+          <Vector3 name="size">
+            <X>0.075</X>
+            <Y>1.06</Y>
+            <Z>1.15</Z>
+          </Vector3>
+          <CoordinateFrame name="CFrame">
+            <X>89.000000</X>
+            <Y>0.695000</Y>
+            <Z>-149.300000</Z>
+            <R00>0.000000</R00>
+            <R01>-1.000000</R01>
+            <R02>0.000000</R02>
+            <R10>1.000000</R10>
+            <R11>0.000000</R11>
+            <R12>0.000000</R12>
+            <R20>-0.000000</R20>
+            <R21>0.000000</R21>
+            <R22>1.000000</R22>
+          </CoordinateFrame>
+          <float name="Reflectance">0</float>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="StyledScenery10">
+        <Properties>
+          <string name="Name">Lily Pad</string>
+          <Color3uint8 name="Color3uint8">4284973417</Color3uint8>
+          <token name="Material">1280</token>
+          <token name="shape">2</token>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CanQuery">false</bool>
+          <Vector3 name="size">
+            <X>0.075</X>
+            <Y>1.06</Y>
+            <Z>1.15</Z>
+          </Vector3>
+          <CoordinateFrame name="CFrame">
+            <X>93.100000</X>
+            <Y>0.695000</Y>
+            <Z>-149.300000</Z>
+            <R00>0.000000</R00>
+            <R01>-1.000000</R01>
+            <R02>0.000000</R02>
+            <R10>1.000000</R10>
+            <R11>0.000000</R11>
+            <R12>0.000000</R12>
+            <R20>-0.000000</R20>
+            <R21>0.000000</R21>
+            <R22>1.000000</R22>
+          </CoordinateFrame>
+          <float name="Reflectance">0</float>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="StyledScenery11">
+        <Properties>
+          <string name="Name">Water Lily</string>
+          <Color3uint8 name="Color3uint8">4294229671</Color3uint8>
+          <token name="Material">272</token>
+          <token name="shape">0</token>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CanQuery">false</bool>
+          <Vector3 name="size">
+            <X>0.52</X>
+            <Y>0.23</Y>
+            <Z>0.52</Z>
+          </Vector3>
+          <CoordinateFrame name="CFrame">
+            <X>93.100000</X>
+            <Y>0.760000</Y>
+            <Z>-149.300000</Z>
+            <R00>1.000000</R00>
+            <R01>-0.000000</R01>
+            <R02>0.000000</R02>
+            <R10>0.000000</R10>
+            <R11>1.000000</R11>
+            <R12>0.000000</R12>
+            <R20>-0.000000</R20>
+            <R21>0.000000</R21>
+            <R22>1.000000</R22>
+          </CoordinateFrame>
+          <float name="Reflectance">0</float>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="StyledScenery12">
+        <Properties>
+          <string name="Name">Lily Pad</string>
+          <Color3uint8 name="Color3uint8">4284973417</Color3uint8>
+          <token name="Material">1280</token>
+          <token name="shape">2</token>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CanQuery">false</bool>
+          <Vector3 name="size">
+            <X>0.075</X>
+            <Y>1.06</Y>
+            <Z>1.15</Z>
+          </Vector3>
+          <CoordinateFrame name="CFrame">
+            <X>97.200000</X>
+            <Y>0.695000</Y>
+            <Z>-149.300000</Z>
+            <R00>0.000000</R00>
+            <R01>-1.000000</R01>
+            <R02>0.000000</R02>
+            <R10>1.000000</R10>
+            <R11>0.000000</R11>
+            <R12>0.000000</R12>
+            <R20>-0.000000</R20>
+            <R21>0.000000</R21>
+            <R22>1.000000</R22>
+          </CoordinateFrame>
+          <float name="Reflectance">0</float>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="StyledScenery13">
+        <Properties>
+          <string name="Name">Lily Pad</string>
+          <Color3uint8 name="Color3uint8">4284973417</Color3uint8>
+          <token name="Material">1280</token>
+          <token name="shape">2</token>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CanQuery">false</bool>
+          <Vector3 name="size">
+            <X>0.075</X>
+            <Y>1.06</Y>
+            <Z>1.15</Z>
+          </Vector3>
+          <CoordinateFrame name="CFrame">
+            <X>101.300000</X>
+            <Y>0.695000</Y>
+            <Z>-149.300000</Z>
+            <R00>0.000000</R00>
+            <R01>-1.000000</R01>
+            <R02>0.000000</R02>
+            <R10>1.000000</R10>
+            <R11>0.000000</R11>
+            <R12>0.000000</R12>
+            <R20>-0.000000</R20>
+            <R21>0.000000</R21>
+            <R22>1.000000</R22>
+          </CoordinateFrame>
+          <float name="Reflectance">0</float>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="StyledScenery14">
+        <Properties>
+          <string name="Name">Lily Pad</string>
+          <Color3uint8 name="Color3uint8">4284973417</Color3uint8>
+          <token name="Material">1280</token>
+          <token name="shape">2</token>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CanQuery">false</bool>
+          <Vector3 name="size">
+            <X>0.075</X>
+            <Y>1.06</Y>
+            <Z>1.15</Z>
+          </Vector3>
+          <CoordinateFrame name="CFrame">
+            <X>105.400000</X>
+            <Y>0.695000</Y>
+            <Z>-149.300000</Z>
+            <R00>0.000000</R00>
+            <R01>-1.000000</R01>
+            <R02>0.000000</R02>
+            <R10>1.000000</R10>
+            <R11>0.000000</R11>
+            <R12>0.000000</R12>
+            <R20>-0.000000</R20>
+            <R21>0.000000</R21>
+            <R22>1.000000</R22>
+          </CoordinateFrame>
+          <float name="Reflectance">0</float>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="StyledScenery15">
+        <Properties>
+          <string name="Name">Water Lily</string>
+          <Color3uint8 name="Color3uint8">4294229671</Color3uint8>
+          <token name="Material">272</token>
+          <token name="shape">0</token>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CanQuery">false</bool>
+          <Vector3 name="size">
+            <X>0.52</X>
+            <Y>0.23</Y>
+            <Z>0.52</Z>
+          </Vector3>
+          <CoordinateFrame name="CFrame">
+            <X>105.400000</X>
+            <Y>0.760000</Y>
+            <Z>-149.300000</Z>
+            <R00>1.000000</R00>
+            <R01>-0.000000</R01>
+            <R02>0.000000</R02>
+            <R10>0.000000</R10>
+            <R11>1.000000</R11>
+            <R12>0.000000</R12>
+            <R20>-0.000000</R20>
+            <R21>0.000000</R21>
+            <R22>1.000000</R22>
+          </CoordinateFrame>
+          <float name="Reflectance">0</float>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="StyledScenery16">
+        <Properties>
+          <string name="Name">Lily Pad</string>
+          <Color3uint8 name="Color3uint8">4284973417</Color3uint8>
+          <token name="Material">1280</token>
+          <token name="shape">2</token>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CanQuery">false</bool>
+          <Vector3 name="size">
+            <X>0.075</X>
+            <Y>1.06</Y>
+            <Z>1.15</Z>
+          </Vector3>
+          <CoordinateFrame name="CFrame">
+            <X>89.000000</X>
+            <Y>0.695000</Y>
+            <Z>-140.600000</Z>
+            <R00>0.000000</R00>
+            <R01>-1.000000</R01>
+            <R02>0.000000</R02>
+            <R10>1.000000</R10>
+            <R11>0.000000</R11>
+            <R12>0.000000</R12>
+            <R20>-0.000000</R20>
+            <R21>0.000000</R21>
+            <R22>1.000000</R22>
+          </CoordinateFrame>
+          <float name="Reflectance">0</float>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="StyledScenery17">
+        <Properties>
+          <string name="Name">Lily Pad</string>
+          <Color3uint8 name="Color3uint8">4284973417</Color3uint8>
+          <token name="Material">1280</token>
+          <token name="shape">2</token>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CanQuery">false</bool>
+          <Vector3 name="size">
+            <X>0.075</X>
+            <Y>1.06</Y>
+            <Z>1.15</Z>
+          </Vector3>
+          <CoordinateFrame name="CFrame">
+            <X>93.100000</X>
+            <Y>0.695000</Y>
+            <Z>-140.600000</Z>
+            <R00>0.000000</R00>
+            <R01>-1.000000</R01>
+            <R02>0.000000</R02>
+            <R10>1.000000</R10>
+            <R11>0.000000</R11>
+            <R12>0.000000</R12>
+            <R20>-0.000000</R20>
+            <R21>0.000000</R21>
+            <R22>1.000000</R22>
+          </CoordinateFrame>
+          <float name="Reflectance">0</float>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="StyledScenery18">
+        <Properties>
+          <string name="Name">Lily Pad</string>
+          <Color3uint8 name="Color3uint8">4284973417</Color3uint8>
+          <token name="Material">1280</token>
+          <token name="shape">2</token>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CanQuery">false</bool>
+          <Vector3 name="size">
+            <X>0.075</X>
+            <Y>1.06</Y>
+            <Z>1.15</Z>
+          </Vector3>
+          <CoordinateFrame name="CFrame">
+            <X>97.200000</X>
+            <Y>0.695000</Y>
+            <Z>-140.600000</Z>
+            <R00>0.000000</R00>
+            <R01>-1.000000</R01>
+            <R02>0.000000</R02>
+            <R10>1.000000</R10>
+            <R11>0.000000</R11>
+            <R12>0.000000</R12>
+            <R20>-0.000000</R20>
+            <R21>0.000000</R21>
+            <R22>1.000000</R22>
+          </CoordinateFrame>
+          <float name="Reflectance">0</float>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="StyledScenery19">
+        <Properties>
+          <string name="Name">Water Lily</string>
+          <Color3uint8 name="Color3uint8">4294229671</Color3uint8>
+          <token name="Material">272</token>
+          <token name="shape">0</token>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CanQuery">false</bool>
+          <Vector3 name="size">
+            <X>0.52</X>
+            <Y>0.23</Y>
+            <Z>0.52</Z>
+          </Vector3>
+          <CoordinateFrame name="CFrame">
+            <X>97.200000</X>
+            <Y>0.760000</Y>
+            <Z>-140.600000</Z>
+            <R00>1.000000</R00>
+            <R01>-0.000000</R01>
+            <R02>0.000000</R02>
+            <R10>0.000000</R10>
+            <R11>1.000000</R11>
+            <R12>0.000000</R12>
+            <R20>-0.000000</R20>
+            <R21>0.000000</R21>
+            <R22>1.000000</R22>
+          </CoordinateFrame>
+          <float name="Reflectance">0</float>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="StyledScenery20">
+        <Properties>
+          <string name="Name">Lily Pad</string>
+          <Color3uint8 name="Color3uint8">4284973417</Color3uint8>
+          <token name="Material">1280</token>
+          <token name="shape">2</token>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CanQuery">false</bool>
+          <Vector3 name="size">
+            <X>0.075</X>
+            <Y>1.06</Y>
+            <Z>1.15</Z>
+          </Vector3>
+          <CoordinateFrame name="CFrame">
+            <X>101.300000</X>
+            <Y>0.695000</Y>
+            <Z>-140.600000</Z>
+            <R00>0.000000</R00>
+            <R01>-1.000000</R01>
+            <R02>0.000000</R02>
+            <R10>1.000000</R10>
+            <R11>0.000000</R11>
+            <R12>0.000000</R12>
+            <R20>-0.000000</R20>
+            <R21>0.000000</R21>
+            <R22>1.000000</R22>
+          </CoordinateFrame>
+          <float name="Reflectance">0</float>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="StyledScenery21">
+        <Properties>
+          <string name="Name">Lily Pad</string>
+          <Color3uint8 name="Color3uint8">4284973417</Color3uint8>
+          <token name="Material">1280</token>
+          <token name="shape">2</token>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CanQuery">false</bool>
+          <Vector3 name="size">
+            <X>0.075</X>
+            <Y>1.06</Y>
+            <Z>1.15</Z>
+          </Vector3>
+          <CoordinateFrame name="CFrame">
+            <X>105.400000</X>
+            <Y>0.695000</Y>
+            <Z>-140.600000</Z>
+            <R00>0.000000</R00>
+            <R01>-1.000000</R01>
+            <R02>0.000000</R02>
+            <R10>1.000000</R10>
+            <R11>0.000000</R11>
+            <R12>0.000000</R12>
+            <R20>-0.000000</R20>
+            <R21>0.000000</R21>
+            <R22>1.000000</R22>
+          </CoordinateFrame>
+          <float name="Reflectance">0</float>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="StyledScenery22">
+        <Properties>
+          <string name="Name">Park Welcome Sign</string>
+          <Color3uint8 name="Color3uint8">4282739288</Color3uint8>
+          <token name="shape">1</token>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CanQuery">false</bool>
+          <Vector3 name="size">
+            <X>8</X>
+            <Y>1.5</Y>
+            <Z>0.23</Z>
+          </Vector3>
+          <CoordinateFrame name="CFrame">
+            <X>72.000000</X>
+            <Y>4.500000</Y>
+            <Z>-121.000000</Z>
+            <R00>1.000000</R00>
+            <R01>-0.000000</R01>
+            <R02>0.000000</R02>
+            <R10>0.000000</R10>
+            <R11>1.000000</R11>
+            <R12>0.000000</R12>
+            <R20>-0.000000</R20>
+            <R21>0.000000</R21>
+            <R22>1.000000</R22>
+          </CoordinateFrame>
+          <float name="Reflectance">0</float>
+          <token name="Material">272</token>
+        </Properties>
+        <Item class="SurfaceGui" referent="StyledScenery23">
+          <Properties>
+            <string name="Name">Lettering</string>
+            <token name="Face">2</token>
+            <float name="PixelsPerStud">48</float>
+          </Properties>
+          <Item class="TextLabel" referent="StyledScenery24">
+            <Properties>
+              <string name="Name">Caption</string>
+              <float name="BackgroundTransparency">1</float>
+              <bool name="TextScaled">true</bool>
+              <Color3 name="TextColor3">
+                <R>1.0</R>
+                <G>0.9450980392156862</G>
+                <B>0.788235294117647</B>
+              </Color3>
+              <string name="Text">CITY PARK</string>
+              <UDim2 name="Size">
+                <XS>1</XS>
+                <XO>0</XO>
+                <YS>1</YS>
+                <YO>0</YO>
+              </UDim2>
+            </Properties>
+          </Item>
+        </Item>
+        <Item class="SurfaceGui" referent="StyledScenery25">
+          <Properties>
+            <string name="Name">Lettering</string>
+            <token name="Face">5</token>
+            <float name="PixelsPerStud">48</float>
+          </Properties>
+          <Item class="TextLabel" referent="StyledScenery26">
+            <Properties>
+              <string name="Name">Caption</string>
+              <float name="BackgroundTransparency">1</float>
+              <bool name="TextScaled">true</bool>
+              <Color3 name="TextColor3">
+                <R>1.0</R>
+                <G>0.9450980392156862</G>
+                <B>0.788235294117647</B>
+              </Color3>
+              <string name="Text">CITY PARK</string>
+              <UDim2 name="Size">
+                <XS>1</XS>
+                <XO>0</XO>
+                <YS>1</YS>
+                <YO>0</YO>
+              </UDim2>
+            </Properties>
+          </Item>
+        </Item>
+      </Item>
+      <Item class="Model" referent="StyledScenery27">
+        <Properties>
+          <string name="Name">Planter</string>
+        </Properties>
+        <Item class="StringValue" referent="StyledScenery28">
+          <Properties>
+            <string name="Name">Detail Master</string>
+            <string name="Value">Planter</string>
+          </Properties>
+        </Item>
+        <Item class="MeshPart" referent="StyledScenery29">
+          <Properties>
+            <string name="Name">Planter</string>
+            <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
+            <token name="Material">272</token>
+            <bool name="Anchored">true</bool>
+            <bool name="CanTouch">false</bool>
+            <Vector3 name="size">
+              <X>2.7000001498631065</X>
+              <Y>1.780000009707042</Y>
+              <Z>1.7000000391687664</Z>
+            </Vector3>
+            <CoordinateFrame name="CFrame">
+              <X>61.000000</X>
+              <Y>1.390000</Y>
+              <Z>-132.000000</Z>
+              <R00>1.000000</R00>
+              <R01>-0.000000</R01>
+              <R02>0.000000</R02>
+              <R10>0.000000</R10>
+              <R11>1.000000</R11>
+              <R12>0.000000</R12>
+              <R20>-0.000000</R20>
+              <R21>0.000000</R21>
+              <R22>1.000000</R22>
+            </CoordinateFrame>
+            <float name="Reflectance">0</float>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <Vector3 name="InitialSize">
+              <X>0.7560000419616699</X>
+              <Y>0.4984000027179718</Y>
+              <Z>0.47600001096725464</Z>
+            </Vector3>
+            <Content name="MeshId">
+              <url>rbxassetid://107354086933748</url>
+            </Content>
+            <Content name="TextureID">
+              <url>rbxassetid://82413722952568</url>
+            </Content>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Model" referent="StyledScenery30">
+        <Properties>
+          <string name="Name">Lantern</string>
+        </Properties>
+        <Item class="StringValue" referent="StyledScenery31">
+          <Properties>
+            <string name="Name">Detail Master</string>
+            <string name="Value">Lantern</string>
+          </Properties>
+        </Item>
+        <Item class="MeshPart" referent="StyledScenery32">
+          <Properties>
+            <string name="Name">Lantern</string>
+            <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
+            <token name="Material">272</token>
+            <bool name="Anchored">true</bool>
+            <bool name="CanTouch">false</bool>
+            <Vector3 name="size">
+              <X>1.0500001055853707</X>
+              <Y>5.917443973677498</Y>
+              <Z>0.9917714766093662</Z>
+            </Vector3>
+            <CoordinateFrame name="CFrame">
+              <X>63.200000</X>
+              <Y>3.458722</Y>
+              <Z>-134.700000</Z>
+              <R00>1.000000</R00>
+              <R01>-0.000000</R01>
+              <R02>0.000000</R02>
+              <R10>0.000000</R10>
+              <R11>1.000000</R11>
+              <R12>0.000000</R12>
+              <R20>-0.000000</R20>
+              <R21>0.000000</R21>
+              <R22>1.000000</R22>
+            </CoordinateFrame>
+            <float name="Reflectance">0</float>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <Vector3 name="InitialSize">
+              <X>0.2940000295639038</X>
+              <Y>1.6568843126296997</Y>
+              <Z>0.27769601345062256</Z>
+            </Vector3>
+            <Content name="MeshId">
+              <url>rbxassetid://72596211515452</url>
+            </Content>
+            <Content name="TextureID">
+              <url>rbxassetid://82413722952568</url>
+            </Content>
+          </Properties>
+          <Item class="PointLight" referent="StyledScenery33">
+            <Properties>
+              <string name="Name">Lantern Glow</string>
+              <float name="Brightness">0.35</float>
+              <float name="Range">10</float>
+            </Properties>
+          </Item>
+        </Item>
+      </Item>
+      <Item class="Model" referent="StyledScenery34">
+        <Properties>
+          <string name="Name">Planter</string>
+        </Properties>
+        <Item class="StringValue" referent="StyledScenery35">
+          <Properties>
+            <string name="Name">Detail Master</string>
+            <string name="Value">Planter</string>
+          </Properties>
+        </Item>
+        <Item class="MeshPart" referent="StyledScenery36">
+          <Properties>
+            <string name="Name">Planter</string>
+            <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
+            <token name="Material">272</token>
+            <bool name="Anchored">true</bool>
+            <bool name="CanTouch">false</bool>
+            <Vector3 name="size">
+              <X>2.7000001498631065</X>
+              <Y>1.780000009707042</Y>
+              <Z>1.7000000391687664</Z>
+            </Vector3>
+            <CoordinateFrame name="CFrame">
+              <X>61.000000</X>
+              <Y>1.390000</Y>
+              <Z>-157.000000</Z>
+              <R00>1.000000</R00>
+              <R01>-0.000000</R01>
+              <R02>0.000000</R02>
+              <R10>0.000000</R10>
+              <R11>1.000000</R11>
+              <R12>0.000000</R12>
+              <R20>-0.000000</R20>
+              <R21>0.000000</R21>
+              <R22>1.000000</R22>
+            </CoordinateFrame>
+            <float name="Reflectance">0</float>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <Vector3 name="InitialSize">
+              <X>0.7560000419616699</X>
+              <Y>0.4984000027179718</Y>
+              <Z>0.47600001096725464</Z>
+            </Vector3>
+            <Content name="MeshId">
+              <url>rbxassetid://107354086933748</url>
+            </Content>
+            <Content name="TextureID">
+              <url>rbxassetid://82413722952568</url>
+            </Content>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Model" referent="StyledScenery37">
+        <Properties>
+          <string name="Name">Lantern</string>
+        </Properties>
+        <Item class="StringValue" referent="StyledScenery38">
+          <Properties>
+            <string name="Name">Detail Master</string>
+            <string name="Value">Lantern</string>
+          </Properties>
+        </Item>
+        <Item class="MeshPart" referent="StyledScenery39">
+          <Properties>
+            <string name="Name">Lantern</string>
+            <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
+            <token name="Material">272</token>
+            <bool name="Anchored">true</bool>
+            <bool name="CanTouch">false</bool>
+            <Vector3 name="size">
+              <X>1.0500001055853707</X>
+              <Y>5.917443973677498</Y>
+              <Z>0.9917714766093662</Z>
+            </Vector3>
+            <CoordinateFrame name="CFrame">
+              <X>63.200000</X>
+              <Y>3.458722</Y>
+              <Z>-159.700000</Z>
+              <R00>1.000000</R00>
+              <R01>-0.000000</R01>
+              <R02>0.000000</R02>
+              <R10>0.000000</R10>
+              <R11>1.000000</R11>
+              <R12>0.000000</R12>
+              <R20>-0.000000</R20>
+              <R21>0.000000</R21>
+              <R22>1.000000</R22>
+            </CoordinateFrame>
+            <float name="Reflectance">0</float>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <Vector3 name="InitialSize">
+              <X>0.2940000295639038</X>
+              <Y>1.6568843126296997</Y>
+              <Z>0.27769601345062256</Z>
+            </Vector3>
+            <Content name="MeshId">
+              <url>rbxassetid://72596211515452</url>
+            </Content>
+            <Content name="TextureID">
+              <url>rbxassetid://82413722952568</url>
+            </Content>
+          </Properties>
+          <Item class="PointLight" referent="StyledScenery40">
+            <Properties>
+              <string name="Name">Lantern Glow</string>
+              <float name="Brightness">0.35</float>
+              <float name="Range">10</float>
+            </Properties>
+          </Item>
+        </Item>
+      </Item>
+      <Item class="Model" referent="StyledScenery41">
+        <Properties>
+          <string name="Name">Planter</string>
+        </Properties>
+        <Item class="StringValue" referent="StyledScenery42">
+          <Properties>
+            <string name="Name">Detail Master</string>
+            <string name="Value">Planter</string>
+          </Properties>
+        </Item>
+        <Item class="MeshPart" referent="StyledScenery43">
+          <Properties>
+            <string name="Name">Planter</string>
+            <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
+            <token name="Material">272</token>
+            <bool name="Anchored">true</bool>
+            <bool name="CanTouch">false</bool>
+            <Vector3 name="size">
+              <X>2.7000001498631065</X>
+              <Y>1.780000009707042</Y>
+              <Z>1.7000000391687664</Z>
+            </Vector3>
+            <CoordinateFrame name="CFrame">
+              <X>82.000000</X>
+              <Y>1.390000</Y>
+              <Z>-132.000000</Z>
+              <R00>1.000000</R00>
+              <R01>-0.000000</R01>
+              <R02>0.000000</R02>
+              <R10>0.000000</R10>
+              <R11>1.000000</R11>
+              <R12>0.000000</R12>
+              <R20>-0.000000</R20>
+              <R21>0.000000</R21>
+              <R22>1.000000</R22>
+            </CoordinateFrame>
+            <float name="Reflectance">0</float>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <Vector3 name="InitialSize">
+              <X>0.7560000419616699</X>
+              <Y>0.4984000027179718</Y>
+              <Z>0.47600001096725464</Z>
+            </Vector3>
+            <Content name="MeshId">
+              <url>rbxassetid://107354086933748</url>
+            </Content>
+            <Content name="TextureID">
+              <url>rbxassetid://82413722952568</url>
+            </Content>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Model" referent="StyledScenery44">
+        <Properties>
+          <string name="Name">Lantern</string>
+        </Properties>
+        <Item class="StringValue" referent="StyledScenery45">
+          <Properties>
+            <string name="Name">Detail Master</string>
+            <string name="Value">Lantern</string>
+          </Properties>
+        </Item>
+        <Item class="MeshPart" referent="StyledScenery46">
+          <Properties>
+            <string name="Name">Lantern</string>
+            <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
+            <token name="Material">272</token>
+            <bool name="Anchored">true</bool>
+            <bool name="CanTouch">false</bool>
+            <Vector3 name="size">
+              <X>1.0500001055853707</X>
+              <Y>5.917443973677498</Y>
+              <Z>0.9917714766093662</Z>
+            </Vector3>
+            <CoordinateFrame name="CFrame">
+              <X>84.200000</X>
+              <Y>3.458722</Y>
+              <Z>-134.700000</Z>
+              <R00>1.000000</R00>
+              <R01>-0.000000</R01>
+              <R02>0.000000</R02>
+              <R10>0.000000</R10>
+              <R11>1.000000</R11>
+              <R12>0.000000</R12>
+              <R20>-0.000000</R20>
+              <R21>0.000000</R21>
+              <R22>1.000000</R22>
+            </CoordinateFrame>
+            <float name="Reflectance">0</float>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <Vector3 name="InitialSize">
+              <X>0.2940000295639038</X>
+              <Y>1.6568843126296997</Y>
+              <Z>0.27769601345062256</Z>
+            </Vector3>
+            <Content name="MeshId">
+              <url>rbxassetid://72596211515452</url>
+            </Content>
+            <Content name="TextureID">
+              <url>rbxassetid://82413722952568</url>
+            </Content>
+          </Properties>
+          <Item class="PointLight" referent="StyledScenery47">
+            <Properties>
+              <string name="Name">Lantern Glow</string>
+              <float name="Brightness">0.35</float>
+              <float name="Range">10</float>
+            </Properties>
+          </Item>
+        </Item>
+      </Item>
+      <Item class="Model" referent="StyledScenery48">
+        <Properties>
+          <string name="Name">Planter</string>
+        </Properties>
+        <Item class="StringValue" referent="StyledScenery49">
+          <Properties>
+            <string name="Name">Detail Master</string>
+            <string name="Value">Planter</string>
+          </Properties>
+        </Item>
+        <Item class="MeshPart" referent="StyledScenery50">
+          <Properties>
+            <string name="Name">Planter</string>
+            <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
+            <token name="Material">272</token>
+            <bool name="Anchored">true</bool>
+            <bool name="CanTouch">false</bool>
+            <Vector3 name="size">
+              <X>2.7000001498631065</X>
+              <Y>1.780000009707042</Y>
+              <Z>1.7000000391687664</Z>
+            </Vector3>
+            <CoordinateFrame name="CFrame">
+              <X>82.000000</X>
+              <Y>1.390000</Y>
+              <Z>-157.000000</Z>
+              <R00>1.000000</R00>
+              <R01>-0.000000</R01>
+              <R02>0.000000</R02>
+              <R10>0.000000</R10>
+              <R11>1.000000</R11>
+              <R12>0.000000</R12>
+              <R20>-0.000000</R20>
+              <R21>0.000000</R21>
+              <R22>1.000000</R22>
+            </CoordinateFrame>
+            <float name="Reflectance">0</float>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <Vector3 name="InitialSize">
+              <X>0.7560000419616699</X>
+              <Y>0.4984000027179718</Y>
+              <Z>0.47600001096725464</Z>
+            </Vector3>
+            <Content name="MeshId">
+              <url>rbxassetid://107354086933748</url>
+            </Content>
+            <Content name="TextureID">
+              <url>rbxassetid://82413722952568</url>
+            </Content>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Model" referent="StyledScenery51">
+        <Properties>
+          <string name="Name">Lantern</string>
+        </Properties>
+        <Item class="StringValue" referent="StyledScenery52">
+          <Properties>
+            <string name="Name">Detail Master</string>
+            <string name="Value">Lantern</string>
+          </Properties>
+        </Item>
+        <Item class="MeshPart" referent="StyledScenery53">
+          <Properties>
+            <string name="Name">Lantern</string>
+            <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
+            <token name="Material">272</token>
+            <bool name="Anchored">true</bool>
+            <bool name="CanTouch">false</bool>
+            <Vector3 name="size">
+              <X>1.0500001055853707</X>
+              <Y>5.917443973677498</Y>
+              <Z>0.9917714766093662</Z>
+            </Vector3>
+            <CoordinateFrame name="CFrame">
+              <X>84.200000</X>
+              <Y>3.458722</Y>
+              <Z>-159.700000</Z>
+              <R00>1.000000</R00>
+              <R01>-0.000000</R01>
+              <R02>0.000000</R02>
+              <R10>0.000000</R10>
+              <R11>1.000000</R11>
+              <R12>0.000000</R12>
+              <R20>-0.000000</R20>
+              <R21>0.000000</R21>
+              <R22>1.000000</R22>
+            </CoordinateFrame>
+            <float name="Reflectance">0</float>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <Vector3 name="InitialSize">
+              <X>0.2940000295639038</X>
+              <Y>1.6568843126296997</Y>
+              <Z>0.27769601345062256</Z>
+            </Vector3>
+            <Content name="MeshId">
+              <url>rbxassetid://72596211515452</url>
+            </Content>
+            <Content name="TextureID">
+              <url>rbxassetid://82413722952568</url>
+            </Content>
+          </Properties>
+          <Item class="PointLight" referent="StyledScenery54">
+            <Properties>
+              <string name="Name">Lantern Glow</string>
+              <float name="Brightness">0.35</float>
+              <float name="Range">10</float>
+            </Properties>
+          </Item>
+        </Item>
+      </Item>
+      <Item class="Model" referent="StyledScenery55">
+        <Properties>
+          <string name="Name">Bench</string>
+        </Properties>
+        <Item class="StringValue" referent="StyledScenery56">
+          <Properties>
+            <string name="Name">Detail Master</string>
+            <string name="Value">Bench</string>
+          </Properties>
+        </Item>
+        <Item class="MeshPart" referent="StyledScenery57">
+          <Properties>
+            <string name="Name">Bench</string>
+            <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
+            <token name="Material">272</token>
+            <bool name="Anchored">true</bool>
+            <bool name="CanTouch">false</bool>
+            <Vector3 name="size">
+              <X>5.400000299726213</X>
+              <Y>2.1600001624652316</Y>
+              <Z>1.5350001198904852</Z>
+            </Vector3>
+            <CoordinateFrame name="CFrame">
+              <X>51.000000</X>
+              <Y>1.580000</Y>
+              <Z>-126.042500</Z>
+              <R00>1.000000</R00>
+              <R01>-0.000000</R01>
+              <R02>0.000000</R02>
+              <R10>0.000000</R10>
+              <R11>1.000000</R11>
+              <R12>0.000000</R12>
+              <R20>-0.000000</R20>
+              <R21>0.000000</R21>
+              <R22>1.000000</R22>
+            </CoordinateFrame>
+            <float name="Reflectance">0</float>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <Vector3 name="InitialSize">
+              <X>1.5120000839233398</X>
+              <Y>0.6048000454902649</Y>
+              <Z>0.42980003356933594</Z>
+            </Vector3>
+            <Content name="MeshId">
+              <url>rbxassetid://78276610287812</url>
+            </Content>
+            <Content name="TextureID">
+              <url>rbxassetid://82413722952568</url>
+            </Content>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Model" referent="StyledScenery58">
+        <Properties>
+          <string name="Name">Bench</string>
+        </Properties>
+        <Item class="StringValue" referent="StyledScenery59">
+          <Properties>
+            <string name="Name">Detail Master</string>
+            <string name="Value">Bench</string>
+          </Properties>
+        </Item>
+        <Item class="MeshPart" referent="StyledScenery60">
+          <Properties>
+            <string name="Name">Bench</string>
+            <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
+            <token name="Material">272</token>
+            <bool name="Anchored">true</bool>
+            <bool name="CanTouch">false</bool>
+            <Vector3 name="size">
+              <X>5.400000299726213</X>
+              <Y>2.1600001624652316</Y>
+              <Z>1.5350001198904852</Z>
+            </Vector3>
+            <CoordinateFrame name="CFrame">
+              <X>88.000000</X>
+              <Y>1.580000</Y>
+              <Z>-126.042500</Z>
+              <R00>1.000000</R00>
+              <R01>-0.000000</R01>
+              <R02>0.000000</R02>
+              <R10>0.000000</R10>
+              <R11>1.000000</R11>
+              <R12>0.000000</R12>
+              <R20>-0.000000</R20>
+              <R21>0.000000</R21>
+              <R22>1.000000</R22>
+            </CoordinateFrame>
+            <float name="Reflectance">0</float>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <Vector3 name="InitialSize">
+              <X>1.5120000839233398</X>
+              <Y>0.6048000454902649</Y>
+              <Z>0.42980003356933594</Z>
+            </Vector3>
+            <Content name="MeshId">
+              <url>rbxassetid://78276610287812</url>
+            </Content>
+            <Content name="TextureID">
+              <url>rbxassetid://82413722952568</url>
+            </Content>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="StyledScenery61">
+      <Properties>
+        <string name="Name">Old Town</string>
+      </Properties>
+      <Item class="Part" referent="StyledScenery62">
+        <Properties>
+          <string name="Name">Old Town Shopfront</string>
+          <Color3uint8 name="Color3uint8">4285945680</Color3uint8>
+          <token name="shape">1</token>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CanQuery">false</bool>
+          <Vector3 name="size">
+            <X>7</X>
+            <Y>1.5</Y>
+            <Z>0.23</Z>
+          </Vector3>
+          <CoordinateFrame name="CFrame">
+            <X>183.000000</X>
+            <Y>4.000000</Y>
+            <Z>-130.400000</Z>
+            <R00>1.000000</R00>
+            <R01>-0.000000</R01>
+            <R02>0.000000</R02>
+            <R10>0.000000</R10>
+            <R11>1.000000</R11>
+            <R12>0.000000</R12>
+            <R20>-0.000000</R20>
+            <R21>0.000000</R21>
+            <R22>1.000000</R22>
+          </CoordinateFrame>
+          <float name="Reflectance">0</float>
+          <token name="Material">272</token>
+        </Properties>
+        <Item class="SurfaceGui" referent="StyledScenery63">
+          <Properties>
+            <string name="Name">Lettering</string>
+            <token name="Face">2</token>
+            <float name="PixelsPerStud">48</float>
+          </Properties>
+          <Item class="TextLabel" referent="StyledScenery64">
+            <Properties>
+              <string name="Name">Caption</string>
+              <float name="BackgroundTransparency">1</float>
+              <bool name="TextScaled">true</bool>
+              <Color3 name="TextColor3">
+                <R>1.0</R>
+                <G>0.9450980392156862</G>
+                <B>0.788235294117647</B>
+              </Color3>
+              <string name="Text">OLD TOWN</string>
+              <UDim2 name="Size">
+                <XS>1</XS>
+                <XO>0</XO>
+                <YS>1</YS>
+                <YO>0</YO>
+              </UDim2>
+            </Properties>
+          </Item>
+        </Item>
+        <Item class="SurfaceGui" referent="StyledScenery65">
+          <Properties>
+            <string name="Name">Lettering</string>
+            <token name="Face">5</token>
+            <float name="PixelsPerStud">48</float>
+          </Properties>
+          <Item class="TextLabel" referent="StyledScenery66">
+            <Properties>
+              <string name="Name">Caption</string>
+              <float name="BackgroundTransparency">1</float>
+              <bool name="TextScaled">true</bool>
+              <Color3 name="TextColor3">
+                <R>1.0</R>
+                <G>0.9450980392156862</G>
+                <B>0.788235294117647</B>
+              </Color3>
+              <string name="Text">OLD TOWN</string>
+              <UDim2 name="Size">
+                <XS>1</XS>
+                <XO>0</XO>
+                <YS>1</YS>
+                <YO>0</YO>
+              </UDim2>
+            </Properties>
+          </Item>
+        </Item>
+      </Item>
+      <Item class="Part" referent="StyledScenery67">
+        <Properties>
+          <string name="Name">Old Town Shopfront</string>
+          <Color3uint8 name="Color3uint8">4285945680</Color3uint8>
+          <token name="shape">1</token>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CanQuery">false</bool>
+          <Vector3 name="size">
+            <X>7</X>
+            <Y>1.5</Y>
+            <Z>0.23</Z>
+          </Vector3>
+          <CoordinateFrame name="CFrame">
+            <X>228.000000</X>
+            <Y>4.000000</Y>
+            <Z>-130.400000</Z>
+            <R00>1.000000</R00>
+            <R01>-0.000000</R01>
+            <R02>0.000000</R02>
+            <R10>0.000000</R10>
+            <R11>1.000000</R11>
+            <R12>0.000000</R12>
+            <R20>-0.000000</R20>
+            <R21>0.000000</R21>
+            <R22>1.000000</R22>
+          </CoordinateFrame>
+          <float name="Reflectance">0</float>
+          <token name="Material">272</token>
+        </Properties>
+        <Item class="SurfaceGui" referent="StyledScenery68">
+          <Properties>
+            <string name="Name">Lettering</string>
+            <token name="Face">2</token>
+            <float name="PixelsPerStud">48</float>
+          </Properties>
+          <Item class="TextLabel" referent="StyledScenery69">
+            <Properties>
+              <string name="Name">Caption</string>
+              <float name="BackgroundTransparency">1</float>
+              <bool name="TextScaled">true</bool>
+              <Color3 name="TextColor3">
+                <R>1.0</R>
+                <G>0.9450980392156862</G>
+                <B>0.788235294117647</B>
+              </Color3>
+              <string name="Text">OLD TOWN</string>
+              <UDim2 name="Size">
+                <XS>1</XS>
+                <XO>0</XO>
+                <YS>1</YS>
+                <YO>0</YO>
+              </UDim2>
+            </Properties>
+          </Item>
+        </Item>
+        <Item class="SurfaceGui" referent="StyledScenery70">
+          <Properties>
+            <string name="Name">Lettering</string>
+            <token name="Face">5</token>
+            <float name="PixelsPerStud">48</float>
+          </Properties>
+          <Item class="TextLabel" referent="StyledScenery71">
+            <Properties>
+              <string name="Name">Caption</string>
+              <float name="BackgroundTransparency">1</float>
+              <bool name="TextScaled">true</bool>
+              <Color3 name="TextColor3">
+                <R>1.0</R>
+                <G>0.9450980392156862</G>
+                <B>0.788235294117647</B>
+              </Color3>
+              <string name="Text">OLD TOWN</string>
+              <UDim2 name="Size">
+                <XS>1</XS>
+                <XO>0</XO>
+                <YS>1</YS>
+                <YO>0</YO>
+              </UDim2>
+            </Properties>
+          </Item>
+        </Item>
+      </Item>
+      <Item class="Model" referent="StyledScenery72">
+        <Properties>
+          <string name="Name">Planter</string>
+        </Properties>
+        <Item class="StringValue" referent="StyledScenery73">
+          <Properties>
+            <string name="Name">Detail Master</string>
+            <string name="Value">Planter</string>
+          </Properties>
+        </Item>
+        <Item class="MeshPart" referent="StyledScenery74">
+          <Properties>
+            <string name="Name">Planter</string>
+            <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
+            <token name="Material">272</token>
+            <bool name="Anchored">true</bool>
+            <bool name="CanTouch">false</bool>
+            <Vector3 name="size">
+              <X>2.7000001498631065</X>
+              <Y>1.780000009707042</Y>
+              <Z>1.7000000391687664</Z>
+            </Vector3>
+            <CoordinateFrame name="CFrame">
+              <X>182.000000</X>
+              <Y>1.390000</Y>
+              <Z>-152.000000</Z>
+              <R00>1.000000</R00>
+              <R01>-0.000000</R01>
+              <R02>0.000000</R02>
+              <R10>0.000000</R10>
+              <R11>1.000000</R11>
+              <R12>0.000000</R12>
+              <R20>-0.000000</R20>
+              <R21>0.000000</R21>
+              <R22>1.000000</R22>
+            </CoordinateFrame>
+            <float name="Reflectance">0</float>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <Vector3 name="InitialSize">
+              <X>0.7560000419616699</X>
+              <Y>0.4984000027179718</Y>
+              <Z>0.47600001096725464</Z>
+            </Vector3>
+            <Content name="MeshId">
+              <url>rbxassetid://107354086933748</url>
+            </Content>
+            <Content name="TextureID">
+              <url>rbxassetid://82413722952568</url>
+            </Content>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Model" referent="StyledScenery75">
+        <Properties>
+          <string name="Name">Planter</string>
+        </Properties>
+        <Item class="StringValue" referent="StyledScenery76">
+          <Properties>
+            <string name="Name">Detail Master</string>
+            <string name="Value">Planter</string>
+          </Properties>
+        </Item>
+        <Item class="MeshPart" referent="StyledScenery77">
+          <Properties>
+            <string name="Name">Planter</string>
+            <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
+            <token name="Material">272</token>
+            <bool name="Anchored">true</bool>
+            <bool name="CanTouch">false</bool>
+            <Vector3 name="size">
+              <X>2.7000001498631065</X>
+              <Y>1.780000009707042</Y>
+              <Z>1.7000000391687664</Z>
+            </Vector3>
+            <CoordinateFrame name="CFrame">
+              <X>231.000000</X>
+              <Y>1.390000</Y>
+              <Z>-152.000000</Z>
+              <R00>1.000000</R00>
+              <R01>-0.000000</R01>
+              <R02>0.000000</R02>
+              <R10>0.000000</R10>
+              <R11>1.000000</R11>
+              <R12>0.000000</R12>
+              <R20>-0.000000</R20>
+              <R21>0.000000</R21>
+              <R22>1.000000</R22>
+            </CoordinateFrame>
+            <float name="Reflectance">0</float>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <Vector3 name="InitialSize">
+              <X>0.7560000419616699</X>
+              <Y>0.4984000027179718</Y>
+              <Z>0.47600001096725464</Z>
+            </Vector3>
+            <Content name="MeshId">
+              <url>rbxassetid://107354086933748</url>
+            </Content>
+            <Content name="TextureID">
+              <url>rbxassetid://82413722952568</url>
+            </Content>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="StyledScenery78">
+      <Properties>
+        <string name="Name">Fisherman's Pier</string>
+      </Properties>
+      <Item class="Part" referent="StyledScenery79">
+        <Properties>
+          <string name="Name">Pier Welcome Sign</string>
+          <Color3uint8 name="Color3uint8">4281948001</Color3uint8>
+          <token name="shape">1</token>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CanQuery">false</bool>
+          <Vector3 name="size">
+            <X>10</X>
+            <Y>1.5</Y>
+            <Z>0.23</Z>
+          </Vector3>
+          <CoordinateFrame name="CFrame">
+            <X>331.000000</X>
+            <Y>5.350000</Y>
+            <Z>-177.200000</Z>
+            <R00>1.000000</R00>
+            <R01>-0.000000</R01>
+            <R02>0.000000</R02>
+            <R10>0.000000</R10>
+            <R11>1.000000</R11>
+            <R12>0.000000</R12>
+            <R20>-0.000000</R20>
+            <R21>0.000000</R21>
+            <R22>1.000000</R22>
+          </CoordinateFrame>
+          <float name="Reflectance">0</float>
+          <token name="Material">272</token>
+        </Properties>
+        <Item class="SurfaceGui" referent="StyledScenery80">
+          <Properties>
+            <string name="Name">Lettering</string>
+            <token name="Face">2</token>
+            <float name="PixelsPerStud">48</float>
+          </Properties>
+          <Item class="TextLabel" referent="StyledScenery81">
+            <Properties>
+              <string name="Name">Caption</string>
+              <float name="BackgroundTransparency">1</float>
+              <bool name="TextScaled">true</bool>
+              <Color3 name="TextColor3">
+                <R>1.0</R>
+                <G>0.9450980392156862</G>
+                <B>0.788235294117647</B>
+              </Color3>
+              <string name="Text">FISHERMAN'S PIER</string>
+              <UDim2 name="Size">
+                <XS>1</XS>
+                <XO>0</XO>
+                <YS>1</YS>
+                <YO>0</YO>
+              </UDim2>
+            </Properties>
+          </Item>
+        </Item>
+        <Item class="SurfaceGui" referent="StyledScenery82">
+          <Properties>
+            <string name="Name">Lettering</string>
+            <token name="Face">5</token>
+            <float name="PixelsPerStud">48</float>
+          </Properties>
+          <Item class="TextLabel" referent="StyledScenery83">
+            <Properties>
+              <string name="Name">Caption</string>
+              <float name="BackgroundTransparency">1</float>
+              <bool name="TextScaled">true</bool>
+              <Color3 name="TextColor3">
+                <R>1.0</R>
+                <G>0.9450980392156862</G>
+                <B>0.788235294117647</B>
+              </Color3>
+              <string name="Text">FISHERMAN'S PIER</string>
+              <UDim2 name="Size">
+                <XS>1</XS>
+                <XO>0</XO>
+                <YS>1</YS>
+                <YO>0</YO>
+              </UDim2>
+            </Properties>
+          </Item>
+        </Item>
+      </Item>
+      <Item class="Model" referent="StyledScenery84">
+        <Properties>
+          <string name="Name">Lantern</string>
+        </Properties>
+        <Item class="StringValue" referent="StyledScenery85">
+          <Properties>
+            <string name="Name">Detail Master</string>
+            <string name="Value">Lantern</string>
+          </Properties>
+        </Item>
+        <Item class="MeshPart" referent="StyledScenery86">
+          <Properties>
+            <string name="Name">Lantern</string>
+            <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
+            <token name="Material">272</token>
+            <bool name="Anchored">true</bool>
+            <bool name="CanTouch">false</bool>
+            <Vector3 name="size">
+              <X>1.0500001055853707</X>
+              <Y>5.917443973677498</Y>
+              <Z>0.9917714766093662</Z>
+            </Vector3>
+            <CoordinateFrame name="CFrame">
+              <X>301.000000</X>
+              <Y>3.458722</Y>
+              <Z>-174.000000</Z>
+              <R00>1.000000</R00>
+              <R01>-0.000000</R01>
+              <R02>0.000000</R02>
+              <R10>0.000000</R10>
+              <R11>1.000000</R11>
+              <R12>0.000000</R12>
+              <R20>-0.000000</R20>
+              <R21>0.000000</R21>
+              <R22>1.000000</R22>
+            </CoordinateFrame>
+            <float name="Reflectance">0</float>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <Vector3 name="InitialSize">
+              <X>0.2940000295639038</X>
+              <Y>1.6568843126296997</Y>
+              <Z>0.27769601345062256</Z>
+            </Vector3>
+            <Content name="MeshId">
+              <url>rbxassetid://72596211515452</url>
+            </Content>
+            <Content name="TextureID">
+              <url>rbxassetid://82413722952568</url>
+            </Content>
+          </Properties>
+          <Item class="PointLight" referent="StyledScenery87">
+            <Properties>
+              <string name="Name">Lantern Glow</string>
+              <float name="Brightness">0.35</float>
+              <float name="Range">10</float>
+            </Properties>
+          </Item>
+        </Item>
+      </Item>
+      <Item class="Model" referent="StyledScenery88">
+        <Properties>
+          <string name="Name">Lantern</string>
+        </Properties>
+        <Item class="StringValue" referent="StyledScenery89">
+          <Properties>
+            <string name="Name">Detail Master</string>
+            <string name="Value">Lantern</string>
+          </Properties>
+        </Item>
+        <Item class="MeshPart" referent="StyledScenery90">
+          <Properties>
+            <string name="Name">Lantern</string>
+            <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
+            <token name="Material">272</token>
+            <bool name="Anchored">true</bool>
+            <bool name="CanTouch">false</bool>
+            <Vector3 name="size">
+              <X>1.0500001055853707</X>
+              <Y>5.917443973677498</Y>
+              <Z>0.9917714766093662</Z>
+            </Vector3>
+            <CoordinateFrame name="CFrame">
+              <X>324.000000</X>
+              <Y>3.458722</Y>
+              <Z>-174.000000</Z>
+              <R00>1.000000</R00>
+              <R01>-0.000000</R01>
+              <R02>0.000000</R02>
+              <R10>0.000000</R10>
+              <R11>1.000000</R11>
+              <R12>0.000000</R12>
+              <R20>-0.000000</R20>
+              <R21>0.000000</R21>
+              <R22>1.000000</R22>
+            </CoordinateFrame>
+            <float name="Reflectance">0</float>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <Vector3 name="InitialSize">
+              <X>0.2940000295639038</X>
+              <Y>1.6568843126296997</Y>
+              <Z>0.27769601345062256</Z>
+            </Vector3>
+            <Content name="MeshId">
+              <url>rbxassetid://72596211515452</url>
+            </Content>
+            <Content name="TextureID">
+              <url>rbxassetid://82413722952568</url>
+            </Content>
+          </Properties>
+          <Item class="PointLight" referent="StyledScenery91">
+            <Properties>
+              <string name="Name">Lantern Glow</string>
+              <float name="Brightness">0.35</float>
+              <float name="Range">10</float>
+            </Properties>
+          </Item>
+        </Item>
+      </Item>
+      <Item class="Model" referent="StyledScenery92">
+        <Properties>
+          <string name="Name">Lantern</string>
+        </Properties>
+        <Item class="StringValue" referent="StyledScenery93">
+          <Properties>
+            <string name="Name">Detail Master</string>
+            <string name="Value">Lantern</string>
+          </Properties>
+        </Item>
+        <Item class="MeshPart" referent="StyledScenery94">
+          <Properties>
+            <string name="Name">Lantern</string>
+            <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
+            <token name="Material">272</token>
+            <bool name="Anchored">true</bool>
+            <bool name="CanTouch">false</bool>
+            <Vector3 name="size">
+              <X>1.0500001055853707</X>
+              <Y>5.917443973677498</Y>
+              <Z>0.9917714766093662</Z>
+            </Vector3>
+            <CoordinateFrame name="CFrame">
+              <X>345.000000</X>
+              <Y>3.458722</Y>
+              <Z>-174.000000</Z>
+              <R00>1.000000</R00>
+              <R01>-0.000000</R01>
+              <R02>0.000000</R02>
+              <R10>0.000000</R10>
+              <R11>1.000000</R11>
+              <R12>0.000000</R12>
+              <R20>-0.000000</R20>
+              <R21>0.000000</R21>
+              <R22>1.000000</R22>
+            </CoordinateFrame>
+            <float name="Reflectance">0</float>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <Vector3 name="InitialSize">
+              <X>0.2940000295639038</X>
+              <Y>1.6568843126296997</Y>
+              <Z>0.27769601345062256</Z>
+            </Vector3>
+            <Content name="MeshId">
+              <url>rbxassetid://72596211515452</url>
+            </Content>
+            <Content name="TextureID">
+              <url>rbxassetid://82413722952568</url>
+            </Content>
+          </Properties>
+          <Item class="PointLight" referent="StyledScenery95">
+            <Properties>
+              <string name="Name">Lantern Glow</string>
+              <float name="Brightness">0.35</float>
+              <float name="Range">10</float>
+            </Properties>
+          </Item>
+        </Item>
+      </Item>
+      <Item class="Model" referent="StyledScenery96">
+        <Properties>
+          <string name="Name">Skiff</string>
+        </Properties>
+        <Item class="StringValue" referent="StyledScenery97">
+          <Properties>
+            <string name="Name">Detail Master</string>
+            <string name="Value">Skiff</string>
+          </Properties>
+        </Item>
+        <Item class="MeshPart" referent="StyledScenery98">
+          <Properties>
+            <string name="Name">Skiff</string>
+            <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
+            <token name="Material">272</token>
+            <bool name="Anchored">true</bool>
+            <bool name="CanTouch">false</bool>
+            <Vector3 name="size">
+              <X>4.491520353725978</X>
+              <Y>1.08999993119921</Y>
+              <Z>7.8000000544956745</Z>
+            </Vector3>
+            <CoordinateFrame name="CFrame">
+              <X>368.200000</X>
+              <Y>0.665000</Y>
+              <Z>-143.000000</Z>
+              <R00>1.000000</R00>
+              <R01>-0.000000</R01>
+              <R02>0.000000</R02>
+              <R10>0.000000</R10>
+              <R11>1.000000</R11>
+              <R12>0.000000</R12>
+              <R20>-0.000000</R20>
+              <R21>0.000000</R21>
+              <R22>1.000000</R22>
+            </CoordinateFrame>
+            <float name="Reflectance">0</float>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <Vector3 name="InitialSize">
+              <X>1.257625699043274</X>
+              <Y>0.3051999807357788</Y>
+              <Z>2.184000015258789</Z>
+            </Vector3>
+            <Content name="MeshId">
+              <url>rbxassetid://108959173588249</url>
+            </Content>
+            <Content name="TextureID">
+              <url>rbxassetid://82413722952568</url>
+            </Content>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Model" referent="StyledScenery99">
+        <Properties>
+          <string name="Name">Skiff</string>
+        </Properties>
+        <Item class="StringValue" referent="StyledScenery100">
+          <Properties>
+            <string name="Name">Detail Master</string>
+            <string name="Value">Skiff</string>
+          </Properties>
+        </Item>
+        <Item class="MeshPart" referent="StyledScenery101">
+          <Properties>
+            <string name="Name">Skiff</string>
+            <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
+            <token name="Material">272</token>
+            <bool name="Anchored">true</bool>
+            <bool name="CanTouch">false</bool>
+            <Vector3 name="size">
+              <X>4.491520353725978</X>
+              <Y>1.08999993119921</Y>
+              <Z>7.8000000544956745</Z>
+            </Vector3>
+            <CoordinateFrame name="CFrame">
+              <X>375.200000</X>
+              <Y>0.665000</Y>
+              <Z>-154.000000</Z>
+              <R00>1.000000</R00>
+              <R01>-0.000000</R01>
+              <R02>0.000000</R02>
+              <R10>0.000000</R10>
+              <R11>1.000000</R11>
+              <R12>0.000000</R12>
+              <R20>-0.000000</R20>
+              <R21>0.000000</R21>
+              <R22>1.000000</R22>
+            </CoordinateFrame>
+            <float name="Reflectance">0</float>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <Vector3 name="InitialSize">
+              <X>1.257625699043274</X>
+              <Y>0.3051999807357788</Y>
+              <Z>2.184000015258789</Z>
+            </Vector3>
+            <Content name="MeshId">
+              <url>rbxassetid://108959173588249</url>
+            </Content>
+            <Content name="TextureID">
+              <url>rbxassetid://82413722952568</url>
+            </Content>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Model" referent="StyledScenery102">
+        <Properties>
+          <string name="Name">Skiff</string>
+        </Properties>
+        <Item class="StringValue" referent="StyledScenery103">
+          <Properties>
+            <string name="Name">Detail Master</string>
+            <string name="Value">Skiff</string>
+          </Properties>
+        </Item>
+        <Item class="MeshPart" referent="StyledScenery104">
+          <Properties>
+            <string name="Name">Skiff</string>
+            <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
+            <token name="Material">272</token>
+            <bool name="Anchored">true</bool>
+            <bool name="CanTouch">false</bool>
+            <Vector3 name="size">
+              <X>4.491520353725978</X>
+              <Y>1.08999993119921</Y>
+              <Z>7.8000000544956745</Z>
+            </Vector3>
+            <CoordinateFrame name="CFrame">
+              <X>380.200000</X>
+              <Y>0.665000</Y>
+              <Z>-165.000000</Z>
+              <R00>1.000000</R00>
+              <R01>-0.000000</R01>
+              <R02>0.000000</R02>
+              <R10>0.000000</R10>
+              <R11>1.000000</R11>
+              <R12>0.000000</R12>
+              <R20>-0.000000</R20>
+              <R21>0.000000</R21>
+              <R22>1.000000</R22>
+            </CoordinateFrame>
+            <float name="Reflectance">0</float>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <Vector3 name="InitialSize">
+              <X>1.257625699043274</X>
+              <Y>0.3051999807357788</Y>
+              <Z>2.184000015258789</Z>
+            </Vector3>
+            <Content name="MeshId">
+              <url>rbxassetid://108959173588249</url>
+            </Content>
+            <Content name="TextureID">
+              <url>rbxassetid://82413722952568</url>
+            </Content>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="StyledScenery105">
+      <Properties>
+        <string name="Name">Mansion Rooftops</string>
+      </Properties>
+      <Item class="Part" referent="StyledScenery106">
+        <Properties>
+          <string name="Name">Rooftops Welcome Sign</string>
+          <Color3uint8 name="Color3uint8">4284829799</Color3uint8>
+          <token name="shape">1</token>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CanQuery">false</bool>
+          <Vector3 name="size">
+            <X>11</X>
+            <Y>1.5</Y>
+            <Z>0.23</Z>
+          </Vector3>
+          <CoordinateFrame name="CFrame">
+            <X>330.000000</X>
+            <Y>32.700000</Y>
+            <Z>-237.200000</Z>
+            <R00>1.000000</R00>
+            <R01>-0.000000</R01>
+            <R02>0.000000</R02>
+            <R10>0.000000</R10>
+            <R11>1.000000</R11>
+            <R12>0.000000</R12>
+            <R20>-0.000000</R20>
+            <R21>0.000000</R21>
+            <R22>1.000000</R22>
+          </CoordinateFrame>
+          <float name="Reflectance">0</float>
+          <token name="Material">272</token>
+        </Properties>
+        <Item class="SurfaceGui" referent="StyledScenery107">
+          <Properties>
+            <string name="Name">Lettering</string>
+            <token name="Face">2</token>
+            <float name="PixelsPerStud">48</float>
+          </Properties>
+          <Item class="TextLabel" referent="StyledScenery108">
+            <Properties>
+              <string name="Name">Caption</string>
+              <float name="BackgroundTransparency">1</float>
+              <bool name="TextScaled">true</bool>
+              <Color3 name="TextColor3">
+                <R>1.0</R>
+                <G>0.9450980392156862</G>
+                <B>0.788235294117647</B>
+              </Color3>
+              <string name="Text">MANSION ROOFTOPS</string>
+              <UDim2 name="Size">
+                <XS>1</XS>
+                <XO>0</XO>
+                <YS>1</YS>
+                <YO>0</YO>
+              </UDim2>
+            </Properties>
+          </Item>
+        </Item>
+        <Item class="SurfaceGui" referent="StyledScenery109">
+          <Properties>
+            <string name="Name">Lettering</string>
+            <token name="Face">5</token>
+            <float name="PixelsPerStud">48</float>
+          </Properties>
+          <Item class="TextLabel" referent="StyledScenery110">
+            <Properties>
+              <string name="Name">Caption</string>
+              <float name="BackgroundTransparency">1</float>
+              <bool name="TextScaled">true</bool>
+              <Color3 name="TextColor3">
+                <R>1.0</R>
+                <G>0.9450980392156862</G>
+                <B>0.788235294117647</B>
+              </Color3>
+              <string name="Text">MANSION ROOFTOPS</string>
+              <UDim2 name="Size">
+                <XS>1</XS>
+                <XO>0</XO>
+                <YS>1</YS>
+                <YO>0</YO>
+              </UDim2>
+            </Properties>
+          </Item>
+        </Item>
+      </Item>
+      <Item class="Model" referent="StyledScenery111">
+        <Properties>
+          <string name="Name">Planter</string>
+        </Properties>
+        <Item class="StringValue" referent="StyledScenery112">
+          <Properties>
+            <string name="Name">Detail Master</string>
+            <string name="Value">Planter</string>
+          </Properties>
+        </Item>
+        <Item class="MeshPart" referent="StyledScenery113">
+          <Properties>
+            <string name="Name">Planter</string>
+            <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
+            <token name="Material">272</token>
+            <bool name="Anchored">true</bool>
+            <bool name="CanTouch">false</bool>
+            <Vector3 name="size">
+              <X>2.7000001498631065</X>
+              <Y>1.780000009707042</Y>
+              <Z>1.7000000391687664</Z>
+            </Vector3>
+            <CoordinateFrame name="CFrame">
+              <X>296.000000</X>
+              <Y>29.390000</Y>
+              <Z>-277.000000</Z>
+              <R00>1.000000</R00>
+              <R01>-0.000000</R01>
+              <R02>0.000000</R02>
+              <R10>0.000000</R10>
+              <R11>1.000000</R11>
+              <R12>0.000000</R12>
+              <R20>-0.000000</R20>
+              <R21>0.000000</R21>
+              <R22>1.000000</R22>
+            </CoordinateFrame>
+            <float name="Reflectance">0</float>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <Vector3 name="InitialSize">
+              <X>0.7560000419616699</X>
+              <Y>0.4984000027179718</Y>
+              <Z>0.47600001096725464</Z>
+            </Vector3>
+            <Content name="MeshId">
+              <url>rbxassetid://107354086933748</url>
+            </Content>
+            <Content name="TextureID">
+              <url>rbxassetid://82413722952568</url>
+            </Content>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Model" referent="StyledScenery114">
+        <Properties>
+          <string name="Name">Lantern</string>
+        </Properties>
+        <Item class="StringValue" referent="StyledScenery115">
+          <Properties>
+            <string name="Name">Detail Master</string>
+            <string name="Value">Lantern</string>
+          </Properties>
+        </Item>
+        <Item class="MeshPart" referent="StyledScenery116">
+          <Properties>
+            <string name="Name">Lantern</string>
+            <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
+            <token name="Material">272</token>
+            <bool name="Anchored">true</bool>
+            <bool name="CanTouch">false</bool>
+            <Vector3 name="size">
+              <X>1.0500001055853707</X>
+              <Y>5.917443973677498</Y>
+              <Z>0.9917714766093662</Z>
+            </Vector3>
+            <CoordinateFrame name="CFrame">
+              <X>298.000000</X>
+              <Y>31.458722</Y>
+              <Z>-277.000000</Z>
+              <R00>1.000000</R00>
+              <R01>-0.000000</R01>
+              <R02>0.000000</R02>
+              <R10>0.000000</R10>
+              <R11>1.000000</R11>
+              <R12>0.000000</R12>
+              <R20>-0.000000</R20>
+              <R21>0.000000</R21>
+              <R22>1.000000</R22>
+            </CoordinateFrame>
+            <float name="Reflectance">0</float>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <Vector3 name="InitialSize">
+              <X>0.2940000295639038</X>
+              <Y>1.6568843126296997</Y>
+              <Z>0.27769601345062256</Z>
+            </Vector3>
+            <Content name="MeshId">
+              <url>rbxassetid://72596211515452</url>
+            </Content>
+            <Content name="TextureID">
+              <url>rbxassetid://82413722952568</url>
+            </Content>
+          </Properties>
+          <Item class="PointLight" referent="StyledScenery117">
+            <Properties>
+              <string name="Name">Lantern Glow</string>
+              <float name="Brightness">0.35</float>
+              <float name="Range">10</float>
+            </Properties>
+          </Item>
+        </Item>
+      </Item>
+      <Item class="Model" referent="StyledScenery118">
+        <Properties>
+          <string name="Name">Planter</string>
+        </Properties>
+        <Item class="StringValue" referent="StyledScenery119">
+          <Properties>
+            <string name="Name">Detail Master</string>
+            <string name="Value">Planter</string>
+          </Properties>
+        </Item>
+        <Item class="MeshPart" referent="StyledScenery120">
+          <Properties>
+            <string name="Name">Planter</string>
+            <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
+            <token name="Material">272</token>
+            <bool name="Anchored">true</bool>
+            <bool name="CanTouch">false</bool>
+            <Vector3 name="size">
+              <X>2.7000001498631065</X>
+              <Y>1.780000009707042</Y>
+              <Z>1.7000000391687664</Z>
+            </Vector3>
+            <CoordinateFrame name="CFrame">
+              <X>296.000000</X>
+              <Y>29.390000</Y>
+              <Z>-247.000000</Z>
+              <R00>1.000000</R00>
+              <R01>-0.000000</R01>
+              <R02>0.000000</R02>
+              <R10>0.000000</R10>
+              <R11>1.000000</R11>
+              <R12>0.000000</R12>
+              <R20>-0.000000</R20>
+              <R21>0.000000</R21>
+              <R22>1.000000</R22>
+            </CoordinateFrame>
+            <float name="Reflectance">0</float>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <Vector3 name="InitialSize">
+              <X>0.7560000419616699</X>
+              <Y>0.4984000027179718</Y>
+              <Z>0.47600001096725464</Z>
+            </Vector3>
+            <Content name="MeshId">
+              <url>rbxassetid://107354086933748</url>
+            </Content>
+            <Content name="TextureID">
+              <url>rbxassetid://82413722952568</url>
+            </Content>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Model" referent="StyledScenery121">
+        <Properties>
+          <string name="Name">Lantern</string>
+        </Properties>
+        <Item class="StringValue" referent="StyledScenery122">
+          <Properties>
+            <string name="Name">Detail Master</string>
+            <string name="Value">Lantern</string>
+          </Properties>
+        </Item>
+        <Item class="MeshPart" referent="StyledScenery123">
+          <Properties>
+            <string name="Name">Lantern</string>
+            <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
+            <token name="Material">272</token>
+            <bool name="Anchored">true</bool>
+            <bool name="CanTouch">false</bool>
+            <Vector3 name="size">
+              <X>1.0500001055853707</X>
+              <Y>5.917443973677498</Y>
+              <Z>0.9917714766093662</Z>
+            </Vector3>
+            <CoordinateFrame name="CFrame">
+              <X>298.000000</X>
+              <Y>31.458722</Y>
+              <Z>-247.000000</Z>
+              <R00>1.000000</R00>
+              <R01>-0.000000</R01>
+              <R02>0.000000</R02>
+              <R10>0.000000</R10>
+              <R11>1.000000</R11>
+              <R12>0.000000</R12>
+              <R20>-0.000000</R20>
+              <R21>0.000000</R21>
+              <R22>1.000000</R22>
+            </CoordinateFrame>
+            <float name="Reflectance">0</float>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <Vector3 name="InitialSize">
+              <X>0.2940000295639038</X>
+              <Y>1.6568843126296997</Y>
+              <Z>0.27769601345062256</Z>
+            </Vector3>
+            <Content name="MeshId">
+              <url>rbxassetid://72596211515452</url>
+            </Content>
+            <Content name="TextureID">
+              <url>rbxassetid://82413722952568</url>
+            </Content>
+          </Properties>
+          <Item class="PointLight" referent="StyledScenery124">
+            <Properties>
+              <string name="Name">Lantern Glow</string>
+              <float name="Brightness">0.35</float>
+              <float name="Range">10</float>
+            </Properties>
+          </Item>
+        </Item>
+      </Item>
+      <Item class="Model" referent="StyledScenery125">
+        <Properties>
+          <string name="Name">Planter</string>
+        </Properties>
+        <Item class="StringValue" referent="StyledScenery126">
+          <Properties>
+            <string name="Name">Detail Master</string>
+            <string name="Value">Planter</string>
+          </Properties>
+        </Item>
+        <Item class="MeshPart" referent="StyledScenery127">
+          <Properties>
+            <string name="Name">Planter</string>
+            <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
+            <token name="Material">272</token>
+            <bool name="Anchored">true</bool>
+            <bool name="CanTouch">false</bool>
+            <Vector3 name="size">
+              <X>2.7000001498631065</X>
+              <Y>1.780000009707042</Y>
+              <Z>1.7000000391687664</Z>
+            </Vector3>
+            <CoordinateFrame name="CFrame">
+              <X>362.000000</X>
+              <Y>29.390000</Y>
+              <Z>-277.000000</Z>
+              <R00>1.000000</R00>
+              <R01>-0.000000</R01>
+              <R02>0.000000</R02>
+              <R10>0.000000</R10>
+              <R11>1.000000</R11>
+              <R12>0.000000</R12>
+              <R20>-0.000000</R20>
+              <R21>0.000000</R21>
+              <R22>1.000000</R22>
+            </CoordinateFrame>
+            <float name="Reflectance">0</float>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <Vector3 name="InitialSize">
+              <X>0.7560000419616699</X>
+              <Y>0.4984000027179718</Y>
+              <Z>0.47600001096725464</Z>
+            </Vector3>
+            <Content name="MeshId">
+              <url>rbxassetid://107354086933748</url>
+            </Content>
+            <Content name="TextureID">
+              <url>rbxassetid://82413722952568</url>
+            </Content>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Model" referent="StyledScenery128">
+        <Properties>
+          <string name="Name">Lantern</string>
+        </Properties>
+        <Item class="StringValue" referent="StyledScenery129">
+          <Properties>
+            <string name="Name">Detail Master</string>
+            <string name="Value">Lantern</string>
+          </Properties>
+        </Item>
+        <Item class="MeshPart" referent="StyledScenery130">
+          <Properties>
+            <string name="Name">Lantern</string>
+            <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
+            <token name="Material">272</token>
+            <bool name="Anchored">true</bool>
+            <bool name="CanTouch">false</bool>
+            <Vector3 name="size">
+              <X>1.0500001055853707</X>
+              <Y>5.917443973677498</Y>
+              <Z>0.9917714766093662</Z>
+            </Vector3>
+            <CoordinateFrame name="CFrame">
+              <X>364.000000</X>
+              <Y>31.458722</Y>
+              <Z>-277.000000</Z>
+              <R00>1.000000</R00>
+              <R01>-0.000000</R01>
+              <R02>0.000000</R02>
+              <R10>0.000000</R10>
+              <R11>1.000000</R11>
+              <R12>0.000000</R12>
+              <R20>-0.000000</R20>
+              <R21>0.000000</R21>
+              <R22>1.000000</R22>
+            </CoordinateFrame>
+            <float name="Reflectance">0</float>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <Vector3 name="InitialSize">
+              <X>0.2940000295639038</X>
+              <Y>1.6568843126296997</Y>
+              <Z>0.27769601345062256</Z>
+            </Vector3>
+            <Content name="MeshId">
+              <url>rbxassetid://72596211515452</url>
+            </Content>
+            <Content name="TextureID">
+              <url>rbxassetid://82413722952568</url>
+            </Content>
+          </Properties>
+          <Item class="PointLight" referent="StyledScenery131">
+            <Properties>
+              <string name="Name">Lantern Glow</string>
+              <float name="Brightness">0.35</float>
+              <float name="Range">10</float>
+            </Properties>
+          </Item>
+        </Item>
+      </Item>
+      <Item class="Model" referent="StyledScenery132">
+        <Properties>
+          <string name="Name">Planter</string>
+        </Properties>
+        <Item class="StringValue" referent="StyledScenery133">
+          <Properties>
+            <string name="Name">Detail Master</string>
+            <string name="Value">Planter</string>
+          </Properties>
+        </Item>
+        <Item class="MeshPart" referent="StyledScenery134">
+          <Properties>
+            <string name="Name">Planter</string>
+            <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
+            <token name="Material">272</token>
+            <bool name="Anchored">true</bool>
+            <bool name="CanTouch">false</bool>
+            <Vector3 name="size">
+              <X>2.7000001498631065</X>
+              <Y>1.780000009707042</Y>
+              <Z>1.7000000391687664</Z>
+            </Vector3>
+            <CoordinateFrame name="CFrame">
+              <X>362.000000</X>
+              <Y>29.390000</Y>
+              <Z>-247.000000</Z>
+              <R00>1.000000</R00>
+              <R01>-0.000000</R01>
+              <R02>0.000000</R02>
+              <R10>0.000000</R10>
+              <R11>1.000000</R11>
+              <R12>0.000000</R12>
+              <R20>-0.000000</R20>
+              <R21>0.000000</R21>
+              <R22>1.000000</R22>
+            </CoordinateFrame>
+            <float name="Reflectance">0</float>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <Vector3 name="InitialSize">
+              <X>0.7560000419616699</X>
+              <Y>0.4984000027179718</Y>
+              <Z>0.47600001096725464</Z>
+            </Vector3>
+            <Content name="MeshId">
+              <url>rbxassetid://107354086933748</url>
+            </Content>
+            <Content name="TextureID">
+              <url>rbxassetid://82413722952568</url>
+            </Content>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Model" referent="StyledScenery135">
+        <Properties>
+          <string name="Name">Lantern</string>
+        </Properties>
+        <Item class="StringValue" referent="StyledScenery136">
+          <Properties>
+            <string name="Name">Detail Master</string>
+            <string name="Value">Lantern</string>
+          </Properties>
+        </Item>
+        <Item class="MeshPart" referent="StyledScenery137">
+          <Properties>
+            <string name="Name">Lantern</string>
+            <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
+            <token name="Material">272</token>
+            <bool name="Anchored">true</bool>
+            <bool name="CanTouch">false</bool>
+            <Vector3 name="size">
+              <X>1.0500001055853707</X>
+              <Y>5.917443973677498</Y>
+              <Z>0.9917714766093662</Z>
+            </Vector3>
+            <CoordinateFrame name="CFrame">
+              <X>364.000000</X>
+              <Y>31.458722</Y>
+              <Z>-247.000000</Z>
+              <R00>1.000000</R00>
+              <R01>-0.000000</R01>
+              <R02>0.000000</R02>
+              <R10>0.000000</R10>
+              <R11>1.000000</R11>
+              <R12>0.000000</R12>
+              <R20>-0.000000</R20>
+              <R21>0.000000</R21>
+              <R22>1.000000</R22>
+            </CoordinateFrame>
+            <float name="Reflectance">0</float>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <Vector3 name="InitialSize">
+              <X>0.2940000295639038</X>
+              <Y>1.6568843126296997</Y>
+              <Z>0.27769601345062256</Z>
+            </Vector3>
+            <Content name="MeshId">
+              <url>rbxassetid://72596211515452</url>
+            </Content>
+            <Content name="TextureID">
+              <url>rbxassetid://82413722952568</url>
+            </Content>
+          </Properties>
+          <Item class="PointLight" referent="StyledScenery138">
+            <Properties>
+              <string name="Name">Lantern Glow</string>
+              <float name="Brightness">0.35</float>
+              <float name="Range">10</float>
+            </Properties>
+          </Item>
+        </Item>
+      </Item>
+    </Item>
+  </Item>
+</roblox>

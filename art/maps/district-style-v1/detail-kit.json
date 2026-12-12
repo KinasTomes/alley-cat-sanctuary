@@ -1,0 +1,2665 @@
+{
+  "units": "stud",
+  "front": "+Z",
+  "masters": {
+    "Bench": [
+      {
+        "name": "Seat slat",
+        "position": [
+          0,
+          0.92,
+          -0.51
+        ],
+        "size": [
+          5.4,
+          0.19,
+          0.43
+        ],
+        "color": "b28d67",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Seat slat",
+        "position": [
+          0,
+          0.92,
+          0
+        ],
+        "size": [
+          5.4,
+          0.19,
+          0.43
+        ],
+        "color": "b28d67",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Seat slat",
+        "position": [
+          0,
+          0.92,
+          0.51
+        ],
+        "size": [
+          5.4,
+          0.19,
+          0.43
+        ],
+        "color": "b28d67",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Back slat",
+        "position": [
+          0,
+          1.48,
+          -0.72
+        ],
+        "size": [
+          5.4,
+          0.36,
+          0.18
+        ],
+        "color": "c3a07a",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Back slat",
+        "position": [
+          0,
+          1.94,
+          -0.72
+        ],
+        "size": [
+          5.4,
+          0.36,
+          0.18
+        ],
+        "color": "c3a07a",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Foot",
+        "position": [
+          -1.85,
+          0.4,
+          0
+        ],
+        "size": [
+          0.22,
+          0.8,
+          1.22
+        ],
+        "color": "536b62",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Back support",
+        "position": [
+          -1.85,
+          1.13,
+          -0.71
+        ],
+        "size": [
+          0.18,
+          2.06,
+          0.18
+        ],
+        "color": "536b62",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Arm",
+        "position": [
+          -1.85,
+          1.44,
+          -0.05
+        ],
+        "size": [
+          0.22,
+          0.18,
+          1.12
+        ],
+        "color": "536b62",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Foot",
+        "position": [
+          1.85,
+          0.4,
+          0
+        ],
+        "size": [
+          0.22,
+          0.8,
+          1.22
+        ],
+        "color": "536b62",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Back support",
+        "position": [
+          1.85,
+          1.13,
+          -0.71
+        ],
+        "size": [
+          0.18,
+          2.06,
+          0.18
+        ],
+        "color": "536b62",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Arm",
+        "position": [
+          1.85,
+          1.44,
+          -0.05
+        ],
+        "size": [
+          0.22,
+          0.18,
+          1.12
+        ],
+        "color": "536b62",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      }
+    ],
+    "Lantern": [
+      {
+        "name": "Base",
+        "position": [
+          0,
+          0.12,
+          0
+        ],
+        "size": [
+          0.76,
+          0.24,
+          0.76
+        ],
+        "color": "718578",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Post",
+        "position": [
+          0,
+          2.5,
+          0
+        ],
+        "size": [
+          0.24,
+          4.8,
+          0.24
+        ],
+        "color": "536b62",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Collar",
+        "position": [
+          0,
+          4.73,
+          0
+        ],
+        "size": [
+          0.5,
+          0.2,
+          0.5
+        ],
+        "color": "b6a47e",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Warm lens",
+        "position": [
+          0,
+          5.2,
+          0
+        ],
+        "size": [
+          0.65,
+          0.72,
+          0.65
+        ],
+        "color": "efd4a1",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Housing base",
+        "position": [
+          0,
+          4.84,
+          0
+        ],
+        "size": [
+          0.87,
+          0.15,
+          0.87
+        ],
+        "color": "536b62",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Lens frame",
+        "position": [
+          -0.35,
+          5.2,
+          -0.35
+        ],
+        "size": [
+          0.09,
+          0.79,
+          0.09
+        ],
+        "color": "536b62",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Lens frame",
+        "position": [
+          -0.35,
+          5.2,
+          0.35
+        ],
+        "size": [
+          0.09,
+          0.79,
+          0.09
+        ],
+        "color": "536b62",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Lens frame",
+        "position": [
+          0.35,
+          5.2,
+          -0.35
+        ],
+        "size": [
+          0.09,
+          0.79,
+          0.09
+        ],
+        "color": "536b62",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Lens frame",
+        "position": [
+          0.35,
+          5.2,
+          0.35
+        ],
+        "size": [
+          0.09,
+          0.79,
+          0.09
+        ],
+        "color": "536b62",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Hipped cap",
+        "position": [
+          0,
+          5.76,
+          -0.26
+        ],
+        "size": [
+          1.05,
+          0.35,
+          0.52
+        ],
+        "color": "536b62",
+        "shape": "wedge",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Hipped cap",
+        "position": [
+          0,
+          5.76,
+          0.26
+        ],
+        "size": [
+          1.05,
+          0.35,
+          0.52
+        ],
+        "color": "536b62",
+        "shape": "wedge",
+        "yaw": 180,
+        "roll": 0
+      }
+    ],
+    "Planter": [
+      {
+        "name": "Clay base",
+        "position": [
+          0,
+          0.4,
+          0
+        ],
+        "size": [
+          2.5,
+          0.8,
+          1.5
+        ],
+        "color": "ac7b64",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Clay rim",
+        "position": [
+          0,
+          0.83,
+          0
+        ],
+        "size": [
+          2.7,
+          0.16,
+          1.7
+        ],
+        "color": "c39576",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Soil",
+        "position": [
+          0,
+          0.93,
+          0
+        ],
+        "size": [
+          2.35,
+          0.07,
+          1.35
+        ],
+        "color": "685e4b",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Leaves",
+        "position": [
+          -0.72,
+          1.28,
+          0
+        ],
+        "size": [
+          0.82,
+          1.0,
+          0.82
+        ],
+        "color": "718c67",
+        "shape": "ball",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Leaves",
+        "position": [
+          0,
+          1.28,
+          0.15
+        ],
+        "size": [
+          1,
+          1.0,
+          1
+        ],
+        "color": "88a277",
+        "shape": "ball",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Leaves",
+        "position": [
+          0.75,
+          1.28,
+          -0.1
+        ],
+        "size": [
+          0.78,
+          1.0,
+          0.78
+        ],
+        "color": "678560",
+        "shape": "ball",
+        "yaw": 0,
+        "roll": 0
+      }
+    ],
+    "RopeRail": [
+      {
+        "name": "Post",
+        "position": [
+          -3,
+          1.35,
+          0
+        ],
+        "size": [
+          0.38,
+          2.7,
+          0.4
+        ],
+        "color": "8a745a",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Post cap",
+        "position": [
+          -3,
+          2.74,
+          0
+        ],
+        "size": [
+          0.51,
+          0.14,
+          0.53
+        ],
+        "color": "c6ae86",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Post",
+        "position": [
+          0,
+          1.35,
+          0
+        ],
+        "size": [
+          0.38,
+          2.7,
+          0.4
+        ],
+        "color": "8a745a",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Post cap",
+        "position": [
+          0,
+          2.74,
+          0
+        ],
+        "size": [
+          0.51,
+          0.14,
+          0.53
+        ],
+        "color": "c6ae86",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Post",
+        "position": [
+          3,
+          1.35,
+          0
+        ],
+        "size": [
+          0.38,
+          2.7,
+          0.4
+        ],
+        "color": "8a745a",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Post cap",
+        "position": [
+          3,
+          2.74,
+          0
+        ],
+        "size": [
+          0.51,
+          0.14,
+          0.53
+        ],
+        "color": "c6ae86",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Rope",
+        "position": [
+          -2.625,
+          1.1109619407771254,
+          0
+        ],
+        "size": [
+          0.78,
+          0.1,
+          0.1
+        ],
+        "color": "d0b990",
+        "shape": "block",
+        "yaw": 0,
+        "roll": -4.949747468305833
+      },
+      {
+        "name": "Rope",
+        "position": [
+          -1.875,
+          1.0190380592228743,
+          0
+        ],
+        "size": [
+          0.78,
+          0.1,
+          0.1
+        ],
+        "color": "d0b990",
+        "shape": "block",
+        "yaw": 0,
+        "roll": -4.949747468305833
+      },
+      {
+        "name": "Rope",
+        "position": [
+          -1.125,
+          1.0190380592228743,
+          0
+        ],
+        "size": [
+          0.78,
+          0.1,
+          0.1
+        ],
+        "color": "d0b990",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 4.94974746830583
+      },
+      {
+        "name": "Rope",
+        "position": [
+          -0.375,
+          1.1109619407771254,
+          0
+        ],
+        "size": [
+          0.78,
+          0.1,
+          0.1
+        ],
+        "color": "d0b990",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 4.949747468305834
+      },
+      {
+        "name": "Rope",
+        "position": [
+          0.375,
+          1.1109619407771254,
+          0
+        ],
+        "size": [
+          0.78,
+          0.1,
+          0.1
+        ],
+        "color": "d0b990",
+        "shape": "block",
+        "yaw": 0,
+        "roll": -4.949747468305832
+      },
+      {
+        "name": "Rope",
+        "position": [
+          1.125,
+          1.0190380592228743,
+          0
+        ],
+        "size": [
+          0.78,
+          0.1,
+          0.1
+        ],
+        "color": "d0b990",
+        "shape": "block",
+        "yaw": 0,
+        "roll": -4.94974746830583
+      },
+      {
+        "name": "Rope",
+        "position": [
+          1.875,
+          1.0190380592228743,
+          0
+        ],
+        "size": [
+          0.78,
+          0.1,
+          0.1
+        ],
+        "color": "d0b990",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 4.9497474683058265
+      },
+      {
+        "name": "Rope",
+        "position": [
+          2.625,
+          1.1109619407771254,
+          0
+        ],
+        "size": [
+          0.78,
+          0.1,
+          0.1
+        ],
+        "color": "d0b990",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 4.949747468305831
+      },
+      {
+        "name": "Rope",
+        "position": [
+          -2.625,
+          2.200961940777126,
+          0
+        ],
+        "size": [
+          0.78,
+          0.1,
+          0.1
+        ],
+        "color": "d0b990",
+        "shape": "block",
+        "yaw": 0,
+        "roll": -4.949747468305833
+      },
+      {
+        "name": "Rope",
+        "position": [
+          -1.875,
+          2.1090380592228746,
+          0
+        ],
+        "size": [
+          0.78,
+          0.1,
+          0.1
+        ],
+        "color": "d0b990",
+        "shape": "block",
+        "yaw": 0,
+        "roll": -4.949747468305833
+      },
+      {
+        "name": "Rope",
+        "position": [
+          -1.125,
+          2.1090380592228746,
+          0
+        ],
+        "size": [
+          0.78,
+          0.1,
+          0.1
+        ],
+        "color": "d0b990",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 4.94974746830583
+      },
+      {
+        "name": "Rope",
+        "position": [
+          -0.375,
+          2.200961940777126,
+          0
+        ],
+        "size": [
+          0.78,
+          0.1,
+          0.1
+        ],
+        "color": "d0b990",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 4.949747468305834
+      },
+      {
+        "name": "Rope",
+        "position": [
+          0.375,
+          2.200961940777126,
+          0
+        ],
+        "size": [
+          0.78,
+          0.1,
+          0.1
+        ],
+        "color": "d0b990",
+        "shape": "block",
+        "yaw": 0,
+        "roll": -4.949747468305832
+      },
+      {
+        "name": "Rope",
+        "position": [
+          1.125,
+          2.1090380592228746,
+          0
+        ],
+        "size": [
+          0.78,
+          0.1,
+          0.1
+        ],
+        "color": "d0b990",
+        "shape": "block",
+        "yaw": 0,
+        "roll": -4.94974746830583
+      },
+      {
+        "name": "Rope",
+        "position": [
+          1.875,
+          2.1090380592228746,
+          0
+        ],
+        "size": [
+          0.78,
+          0.1,
+          0.1
+        ],
+        "color": "d0b990",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 4.9497474683058265
+      },
+      {
+        "name": "Rope",
+        "position": [
+          2.625,
+          2.200961940777126,
+          0
+        ],
+        "size": [
+          0.78,
+          0.1,
+          0.1
+        ],
+        "color": "d0b990",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 4.949747468305831
+      }
+    ],
+    "FishCrate": [
+      {
+        "name": "Crate bottom",
+        "position": [
+          0,
+          0.1,
+          0
+        ],
+        "size": [
+          2.8,
+          0.2,
+          2
+        ],
+        "color": "9f7b57",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Side slat",
+        "position": [
+          0,
+          0.43,
+          -0.95
+        ],
+        "size": [
+          2.8,
+          0.36,
+          0.15
+        ],
+        "color": "bb966b",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "End slat",
+        "position": [
+          -1.32,
+          0.43,
+          0
+        ],
+        "size": [
+          0.16,
+          0.36,
+          1.8
+        ],
+        "color": "ae875f",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Side slat",
+        "position": [
+          0,
+          0.92,
+          -0.95
+        ],
+        "size": [
+          2.8,
+          0.36,
+          0.15
+        ],
+        "color": "bb966b",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "End slat",
+        "position": [
+          -1.32,
+          0.92,
+          0
+        ],
+        "size": [
+          0.16,
+          0.36,
+          1.8
+        ],
+        "color": "ae875f",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Side slat",
+        "position": [
+          0,
+          1.41,
+          -0.95
+        ],
+        "size": [
+          2.8,
+          0.36,
+          0.15
+        ],
+        "color": "bb966b",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "End slat",
+        "position": [
+          -1.32,
+          1.41,
+          0
+        ],
+        "size": [
+          0.16,
+          0.36,
+          1.8
+        ],
+        "color": "ae875f",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Corner",
+        "position": [
+          -1.16,
+          0.85,
+          -0.83
+        ],
+        "size": [
+          0.19,
+          1.6,
+          0.19
+        ],
+        "color": "88694f",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Corner",
+        "position": [
+          -1.16,
+          0.85,
+          0.83
+        ],
+        "size": [
+          0.19,
+          1.6,
+          0.19
+        ],
+        "color": "88694f",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Side slat",
+        "position": [
+          0,
+          0.43,
+          0.95
+        ],
+        "size": [
+          2.8,
+          0.36,
+          0.15
+        ],
+        "color": "bb966b",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "End slat",
+        "position": [
+          1.32,
+          0.43,
+          0
+        ],
+        "size": [
+          0.16,
+          0.36,
+          1.8
+        ],
+        "color": "ae875f",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Side slat",
+        "position": [
+          0,
+          0.92,
+          0.95
+        ],
+        "size": [
+          2.8,
+          0.36,
+          0.15
+        ],
+        "color": "bb966b",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "End slat",
+        "position": [
+          1.32,
+          0.92,
+          0
+        ],
+        "size": [
+          0.16,
+          0.36,
+          1.8
+        ],
+        "color": "ae875f",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Side slat",
+        "position": [
+          0,
+          1.41,
+          0.95
+        ],
+        "size": [
+          2.8,
+          0.36,
+          0.15
+        ],
+        "color": "bb966b",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "End slat",
+        "position": [
+          1.32,
+          1.41,
+          0
+        ],
+        "size": [
+          0.16,
+          0.36,
+          1.8
+        ],
+        "color": "ae875f",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Corner",
+        "position": [
+          1.16,
+          0.85,
+          -0.83
+        ],
+        "size": [
+          0.19,
+          1.6,
+          0.19
+        ],
+        "color": "88694f",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Corner",
+        "position": [
+          1.16,
+          0.85,
+          0.83
+        ],
+        "size": [
+          0.19,
+          1.6,
+          0.19
+        ],
+        "color": "88694f",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Fish",
+        "position": [
+          -0.68,
+          0.45,
+          0
+        ],
+        "size": [
+          0.42,
+          0.27,
+          1.45
+        ],
+        "color": "91aeb0",
+        "shape": "ball",
+        "yaw": 12,
+        "roll": 0
+      },
+      {
+        "name": "Fish",
+        "position": [
+          0,
+          0.45,
+          0
+        ],
+        "size": [
+          0.42,
+          0.27,
+          1.45
+        ],
+        "color": "91aeb0",
+        "shape": "ball",
+        "yaw": 12,
+        "roll": 0
+      },
+      {
+        "name": "Fish",
+        "position": [
+          0.68,
+          0.45,
+          0
+        ],
+        "size": [
+          0.42,
+          0.27,
+          1.45
+        ],
+        "color": "91aeb0",
+        "shape": "ball",
+        "yaw": 12,
+        "roll": 0
+      }
+    ],
+    "CafeAwning": [
+      {
+        "name": "Canvas",
+        "position": [
+          -2.7,
+          -0.0,
+          0.45
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "a96f5c",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Canvas",
+        "position": [
+          -2.7,
+          -0.1,
+          1.1300000000000001
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "a96f5c",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Canvas",
+        "position": [
+          -2.7,
+          -0.4,
+          1.81
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "a96f5c",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Scallop",
+        "position": [
+          -2.7,
+          -0.62,
+          2.05
+        ],
+        "size": [
+          0.58,
+          0.5,
+          0.12
+        ],
+        "color": "a96f5c",
+        "shape": "ball",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Canvas",
+        "position": [
+          -2.1,
+          -0.0,
+          0.45
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "dfcba6",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Canvas",
+        "position": [
+          -2.1,
+          -0.1,
+          1.1300000000000001
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "dfcba6",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Canvas",
+        "position": [
+          -2.1,
+          -0.4,
+          1.81
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "dfcba6",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Scallop",
+        "position": [
+          -2.1,
+          -0.62,
+          2.05
+        ],
+        "size": [
+          0.58,
+          0.5,
+          0.12
+        ],
+        "color": "dfcba6",
+        "shape": "ball",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Canvas",
+        "position": [
+          -1.5000000000000002,
+          -0.0,
+          0.45
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "a96f5c",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Canvas",
+        "position": [
+          -1.5000000000000002,
+          -0.1,
+          1.1300000000000001
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "a96f5c",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Canvas",
+        "position": [
+          -1.5000000000000002,
+          -0.4,
+          1.81
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "a96f5c",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Scallop",
+        "position": [
+          -1.5000000000000002,
+          -0.62,
+          2.05
+        ],
+        "size": [
+          0.58,
+          0.5,
+          0.12
+        ],
+        "color": "a96f5c",
+        "shape": "ball",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Canvas",
+        "position": [
+          -0.9000000000000004,
+          -0.0,
+          0.45
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "dfcba6",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Canvas",
+        "position": [
+          -0.9000000000000004,
+          -0.1,
+          1.1300000000000001
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "dfcba6",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Canvas",
+        "position": [
+          -0.9000000000000004,
+          -0.4,
+          1.81
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "dfcba6",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Scallop",
+        "position": [
+          -0.9000000000000004,
+          -0.62,
+          2.05
+        ],
+        "size": [
+          0.58,
+          0.5,
+          0.12
+        ],
+        "color": "dfcba6",
+        "shape": "ball",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Canvas",
+        "position": [
+          -0.30000000000000027,
+          -0.0,
+          0.45
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "a96f5c",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Canvas",
+        "position": [
+          -0.30000000000000027,
+          -0.1,
+          1.1300000000000001
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "a96f5c",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Canvas",
+        "position": [
+          -0.30000000000000027,
+          -0.4,
+          1.81
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "a96f5c",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Scallop",
+        "position": [
+          -0.30000000000000027,
+          -0.62,
+          2.05
+        ],
+        "size": [
+          0.58,
+          0.5,
+          0.12
+        ],
+        "color": "a96f5c",
+        "shape": "ball",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Canvas",
+        "position": [
+          0.2999999999999998,
+          -0.0,
+          0.45
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "dfcba6",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Canvas",
+        "position": [
+          0.2999999999999998,
+          -0.1,
+          1.1300000000000001
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "dfcba6",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Canvas",
+        "position": [
+          0.2999999999999998,
+          -0.4,
+          1.81
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "dfcba6",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Scallop",
+        "position": [
+          0.2999999999999998,
+          -0.62,
+          2.05
+        ],
+        "size": [
+          0.58,
+          0.5,
+          0.12
+        ],
+        "color": "dfcba6",
+        "shape": "ball",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Canvas",
+        "position": [
+          0.8999999999999995,
+          -0.0,
+          0.45
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "a96f5c",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Canvas",
+        "position": [
+          0.8999999999999995,
+          -0.1,
+          1.1300000000000001
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "a96f5c",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Canvas",
+        "position": [
+          0.8999999999999995,
+          -0.4,
+          1.81
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "a96f5c",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Scallop",
+        "position": [
+          0.8999999999999995,
+          -0.62,
+          2.05
+        ],
+        "size": [
+          0.58,
+          0.5,
+          0.12
+        ],
+        "color": "a96f5c",
+        "shape": "ball",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Canvas",
+        "position": [
+          1.5,
+          -0.0,
+          0.45
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "dfcba6",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Canvas",
+        "position": [
+          1.5,
+          -0.1,
+          1.1300000000000001
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "dfcba6",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Canvas",
+        "position": [
+          1.5,
+          -0.4,
+          1.81
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "dfcba6",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Scallop",
+        "position": [
+          1.5,
+          -0.62,
+          2.05
+        ],
+        "size": [
+          0.58,
+          0.5,
+          0.12
+        ],
+        "color": "dfcba6",
+        "shape": "ball",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Canvas",
+        "position": [
+          2.0999999999999996,
+          -0.0,
+          0.45
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "a96f5c",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Canvas",
+        "position": [
+          2.0999999999999996,
+          -0.1,
+          1.1300000000000001
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "a96f5c",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Canvas",
+        "position": [
+          2.0999999999999996,
+          -0.4,
+          1.81
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "a96f5c",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Scallop",
+        "position": [
+          2.0999999999999996,
+          -0.62,
+          2.05
+        ],
+        "size": [
+          0.58,
+          0.5,
+          0.12
+        ],
+        "color": "a96f5c",
+        "shape": "ball",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Canvas",
+        "position": [
+          2.6999999999999993,
+          -0.0,
+          0.45
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "dfcba6",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Canvas",
+        "position": [
+          2.6999999999999993,
+          -0.1,
+          1.1300000000000001
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "dfcba6",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Canvas",
+        "position": [
+          2.6999999999999993,
+          -0.4,
+          1.81
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.74
+        ],
+        "color": "dfcba6",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Scallop",
+        "position": [
+          2.6999999999999993,
+          -0.62,
+          2.05
+        ],
+        "size": [
+          0.58,
+          0.5,
+          0.12
+        ],
+        "color": "dfcba6",
+        "shape": "ball",
+        "yaw": 0,
+        "roll": 0
+      }
+    ],
+    "RoofVent": [
+      {
+        "name": "Plinth",
+        "position": [
+          0,
+          0.12,
+          0
+        ],
+        "size": [
+          3.4,
+          0.24,
+          2.6
+        ],
+        "color": "9a9b87",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Housing",
+        "position": [
+          0,
+          0.9,
+          0
+        ],
+        "size": [
+          2.8,
+          1.5,
+          2
+        ],
+        "color": "83938a",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Top cap",
+        "position": [
+          0,
+          1.74,
+          0
+        ],
+        "size": [
+          3.15,
+          0.22,
+          2.3
+        ],
+        "color": "b3b5a0",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Louvre",
+        "position": [
+          0,
+          0.5,
+          1.06
+        ],
+        "size": [
+          2.35,
+          0.12,
+          0.16
+        ],
+        "color": "526b63",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Louvre",
+        "position": [
+          0,
+          0.8,
+          1.06
+        ],
+        "size": [
+          2.35,
+          0.12,
+          0.16
+        ],
+        "color": "526b63",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Louvre",
+        "position": [
+          0,
+          1.1,
+          1.06
+        ],
+        "size": [
+          2.35,
+          0.12,
+          0.16
+        ],
+        "color": "526b63",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Louvre",
+        "position": [
+          0,
+          1.4,
+          1.06
+        ],
+        "size": [
+          2.35,
+          0.12,
+          0.16
+        ],
+        "color": "526b63",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      }
+    ],
+    "Skiff": [
+      {
+        "name": "Hull preview",
+        "position": [
+          0,
+          0.55,
+          0
+        ],
+        "size": [
+          3.8,
+          1.1,
+          7.8
+        ],
+        "color": "749394",
+        "shape": "ball",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Interior preview",
+        "position": [
+          0,
+          1,
+          0
+        ],
+        "size": [
+          3.15,
+          0.28,
+          6.5
+        ],
+        "color": "ba9a74",
+        "shape": "ball",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Seat",
+        "position": [
+          0,
+          1.05,
+          -1.8
+        ],
+        "size": [
+          3.05,
+          0.17,
+          0.65
+        ],
+        "color": "d1b58c",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Seat",
+        "position": [
+          0,
+          1.05,
+          1.4
+        ],
+        "size": [
+          3.05,
+          0.17,
+          0.65
+        ],
+        "color": "d1b58c",
+        "shape": "block",
+        "yaw": 0,
+        "roll": 0
+      },
+      {
+        "name": "Oar",
+        "position": [
+          0.2,
+          1.25,
+          0
+        ],
+        "size": [
+          5.0,
+          0.12,
+          0.2
+        ],
+        "color": "997654",
+        "shape": "block",
+        "yaw": 28,
+        "roll": 0
+      }
+    ]
+  },
+  "placements": [
+    {
+      "master": "Planter",
+      "position": [
+        61.0,
+        0.5,
+        -132.0
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Lantern",
+      "position": [
+        63.2,
+        0.5,
+        -134.7
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Planter",
+      "position": [
+        61.0,
+        0.5,
+        -157.0
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Lantern",
+      "position": [
+        63.2,
+        0.5,
+        -159.7
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Planter",
+      "position": [
+        82.0,
+        0.5,
+        -132.0
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Lantern",
+      "position": [
+        84.2,
+        0.5,
+        -134.7
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Planter",
+      "position": [
+        82.0,
+        0.5,
+        -157.0
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Lantern",
+      "position": [
+        84.2,
+        0.5,
+        -159.7
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Bench",
+      "position": [
+        51.0,
+        0.5,
+        -126.0
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Bench",
+      "position": [
+        88.0,
+        0.5,
+        -126.0
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Planter",
+      "position": [
+        182.0,
+        0.5,
+        -152.0
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Planter",
+      "position": [
+        231.0,
+        0.5,
+        -152.0
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Lantern",
+      "position": [
+        301.0,
+        0.5,
+        -174.0
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Lantern",
+      "position": [
+        324.0,
+        0.5,
+        -174.0
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Lantern",
+      "position": [
+        345.0,
+        0.5,
+        -174.0
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Skiff",
+      "position": [
+        368.0,
+        -0.1,
+        -143.0
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Skiff",
+      "position": [
+        375.0,
+        -0.1,
+        -154.0
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Skiff",
+      "position": [
+        380.0,
+        -0.1,
+        -165.0
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Planter",
+      "position": [
+        296.0,
+        28.5,
+        -277.0
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Lantern",
+      "position": [
+        298.0,
+        28.5,
+        -277.0
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Planter",
+      "position": [
+        296.0,
+        28.5,
+        -247.0
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Lantern",
+      "position": [
+        298.0,
+        28.5,
+        -247.0
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Planter",
+      "position": [
+        362.0,
+        28.5,
+        -277.0
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Lantern",
+      "position": [
+        364.0,
+        28.5,
+        -277.0
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Planter",
+      "position": [
+        362.0,
+        28.5,
+        -247.0
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Lantern",
+      "position": [
+        364.0,
+        28.5,
+        -247.0
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "CafeAwning",
+      "position": [
+        197.0,
+        7.2,
+        -137.9
+      ],
+      "yaw": 180
+    },
+    {
+      "master": "CafeAwning",
+      "position": [
+        215.0,
+        7.2,
+        -137.9
+      ],
+      "yaw": 180
+    },
+    {
+      "master": "Lantern",
+      "position": [
+        172.199997,
+        0.5,
+        -169.0
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Lantern",
+      "position": [
+        172.199997,
+        0.5,
+        -151.0
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Lantern",
+      "position": [
+        172.199997,
+        0.5,
+        -134.0
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Lantern",
+      "position": [
+        237.800003,
+        0.5,
+        -169.0
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Lantern",
+      "position": [
+        237.800003,
+        0.5,
+        -151.0
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Lantern",
+      "position": [
+        237.800003,
+        0.5,
+        -134.0
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Bench",
+      "position": [
+        193.8,
+        0.5,
+        -147
+      ],
+      "yaw": 90
+    },
+    {
+      "master": "Bench",
+      "position": [
+        200.2,
+        0.5,
+        -147
+      ],
+      "yaw": -90
+    },
+    {
+      "master": "Bench",
+      "position": [
+        211.8,
+        0.5,
+        -147
+      ],
+      "yaw": 90
+    },
+    {
+      "master": "Bench",
+      "position": [
+        218.2,
+        0.5,
+        -147
+      ],
+      "yaw": -90
+    },
+    {
+      "master": "RopeRail",
+      "position": [
+        302,
+        0.6,
+        -180
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "RopeRail",
+      "position": [
+        314,
+        0.6,
+        -180
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "RopeRail",
+      "position": [
+        326,
+        0.6,
+        -180
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "RopeRail",
+      "position": [
+        338,
+        0.6,
+        -180
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "RopeRail",
+      "position": [
+        350,
+        0.6,
+        -180
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "RopeRail",
+      "position": [
+        362,
+        0.6,
+        -180
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "RopeRail",
+      "position": [
+        302,
+        0.6,
+        -127
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "RopeRail",
+      "position": [
+        314,
+        0.6,
+        -127
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "RopeRail",
+      "position": [
+        326,
+        0.6,
+        -127
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "RopeRail",
+      "position": [
+        338,
+        0.6,
+        -127
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "RopeRail",
+      "position": [
+        350,
+        0.6,
+        -127
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "RopeRail",
+      "position": [
+        362,
+        0.6,
+        -127
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "RopeRail",
+      "position": [
+        367.7,
+        0.6,
+        -170
+      ],
+      "yaw": 90
+    },
+    {
+      "master": "RopeRail",
+      "position": [
+        367.7,
+        0.6,
+        -146
+      ],
+      "yaw": 90
+    },
+    {
+      "master": "RopeRail",
+      "position": [
+        367.7,
+        0.6,
+        -134
+      ],
+      "yaw": 90
+    },
+    {
+      "master": "FishCrate",
+      "position": [
+        305,
+        0.6,
+        -168
+      ],
+      "yaw": 10
+    },
+    {
+      "master": "FishCrate",
+      "position": [
+        309,
+        0.6,
+        -169
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "FishCrate",
+      "position": [
+        316,
+        0.6,
+        -171
+      ],
+      "yaw": 80
+    },
+    {
+      "master": "CafeAwning",
+      "position": [
+        312,
+        5.9,
+        -168
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "CafeAwning",
+      "position": [
+        316,
+        5.9,
+        -168
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "RoofVent",
+      "position": [
+        355,
+        28.58,
+        -279
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "RoofVent",
+      "position": [
+        355,
+        28.58,
+        -273
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "RoofVent",
+      "position": [
+        342,
+        28.58,
+        -280
+      ],
+      "yaw": 0
+    },
+    {
+      "master": "Bench",
+      "position": [
+        306,
+        28.6,
+        -246
+      ],
+      "yaw": 180
+    },
+    {
+      "master": "Bench",
+      "position": [
+        354,
+        28.6,
+        -246
+      ],
+      "yaw": 180
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "meshes": [
+    {
+      "name": "Bench",
+      "triangles": 1188,
+      "size_metres": [
+        1.5120000839233398,
+        0.42980003356933594,
+        0.6048000454902649
+      ],
+      "min_metres": [
+        -0.7560000419616699,
+        -0.203000009059906,
+        1.668930060816365e-08
+      ],
+      "max_metres": [
+        0.7560000419616699,
+        0.22680002450942993,
+        0.6048000454902649
+      ],
+      "origin_metres": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "material": "Shared matte detail atlas",
+      "texture": "Detail-Palette.png"
+    },
+    {
+      "name": "Lantern",
+      "triangles": 1132,
+      "size_metres": [
+        0.2940000295639038,
+        0.27769601345062256,
+        1.6568843126296997
+      ],
+      "min_metres": [
+        -0.1469999998807907,
+        -0.13884800672531128,
+        0.0
+      ],
+      "max_metres": [
+        0.1470000147819519,
+        0.13884799182415009,
+        1.6568843126296997
+      ],
+      "origin_metres": [
+        2.5199999809265137,
+        0.0,
+        0.0
+      ],
+      "material": "Shared matte detail atlas",
+      "texture": "Detail-Palette.png"
+    },
+    {
+      "name": "Planter",
+      "triangles": 996,
+      "size_metres": [
+        0.7560000419616699,
+        0.47600001096725464,
+        0.4984000027179718
+      ],
+      "min_metres": [
+        -0.37800002098083496,
+        -0.23800000548362732,
+        0.0
+      ],
+      "max_metres": [
+        0.37800002098083496,
+        0.23800000548362732,
+        0.4984000027179718
+      ],
+      "origin_metres": [
+        5.039999961853027,
+        0.0,
+        0.0
+      ],
+      "material": "Shared matte detail atlas",
+      "texture": "Detail-Palette.png"
+    },
+    {
+      "name": "RopeRail",
+      "triangles": 1048,
+      "size_metres": [
+        1.8228000402450562,
+        0.14839999377727509,
+        0.786799967288971
+      ],
+      "min_metres": [
+        -0.9114000201225281,
+        -0.07419999688863754,
+        0.0
+      ],
+      "max_metres": [
+        0.9114000201225281,
+        0.07419999688863754,
+        0.786799967288971
+      ],
+      "origin_metres": [
+        7.559999942779541,
+        0.0,
+        0.0
+      ],
+      "material": "Shared matte detail atlas",
+      "texture": "Detail-Palette.png"
+    },
+    {
+      "name": "FishCrate",
+      "triangles": 2508,
+      "size_metres": [
+        0.784000039100647,
+        0.5740000009536743,
+        0.4619999825954437
+      ],
+      "min_metres": [
+        -0.3920000195503235,
+        -0.28700000047683716,
+        0.0
+      ],
+      "max_metres": [
+        0.3920000195503235,
+        0.28700000047683716,
+        0.4619999825954437
+      ],
+      "origin_metres": [
+        0.0,
+        3.0799999237060547,
+        0.0
+      ],
+      "material": "Shared matte detail atlas",
+      "texture": "Detail-Palette.png"
+    },
+    {
+      "name": "CafeAwning",
+      "triangles": 1720,
+      "size_metres": [
+        1.6799999475479126,
+        0.5879999995231628,
+        0.2603999972343445
+      ],
+      "min_metres": [
+        -0.8400000333786011,
+        -0.6104000210762024,
+        -0.243599995970726
+      ],
+      "max_metres": [
+        0.8399999141693115,
+        -0.022400012239813805,
+        0.01680000126361847
+      ],
+      "origin_metres": [
+        2.5199999809265137,
+        3.0799999237060547,
+        0.0
+      ],
+      "material": "Shared matte detail atlas",
+      "texture": "Detail-Palette.png"
+    },
+    {
+      "name": "RoofVent",
+      "triangles": 756,
+      "size_metres": [
+        0.9520000219345093,
+        0.7279999852180481,
+        0.5180000066757202
+      ],
+      "min_metres": [
+        -0.47600001096725464,
+        -0.36399999260902405,
+        0.0
+      ],
+      "max_metres": [
+        0.47600001096725464,
+        0.36399999260902405,
+        0.5180000066757202
+      ],
+      "origin_metres": [
+        5.039999961853027,
+        3.0799999237060547,
+        0.0
+      ],
+      "material": "Shared matte detail atlas",
+      "texture": "Detail-Palette.png"
+    },
+    {
+      "name": "Skiff",
+      "triangles": 480,
+      "size_metres": [
+        1.257625699043274,
+        2.184000015258789,
+        0.3051999807357788
+      ],
+      "min_metres": [
+        -0.5728128552436829,
+        -1.0920000076293945,
+        0.061600007116794586
+      ],
+      "max_metres": [
+        0.6848128437995911,
+        1.0920000076293945,
+        0.3667999804019928
+      ],
+      "origin_metres": [
+        7.559999942779541,
+        3.0799999237060547,
+        0.0
+      ],
+      "material": "Shared matte detail atlas",
+      "texture": "Detail-Palette.png"
+    }
+  ],
+  "mesh_count": 8,
+  "materials": 1,
+  "textures": 1,
+  "placement_count": 63,
+  "asymmetry": "Bench back is Blender +Y / Roblox -Z; boat bow is Blender -Y / Roblox +Z",
+  "export": "District-Details.glb"
+}

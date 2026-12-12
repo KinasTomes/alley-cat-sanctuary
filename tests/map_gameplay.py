@@ -1,6 +1,7 @@
 """Check the generated P01 slice against the existing gameplay object contract."""
 import json
 import math
+import struct
 import unittest
 from pathlib import Path
 import xml.etree.ElementTree as ET
@@ -122,6 +123,67 @@ class MapGameplay(unittest.TestCase):
             canopy = [n for n in tree.findall("Item") if name(n).startswith("Canopy cluster")]
             self.assertEqual(len(canopy), 5)
             self.assertTrue(all(n.findtext('Properties/token[@name="Material"]') == "816" for n in canopy))
+
+    def test_other_zone_interactions_and_markers_survive_styling(self):
+        original = ET.parse(ROOT / "assets/AlleyDistrict.rbxmx").getroot().find("Item")
+        def interactions(node, path=()):
+            found = {}
+            for n in node.findall("Item"):
+                if name(n) == "Plots":
+                    continue
+                current = path + (name(n),)
+                if n.get("class") == "ProximityPrompt":
+                    found[current] = ET.tostring(n.find("Properties"))
+                found.update(interactions(n, current))
+            return found
+        # Referents are remapped, but all interaction properties and parent names stay intact.
+        self.assertEqual(interactions(original), interactions(self.city))
+        for zone in ("Old Town", "Fisherman's Pier", "Mansion Rooftops"):
+            for marker in child(child(original, zone), "Markers").findall("Item"):
+                self.assertEqual(position(marker), position(child(child(child(self.city, zone), "Markers"), name(marker))))
+
+    def test_zone_gates_are_open_and_detail_previews_do_not_block_players(self):
+        for parent, label in ((self.city,"Alley Gate"),(self.city,"Old Town Gate"),
+                              (child(self.city,"Old Town"),"City Park Return"),
+                              (child(self.city,"Fisherman's Pier"),"Old Town Return"),
+                              (child(self.city,"Mansion Rooftops"),"Pier Return")):
+            gate=child(parent,label)
+            self.assertEqual(gate.findtext('Properties/bool[@name="CanCollide"]'),"false")
+        scenery=ET.parse(ROOT / "assets/DistrictSceneryP01.rbxmx").getroot().find("Item")
+        models=[n for root in (self.city,scenery) for n in root.iter("Item")
+                if any(name(c)=="Detail Master" for c in n.findall("Item"))]
+        kit=json.loads((ROOT / "art/maps/district-style-v1/detail-kit.json").read_text())
+        self.assertEqual(len(models),len(kit["placements"]))
+        for model in models:
+            self.assertTrue(all(n.findtext('Properties/bool[@name="CanCollide"]')=="false"
+                                for n in model.iter("Item") if n.get("class") in {"Part","MeshPart"}))
+            self.assertEqual(len([n for n in model.iter("Item") if n.get("class")=="MeshPart"]),1)
+            mesh=next(n for n in model.iter("Item") if n.get("class")=="MeshPart")
+            self.assertTrue(all(float(mesh.findtext(f'Properties/Vector3[@name="InitialSize"]/{axis}'))>0 for axis in "XYZ"))
+            self.assertTrue(mesh.findtext('Properties/Content[@name="MeshId"]/url').startswith("rbxassetid://"))
+
+    def test_blender_export_has_eight_meshes_and_one_embedded_palette(self):
+        directory=ROOT / "art/maps/district-style-v1"
+        blob=(directory / "District-Details.glb").read_bytes()
+        magic,version,length=struct.unpack_from("<III",blob)
+        self.assertEqual((magic,version,length),(0x46546C67,2,len(blob)))
+        chunk_length,chunk_type=struct.unpack_from("<II",blob,12)
+        self.assertEqual(chunk_type,0x4E4F534A)
+        gltf=json.loads(blob[20:20+chunk_length])
+        self.assertEqual(len(gltf["meshes"]),8)
+        self.assertEqual(len(gltf["materials"]),1)
+        self.assertEqual(len(gltf["images"]),1)
+        self.assertIn("bufferView",gltf["images"][0])
+        validation=json.loads((directory / "mesh-validation.json").read_text())
+        self.assertEqual({n["name"] for n in gltf["meshes"]},{n["name"] for n in validation["meshes"]})
+        for mesh in gltf["meshes"]:
+            self.assertEqual(len(mesh["primitives"]),1)
+            primitive=mesh["primitives"][0]
+            self.assertIn("TEXCOORD_0",primitive["attributes"])
+            count=gltf["accessors"][primitive["indices"]]["count"]//3
+            expected=next(n["triangles"] for n in validation["meshes"] if n["name"]==mesh["name"])
+            self.assertEqual(count,expected)
+            self.assertLess(count,20000)
 
 
 if __name__ == "__main__":

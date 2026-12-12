@@ -20,7 +20,7 @@
     "ReplicatedStorage": {
       "CatTemplates": {
         "$path": "assets/CatTemplates.rbxmx",
-        "Coats": { "$path": "assets/PolishedCoats.rbxmx" }
+        "Coats": { "$path": "assets/ApprovedCats.rbxmx" }
       },
       "WorldState": { "$path": "assets/WorldState.rbxmx" },
       "SanctuaryRemote": { "$className": "RemoteEvent" },

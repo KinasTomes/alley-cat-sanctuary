@@ -4,34 +4,11 @@ local templates = game:GetService("ReplicatedStorage"):WaitForChild("CatTemplate
 local polished = templates:WaitForChild("Coats")
 local CatModel = {}
 
-local FALLBACK_COLORS: { [string]: Color3 } = {
-    Sphynx = Color3.fromRGB(224, 186, 174),
-    Bengal = Color3.fromRGB(214, 146, 72),
-    Munchkin = Color3.fromRGB(196, 168, 134),
-    NorwegianForest = Color3.fromRGB(222, 226, 232),
-    SavannahF1 = Color3.fromRGB(226, 182, 98),
-    Lykoi = Color3.fromRGB(76, 74, 84),
-    Sokoke = Color3.fromRGB(134, 92, 62),
-    Peterbald = Color3.fromRGB(204, 178, 168),
-}
-
 function CatModel.create(breed: string, scale: number, trait: string?, mutation: string?, collar: boolean?): Model
-    local coat = polished:FindFirstChild(breed)
-    local found = coat or templates:FindFirstChild(breed)
-    local template = (found or templates:WaitForChild("Default")) :: Model
+    local template = (polished:FindFirstChild(breed) or polished:WaitForChild("Tabby")) :: Model
     local model = template:Clone()
     model.Name = breed
-    if coat then model.WorldPivot = CFrame.identity end
-    if not found then
-        local tint = FALLBACK_COLORS[breed]
-        if tint then
-            for _, part in model:GetDescendants() do
-                if part:IsA("BasePart") and part.Name ~= "Eye" then
-                    part.Color = tint
-                end
-            end
-        end
-    end
+    model.WorldPivot = CFrame.identity
     model:ScaleTo(scale)
     if trait == "Chonky" then
         local body = model:FindFirstChild("Body")
@@ -39,6 +16,7 @@ function CatModel.create(breed: string, scale: number, trait: string?, mutation:
             body.Size = Vector3.new(body.Size.X * 1.35, body.Size.Y, body.Size.Z * 1.1)
         end
     elseif trait == "OddEyed" then
+        -- shortcut: painted eyes need an alternate coat for this trait; add it with the next coat upload.
         local eyeIndex = 0
         for _, part in model:GetDescendants() do
             if part:IsA("BasePart") and part.Name == "Eye" then
@@ -52,6 +30,15 @@ function CatModel.create(breed: string, scale: number, trait: string?, mutation:
         if tail and tail:IsA("BasePart") then
             tail.Material = Enum.Material.Neon
             tail.Color = Color3.fromRGB(255, 215, 72)
+        else
+            local tip = model:FindFirstChild("Tail_03", true)
+            if tip and tip:IsA("Bone") then
+                local glow = Instance.new("PointLight")
+                glow.Name = "Midas Glow"
+                glow.Color = Color3.fromRGB(255, 215, 72)
+                glow.Brightness, glow.Range = 0.5, 2
+                glow.Parent = tip
+            end
         end
     end
     if mutation then
@@ -72,13 +59,19 @@ function CatModel.create(breed: string, scale: number, trait: string?, mutation:
         end
     end
     if collar then
-        local head = model:FindFirstChild("Head")
-        if head and head:IsA("BasePart") then
+        local head = model:FindFirstChild("Head", true)
+        if head and (head:IsA("BasePart") or head:IsA("Bone")) then
             local tag = Instance.new("Part")
             tag.Name = "Gold Collar Tag"
             tag.Shape = Enum.PartType.Ball
             tag.Size = Vector3.new(0.21, 0.22, 0.1) * scale
-            tag.Position = head.Position + Vector3.new(0, -0.42, -0.54) * scale
+            local body = model:FindFirstChild("Body")
+            if head:IsA("Bone") and body and body:IsA("BasePart") then
+                tag.Position = body.Position + Vector3.new(0, -body.Size.Y * 0.35, -body.Size.Z / 2 - 0.02 * scale)
+            else
+                local position = if head:IsA("Bone") then head.WorldPosition else head.Position
+                tag.Position = position + Vector3.new(0, -0.42, -0.54) * scale
+            end
             tag.Material = Enum.Material.Metal
             tag.Color = Color3.fromRGB(255, 197, 78)
             tag.Anchored, tag.CanCollide, tag.CanTouch, tag.CanQuery = true, false, false, false

@@ -1,0 +1,18 @@
+{
+  "model_asset": "88659027333136",
+  "texture": "rbxassetid://82413722952568",
+  "creator": 5529474915,
+  "test_universe": 10783782861,
+  "test_place": 105140881061800,
+  "upload_operation": "5d418296-0304-4077-860f-ba33aa140db0",
+  "meshes": {
+    "Bench": "78276610287812",
+    "Lantern": "72596211515452",
+    "Planter": "107354086933748",
+    "RopeRail": "138216392968424",
+    "FishCrate": "123104996184778",
+    "CafeAwning": "100363101158618",
+    "RoofVent": "91026583053972",
+    "Skiff": "108959173588249"
+  }
+}

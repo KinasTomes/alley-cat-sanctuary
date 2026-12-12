@@ -14,22 +14,39 @@ if not backup then
         script:Clone().Parent = scripts
     end
 end
-local enumTypes = {Material=Enum.Material,shape=Enum.PartType,TopSurface=Enum.SurfaceType,BottomSurface=Enum.SurfaceType,
+local enumTypes = {Material=Enum.Material,shape=Enum.PartType,TopSurface=Enum.SurfaceType,BottomSurface=Enum.SurfaceType,Face=Enum.NormalId,
     KeyboardKeyCode=Enum.KeyCode,GamepadKeyCode=Enum.KeyCode,Exclusivity=Enum.ProximityPromptExclusivity}
 local names = {shape="Shape",size="Size"}
 local ids, pending = {}, {}
 local function create(record)
-    local object = Instance.new(record.kind)
+    local object
+    if record.kind == "MeshPart" then
+        local library = storage:FindFirstChild("District Detail Masters") or workspace:FindFirstChild("District Detail Masters")
+        local master = library and library:FindFirstChild(record.props.Name[2], true)
+        assert(master and master:IsA("MeshPart"), "Insert district detail asset 88659027333136 before installing mesh scenery")
+        object = master:Clone()
+        object:ClearAllChildren()
+    else
+        object = Instance.new(record.kind)
+    end
     ids[record.id] = object
     for key, entry in record.props do
         local kind, value = entry[1], entry[2]
         local target = names[key] or key
-        if kind == "Ref" then
+        if key == "MeshId" then
+            assert(object.MeshId == value, "Detail master asset differs from the build")
+        elseif kind == "Content" then
+            object[target] = value
+        elseif kind == "Ref" then
             table.insert(pending, {object=object,key=target,id=value})
         elseif kind == "Vector3" then
             object[target] = Vector3.new(table.unpack(value))
         elseif kind == "CoordinateFrame" then
             object[target] = CFrame.new(table.unpack(value))
+        elseif kind == "Color3" then
+            object[target] = Color3.new(table.unpack(value))
+        elseif kind == "UDim2" then
+            object[target] = UDim2.new(table.unpack(value))
         elseif kind == "Color3uint8" then
             object.Color = Color3.fromRGB(math.floor(value/65536)%256, math.floor(value/256)%256, value%256)
         elseif enumTypes[key] then
@@ -42,6 +59,32 @@ local function create(record)
     end
     for _, child in record.children do create(child).Parent = object end
     return object
+end
+if batch.district then
+    local record = batch.district
+    local children = record.children
+    record.children = {}
+    local replacement = create(record)
+    -- Build off-world, then swap once, so a failed install preserves the visible map.
+    for _, child in children do
+        create(child).Parent = replacement
+        task.wait()
+    end
+    for _, ref in pending do
+        if ids[ref.id] then ref.object[ref.key] = ids[ref.id] end
+    end
+    local saved = storage:FindFirstChild("Before District Style")
+    if not saved then
+        saved = Instance.new("Folder")
+        saved.Name = "Before District Style"
+        saved.Parent = storage
+        district:Clone().Parent = saved
+    end
+    district:Destroy()
+    replacement.Parent = workspace
+    for key, value in batch.lighting or {} do game:GetService("Lighting")[key] = value end
+    game:GetService("ChangeHistoryService"):SetWaypoint("Styled Park Town Pier and Rooftops")
+    return {descendants=#replacement:GetDescendants(), plots=#replacement.Plots:GetChildren()}
 end
 for _, record in batch.roots do
     local old = district:FindFirstChild(record.props.Name[2])

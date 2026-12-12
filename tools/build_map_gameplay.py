@@ -8,6 +8,7 @@ from pathlib import Path
 from xml.etree.ElementTree import Element, ElementTree, SubElement, indent, parse
 
 from build_art import item, part, property_of
+from district_style import apply as style_district
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "art/maps/gameplay-v1"
@@ -17,15 +18,20 @@ def studio_node(node):
     keep = {"Name", "Value", "PrimaryPart", "Color3uint8", "Material", "Reflectance", "CastShadow", "shape", "size", "CFrame",
             "Anchored", "CanCollide", "CanQuery", "CanTouch", "Transparency", "Enabled", "Neutral", "Duration",
             "AllowTeamChangeOnTouch", "TopSurface", "BottomSurface", "ActionText", "ObjectText", "ClickablePrompt",
-            "RequiresLineOfSight", "HoldDuration", "MaxActivationDistance", "KeyboardKeyCode", "GamepadKeyCode", "Exclusivity"}
+            "RequiresLineOfSight", "HoldDuration", "MaxActivationDistance", "KeyboardKeyCode", "GamepadKeyCode", "Exclusivity",
+            "Face", "PixelsPerStud", "Text", "TextColor3", "BackgroundTransparency", "TextScaled", "Size", "Brightness", "Range",
+            "MeshId", "TextureID"}
     props = {}
     for prop in node.find("Properties"):
         key = prop.get("name")
         if key not in keep:
             continue
-        if prop.tag in ("Vector3", "CoordinateFrame"):
-            axes = list("XYZ")+([f"R{r}{c}" for r in range(3) for c in range(3)] if prop.tag == "CoordinateFrame" else [])
+        if prop.tag in ("Vector3", "CoordinateFrame", "Color3", "UDim2"):
+            axes = (list("RGB") if prop.tag == "Color3" else ["XS","XO","YS","YO"] if prop.tag == "UDim2"
+                    else list("XYZ")+([f"R{r}{c}" for r in range(3) for c in range(3)] if prop.tag == "CoordinateFrame" else []))
             value = [float(prop.findtext(axis)) for axis in axes]
+        elif prop.tag == "Content":
+            value = prop.findtext("url", "")
         elif prop.tag == "bool":
             value = prop.text == "true"
         elif prop.tag in ("float", "double", "int", "token", "Color3uint8"):
@@ -302,6 +308,7 @@ def build():
             set_property(node, "bool", "CanCollide", "false")
             set_property(node, "bool", "CanQuery", "false")
     move_part(child(child(district, "Markers"), "AlleyEntry"), (378, 4, 390))
+    scenery = style_district(district)
     rekey(source.getroot())
     indent(source)
     output = ROOT / "assets/AlleyDistrictP01.rbxmx"
@@ -309,6 +316,7 @@ def build():
     project = json.loads((ROOT / "default.project.json").read_text())
     project["name"] = "Alley Cat Sanctuary - P01 Gameplay"
     project["tree"]["Workspace"]["Alley District"]["$path"] = "assets/AlleyDistrictP01.rbxmx"
+    project["tree"]["Workspace"]["Alley District"]["Scenery"]["$path"] = "assets/DistrictSceneryP01.rbxmx"
     lighting = {"EnvironmentSpecularScale":0,"EnvironmentDiffuseScale":0,"ShadowSoftness":.35,"GlobalShadows":True}
     project["tree"]["Lighting"]["$properties"] = lighting
     project_path = ROOT / "p01-gameplay.project.json"
@@ -316,9 +324,14 @@ def build():
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "studio-install.json").write_text(json.dumps(dict(roots=[studio_node(visuals), studio_node(plots)],
         anchors=anchors, scraps=[[54,2,348],[134,2,348],[307,2,348]], alley_entry=[378,4,390],lighting=lighting), separators=(",", ":")), encoding="utf8")
+    installed = copy.deepcopy(district)
+    installed.append(copy.deepcopy(scenery))
+    rekey(installed, "DistrictStyle")
+    (ROOT / "art/maps/district-style-v1/studio-install.json").write_text(json.dumps(
+        dict(district=studio_node(installed),lighting=lighting), separators=(",", ":")), encoding="utf8")
     report = dict(plots=1, bowls=bowls, furniture=5, profile_schema_changed=False,
                   district="assets/AlleyDistrictP01.rbxmx", project=project_path.name,
-                  place="AlleyCatSanctuary-P01.rbxlx", crew_origin=[43,.8,447],style_revision="matte-relief-1")
+                  place="AlleyCatSanctuary-P01.rbxlx", crew_origin=[43,.8,447],style_revision="district-relief-2")
     (OUT / "build-validation.json").write_text(json.dumps(report, indent=2)+"\n", encoding="utf8")
     rojo = shutil.which("rojo") or str(ROOT / ".tools/rojo.exe")
     subprocess.run([rojo, "build", str(project_path), "-o", str(ROOT / report["place"])], cwd=ROOT, check=True)

@@ -13,7 +13,7 @@ folder.Name = "Local Cat Models"
 folder.Parent = workspace
 
 type Cat = { id: string, breed: string, scale: number, trait: string?, mutation: string?, collar: boolean? }
-type PosePart = { part: BasePart, rest: CFrame, swing: number }
+type PosePart = { part: BasePart | Bone, rest: CFrame, swing: number }
 type Visual = {
     cat: Cat, model: Model?, pose: { PosePart }?, slot: number, squad: boolean,
 }
@@ -172,11 +172,15 @@ RunService.RenderStepped:Connect(function(frameTime)
                     local created = CatModel.create(cat.breed, cat.scale, cat.trait, cat.mutation, cat.collar)
                     local rest = created:GetPivot()
                     local selected: { PosePart } = {}
-                    for _, part in created:GetChildren() do
+                    for _, part in created:GetDescendants() do
                         if part:IsA("BasePart") and (part.Name == "Leg" or part.Name == "Paw" or part.Name == "Tail Tip") then
                             local relative = rest:ToObjectSpace(part.CFrame)
                             local inverse = (relative.X < 0) ~= (relative.Z < 0)
                             table.insert(selected, { part = part, rest = relative, swing = if inverse then -1 else 1 })
+                        elseif part:IsA("Bone") and (part.Name:match("^Front_Upper_") or part.Name:match("^Hind_Upper_") or part.Name == "Tail_01") then
+                            local left = part.Name:sub(-2) == "_L"
+                            local front = part.Name:match("^Front_") ~= nil
+                            table.insert(selected, { part = part, rest = part.CFrame, swing = if left == front then 1 else -1 })
                         end
                     end
                     visual.model, visual.pose = created, selected
@@ -190,10 +194,15 @@ RunService.RenderStepped:Connect(function(frameTime)
                 local pose = visual.pose
                 if pose then
                     for _, limb in pose do
-                        local tail = limb.part.Name == "Tail Tip"
+                        local tail = limb.part.Name == "Tail Tip" or limb.part.Name == "Tail_01"
                         local sway = math.sin(now * (if tail then 3 else 9) + visual.slot) * limb.swing
-                        limb.part.CFrame = pivot * limb.rest * (if tail then CFrame.Angles(0, sway * 0.18, 0)
-                            elseif walking then CFrame.Angles(sway * 0.27, 0, 0) else CFrame.identity)
+                        local offset = if tail then CFrame.Angles(0, sway * 0.18, 0)
+                            elseif walking then CFrame.Angles(sway * 0.27, 0, 0) else CFrame.identity
+                        if limb.part:IsA("Bone") then
+                            limb.part.Transform = offset
+                        else
+                            limb.part.CFrame = pivot * limb.rest * offset
+                        end
                     end
                 end
             elseif visual.model then

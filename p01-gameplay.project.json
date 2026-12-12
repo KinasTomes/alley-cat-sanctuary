@@ -22,7 +22,7 @@
       "Alley District": {
         "$path": "assets/AlleyDistrictP01.rbxmx",
         "Scenery": {
-          "$path": "assets/DistrictScenery.rbxmx"
+          "$path": "assets/DistrictSceneryP01.rbxmx"
         }
       }
     },
@@ -35,7 +35,7 @@
       "CatTemplates": {
         "$path": "assets/CatTemplates.rbxmx",
         "Coats": {
-          "$path": "assets/PolishedCoats.rbxmx"
+          "$path": "assets/ApprovedCats.rbxmx"
         }
       },
       "WorldState": {
