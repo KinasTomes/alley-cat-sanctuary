@@ -182,6 +182,7 @@ pages.Name, pages.BackgroundTransparency = "Pages", 1
 pages.Size, pages.LayoutOrder, pages.Parent = UDim2.new(1,0,0,44), 8, roster
 local pageLabel = Instance.new("TextLabel")
 pageLabel.Size, pageLabel.Position, pageLabel.BackgroundTransparency = UDim2.new(.5,0,1,0), UDim2.fromScale(.25,0), 1
+pageLabel.FontFace = Interface.display
 pageLabel.TextColor3, pageLabel.TextSize, pageLabel.Parent = Color3.fromHex("FFFFFF"), 16, pages
 index.Visible = false
 local function showRoster(data: RosterView)
@@ -234,7 +235,7 @@ local function showRoster(data: RosterView)
         local radius = Instance.new("UICorner")
         radius.CornerRadius, radius.Parent = UDim.new(0,10), row
         summary.Position, summary.Size, summary.TextWrapped = UDim2.fromOffset(88,8), UDim2.new(1,-96,0,44), true
-        summary.TextColor3, summary.Font, summary.TextSize = Color3.fromHex("FFFFFF"), Enum.Font.SourceSansSemibold, 17
+        summary.TextColor3, summary.Font, summary.TextSize = Color3.fromHex("FFFFFF"), Enum.Font.BuilderSansExtraBold, 16
         local preview = Interface.portrait(row,cat.name,false)
         preview.Size,preview.Position = UDim2.fromOffset(78,78),UDim2.fromOffset(4,10)
         local traitTag = if cat.trait then "  •  " .. cat.trait else ""
@@ -257,7 +258,7 @@ local function showRoster(data: RosterView)
             control.Parent = row
             control.Size = UDim2.new(1/#actions, -88/#actions-4, 0, 44)
             control.Position = UDim2.new((column - 1)/#actions, 88*(1-(column-1)/#actions), 0, 58)
-            control.Font, control.TextSize = Enum.Font.SourceSansSemibold, 16
+            control.FontFace, control.TextSize = Interface.display, 14
             control:AddTag("SanctuaryButton")
             control:ResetPropertyToDefault("BackgroundColor3")
             control:ResetPropertyToDefault("TextColor3")
@@ -294,6 +295,7 @@ for i, team in {"All","Crew","Squad","Reserve"} do
         end
         if currentRoster then showRoster(currentRoster) end
     end)
+    control.TextSize = 14
     control.Name, control.Size, control.Position = team, UDim2.new(.25,-5,1,0), UDim2.fromScale((i-1)*.25,0)
 end
 local previousPage = Interface.button(pages,"< Previous",function() page=math.max(1,page-1);if currentRoster then showRoster(currentRoster) end end)

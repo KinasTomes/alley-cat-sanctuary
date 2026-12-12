@@ -93,9 +93,10 @@ function CatIndex.mount(ui, claim: TextButton)
             tile.BackgroundColor3,tile.Parent = Color3.fromHex(colors[tier]),grid
             Interface.gradient(tile,"FFFFFF","8575CE",70)
             Interface.outline(tile,2)
+            Interface.studs(tile,16,tile.BackgroundColor3,.4)
             local model = Interface.portrait(tile,breed,locked)
             model.Position,model.Size = UDim2.fromOffset(0,1),UDim2.new(1,0,1,-35)
-            local title = Interface.label(tile,caption,16)
+            local title = Interface.label(tile,caption,14)
             title.TextWrapped,title.Position,title.Size = true,UDim2.new(0,0,1,-37),UDim2.new(1,0,0,36)
             local function selectBreed()
                 selected = breed

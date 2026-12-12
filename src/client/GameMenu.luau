@@ -53,7 +53,7 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent, ui)
         nextOrder += 1
         local label = Instance.new("TextLabel")
         label.BackgroundTransparency, label.TextColor3 = 1, Color3.fromHex("FFFFFF")
-        label.Font, label.TextSize = Enum.Font.SourceSansSemibold, 17
+        label.Font, label.TextSize = Enum.Font.BuilderSansBold, 17
         label.TextXAlignment, label.TextWrapped = Enum.TextXAlignment.Left, true
         label.Size, label.AutomaticSize = UDim2.new(1, 0, 0, 0), Enum.AutomaticSize.Y
         label.Text, label.ZIndex, label.LayoutOrder = text, 4, nextOrder
@@ -61,7 +61,7 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent, ui)
         return label
     end
 
-    local banner = Interface.label(shop,"★   Sanctuary furniture   ★",25)
+    local banner = Interface.label(shop,"★   SANCTUARY FURNITURE   ★",25)
     banner.Size,banner.TextColor3 = UDim2.new(1,0,0,38),Color3.fromHex("FFDF4B")
     local shelf = Instance.new("Frame")
     shelf.Name,shelf.BackgroundTransparency,shelf.Parent = "Furniture",1,shop
@@ -82,6 +82,7 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent, ui)
         control.BackgroundColor3 = Color3.fromHex(colors[index])
         Interface.gradient(control,"FFFFFF","958DD3",70)
         Interface.outline(control,2)
+        Interface.studs(control,18,control.BackgroundColor3,.31,184)
         local itemName = Interface.label(control,"",19)
         itemName.Name,itemName.Size = "ItemName",UDim2.new(1,0,0,30)
         local mood = Interface.label(control,"",15)
@@ -119,6 +120,7 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent, ui)
     collar.BackgroundColor3 = Color3.fromHex("50DAB5")
     Interface.gradient(collar,"FFFFFF","90A4CD",70)
     Interface.outline(collar,2)
+    Interface.studs(collar,18,collar.BackgroundColor3,.31,184)
     local collarTitle = Interface.label(collar,"Gold Collar",19)
     collarTitle.Size = UDim2.new(1,0,0,32)
     local collarArt = Interface.label(collar,"🏅",64)
@@ -137,9 +139,10 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent, ui)
         for _,control in decor do
             control["Furniture Portrait"].Size = UDim2.new(1,0,0,height-96)
             control.ItemName.TextSize = if compact then 16 else 19
-            control.Price.TextSize = if compact then 14 else 16
+            control.Price.TextSize = if compact then 13 else 15
         end
         collarArt.Size = UDim2.new(1,0,0,height-88)
+        collarArt.TextSize = if compact then 46 else 64
     end
     shopWindow:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitShelf)
     fitShelf()

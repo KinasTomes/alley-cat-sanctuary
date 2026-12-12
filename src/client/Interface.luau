@@ -2,7 +2,28 @@
 -- Shared menu shell. Gameplay remains in Main and GameMenu.
 local Interface = {}
 local tweenService = game:GetService("TweenService")
-local cream = Color3.fromHex("FFFDF7")
+local cream = Color3.new(1,1,1)
+local display = Font.new("rbxasset://fonts/families/Montserrat.json",Enum.FontWeight.Heavy)
+Interface.display = display
+
+-- Tile the full atlas at its native aspect ratio. Only its first eight
+-- rows are raised studs, so restart the texture before the next pattern.
+function Interface.studs(parent: GuiObject, pitch: number, tint: Color3, opacity: number, maxHeight: number?)
+    local clip = Instance.new("Frame")
+    clip.Name,clip.BackgroundTransparency,clip.ClipsDescendants = "Studs",1,true
+    clip.Size,clip.ZIndex,clip.Parent = UDim2.fromScale(1,1),0,parent
+    local band = pitch*8
+    for y=0,(maxHeight or band)-1,band do
+        local texture = Instance.new("ImageLabel")
+        texture.BackgroundTransparency = 1
+        texture.Image = "rbxasset://textures/studs.dds"
+        texture.ScaleType = Enum.ScaleType.Tile
+        texture.TileSize = UDim2.fromOffset(pitch*2,pitch*32)
+        texture.ImageColor3,texture.ImageTransparency = tint,1-opacity
+        texture.Position,texture.Size = UDim2.fromOffset(0,y),UDim2.new(1,0,0,band)
+        texture.Parent = clip
+    end
+end
 local ink = Color3.fromHex("191828")
 local green = Color3.fromHex("199865")
 local palettes = {
@@ -20,7 +41,7 @@ end
 
 function Interface.outline(target: GuiObject, thickness: number, textOnly: boolean?)
     local stroke = Instance.new("UIStroke")
-    stroke.Color, stroke.Thickness = ink, thickness
+    stroke.Color, stroke.Thickness = if textOnly then Color3.fromHex("0B0910") else ink, thickness
     if not textOnly then stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border end
     stroke.Parent = target
     return stroke
@@ -34,10 +55,10 @@ end
 
 function Interface.label(parent: Instance, value: string, size: number)
     local label = Instance.new("TextLabel")
-    label.Text, label.Font, label.TextSize = value, Enum.Font.FredokaOne, size
+    label.Text, label.FontFace, label.TextSize = value, display, size
     label.BackgroundTransparency, label.TextColor3 = 1, cream
     label.Size, label.Parent = UDim2.fromScale(1,1), parent
-    Interface.outline(label,math.max(1.5,size*.105),true)
+    Interface.outline(label,math.max(1.8,size*.12),true)
     return label
 end
 
@@ -92,7 +113,7 @@ function Interface.mount(gui: ScreenGui)
         r:SetProperties(properties)
     end
     rule(".SanctuaryButton", {BackgroundColor3=green, TextColor3=cream, TextSize=16,
-        Font=Enum.Font.FredokaOne, BorderSizePixel=0})
+        FontFace=display, BorderSizePixel=0})
     rule(".SanctuaryButton::UICorner", {CornerRadius=UDim.new(0, 6)})
     rule(".SanctuaryButton:Hover", {BackgroundColor3=Color3.fromHex("60977D")})
     rule(".SanctuaryButton:Press", {BackgroundColor3=Color3.fromHex("315B4A")})
@@ -108,7 +129,7 @@ function Interface.mount(gui: ScreenGui)
         rule(menu..":NonInteractable", {BackgroundColor3=Color3.fromHex("525572"), TextColor3=cream})
     end
 
-    rule(".SanctuaryButton::UIStroke", {Color=ink, Thickness=1.6})
+    rule(".SanctuaryButton::UIStroke", {Color=Color3.fromHex("0C0810"), Thickness=2.1})
     local panel = gui["Sanctuary Panel"]
     local card = panel.HudCard
     panel.Position, panel.Size = UDim2.fromOffset(12, 10), UDim2.new(1, -24, 1, -20)
@@ -122,10 +143,11 @@ function Interface.mount(gui: ScreenGui)
             n.Font, n.TextColor3, n.TextSize = Enum.Font.SourceSansSemibold, cream, 15
         end
     end
-    card.TitleLabel.TextSize = 20
+    card.TitleLabel.FontFace,card.TitleLabel.TextSize = display,18
+    Interface.outline(card.TitleLabel,2,true)
     card.WalletLabel.TextSize = 19
-    card.WalletLabel.Font, card.WalletLabel.TextColor3 = Enum.Font.FredokaOne, Color3.fromHex("97FF62")
-    Interface.outline(card.WalletLabel,2,true)
+    card.WalletLabel.FontFace, card.WalletLabel.TextColor3 = display, Color3.fromHex("97FF62")
+    Interface.outline(card.WalletLabel,3,true)
     card.WalletLabel.TextWrapped, card.WalletLabel.AutomaticSize = true, Enum.AutomaticSize.Y
     card.WeatherLabel.TextSize = 13
     card.WalletLabel.Text = "Loading sanctuary..."
@@ -193,12 +215,14 @@ function Interface.mount(gui: ScreenGui)
         corner(window, 9)
         Interface.outline(window,4)
         Interface.gradient(window,"FFFFFF","BEBAD9",90)
+        Interface.studs(window,19,Color3.fromHex("6F6E89"),.52,600)
         local header = Instance.new("Frame")
         header.Name, header.BackgroundColor3 = "Color Header", Color3.fromHex(palette.accent)
         header.Size, header.BorderSizePixel, header.Parent = UDim2.new(1,0,0,56), 0, window
         corner(header, 8)
         Interface.gradient(header,"FFFFFF","ACB1DA",75)
         Interface.outline(header,2)
+        Interface.studs(header,18,header.BackgroundColor3,.27)
         for i=1,4 do
             local paw = Interface.label(header,"🐾",30)
             paw.Position, paw.Size = UDim2.new(1,-66-i*53,0,0),UDim2.fromOffset(50,56)
@@ -207,8 +231,8 @@ function Interface.mount(gui: ScreenGui)
         end
         local title = Instance.new("TextLabel")
         title.Name, title.Text, title.TextColor3 = "Heading", if name=="Index" then "Cat Index" else name, cream
-        title.TextSize, title.Font = 29, Enum.Font.FredokaOne
-        Interface.outline(title,3,true)
+        title.TextSize, title.FontFace = 32, display
+        Interface.outline(title,4,true)
         title.TextXAlignment, title.BackgroundTransparency = Enum.TextXAlignment.Left, 1
         title.Position, title.Size, title.Parent = UDim2.fromOffset(20,10), UDim2.new(1,-86,0,34), window
         local close = Interface.button(window, "X", api.close)
@@ -238,7 +262,7 @@ function Interface.mount(gui: ScreenGui)
             if n:IsA("TextLabel") then
                 n.TextColor3, n.TextWrapped, n.AutomaticSize = cream, true, Enum.AutomaticSize.Y
                 if n.Name=="FoodLabel" or n.Name=="BaitLabel" or n.Name:match("^LureLabel") then
-                    n.Size,n.Font,n.TextSize = UDim2.new(1,-6,0,60),Enum.Font.FredokaOne,18
+                    n.Size,n.FontFace,n.TextSize = UDim2.new(1,-6,0,60),display,17
                     n.BackgroundTransparency,n.BackgroundColor3 = 0,Color3.fromHex("444363")
                     n.TextXAlignment = Enum.TextXAlignment.Center
                     corner(n,6)
@@ -261,7 +285,7 @@ function Interface.mount(gui: ScreenGui)
     local guide = Instance.new("TextLabel")
     guide.Text = "At your shelter: upgrade at the door, refill the food bowl, or place bait in a lure bowl to attract a cat."
     guide.Name, guide.BackgroundTransparency = "Care Guide", 1
-    guide.TextColor3, guide.Font, guide.TextSize, guide.TextWrapped = cream, Enum.Font.SourceSans, 17, true
+    guide.TextColor3, guide.Font, guide.TextSize, guide.TextWrapped = cream, Enum.Font.BuilderSansBold, 16, true
     guide.Size, guide.AutomaticSize, guide.LayoutOrder = UDim2.new(1,0,0,46), Enum.AutomaticSize.Y, -1
     guide.Parent = careContent
     local roster = panel["Cat Roster"]
@@ -279,7 +303,7 @@ function Interface.mount(gui: ScreenGui)
     if rosterLimit then rosterLimit:Destroy() end
     roster.CloseRosterButton.Visible = false
     for _, n in roster:GetDescendants() do
-        if n:IsA("TextLabel") then n.TextColor3, n.Font = cream, Enum.Font.SourceSans end
+        if n:IsA("TextLabel") then n.TextColor3, n.Font = cream, Enum.Font.BuilderSansBold end
         if n:IsA("TextButton") then
             n:AddTag("SanctuaryButton")
             n:ResetPropertyToDefault("BackgroundColor3")
@@ -301,6 +325,10 @@ function Interface.mount(gui: ScreenGui)
         button:AddTag("SanctuaryButton")
         button:AddTag("Nav"..label)
         for _, prop in {"BackgroundColor3","TextColor3","Font","TextSize"} do button:ResetPropertyToDefault(prop) end
+        Interface.studs(button,16,Color3.fromHex(palettes[label].accent),.25)
+        button.Text = ""
+        local caption = Interface.label(button,if label=="Sanctuary" then "Care" else label,21)
+        caption.Name = "Caption"
         local icon = Interface.label(button,palettes[label].icon,26)
         icon.Name, icon.Size = "Icon", UDim2.fromOffset(38,50)
         icon.UIStroke:Destroy()
@@ -338,9 +366,10 @@ function Interface.mount(gui: ScreenGui)
         for i,name in labels do
             local button = navButtons[name]
             local right = i>3
-            local label = if name=="Sanctuary" then "Care" else name
-            button.Text = if compact then label else "      "..label
-            button.TextSize = if compact then 16 else 22
+            local offset = if compact then 0 else 32
+            button.Caption.Position = UDim2.fromOffset(offset,0)
+            button.Caption.Size = UDim2.new(1,-offset,1,0)
+            button.Caption.TextSize = if compact then 15 else 21
             button.Icon.Visible = not compact
             button.Size = UDim2.fromOffset(if compact then width-8 elseif right then 116 else 130,50)
             button.Position = if compact then UDim2.new(.5,(i-3.5)*width+4,1,-60)
@@ -348,6 +377,7 @@ function Interface.mount(gui: ScreenGui)
                 else UDim2.new(0,16,.5,(i-2)*64-25)
         end
         for name,window in windows do
+            window.Heading.TextSize = if compact then 22 else 32
             local side = drawers[name]
             local w = if compact then viewport.X-(if side then 82 else 24)
                 elseif side then 462 else math.min(920,viewport.X-330)
