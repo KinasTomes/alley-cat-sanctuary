@@ -42,6 +42,29 @@ class MapGameplay(unittest.TestCase):
         self.assertFalse(any(node.get("class") in {"Script", "LocalScript", "ModuleScript"} for node in nodes))
         self.assertFalse(list(self.root.iter("UniqueId")), "Portable map assets must not reuse Studio instance identities")
 
+    def test_static_trading_plaza(self):
+        for project in ("default.project.json", "p01-gameplay.project.json"):
+            workspace = json.loads((ROOT / project).read_text())["tree"]["Workspace"]
+            self.assertEqual(workspace["Trading Plaza"]["$path"], "assets/TradingPlaza.rbxmx")
+            self.assertNotIn("Plaza Festival", workspace)
+        plaza = child(ET.parse(ROOT / "assets/TradingPlaza.rbxmx").getroot(), "Trading Plaza")
+        self.assertEqual(plaza.get("class"), "Model")
+        entrance = child(plaza, "Plaza Entrance")
+        self.assertEqual(entrance.get("class"), "SpawnLocation")
+        self.assertEqual(entrance.findtext('Properties/bool[@name="Enabled"]'), "false")
+        floor = child(plaza, "Market Courtyard")
+        self.assertAlmostEqual(position(entrance)[1] - size(entrance)[1]/2,
+                               position(floor)[1] + size(floor)[1]/2)
+        solids = {floor}
+        for label in ("Coral Stall", "Teal Stall"):
+            stall = child(plaza, label)
+            solids.add(child(stall, "Trade Counter"))
+            self.assertEqual(sum(name(p) == "Canopy Post" for p in stall.findall("Item")), 2)
+        for node in plaza.iter("Item"):
+            if node.get("class") != "Model":
+                self.assertEqual(node.findtext('Properties/bool[@name="Anchored"]'), "true")
+                self.assertEqual(node.findtext('Properties/bool[@name="CanCollide"]') == "true", node in solids)
+
     def test_plot_supports_existing_interactions(self):
         self.assertEqual(len(child(self.city, "Plots").findall("Item")), 1)
         for key in ("Cardboard Shelter", "Cardboard Pile", "Food Bowl", "Lure Bowl", "Lure Bowl 2", "Lure Bowl 3", "Lure Bowl 4", "Lure Bowl 5"):

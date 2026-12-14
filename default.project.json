@@ -9,6 +9,7 @@
       "$properties": { "CharacterAutoLoads": false }
     },
     "Workspace": {
+      "Trading Plaza": { "$path": "assets/TradingPlaza.rbxmx" },
       "Alley District": {
         "$path": "assets/AlleyDistrict.rbxmx",
         "Scenery": { "$path": "assets/DistrictScenery.rbxmx" }

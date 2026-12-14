@@ -360,7 +360,6 @@ def build():
     project = json.loads((ROOT / "default.project.json").read_text())
     project["name"] = "Alley Cat Sanctuary - P01 Gameplay"
     project["tree"]["Workspace"]["Festival"] = {"$path":"assets/Festival.rbxmx"}
-    project["tree"]["Workspace"]["Plaza Festival"] = {"$path":"assets/PlazaFestival.rbxmx"}
     project["tree"]["Workspace"]["Alley District"]["$path"] = "assets/AlleyDistrictP01.rbxmx"
     project["tree"]["Workspace"]["Alley District"]["Scenery"]["$path"] = "assets/DistrictSceneryP01.rbxmx"
     project["tree"].setdefault("ServerStorage", {})["Sanctuary Prop Masters"] = {"$path":"assets/SanctuaryPropMasters.rbxmx"}

@@ -10,7 +10,6 @@ local SaveBarrier = require(script.Parent.SaveBarrier)
 local Trading = {}
 local LOCK_SECONDS = 3
 local EXPIRES_SECONDS = 90
-local plazaCenter = CFrame.new(-95, 4, -116)
 local tradeZone = 22
 
 local function numericAttribute(name: string): number?
@@ -42,41 +41,10 @@ function Trading.start(
     local decisions: { [string]: string } = {}
     local trades: { [Player]: Trade } = {}
 
-    local plaza = Instance.new("Model")
-    plaza.Name = "Trading Plaza"
-    local floor = Instance.new("Part")
-    floor.Name = "Market Courtyard"
-    floor.Size, floor.CFrame, floor.Anchored = Vector3.new(58, 1, 55), plazaCenter * CFrame.new(0, -3.5, 0), true
-    floor.Color, floor.Material = Color3.fromRGB(232, 195, 139), Enum.Material.Plastic
-    floor.TopSurface = Enum.SurfaceType.Studs
-    floor.Parent = plaza
-    local entrance = Instance.new("SpawnLocation")
-    entrance.Name, entrance.Enabled, entrance.Neutral = "Plaza Entrance", dedicated, true
-    entrance.Anchored, entrance.CanCollide, entrance.Transparency, entrance.Duration = true, false, 1, 0
-    entrance.Size, entrance.CFrame = Vector3.new(5, 0.1, 5), floor.CFrame * CFrame.new(0, 0.55, 0)
-    entrance.Parent = plaza
-    for _, x in { -15, 15 } do
-        local stand = Instance.new("Part")
-        stand.Name, stand.Anchored = "Trade Counter", true
-        stand.Size, stand.CFrame = Vector3.new(10, 2.6, 3.5), floor.CFrame * CFrame.new(x, 1.8, -8)
-        stand.Color, stand.Material = Color3.fromRGB(67, 166, 148), Enum.Material.Plastic
-        stand.FrontSurface, stand.BackSurface = Enum.SurfaceType.Studs, Enum.SurfaceType.Studs
-        stand.TopSurface = Enum.SurfaceType.Smooth
-        stand.Parent = plaza
-        local canopy = Instance.new("Part")
-        canopy.Name, canopy.Anchored, canopy.CanCollide = "Canopy", true, false
-        canopy.Size, canopy.CFrame = Vector3.new(11, 0.3, 5), stand.CFrame * CFrame.new(0, 3.7, 0)
-        canopy.Color, canopy.Material = Color3.fromRGB(226, 109, 81), Enum.Material.Fabric
-        canopy.Parent = plaza
-        for _, offset in { -4.2, 4.2 } do
-            local post = Instance.new("Part")
-            post.Name, post.Anchored, post.CanCollide = "Canopy Post", true, false
-            post.Size, post.CFrame = Vector3.new(0.22, 5.3, 0.22), stand.CFrame * CFrame.new(offset, 1.0, -1.3)
-            post.Color, post.Material = Color3.fromRGB(108, 80, 70), Enum.Material.Wood
-            post.Parent = plaza
-        end
-    end
-    plaza.Parent = workspace
+    local plaza = workspace:WaitForChild("Trading Plaza")
+    local entrance = plaza:WaitForChild("Plaza Entrance") :: SpawnLocation
+    entrance.Enabled = dedicated
+    local plazaCenter = entrance.CFrame * CFrame.new(0, 2.95, 0)
     local worldMap = workspace:FindFirstChild("Alley District")
     local gate = worldMap and worldMap:FindFirstChild("City Park Gate")
     local returnPoint = if gate and gate:IsA("BasePart") then gate.CFrame * CFrame.new(-8, 3, 5) else CFrame.new(6, 4, -27)

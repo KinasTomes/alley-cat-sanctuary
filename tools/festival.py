@@ -1,10 +1,10 @@
-"""Build non-interactive festival scenery from existing district meshes and two Store plants."""
+"""Build festival scenery and the static trading plaza from existing district meshes and two Store plants."""
 import copy
 import math
 from xml.etree import ElementTree as ET
 
 from build_art import ASSETS, item, part, property_of, vector
-from district_style import name, prop
+from district_style import name, prop, stud_surface
 
 # Store listing, mesh, texture, original mesh dimensions, authored display dimensions.
 PLANTS = {
@@ -129,16 +129,38 @@ def build(district, scenery):
     export(root,"Festival.rbxmx")
 
     root=ET.Element("roblox",version="4")
-    group,_=item(root,"Folder","Plaza Festival")
+    plaza,_=item(root,"Model","Trading Plaza")
+
+    def solid(node,*faces):
+        stud_surface(node,*faces)
+        for key in ("CanCollide","CanTouch","CanQuery"):
+            prop(node,"bool",key,"true")
+
+    floor=part(plaza,"Market Courtyard",(-95,.5,-116),(58,1,55),"e8c38b")
+    solid(floor,"Top")
+    entrance=part(plaza,"Plaza Entrance",(-95,1.05,-116),(5,.1,5),"ffffff",alpha=1)
+    entrance.set("class","SpawnLocation")
+    prop(entrance,"bool","Enabled","false")
+    prop(entrance,"bool","Neutral","true")
+    prop(entrance,"int","Duration",0)
+
+    group,_=item(plaza,"Model","Gardens")
     for x in (-117,-73):
         for z in (-136,-96):
             garden(x,1.0,z,"MapleGold" if z==-136 else "MapleGreen")
         asset("Bench",x,1,-110,1.25,90 if x==-117 else -90)
         for z in (-103,-117):
             asset("Lantern",x,1,z,1.15)
+    group,_=item(plaza,"Model","String Lights")
     for z in (-133,-102):
         festoon(-95,z,34,1)
-    for x in (-110,-80):
+    for x,label in ((-110,"Coral Stall"),(-80,"Teal Stall")):
+        group,_=item(plaza,"Model",label)
+        counter=block("Trade Counter",x,2.3,-124,10,2.6,3.5,"43a694")
+        solid(counter,"Front","Back")
+        block("Canopy",x,6,-124,11,.3,5,"e26d51",material="fabric")
+        for offset in (-4.2,4.2):
+            block("Canopy Post",x+offset,3.3,-125.3,.22,5.3,.22,"6c5046",material="wood")
         for side in (-1,1):
             asset("Palm pot",x+side*6.8,1,-124,.85,30)
             asset("Planter",x+side*4,1,-127)
@@ -149,6 +171,7 @@ def build(district, scenery):
         for i in range(3):
             asset("Lotus",x+(i-1)*2.8,3.6,-124,.98,50*i)
     # Entrance is at (-95,-116). Place the fountain behind the arrival point.
+    group,_=item(plaza,"Model","Paw Fountain")
     x,z=-95,-130
     for y,r,h,color in [(1.32,6,.62,TEAL),(1.87,5.6,.55,CREAM),(2.19,5.1,.18,"31cdeb"),(3,1.7,1.7,TEAL),(4,2.45,.38,GOLD),(4.25,2.2,.18,"30d2dd")]:
         disc(x,y,z,r,h,color)
@@ -159,6 +182,7 @@ def build(district, scenery):
     block("Paw gold",x,7,z+.14,1.2,5.6,5.6,GOLD,"cylinder",yaw=90)
     for dx,dy,r in [(0,-.62,1.16),(-1.72,.54,.49),(-.67,1.48,.55),(.67,1.48,.55),(1.72,.54,.49)]:
         block("Paw pad",x+dx,7+dy,z+.87,.38,r*2,r*2,"783927","cylinder",yaw=90)
+    group,_=item(plaza,"Model","Walkway")
     for i in range(6):
         block("Market tile",x,1.015,-120+i*4,7,.03,3.75,"fff0c0" if i%2 else "ffdd96")
-    export(root,"PlazaFestival.rbxmx")
+    export(root,"TradingPlaza.rbxmx")

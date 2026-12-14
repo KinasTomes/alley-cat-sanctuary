@@ -19,6 +19,9 @@
       }
     },
     "Workspace": {
+      "Trading Plaza": {
+        "$path": "assets/TradingPlaza.rbxmx"
+      },
       "Alley District": {
         "$path": "assets/AlleyDistrictP01.rbxmx",
         "Scenery": {
@@ -27,9 +30,6 @@
       },
       "Festival": {
         "$path": "assets/Festival.rbxmx"
-      },
-      "Plaza Festival": {
-        "$path": "assets/PlazaFestival.rbxmx"
       }
     },
     "StarterGui": {
