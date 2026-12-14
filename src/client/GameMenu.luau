@@ -3,7 +3,7 @@
 local GameMenu = {}
 local Interface = require(script.Parent.Interface)
 local Icons = require(script.Parent.Icons)
-local ink = Color3.fromHex("212238")
+local TradeMenu = require(script.Parent.TradeMenu)
 
 function GameMenu.start(gui: ScreenGui, remote: RemoteEvent, ui)
     local function round(parent: GuiObject)
@@ -32,14 +32,19 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent, ui)
     local tabs = Instance.new("Frame")
     tabs.Name, tabs.BackgroundTransparency = "Social Tabs", 1
     tabs.Size, tabs.LayoutOrder, tabs.Parent = UDim2.new(1,0,0,44), 0, social
+    local rankTab, tradeTab: TextButton
     local function socialTab(trade: boolean)
         rankings.Visible, trading.Visible = not trade, trade
+        socialWindow.Heading.Text = if trade then "Trading Plaza" else "Rankings"
+        rankTab.BackgroundColor3 = Color3.fromHex(if trade then "444669" else "A45AFF")
+        tradeTab.BackgroundColor3 = Color3.fromHex(if trade then "A45AFF" else "444669")
         social.CanvasPosition = Vector2.zero
     end
-    local rankTab = button(tabs,"Rankings",function() socialTab(false) end)
+    rankTab = button(tabs,"Rankings",function() socialTab(false) end)
     rankTab.Size = UDim2.new(.5,-5,1,0)
-    local tradeTab = button(tabs,"Trading",function() socialTab(true) end)
+    tradeTab = button(tabs,"Trading",function() socialTab(true) end)
     tradeTab.Size, tradeTab.Position = UDim2.new(.5,-5,1,0), UDim2.fromScale(.5,0)
+    socialTab(true)
     local panel = shop :: Instance
 
     local nextOrder = 0
@@ -158,72 +163,9 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent, ui)
     local notice = addLine("")
     notice.Visible = false
 
-    panel = trading
-    addLine("Trading Plaza")
-    addButton("Enter Plaza", function() remote:FireServer("TradeEnter") end)
-    addButton("Leave Plaza", function() remote:FireServer("TradeExit") end)
-    addButton("Find players nearby", function() remote:FireServer("TradeList") end)
-    local peerRows = Instance.new("Frame")
-    nextOrder += 1
-    peerRows.BackgroundTransparency = 1
-    peerRows.Size, peerRows.AutomaticSize = UDim2.new(1, 0, 0, 0), Enum.AutomaticSize.Y
-    peerRows.LayoutOrder, peerRows.Parent = nextOrder, panel
-    local peerLayout = Instance.new("UIListLayout")
-    peerLayout.Padding, peerLayout.Parent = UDim.new(0, 5), peerRows
-
-    type Reserve = { uid: string, name: string }
-    local reserve: { Reserve } = {}
-    local catIndex = 0
-    local tradeId: string? = nil
-    local revision, readyAt = 0, math.huge
-    local bothReviewed, heldByServer, working = false, false, false
-
-    local tradeText = addLine("")
-    local join = addButton("Accept invitation", function() remote:FireServer("TradeJoin", tradeId) end)
-    local cancel = addButton("Cancel trade", function() remote:FireServer("TradeCancel", tradeId) end)
-    local catChoice = addButton("Offer cat: none", function()
-        catIndex = (catIndex + 1) % (#reserve + 1)
-    end)
-    nextOrder += 1
-    local coins = Instance.new("TextBox")
-    coins.LayoutOrder, coins.ZIndex = nextOrder, 4
-    coins.Size, coins.TextSize, coins.Font = UDim2.new(1, 0, 0, 44), 17, Enum.Font.SourceSans
-    coins.Text, coins.PlaceholderText, coins.ClearTextOnFocus = "0", "Paw Coins to offer", false
-    coins.BackgroundColor3, coins.TextColor3 = Color3.fromHex("E2DCCF"), ink
-    coins.Parent = panel
-    round(coins)
-    local offer = addButton("Update offer", function()
-        local chosen = reserve[catIndex]
-        remote:FireServer("TradeOffer", tradeId, { coins = tonumber(coins.Text), cat = chosen and chosen.uid })
-    end)
-    local accept = addButton("Review offer", function()
-        remote:FireServer(if bothReviewed then "TradeConfirm" else "TradeReview", tradeId, revision)
-    end)
-    local function editor(visible: boolean)
-        catChoice.Visible, coins.Visible, offer.Visible, accept.Visible = visible, visible, visible, visible
-    end
-    editor(false)
-    join.Visible, cancel.Visible = false, false
-
-    local function revealTrade()
+    TradeMenu.mount(trading, remote, function()
         if not socialWindow.Visible then ui.open("Social") end
         socialTab(true)
-    end
-
-    task.spawn(function()
-        while gui.Parent do
-            if tradeId and accept.Visible then
-                local remaining = math.max(0, math.ceil(readyAt - workspace:GetServerTimeNow()))
-                local chosen = reserve[catIndex]
-                catChoice.Text = "Offer cat: " .. (chosen and chosen.name or "none")
-                offer.Interactable, cancel.Interactable = not working, not working
-                accept.Interactable = remaining == 0 and not heldByServer and not working
-                accept.Text = if working then "Saving…" elseif remaining > 0 then string.format("Offer locked for %ds", remaining)
-                    elseif heldByServer then "Waiting for the other player"
-                    elseif bothReviewed then "Confirm trade" else "Review offer"
-            end
-            task.wait(0.2)
-        end
     end)
 
     remote.OnClientEvent:Connect(function(kind, payload)
@@ -254,56 +196,8 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent, ui)
             end
             if #lines == 1 then table.insert(lines, "No results yet.") end
             scores.Text = table.concat(lines, "\n")
-        elseif kind == "Roster" then
-            table.clear(reserve)
-            for _, cat in payload.cats do
-                if cat.team == "Reserve" and not cat.locked then
-                    table.insert(reserve, { uid = cat.uid, name = cat.name .. string.format(" (%.1f kg)", cat.weight) })
-                end
-            end
-            table.sort(reserve, function(a, b) return a.uid < b.uid end)
-            if catIndex > #reserve then catIndex = 0 end
-            if socialWindow.Visible and payload.message then notice.Text, notice.Visible = payload.message, true end
-        elseif kind == "TradeList" then
-            for _, row in peerRows:GetChildren() do
-                if row ~= peerLayout then row:Destroy() end
-            end
-            tradeText.Text = if #payload == 0 then "No other players are available here." else "Choose a player to invite."
-            for _, other in payload do
-                button(peerRows, "Invite " .. other.name, function() remote:FireServer("TradeInvite", other.id) end).ZIndex = 4
-            end
-            revealTrade()
-        elseif kind == "TradeInvite" then
-            tradeId = payload.id
-            tradeText.Text = payload.name .. " invited you to trade."
-            join.Visible, cancel.Visible = true, true
-            editor(false)
-            revealTrade()
-        elseif kind == "TradeWaiting" then
-            tradeId = payload
-            tradeText.Text = "Waiting for the player to accept."
-            cancel.Visible, join.Visible = true, false
-            editor(false)
-            revealTrade()
-        elseif kind == "TradeState" then
-            if not offer.Visible then
-                coins.Text, catIndex = "0", 0
-                revealTrade()
-            end
-            tradeId, revision, readyAt = payload.id, payload.revision, payload.readyAt
-            bothReviewed, working = payload.bothReviewed == true, payload.working
-            heldByServer = if bothReviewed then payload.confirmed else payload.reviewed
-            tradeText.Text = string.format("Trade with %s\nYou offer: %s\nThey offer: %s", payload.other, payload.mine, payload.theirs)
-            cancel.Visible, join.Visible = true, false
-            editor(true)
-        elseif kind == "TradeNotice" then
-            tradeText.Text ..= "\n" .. payload
-        elseif kind == "TradeEnd" then
-            tradeId = nil
-            tradeText.Text = payload
-            join.Visible, cancel.Visible = false, false
-            editor(false)
-            revealTrade()
+        elseif kind == "Roster" and socialWindow.Visible and payload.message then
+            notice.Text, notice.Visible = payload.message, true
         elseif kind == "FishStart" or kind == "TameStart" then
             ui.close()
         end

@@ -103,11 +103,17 @@ function Trading.start(
         return if trade.left == player then trade.right else trade.left
     end
 
-    local function describe(player: Player, offer: Offer): string
+    local function describe(player: Player, offer: Offer, own: boolean)
         local profile = getProfile(player)
         local cat = profile and offer.uid and profile.Data.cats[offer.uid]
-        local text = if cat then string.format("%s (%.1f kg)", Sanctuary.breedName(cat.breedId), cat.weight) else "No cat"
-        return string.format("%s · %d coins (%d after tax)", text, offer.coins, offer.coins - Sanctuary.tradeTax(offer.coins))
+        return {
+            coins = offer.coins, net = offer.coins - Sanctuary.tradeTax(offer.coins),
+            uid = if own then offer.uid else nil,
+            name = if cat then Sanctuary.breedName(cat.breedId) else nil,
+            weight = if cat then cat.weight else nil,
+            trait = if cat then Sanctuary.traitName(cat.trait) else nil,
+            mutation = if cat then cat.mutation else nil,
+        }
     end
 
     local function show(trade: Trade)
@@ -115,7 +121,8 @@ function Trading.start(
             local other = counterpart(trade, player)
             tell(player, "TradeState", {
                 id = trade.id, revision = trade.revision, other = other.Name, readyAt = trade.readyAt,
-                mine = describe(player, trade.offers[player]), theirs = describe(other, trade.offers[other]),
+                mine = describe(player, trade.offers[player], true), theirs = describe(other, trade.offers[other], false),
+                otherReviewed = trade.accepted[other] == true, otherConfirmed = trade.confirmed[other] == true,
                 reviewed = trade.accepted[player] == true, bothReviewed = trade.accepted[player] and trade.accepted[other],
                 confirmed = trade.confirmed[player] == true, working = trade.working,
             })
@@ -232,6 +239,11 @@ function Trading.start(
 
         local trade = trades[player]
         if not trade or id ~= trade.id or trade.working then return true end
+        -- The periodic cleanup can run up to two seconds after the deadline.
+        if os.time() >= trade.expires then
+            close(trade, "Trade expired.")
+            return true
+        end
         if not near(counterpart(trade, player)) then close(trade, "A player left the trade area."); return true end
         if action == "TradeCancel" then
             close(trade, "Trade cancelled.")
