@@ -76582,17 +76582,17 @@ TODAY</string>
                   <token name="BottomSurfaceInput">0</token>
                   <CoordinateFrame name="CFrame">
                     <X>25.5</X>
-                    <Y>2.3720043603917422</Y>
+                    <Y>2.522004360391742</Y>
                     <Z>452.0</Z>
-                    <R00>-0.966744661</R00>
-                    <R01>0.25574407000000005</R01>
+                    <R00>-1.0000001344560758</R00>
+                    <R01>0.0</R01>
                     <R02>0.0</R02>
                     <R10>0.0</R10>
                     <R11>0.0</R11>
                     <R12>-1.00000024</R12>
-                    <R20>-0.25574407000000005</R20>
-                    <R21>-0.966744661</R21>
-                    <R22>0.0</R22>
+                    <R20>0.0</R20>
+                    <R21>-1.0000001344560758</R21>
+                    <R22>-0.0</R22>
                   </CoordinateFrame>
                   <bool name="CastShadow">true</bool>
                   <string name="CollisionGroup">Default</string>

@@ -248,6 +248,26 @@ class MapGameplay(unittest.TestCase):
             self.assertTrue(all(n.findtext('Properties/bool[@name="CanCollide"]')=="false"
                                 for n in visual.iter("Item") if n.get("class") in {"Part","UnionOperation"}))
 
+    def test_hammock_rope_ends_meet_both_timber_apices(self):
+        model = child(child(self.plot, "Furniture"), "4")
+        mesh = model.find('.//Item[@class="MeshPart"]')
+        frame = mesh.find('Properties/CoordinateFrame[@name="CFrame"]')
+        span, _, height = size(mesh)
+        for sign in (-1, 1):
+            tip = tuple(center + (sign * span * float(frame.findtext(f"R{i}0"))
+                                  - height * float(frame.findtext(f"R{i}2"))) / 2
+                        for i, center in enumerate(position(mesh)))
+            matches = 0
+            for leg in model.findall("Item"):
+                if name(leg) != "Hammock stand leg":
+                    continue
+                cf = leg.find('Properties/CoordinateFrame[@name="CFrame"]')
+                top = tuple(c + size(leg)[1] * float(cf.findtext(f"R{i}1")) / 2
+                            for i, c in enumerate(position(leg)))
+                if math.dist(tip, top) < size(leg)[0] / 2:
+                    matches += 1
+            self.assertEqual(matches, 2)
+
     def test_blender_export_has_eight_meshes_and_one_embedded_palette(self):
         directory=ROOT / "art/maps/district-style-v1"
         blob=(directory / "District-Details.glb").read_bytes()

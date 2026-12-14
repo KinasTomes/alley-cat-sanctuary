@@ -84,10 +84,14 @@ def apply(district, document):
             place(model,'PetBed',(origin[0],origin[1]+.12,origin[2]),3.7)
         else:
             master,width={'2':('PetBed',5.6),'3':('CatTower',4.6),'4':('Hammock',4.6),'5':('Throne',3.0)}[slot]
-            if slot=='4':origin=(origin[0]+.5,origin[1],origin[2])
-            place(model,master,origin,width,90 if slot in {'3','4'} else 0)
             if slot=='4':
+                # The master pivot is skewed relative to the mesh's local X (rope axis).
+                body = child(library, master).find('.//Item[@class="MeshPart"]')
+                frame = body.find('Properties/CoordinateFrame[@name="CFrame"]')
+                yaw = math.degrees(math.atan2(-float(frame.findtext('R20')), -float(frame.findtext('R00'))))
+                origin=(origin[0]+.5,origin[1],origin[2])
                 x,y,z=origin
+                place(model,master,(x,y+.15,z),width,yaw)
                 for end in (-1,1):
                     for side in (-1,1):
                         dz,dy=-side*1.2,3.55
@@ -99,6 +103,8 @@ def apply(district, document):
                     detail(model,'Hammock foot brace',(x+end*4.5,y+.16,z),(.4,.25,2.8),'9e8664','wood')
                 for side in (-1,1):
                     detail(model,'Hammock base rail',(x,y+.12,z+side*1.2),(9.4,.24,.3),'78694f','wood')
+            else:
+                place(model,master,origin,width,90 if slot=='3' else 0)
         updates.append(dict(path=['Plots','Plot 1','Furniture',slot],record=studio_node(model)))
     # Native CSG geometry uses shared binary blobs; retain the required source table.
     existing=document.find('SharedStrings')
