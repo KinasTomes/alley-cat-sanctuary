@@ -4,7 +4,7 @@ local Interface = {}
 local Icons = require(script.Parent.Icons)
 local tweenService = game:GetService("TweenService")
 local cream = Color3.new(1,1,1)
-local display = Font.new("rbxasset://fonts/families/Montserrat.json",Enum.FontWeight.Heavy)
+local display = Font.fromEnum(Enum.Font.FredokaOne)
 Interface.display = display
 
 -- Tile the full atlas at its native aspect ratio. Only its first eight
@@ -30,8 +30,8 @@ local green = Color3.fromHex("199865")
 local palettes = {
     Cats = {accent="FF9D26", button="D9651F", hover="FA8725", icon="Cats"},
     Sanctuary = {accent="FF617D", button="CB426E", hover="EF577D", icon="Sanctuary"},
-    Shop = {accent="68EE37", button="139B54", hover="2CBB60", icon="Shop"},
-    Index = {accent="21CCFF", button="127CCB", hover="269DE5", icon="Index"},
+    Shop = {accent="A6FF35", button="21DE24", hover="72FF53", icon="Shop"},
+    Index = {accent="55E4FF", button="097FFF", hover="36BEFF", icon="Index"},
     Social = {accent="BF83FF", button="884ED0", hover="A264EE", icon="Social"},
 }
 local function tween(target: Instance, properties)
@@ -146,15 +146,10 @@ function Interface.mount(gui: ScreenGui)
     end
     card.TitleLabel.FontFace,card.TitleLabel.TextSize = display,18
     Interface.outline(card.TitleLabel,2,true)
-    card.WalletLabel.TextSize = 19
-    card.WalletLabel.FontFace, card.WalletLabel.TextColor3 = display, Color3.fromHex("97FF62")
-    Interface.outline(card.WalletLabel,3,true)
-    card.WalletLabel.TextWrapped, card.WalletLabel.AutomaticSize = true, Enum.AutomaticSize.Y
+    card.WalletLabel.Visible = false
     card.WeatherLabel.TextSize = 13
-    card.WalletLabel.Text = "Loading sanctuary..."
     card.WeatherLabel.Text = "Day / Sunny"
 
-    local wallet = card.WalletLabel
     local shade = Instance.new("TextButton")
     shade.Name, shade.Text = "Modal Backdrop", ""
     shade.BackgroundColor3, shade.BackgroundTransparency = Color3.new(), .55
@@ -208,7 +203,7 @@ function Interface.mount(gui: ScreenGui)
     function api.window(name: string): (Frame, ScrollingFrame)
         local palette = palettes[name]
         local window = Instance.new("Frame")
-        window.Name, window.BackgroundColor3 = name .. " Window", Color3.fromHex("292A40")
+        window.Name, window.BackgroundColor3 = name .. " Window", Color3.fromHex("222339")
         window:AddTag("Menu"..name)
         window.AnchorPoint, window.Position = Vector2.new(.5,.5), UDim2.fromScale(.55,.5)
         window.ZIndex, window.Visible, window.Parent = 10, false, gui
@@ -325,6 +320,7 @@ function Interface.mount(gui: ScreenGui)
         button:AddTag("Nav"..label)
         for _, prop in {"BackgroundColor3","TextColor3","Font","TextSize"} do button:ResetPropertyToDefault(prop) end
         Interface.studs(button,16,Color3.fromHex(palettes[label].accent),.25)
+        Interface.gradient(button,"FFFFFF","A9ADE1",90)
         button.Text = ""
         local caption = Interface.label(button,if label=="Sanctuary" then "Care" else label,21)
         caption.Name = "Caption"
@@ -353,36 +349,33 @@ function Interface.mount(gui: ScreenGui)
     local function resize()
         local viewport = gui.AbsoluteSize
         local compact = viewport.X < 1000 or viewport.Y < 540
-        card.Size = UDim2.fromOffset(math.min(330,viewport.X-24),0)
-        wallet.Parent = if compact then card else gui
-        wallet.AnchorPoint = if compact then Vector2.zero else Vector2.new(0,1)
-        wallet.Position = if compact then UDim2.new() else UDim2.new(0,18,1,-18)
-        wallet.Size = if compact then UDim2.new(1,0,0,22) else UDim2.fromOffset(420,36)
-        wallet.TextSize = if compact then 17 else 26
+        card.Size = UDim2.fromOffset(math.min(330,viewport.X-(if compact then 210 else 24)),0)
         navigation.Size = UDim2.fromScale(1,1)
         local width = math.min(96,(viewport.X-20)/5)
+        -- Keep the left stack clear of the three resource rows on short desktops.
+        local leftCenter = math.min(viewport.Y/2, viewport.Y-308)
         for i,name in labels do
             local button = navButtons[name]
             local right = i>3
-            local offset = if compact then 22 else 34
+            local offset = if compact then 22 else 42
             button.Caption.Position = UDim2.fromOffset(offset,0)
             button.Caption.Size = UDim2.new(1,-offset,1,0)
-            button.Caption.TextSize = if compact then 12 else 21
-            button.Icon.Size = if compact then UDim2.fromOffset(30,38) else UDim2.fromOffset(52,52)
-            button.Icon.Position = if compact then UDim2.fromOffset(-2,6) else UDim2.fromOffset(-9,-1)
-            button.Size = UDim2.fromOffset(if compact then width-8 elseif right then 116 else 130,50)
+            button.Caption.TextSize = if compact then 12 else 23
+            button.Icon.Size = if compact then UDim2.fromOffset(30,38) else UDim2.fromOffset(64,64)
+            button.Icon.Position = if compact then UDim2.fromOffset(-2,6) else UDim2.fromOffset(-6,-2)
+            button.Size = UDim2.fromOffset(if compact then width-8 elseif right then 134 else 158,if compact then 50 else 60)
             button.Position = if compact then UDim2.new(.5,(i-3.5)*width+4,1,-60)
-                elseif right then UDim2.new(1,-132,.5,(i-5)*64+6)
-                else UDim2.new(0,16,.5,(i-2)*64-25)
+                elseif right then UDim2.new(1,-150,.5,(i-5)*76+6)
+                else UDim2.fromOffset(16,leftCenter+(i-2)*76-30)
         end
         for name,window in windows do
             window.Heading.TextSize = if compact then 22 else 32
             local side = drawers[name]
             local w = if compact then viewport.X-(if side then 82 else 24)
-                elseif side then 462 else math.min(920,viewport.X-330)
+                elseif side then 462 else math.min(920,viewport.X-384)
             local h = math.min(if side then 486 else 600,viewport.Y-(if compact then 80 else 60))
             window.AnchorPoint = Vector2.new(if side then 1 else .5,.5)
-            positions[name] = UDim2.new(if side then 1 else .5,if side then (if compact then -12 else -152) else 0,.5,if compact then -32 else 0)
+            positions[name] = UDim2.new(if side then 1 else .5,if side then (if compact then -12 else -170) else 0,.5,if compact then -32 else 0)
             if motions[name] then motions[name]:Cancel() end
             motions[name] = nil
             window.Position, window.Size = positions[name], UDim2.fromOffset(w,h)

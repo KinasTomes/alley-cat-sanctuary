@@ -9,6 +9,10 @@
 sourcemap.json
 .tools/
 
+# Third-party thumbnail research downloads
+/art/marketing/virality-v1/references/
+/art/marketing/virality-v1/collecting-references/
+
 # Wally packages (installed via `wally install`)
 Packages/
 ServerPackages/

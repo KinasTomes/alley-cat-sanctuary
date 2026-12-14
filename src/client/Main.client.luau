@@ -11,7 +11,7 @@ local gui = Players.LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("Sanctuar
 local panel = gui["Sanctuary Panel"]
 local card = panel.HudCard
 local title = card.TitleLabel :: TextLabel
-local wallet = card.WalletLabel :: TextLabel
+
 local food = card.FoodLabel :: TextLabel
 local baitLabel = card.BaitLabel :: TextLabel
 local chooseBait = card.ChooseBaitButton :: TextButton
@@ -59,6 +59,7 @@ end)
 
 local Interface = require(script.Parent.Interface)
 local ui = Interface.mount(gui)
+local updateResources = require(script.Parent.ResourceHud).mount(gui)
 local updateIndex = require(script.Parent.CatIndex).mount(ui,claimIndex)
 require(script.Parent.GameMenu).start(gui, remote, ui)
 
@@ -405,8 +406,7 @@ remote.OnClientEvent:Connect(function(kind, payload)
             welcome.Visible, dismiss.Visible = true, true
         end
         title.Text = string.format("Sanctuary  ·  Lv.%d", data.tier)
-        local catnipTag = if (data.catnip or 0) > 0 then string.format("   /   Catnip  %d", data.catnip or 0) else ""
-        wallet.Text = string.format("%s coins   /   %d Scrap%s", tostring(data.coins), data.scrap, catnipTag)
+        updateResources(data.coins,data.scrap,data.catnip or 0)
         baitLabel.Text = string.format("Sardine  %d   /   Mackerel  %d", data.sardines, data.mackerel)
         selectedBait = data.selectedBait
         oldTown = data.oldTown

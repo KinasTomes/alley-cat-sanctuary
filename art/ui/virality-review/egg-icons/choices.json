@@ -1,0 +1,22 @@
+[
+  {
+    "number": 1,
+    "game": "Steal An Egg",
+    "universeId": 10563114921,
+    "styleName": "Simple",
+    "slug": "gameplay-icons-buttons-d-simple",
+    "version": 2,
+    "sha256": "7e95f58c8b4387544b4218ea4af83157902cbf5029145c4b820242bd57afb3a6",
+    "bundled": true
+  },
+  {
+    "number": 2,
+    "game": "Steal An Egg",
+    "universeId": 10563114921,
+    "styleName": "Refined",
+    "slug": "gameplay-icons-buttons-e-refined",
+    "version": 2,
+    "sha256": "79797743c512a283a20697dd7c93c89e0a9af33ea7ac4be2684aa7e6b9112527",
+    "bundled": true
+  }
+]

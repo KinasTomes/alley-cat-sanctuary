@@ -1,0 +1,72 @@
+{
+  "game": "Alley Cat Sanctuary",
+  "method": "built-in imagegen",
+  "images": [
+    {
+      "id": "t1",
+      "title": "Welcome home",
+      "prompt": "Generate a polished bright 16:9 landscape Roblox game thumbnail for Alley Cat Sanctuary. Reference images are actual captures of this game's approved models and environment. Preserve the exact rounded cuboid loaf-shaped cat anatomy, large flat illustrated anime-like glossy eyes, small triangular ears, tiny four paws and curled short tail, toy vinyl material, coat colors from captures. The orange tabby has a cream face and forehead stripes. Tuxedo is dark navy-black with a cream muzzle and central white blaze. Chimera is divided orange and dark navy on its face with one gold and one blue eye. Use only these game's cats and environment, no generic round cats or foreign characters. Softly lit high-quality stylized 3D render, NOT a screenshot aesthetic, clean composition with 1-3 main subjects, clear at 300px. Bright cyan/green and warm gold accents, no large black background. No text, letters, numbers, logos, badges, UI, watermark or human hands. Recompose artistically, preserve game character identity. The orange tabby from the reference large in the foreground with its small front paws on the edge of an open cardboard box, eyes looking directly at the viewer. A second tuxedo cat peeks out from beside the box. Sunlit sanctuary courtyard softly blurred behind them. Low close camera, orange and teal palette, invitation to welcome cats home.",
+      "refs": [
+        "captures/cats.jpg",
+        "captures/tabby.jpg",
+        "captures/sanctuary.jpg"
+      ],
+      "aspect": "16:9"
+    },
+    {
+      "id": "t2",
+      "title": "Rare discovery",
+      "prompt": "Generate a polished bright 16:9 landscape Roblox game thumbnail for Alley Cat Sanctuary. Reference images are actual captures of this game's approved models and environment. Preserve the exact rounded cuboid loaf-shaped cat anatomy, large flat illustrated anime-like glossy eyes, small triangular ears, tiny four paws and curled short tail, toy vinyl material, coat colors from captures. The orange tabby has a cream face and forehead stripes. Tuxedo is dark navy-black with a cream muzzle and central white blaze. Chimera is divided orange and dark navy on its face with one gold and one blue eye. Use only these game's cats and environment, no generic round cats or foreign characters. Softly lit high-quality stylized 3D render, NOT a screenshot aesthetic, clean composition with 1-3 main subjects, clear at 300px. Bright cyan/green and warm gold accents, no large black background. No text, letters, numbers, logos, badges, UI, watermark or human hands. Recompose artistically, preserve game character identity. The split-face orange-and-black chimera cat from the reference as the single hero, standing on the pale paving of the sanctuary, blue eye and gold eye clearly visible, small tasteful golden particles around it. Bright cyan sky and golden rim light. Close three-quarter face composition, mystery of finding a rare cat. Keep its cuboid body, four tiny paws and curl tail, no wings or fantasy armor.",
+      "refs": [
+        "captures/cats.jpg",
+        "captures/tabby.jpg",
+        "captures/sanctuary.jpg"
+      ],
+      "aspect": "16:9"
+    },
+    {
+      "id": "t3",
+      "title": "First catch",
+      "prompt": "Generate a polished bright 16:9 landscape Roblox game thumbnail for Alley Cat Sanctuary. Reference images are actual captures of this game's approved models and environment. Preserve the exact rounded cuboid loaf-shaped cat anatomy, large flat illustrated anime-like glossy eyes, small triangular ears, tiny four paws and curled short tail, toy vinyl material, coat colors from captures. The orange tabby has a cream face and forehead stripes. Tuxedo is dark navy-black with a cream muzzle and central white blaze. Chimera is divided orange and dark navy on its face with one gold and one blue eye. Use only these game's cats and environment, no generic round cats or foreign characters. Softly lit high-quality stylized 3D render, NOT a screenshot aesthetic, clean composition with 1-3 main subjects, clear at 300px. Bright cyan/green and warm gold accents, no large black background. No text, letters, numbers, logos, badges, UI, watermark or human hands. Recompose artistically, preserve game character identity. One orange tabby cat leans forward to sniff a small sardine fish next to a sage green lure bowl on the sanctuary path. Cat and fish are the two focal objects. A light warm courtyard background and readable appealing cat eyes. Core action of attracting a cat with bait, no human character needed.",
+      "refs": [
+        "captures/cats.jpg",
+        "captures/tabby.jpg",
+        "captures/sanctuary.jpg"
+      ],
+      "aspect": "16:9"
+    },
+    {
+      "id": "t4",
+      "title": "Your cat crew",
+      "prompt": "Generate a polished bright 16:9 landscape Roblox game thumbnail for Alley Cat Sanctuary. Reference images are actual captures of this game's approved models and environment. Preserve the exact rounded cuboid loaf-shaped cat anatomy, large flat illustrated anime-like glossy eyes, small triangular ears, tiny four paws and curled short tail, toy vinyl material, coat colors from captures. The orange tabby has a cream face and forehead stripes. Tuxedo is dark navy-black with a cream muzzle and central white blaze. Chimera is divided orange and dark navy on its face with one gold and one blue eye. Use only these game's cats and environment, no generic round cats or foreign characters. Softly lit high-quality stylized 3D render, NOT a screenshot aesthetic, clean composition with 1-3 main subjects, clear at 300px. Bright cyan/green and warm gold accents, no large black background. No text, letters, numbers, logos, badges, UI, watermark or human hands. Recompose artistically, preserve game character identity. Three approved cats, orange tabby, black-white tuxedo and split-face chimera, at different depths on a garden path. Tabby fills the lower center as main subject, the other two slightly behind on either side. Tiny paws in mid-step and curled tails. Bright day, soft green trees and muted tile-roof sanctuary behind, a collected team coming home.",
+      "refs": [
+        "captures/cats.jpg",
+        "captures/tabby.jpg",
+        "captures/sanctuary.jpg"
+      ],
+      "aspect": "16:9"
+    },
+    {
+      "id": "t5",
+      "title": "Cozy upgrade",
+      "prompt": "Generate a polished bright 16:9 landscape Roblox game thumbnail for Alley Cat Sanctuary. Reference images are actual captures of this game's approved models and environment. Preserve the exact rounded cuboid loaf-shaped cat anatomy, large flat illustrated anime-like glossy eyes, small triangular ears, tiny four paws and curled short tail, toy vinyl material, coat colors from captures. The orange tabby has a cream face and forehead stripes. Tuxedo is dark navy-black with a cream muzzle and central white blaze. Chimera is divided orange and dark navy on its face with one gold and one blue eye. Use only these game's cats and environment, no generic round cats or foreign characters. Softly lit high-quality stylized 3D render, NOT a screenshot aesthetic, clean composition with 1-3 main subjects, clear at 300px. Bright cyan/green and warm gold accents, no large black background. No text, letters, numbers, logos, badges, UI, watermark or human hands. Recompose artistically, preserve game character identity. One big orange tabby resting with front paws on a plush grey pet bed beside an open cardboard box, with the cozy tile-roof cat shelter softly behind. Camera near ground, close portrait, warm peach light, bright garden. Clear feeling of improving the cats' home. Focus on cat and bed, keep scene simple.",
+      "refs": [
+        "captures/cats.jpg",
+        "captures/tabby.jpg",
+        "captures/sanctuary.jpg"
+      ],
+      "aspect": "16:9"
+    },
+    {
+      "id": "t6",
+      "title": "Sanctuary collection",
+      "prompt": "Generate a polished bright 16:9 landscape Roblox game thumbnail for Alley Cat Sanctuary. Reference images are actual captures of this game's approved models and environment. Preserve the exact rounded cuboid loaf-shaped cat anatomy, large flat illustrated anime-like glossy eyes, small triangular ears, tiny four paws and curled short tail, toy vinyl material, coat colors from captures. The orange tabby has a cream face and forehead stripes. Tuxedo is dark navy-black with a cream muzzle and central white blaze. Chimera is divided orange and dark navy on its face with one gold and one blue eye. Use only these game's cats and environment, no generic round cats or foreign characters. Softly lit high-quality stylized 3D render, NOT a screenshot aesthetic, clean composition with 1-3 main subjects, clear at 300px. Bright cyan/green and warm gold accents, no large black background. No text, letters, numbers, logos, badges, UI, watermark or human hands. Recompose artistically, preserve game character identity. A rare split-face chimera cat in front of a common orange tabby and a small golden paw coin on a sanctuary walkway. Main rare cat fills right half, common tabby smaller on left, modest coin as accent. Blue sky and warm light, crisp toy-like faces, inviting sense of collecting breeds, no split-screen template or written stats.",
+      "refs": [
+        "captures/cats.jpg",
+        "captures/tabby.jpg",
+        "captures/sanctuary.jpg"
+      ],
+      "aspect": "16:9"
+    }
+  ]
+}

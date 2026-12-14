@@ -1,5 +1,6 @@
 --!strict
--- Original game icon atlas. Coordinates and source prompt are in art/ui/icons-v1.
+-- Refined navigation art by Intelfy, inspired by Steal An Egg.
+-- Source/version/credits: art/ui/virality-v1. Other icons are original game artwork.
 local Icons = {}
 local cells = {
     Shop=0, Index=1, Social=2,
@@ -11,13 +12,17 @@ local atlas = "rbxassetid://135388956655624"
 local cellSize = 1024/3
 
 function Icons.new(parent: Instance, key: string): ImageLabel
-    local cell = assert(cells[key], "Unknown icon "..key)
+    local resourceCell = ({Coin=0,Scrap=1,Catnip=2})[key]
+    local packCell = ({Shop=0,Index=1,Cats=2})[key]
+    local cell = packCell or resourceCell or assert(cells[key], "Unknown icon "..key)
+    local size = if resourceCell or packCell then 512 else cellSize
+    local columns = if resourceCell or packCell then 2 else 3
     local icon = Instance.new("ImageLabel")
     icon.Name = "Icon"
     icon.BackgroundTransparency = 1
-    icon.Image = atlas
-    icon.ImageRectOffset = Vector2.new(cell%3*cellSize,math.floor(cell/3)*cellSize)
-    icon.ImageRectSize = Vector2.new(cellSize,cellSize)
+    icon.Image = if packCell then "rbxassetid://140348880901248" elseif resourceCell then "rbxassetid://78088803186519" else atlas
+    icon.ImageRectOffset = Vector2.new(cell%columns*size,math.floor(cell/columns)*size)
+    icon.ImageRectSize = Vector2.new(size,size)
     icon.Size = UDim2.fromOffset(48,48)
     icon.ScaleType = Enum.ScaleType.Fit
     local aspect = Instance.new("UIAspectRatioConstraint")

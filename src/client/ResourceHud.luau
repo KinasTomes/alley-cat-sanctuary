@@ -1,0 +1,79 @@
+--!strict
+local Interface = require(script.Parent.Interface)
+local Icons = require(script.Parent.Icons)
+local ResourceHud = {}
+
+local function exact(value: number): string
+    local digits = string.format("%.0f",value)
+    local grouped = digits:reverse():gsub("(%d%d%d)","%1,"):reverse():gsub("^,","")
+    return grouped
+end
+
+function ResourceHud.format(value: number): string
+    for _,unit in {{1e12,"T"},{1e9,"B"},{1e6,"M"},{1e3,"K"}} do
+        if value>=unit[1] then
+            local scaled = math.floor(value/unit[1]*10)/10
+            return string.format("%.1f",scaled):gsub("%.0$","")..unit[2]
+        end
+    end
+    return exact(value)
+end
+
+function ResourceHud.mount(gui: ScreenGui)
+    local hud = Instance.new("Frame")
+    hud.Name,hud.BackgroundTransparency,hud.ZIndex = "Resources",1,5
+    hud.Parent = gui
+    local rows = {}
+    local values = {0,0,0}
+    local names = {"Paw Coins","Scrap","Golden Catnip"}
+    local colors = {"87FF48","BEE6FF","FFDB39"}
+    for i,key in {"Coin","Scrap","Catnip"} do
+        local row = Instance.new("TextButton")
+        row.Name,row.Text,row.BackgroundTransparency = key,"",1
+        row.AutoButtonColor = false
+        row.Parent = hud
+        local icon = Icons.new(row,key)
+        local count = Interface.label(row,"0",38)
+        count.Name,count.TextColor3,count.TextXAlignment = "Amount",Color3.fromHex(colors[i]),Enum.TextXAlignment.Left
+        local limit = Instance.new("UITextSizeConstraint")
+        limit.MinTextSize,limit.MaxTextSize,limit.Parent = 10,38,count
+        local label = Interface.label(row,names[i],12)
+        label.Name,label.TextColor3,label.TextXAlignment = "Resource Name",Color3.fromHex("FFFFFF"),Enum.TextXAlignment.Left
+        local detail = false
+        local function show(exactValue: boolean?)
+            if exactValue ~= nil then detail = exactValue end
+            count.Text = if detail then exact(values[i]) else ResourceHud.format(values[i])
+        end
+        row.MouseEnter:Connect(function() show(true) end)
+        row.MouseLeave:Connect(function() show(false) end)
+        row.Activated:Connect(function() show(not detail) end)
+        rows[i] = {row=row,icon=icon,count=count,label=label,show=show}
+    end
+    local function resize()
+        local compact = gui.AbsoluteSize.X<1000 or gui.AbsoluteSize.Y<540
+        local height = if compact then 37 else 58
+        hud.AnchorPoint = if compact then Vector2.new(1,0) else Vector2.new(0,1)
+        hud.Position = if compact then UDim2.new(1,-12,0,8) else UDim2.new(0,14,1,-12)
+        hud.Size = UDim2.fromOffset(if compact then 180 else 330,height*3)
+        for i,entry in rows do
+            entry.row.Position,entry.row.Size = UDim2.fromOffset(0,(i-1)*height),UDim2.new(1,0,0,height)
+            entry.icon.Size = UDim2.fromOffset(height,height)
+            entry.count.Position,entry.count.Size = UDim2.fromOffset(height+6,0),UDim2.new(1,-height-6,0,height-16)
+            entry.count.TextSize = if compact then 24 else 38
+            entry.count.UIStroke.Thickness = if compact then 2.5 else 3.5
+            entry.count.TextScaled = true
+            entry.count.UITextSizeConstraint.MaxTextSize = if compact then 24 else 38
+            entry.count.TextTruncate = Enum.TextTruncate.None
+            entry.count.TextWrapped = false
+            entry.label.Position,entry.label.Size = UDim2.fromOffset(height+6,height-16),UDim2.new(1,-height-6,0,16)
+            entry.label.TextSize = if compact then 10 else 12
+        end
+    end
+    gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(resize)
+    resize()
+    return function(coins: number, scrap: number, catnip: number)
+        values = {coins,scrap,catnip}
+        for _,entry in rows do entry.show() end
+    end
+end
+return ResourceHud
