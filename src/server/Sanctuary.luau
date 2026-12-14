@@ -123,6 +123,11 @@ export type RollContext = {
 export type Cat = { mutation: string?, uid: string, breedId: string, weight: number, trait: Trait?, locked: boolean, caughtAt: number }
 export type TradeAsset = { coins: number, cat: Cat? }
 export type PendingTrade = { id: string, outgoing: TradeAsset, incoming: TradeAsset }
+export type Listing = {
+    id: string, seller: number, owner: string, cat: Cat, price: number, expires: number,
+    status: string, buyer: number?, receipt: string?,
+}
+export type Purchase = {id: string, buyer: number, price: number, receipt: string}
 export type Bowl = { readyAt: number, result: Cat }
 export type PlayerData = {
     schemaVersion: number,
@@ -160,6 +165,8 @@ export type PlayerData = {
         receipts: { [string]: boolean },
         goldCollar: boolean,
         pendingTrade: PendingTrade?,
+        listings: {[string]: Listing},
+        purchase: Purchase?,
         dailyCatnipDrops: { dayIndex: number, count: number },
     },
 }
@@ -198,7 +205,7 @@ function Sanctuary.newProfile(): PlayerData
             MansionRooftops = false,
         },
         catIndex = { breeds = {}, mutations = {}, colossal = {}, claimed = {} },
-        meta = { coinRemainderUnits = 0, settledAt = 0, heaviestTenths = 0, receipts = {}, goldCollar = false, dailyCatnipDrops = { dayIndex = 0, count = 0 } },
+        meta = { coinRemainderUnits = 0, settledAt = 0, heaviestTenths = 0, receipts = {}, listings = {}, goldCollar = false, dailyCatnipDrops = { dayIndex = 0, count = 0 } },
     }
 end
 
@@ -321,7 +328,9 @@ function Sanctuary.catScale(weight: number): number
 end
 
 function Sanctuary.catCount(data: PlayerData): number
-    local count = 0
+    -- Escrow holds a roster slot until a sale or return is reconciled.
+    local count = if data.meta.purchase then 1 else 0
+    for _ in data.meta.listings do count += 1 end
     for _ in data.cats do
         count += 1
     end
@@ -843,6 +852,74 @@ function Sanctuary.finishTrade(data: PlayerData, id: string, commit: boolean): C
     if received.cat then data.cats[received.cat.uid] = received.cat end
     data.meta.pendingTrade = nil
     return if commit then received.cat else nil
+end
+
+function Sanctuary.listCat(data: PlayerData, id: string, seller: number, owner: string, uid: string, price: number, now: number): Listing?
+    local count = 0
+    for _ in data.meta.listings do count += 1 end
+    if count >= 3 or data.meta.listings[id] or data.meta.purchase or data.meta.pendingTrade then return nil end
+    if type(price) ~= "number" or price < 1 or price > 1e12 or price % 1 ~= 0 then return nil end
+    local offer = Sanctuary.tradeOffer(data, 0, uid)
+    local cat = offer and offer.cat
+    if not cat or Sanctuary.breedRarity(cat.breedId) < 3 then return nil end
+    local listing: Listing = {
+        id = id, seller = seller, owner = owner, cat = cat, price = price,
+        expires = now + 48*3600, status = "Open",
+    }
+    data.cats[uid] = nil
+    data.meta.listings[id] = listing
+    return listing
+end
+
+function Sanctuary.reservePurchase(data: PlayerData, row: Listing, buyer: number, receipt: string, now: number): Purchase?
+    if row.status ~= "Open" or now >= row.expires or buyer == row.seller or data.meta.purchase
+        or data.meta.pendingTrade or data.cats[row.cat.uid] or Sanctuary.catCount(data) >= CAT_LIMIT
+        or data.currencies.pawCoins < row.price then return nil end
+    local order = {id = row.id, buyer = buyer, receipt = receipt, price = row.price}
+    data.currencies.pawCoins -= row.price
+    data.meta.purchase = order
+    return order
+end
+
+-- Pure UpdateAsync transform. A terminal record is never reopened, even after a server restart.
+function Sanctuary.marketDecision(row: Listing, now: number, order: Purchase?, cancelSeller: number?): Listing
+    if row.status ~= "Open" then return row end
+    local result = table.clone(row)
+    if now >= row.expires then
+        result.status = "Expired"
+    elseif cancelSeller == row.seller then
+        result.status = "Cancelled"
+    elseif order and order.id == row.id and order.price == row.price and order.buyer ~= row.seller then
+        result.status, result.buyer, result.receipt = "Sold", order.buyer, order.receipt
+    end
+    return result
+end
+
+function Sanctuary.settleMarket(data: PlayerData, row: Listing): string?
+    if row.status == "Open" then return nil end
+    local listing = data.meta.listings[row.id]
+    if listing and row.seller == listing.seller then
+        data.meta.listings[row.id] = nil
+        if row.status == "Sold" then
+            local payout = listing.price - Sanctuary.tradeTax(listing.price)
+            data.currencies.pawCoins += payout
+            return string.format("%s sold! +%d Paw Coins", Sanctuary.breedName(listing.cat.breedId), payout)
+        end
+        data.cats[listing.cat.uid] = listing.cat
+        return row.status.." • "..Sanctuary.breedName(listing.cat.breedId).." returned."
+    end
+    local order = data.meta.purchase
+    if order and order.id == row.id then
+        data.meta.purchase = nil
+        if row.status == "Sold" and row.receipt == order.receipt and row.buyer == order.buyer then
+            data.cats[row.cat.uid] = table.clone(row.cat)
+            Sanctuary.recordCat(data, row.cat)
+            return "Purchased "..Sanctuary.breedName(row.cat.breedId).."!"
+        end
+        data.currencies.pawCoins += order.price
+        return "Listing closed. Paw Coins refunded."
+    end
+    return nil
 end
 
 return Sanctuary

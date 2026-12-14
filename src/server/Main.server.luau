@@ -13,6 +13,7 @@ local Commerce = require(script.Parent.Commerce)
 local SaveBarrier = require(script.Parent.SaveBarrier)
 local Rankings = require(script.Parent.Rankings)
 local Trading = require(script.Parent.Trading)
+local Market = require(script.Parent.Market)
 local WorldClock = require(ReplicatedStorage.Shared.WorldClock)
 local remote = ReplicatedStorage:WaitForChild("SanctuaryRemote") :: RemoteEvent
 
@@ -314,23 +315,27 @@ for _, plot in Alley.allPlots() do
 end
 
 local dedicatedPlaza = Trading.isDedicatedPlaza()
-local trade = Trading.start(remote, useMock, storeName, function(player)
+local function getProfile(player: Player)
     local session = active(player)
     if session then
         settle(session, os.time())
         return (session.profile :: any) :: SaveBarrier.Profile
     end
     return nil
-end, function(player, busy)
+end
+local function setBusy(player: Player, busy: boolean)
     local session = sessions[player]
     if session then session.trading = busy end
-end, function(player, message)
+end
+local function publish(player: Player, message: string)
     local session = active(player)
     if session and player.Parent == Players then
         showCats(player, session)
         snapshot(player, session, message)
     end
-end)
+end
+local trade = Trading.start(remote, useMock, storeName, getProfile, setBusy, publish)
+local market = Market.start(remote, useMock, storeName, getProfile, setBusy, publish, trade.inProgress)
 
 if dedicatedPlaza then
     workspace:WaitForChild("Alley District").Parent = game:GetService("ServerStorage")
@@ -374,6 +379,7 @@ remote.OnServerEvent:Connect(function(player: Player, action: unknown, uid: unkn
     end
     session.lastRequest = receivedAt
     if trade.onAction(player, action, uid, destination) then return end
+    if market.onAction(player, action, uid, destination) then return end
 
     local now = os.time()
     local data = session.profile.Data
@@ -478,6 +484,11 @@ local function load(player: Player)
         if player.Parent == Players then player:Kick("Trade recovery could not reach storage. Please rejoin.") end
         return
     end
+    if not market.recover((profile :: any) :: SaveBarrier.Profile) then
+        profile:EndSession()
+        if player.Parent == Players then player:Kick("Market recovery could not reach storage. Please rejoin.") end
+        return
+    end
     if player.Parent ~= Players or not profile:IsActive() then
         if profile:IsActive() then profile:EndSession() end
         return
@@ -520,7 +531,7 @@ local function load(player: Player)
     commerce.join(player)
     rankings.queue(player, profile.Data)
     profile.OnAfterSave:Connect(function(saved)
-        if not saved.meta.pendingTrade then rankings.queue(player, saved) end
+        if not saved.meta.pendingTrade and not saved.meta.purchase then rankings.queue(player, saved) end
     end)
 
     local function spawnAtPlot()
@@ -556,6 +567,7 @@ local function load(player: Player)
         characterAdded:Disconnect()
         if park then park.remove(player) end
         trade.remove(player)
+        market.remove(player)
         commerce.remove(player)
         player:SetAttribute("CatVisuals", nil)
         player:SetAttribute("TreasureSense", nil)
@@ -621,6 +633,7 @@ local function load(player: Player)
     showCats(player, session)
     snapshot(player, session)
     spawnAtPlot()
+    market.join(player, (profile :: any) :: SaveBarrier.Profile)
 end
 
 Players.PlayerRemoving:Connect(function(player)

@@ -289,6 +289,7 @@ function Trading.start(
 
     return {
         spawn = entrance,
+        inProgress = function(player: Player) return trades[player] ~= nil end,
         recover = recover,
         onAction = onAction,
         remove = function(player: Player)
