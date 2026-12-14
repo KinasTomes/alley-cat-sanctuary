@@ -1,0 +1,112 @@
+{
+  "commit": "c355c66",
+  "universe": 10783782861,
+  "place": 105140881061800,
+  "version": 5,
+  "stores": [
+    "MarketCloud_20261214_1543_Market",
+    "MarketCloud_20261214_1543_Listings",
+    "MarketCloud_20261214_1543_Profiles"
+  ],
+  "tasks": {
+    "seedResponse": {
+      "path": "universes/10783782861/places/105140881061800/versions/5/luau-execution-sessions/0b68d6ef-b0b1-4526-9126-f478b761fc5e/tasks/0b68d6ef-b0b1-4526-9126-f478b761fc5e",
+      "createTime": "2026-12-14T15:42:27.49Z",
+      "updateTime": "2026-12-14T15:42:34.426Z",
+      "user": "5529474915",
+      "state": "COMPLETE",
+      "timeout": "60s",
+      "output": {
+        "results": [
+          {
+            "job": "60abc3dc-28ae-4425-a958-d9fbbb4abae2",
+            "go": 1797262975,
+            "sellerCoins": 1000,
+            "listings": 3,
+            "stage": "seed",
+            "prefix": "MarketCloud_20261214_1543"
+          }
+        ]
+      },
+      "enableBinaryOutput": false
+    },
+    "buyer2": {
+      "path": "universes/10783782861/places/105140881061800/versions/5/luau-execution-sessions/abb7d038-6283-420b-b354-ea31ba5288d3/tasks/abb7d038-6283-420b-b354-ea31ba5288d3",
+      "createTime": "2026-12-14T15:42:39.844Z",
+      "updateTime": "2026-12-14T15:42:56.998Z",
+      "user": "5529474915",
+      "state": "COMPLETE",
+      "timeout": "90s",
+      "output": {
+        "results": [
+          {
+            "stage": "buyer",
+            "winner": 3,
+            "receipt": "buyer3",
+            "job": "58c02e9b-6995-463d-8d41-59014e388829",
+            "who": 2
+          }
+        ]
+      },
+      "enableBinaryOutput": false
+    },
+    "buyer3": {
+      "path": "universes/10783782861/places/105140881061800/versions/5/luau-execution-sessions/5ef0829b-fdea-47d5-b2a4-0029ac4fd0e0/tasks/5ef0829b-fdea-47d5-b2a4-0029ac4fd0e0",
+      "createTime": "2026-12-14T15:42:40.732Z",
+      "updateTime": "2026-12-14T15:42:56.448Z",
+      "user": "5529474915",
+      "state": "COMPLETE",
+      "timeout": "90s",
+      "output": {
+        "results": [
+          {
+            "stage": "buyer",
+            "winner": 3,
+            "receipt": "buyer3",
+            "job": "edddfef6-3d9a-41bd-abcd-202e032b7106",
+            "who": 3
+          }
+        ]
+      },
+      "enableBinaryOutput": false
+    },
+    "verifyResponse": {
+      "path": "universes/10783782861/places/105140881061800/versions/5/luau-execution-sessions/24c6412f-41e3-41e6-9412-f02b8a9ac890/tasks/24c6412f-41e3-41e6-9412-f02b8a9ac890",
+      "createTime": "2026-12-14T15:43:01.467Z",
+      "updateTime": "2026-12-14T15:43:08.239Z",
+      "user": "5529474915",
+      "state": "COMPLETE",
+      "timeout": "90s",
+      "output": {
+        "results": [
+          {
+            "stage": "verified",
+            "buyerJobs": [
+              "58c02e9b-6995-463d-8d41-59014e388829",
+              "edddfef6-3d9a-41bd-abcd-202e032b7106"
+            ],
+            "sellerCoins": 1475,
+            "cancelReturned": true,
+            "uniqueOwner": 1,
+            "expiryReturned": true,
+            "noOpenListings": true,
+            "buyers": {
+              "buyer3": {
+                "coins": 499,
+                "hasCat": true
+              },
+              "buyer2": {
+                "coins": 1000,
+                "hasCat": false
+              }
+            },
+            "prefix": "MarketCloud_20261214_1543",
+            "winner": 3,
+            "job": "b19ec7e9-537c-424e-b1b7-cdcbc70833c1"
+          }
+        ]
+      },
+      "enableBinaryOutput": false
+    }
+  }
+}
