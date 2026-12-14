@@ -105,7 +105,7 @@ class MapGameplay(unittest.TestCase):
     def test_test_build_keeps_default_world_and_return_trip(self):
         default = json.loads((ROOT / "default.project.json").read_text())
         prototype = json.loads((ROOT / "p01-gameplay.project.json").read_text())
-        self.assertEqual(default["tree"]["Workspace"]["Alley District"]["$path"], "assets/AlleyDistrict.rbxmx")
+        self.assertEqual(default["tree"]["Workspace"]["Alley District"]["$path"], "assets/AlleyDistrictP01.rbxmx")
         self.assertEqual(prototype["tree"]["Workspace"]["Alley District"]["$path"], "assets/AlleyDistrictP01.rbxmx")
         self.assertEqual(position(child(child(self.city, "Markers"), "AlleyEntry")), (378, 4, 390))
         for zone in ("Old Town", "Fisherman's Pier", "Mansion Rooftops"):
@@ -173,9 +173,14 @@ class MapGameplay(unittest.TestCase):
             return found
         # Referents are remapped, but all interaction properties and parent names stay intact.
         self.assertEqual(interactions(original), interactions(self.city))
-        for zone in ("Old Town", "Fisherman's Pier", "Mansion Rooftops"):
-            for marker in child(child(original, zone), "Markers").findall("Item"):
-                self.assertEqual(position(marker), position(child(child(child(self.city, zone), "Markers"), name(marker))))
+        for zone,expected in (("Old Town",(691,4,350)),("Fisherman's Pier",(971,4,450)),("Mansion Rooftops",(1000,34,243))):
+            self.assertEqual(position(child(child(child(self.city,zone),"Markers"),"Entry")),expected)
+        approved=child(self.city,"Approved Zones")
+        for zone in ("City Park","Old Town","Fishermans Pier","Mansion Rooftops","Connections"):
+            self.assertGreater(len(list(child(approved,zone).iter("Item"))),10)
+        for i in range(1,6):
+            bowl=child(self.plot,"Lure Bowl"+(f" {i}" if i>1 else ""))
+            self.assertEqual(child(bowl,"Lure Hideout").get("class"),"Model")
 
     def test_new_house_windows_attach_to_walls_and_roof_mesh_is_reused(self):
         houses=[m for m in child(self.city,"P01 Scenery").findall("Item")
@@ -219,7 +224,7 @@ class MapGameplay(unittest.TestCase):
         models=[n for root in (self.city,scenery) for n in root.iter("Item")
                 if any(name(c)=="Detail Master" for c in n.findall("Item"))]
         kit=json.loads((ROOT / "art/maps/district-style-v1/detail-kit.json").read_text())
-        self.assertEqual(len(models),len(kit["placements"]))
+        self.assertEqual(len(models),0, "Obsolete zone dressing must be removed")
         for model in models:
             self.assertTrue(all(n.findtext('Properties/bool[@name="CanCollide"]')=="false"
                                 for n in model.iter("Item") if n.get("class") in {"Part","MeshPart"}))

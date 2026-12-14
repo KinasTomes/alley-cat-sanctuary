@@ -107,7 +107,20 @@ local commerce = Commerce.start(function(player)
 end, toast)
 local rankings = Rankings.start(useMock, storeName)
 
+local function syncLures(session: Session)
+    if session.plot then
+        for slot,prompt in session.plot.lures do
+            local lure = session.profile.Data.sanctuary.lureBowls[tostring(slot)]
+            local bowl = prompt.Parent
+            bowl:SetAttribute("LureDeadline",if lure then lure.readyAt else nil)
+            bowl:SetAttribute("LureEnabled",slot <= Sanctuary.tier(session.profile.Data).bowls)
+            bowl:SetAttribute("LureBreed",if lure and workspace:GetServerTimeNow() >= lure.readyAt then lure.result.breedId else nil)
+        end
+    end
+end
+
 local function status(player: Player, session: Session)
+    syncLures(session)
     local data = session.profile.Data
     local bowls = {}
     for slot = 1, Sanctuary.tier(data).bowls do
@@ -211,7 +224,7 @@ local function applySquadMovement(player: Player, data: Sanctuary.PlayerData)
     local humanoid = character and character:FindFirstChildOfClass("Humanoid")
     if humanoid then
         local title = Sanctuary.indexProgress(data).title
-        humanoid.DisplayName = if title ~= "" then player.DisplayName .. " · " .. title else player.DisplayName
+        humanoid.DisplayName = if title ~= "" then player.DisplayName .. " Ã‚Â· " .. title else player.DisplayName
         humanoid.WalkSpeed = if Sanctuary.hasNimble(data) then 18.4 else 16
         humanoid.UseJumpPower = true
         humanoid.JumpPower = if Sanctuary.hasHighJumper(data) then 68 else 50
@@ -272,11 +285,11 @@ local function updatePlot(session: Session)
     local data = session.profile.Data
     local tier = Sanctuary.tier(data)
     local plot = assert(session.plot)
-    plot.food.ObjectText = string.format("Food Bowl · %d Paw Coins", tier.refill)
+    plot.food.ObjectText = string.format("Food Bowl Ã‚Â· %d Paw Coins", tier.refill)
     local upgrade = Sanctuary.nextUpgrade(data)
     plot.upgrade.Enabled = upgrade ~= nil
     if upgrade then
-        plot.upgrade.ObjectText = string.format("%s · %d coins + %d Scrap", upgrade.name, upgrade.coins, upgrade.scrap)
+        plot.upgrade.ObjectText = string.format("%s Ã‚Â· %d coins + %d Scrap", upgrade.name, upgrade.coins, upgrade.scrap)
     end
     showPlotLevel(plot, tier.bowls)
     if data.sanctuary.tier >= 5 then
@@ -611,6 +624,9 @@ local function load(player: Player)
     if plot then
         for bowlSlot, prompt in plot.lures do
             connect(prompt, function(data)
+                if data.sanctuary.lureBowls[tostring(bowlSlot)] then
+                    return Sanctuary.collectLure(data, workspace:GetServerTimeNow(), bowlSlot)
+                end
                 local context = rollContext(os.time())
                 context.luck = Sanctuary.indexProgress(data).luck
                 local message = Sanctuary.placeLure(data, workspace:GetServerTimeNow(), HttpService:GenerateGUID(false), function(min, max)
@@ -689,6 +705,16 @@ task.spawn(function()
                 rankings.tick(player, session.profile.Data)
                 status(player, session)
             end
+        end
+    end
+end)
+
+
+task.spawn(function()
+    while not ProfileStore.IsClosing do
+        task.wait(.25)
+        for _,session in sessions do
+            if session.plot and session.profile:IsActive() then syncLures(session) end
         end
     end
 end)

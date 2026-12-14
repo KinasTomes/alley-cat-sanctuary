@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if __name__ == "__main__":
     project = json.loads((ROOT / "default.project.json").read_text())
     project["name"] = "Alley Cat Sanctuary - Trading Plaza"
+    project["tree"]["Workspace"].pop("Festival", None)
     project["tree"]["Workspace"]["$attributes"] = {"DedicatedTradingPlaza": True}
     descriptor, filename = mkstemp(prefix=".plaza-", suffix=".project.json", dir=ROOT)
     try:

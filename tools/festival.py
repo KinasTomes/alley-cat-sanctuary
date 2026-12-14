@@ -15,7 +15,7 @@ CREAM, CORAL, TEAL, GOLD, PINK = "fff0c9","ef5948","12afa7","ffbf34","fa729a"
 COLORS = (CORAL,GOLD,TEAL,PINK,CREAM)
 
 
-def build(district, scenery):
+def build(district, scenery, harbor_stalls=True):
     library = {}
     for source in (district, scenery):
         for mesh in source.iter("Item"):
@@ -35,6 +35,9 @@ def build(district, scenery):
             source=library[key].find("Properties")
             initial,size=[tuple(float(source.findtext(f'Vector3[@name="{k}"]/{a}')) for a in "XYZ") for k in ("InitialSize","size")]
         w,h,d=[v*scale for v in size]
+        if key=="Lantern":
+            factor=12/h
+            w,h,d=w*factor,12,d*factor
         obj=block(key,x,y+h/2,z,w,h,d,"ffffff",yaw=yaw)
         obj.set("class","MeshPart")
         props=obj.find("Properties")
@@ -78,10 +81,10 @@ def build(district, scenery):
     # Keep the fishing platform (350,-158) and both wild spawn lanes clear.
     festoon(327,-151,38,.58)
     festoon(331,-131,46,.58)
-    for x,z in [(298,-162),(358,-135),(305,-151),(358,-168)]:
+    for x,z in [(298,-162),(358,-135),(305,-151),(370,-185)]:
         asset("Lantern",x,.58,z)
         asset("Palm pot",x+2,.58,z,.78,40)
-    for x,z in [(315,-134),(346,-169)]:
+    for x,z in ([(315,-134),(346,-169)] if harbor_stalls else []):
         block("Canopy ridge",x,5.69,z,12,.28,.42,"78454a")
         for i in range(9):
             tint=CREAM if i%2 else (CORAL if x==315 else TEAL)
@@ -98,7 +101,7 @@ def build(district, scenery):
         block("Mast",x,4.75,z,.19,9,.19,"925335")
         for i in range(3):
             block("Spinnaker",x+1.5-i*.4,4+i*1.6,z,3-i*.8,1.6,.14,CREAM if i==1 else CORAL)
-    x,z=360,-176
+    x,z=384,-158
     for i in range(5):
         disc(x,2.08+i*3,z,3.3-i*.23,3,CORAL if i%2==0 else CREAM)
     for y,r,h,c in [(1,4,.9,TEAL),(15.9,3.2,.65,"344664"),(17.65,1.84,3,GOLD),(19.3,2.6,.5,CORAL),(19.9,1.85,.8,CORAL),(20.6,.86,.6,GOLD)]:
@@ -111,13 +114,13 @@ def build(district, scenery):
     group,_=item(scene,"Folder","Lotus Terrace")
     for x,z in [(300,-281),(358,-241),(300,-241),(336,-281)]:
         garden(x,28.57,z,"MapleGold" if x==300 else "MapleGreen")
-    for x,z in [(303,-258),(321,-258),(321,-277),(303,-277),(360,-262),(338,-250)]:
+    for x,z in [(303,-258),(321,-258),(330,-270),(293,-268),(360,-262),(338,-250)]:
         asset("Palm pot",x,28.57,z,.83,x)
-    for z in (-261,-276):
-        festoon(312,z,16,26.5,False)
-    for x,z in [(309,-282),(355,-253),(338,-278),(322,-251)]:
+    for z in (-263,-249):
+        festoon(312,z,24,28.5)
+    for x,z in [(288,-282),(355,-253),(350,-278),(322,-251)]:
         asset("Lantern",x,28.57,z)
-    for x,z in [(347,-256),(327,-271)]:
+    for x,z in [(347,-256),(339,-266)]:
         disc(x,28.88,z,5,.65,"de8561")
         disc(x,29.24,z,5.1,.2,CREAM)
         disc(x,29.38,z,4.64,.15,"2ec3cd")

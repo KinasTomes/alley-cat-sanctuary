@@ -22,7 +22,7 @@ def detail(parent,label,position,dimensions,color,material='plastic',yaw=0,roll=
     return node
 
 
-def apply(district):
+def apply(district, houses_only=None):
     imported=json.loads((OUT/'uploaded-assets.json').read_text())
     bounds={m['name']:m for m in json.loads((OUT/'mesh-validation.json').read_text())['meshes']}
     placements=[]
@@ -62,9 +62,13 @@ def apply(district):
     def townhouse(model,index):
         body=next(n for n in model.findall('Item') if name(n)=='Part 1')
         x,y,z=xyz(body);w,h,d=size(body);base=y-h/2
+        warehouse=' B03 ' in name(model)
+        utility=' B06 ' in name(model)
+        h=12 if utility else 17 if warehouse else max(h,22)
         door=next(n for n in model.findall('Item') if name(n)=='Part 8')
         dx,_,dz=xyz(door)
-        yaw=math.degrees(math.atan2(dx-x,dz-z));angle=math.radians(yaw)
+        yaw=0 if warehouse or utility else math.degrees(math.atan2(dx-x,dz-z))
+        angle=math.radians(yaw)
         c,s=math.cos(angle),math.sin(angle)
         for n in list(model.findall('Item')):
             if n.get('class') in {'Part','WedgePart','MeshPart'} and name(n)!='Pivot':model.remove(n)
@@ -82,7 +86,8 @@ def apply(district):
             p('Corner stone',(side*(w/2-.18),h/2,d/2+.1),(.38,h,.28),'e5d8bd','concrete')
             for course in range(5):
                 p('Corner quoin',(side*(w/2-.28),2+course*(h-2)/5,d/2+.2),(.7,.35,.38),'d3c7ad','concrete')
-        p('Floor cornice',(0,h*.52,d/2+.18),(w+.3,.23,.48),'d0c3a6','concrete')
+        if not (warehouse or utility):
+            p('Floor cornice',(0,h*.52,d/2+.18),(w+.3,.23,.48),'d0c3a6','concrete')
         roof_height=d*.23
         roof_origin=(x,base+h-.04,z)
         mesh(model,'TownRoof',roof_origin,((w+2)/36,roof_height/6,(d+2)/26),yaw)
@@ -112,6 +117,25 @@ def apply(district):
                     q('Wood shutter',(hand*(ww/2+.68),0,.16),(.92,hh,.18),shutter,'planks')
                     for yy in (-hh*.34,hh*.34):q('Shutter brace',(hand*(ww/2+.68),yy,.28),(.95,.14,.12),'8a977f','wood')
 
+        if warehouse or utility:
+            # Reuse the tile roof and trim, with loading doors flush to the front.
+            front=d/2
+            for side in (-1,1):
+                window(side*w*.32,6,front+.19,5 if warehouse else 3,4,shutters=warehouse)
+                window(side*(w/2+.19),6,0,4,4,turn=side*90)
+            for center in ((-8,8) if warehouse else (0,)):
+                width=12 if warehouse else 5
+                height=10 if warehouse else 8
+                p('Loading door',(center,height/2+.35,front+.18),(width,height,.3),'407774','wood')
+                for i in range(1,8):
+                    p('Slat',(center,.35+i*height/8,front+.36),(width,.09,.1),'305352')
+                for side in (-1,1):
+                    p('Jamb',(center+side*(width/2+.2),height/2+.3,front+.25),(.4,height+.6,.55),'eed9ac')
+                    p('Pull',(center+side*.42,4,front+.47),(.16,1,.18),'eab76b','metal')
+                p('Lintel',(center,height+.5,front+.3),(width+1,.5,.8),'eed9ac')
+                p('Threshold',(center,.2,front+.85),(width+1,.4,1.7),'b5ae99','concrete',solid=True)
+                if warehouse:window(center,13.5,front+.19,9,2.6)
+            return
         ww=min(4.8,w*.15);hh=min(4.8,h*.28)
         for row,cy in enumerate((h*.28,h*.76)):
             for column in (-1,0,1):
@@ -120,7 +144,7 @@ def apply(district):
         for side in (-1,1):
             window(side*(w/2+.19),h*.76,0,ww*.8,hh,turn=side*90)
 
-        door_h=min(6.3,h*.44)
+        door_h=min(8,h*.44)
         p('Front door',(0,door_h/2+.35,d/2+.2),(4.5,door_h,.25),shutter,'wood')
         p('Door inset',(0,door_h*.7,d/2+.36),(3.5,door_h*.4,.1),'6d8b80')
         p('Door bottom panel',(0,door_h*.22+.35,d/2+.36),(3.5,door_h*.25,.1),'7c8971','wood')
@@ -150,6 +174,9 @@ def apply(district):
         p('Chimney cap',(chimney_x,chimney_y+1.52,chimney_z),(2.1,.3,2),'c2b49b','concrete')
         p('Chimney flue',(chimney_x,chimney_y+1.7,chimney_z),(.8,.15,.8),'454b42')
 
+    if houses_only is not None:
+        for index,model in enumerate(houses_only):townhouse(model,index)
+        return
     scenery=next(n for n in district.findall('Item') if name(n)=='P01 Scenery')
     count=0
     for model in scenery.findall('Item'):

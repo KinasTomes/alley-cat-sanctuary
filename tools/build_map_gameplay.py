@@ -1,6 +1,7 @@
 """Build the first playable P01 slice using the existing gameplay object contract."""
 import copy
 import festival
+import approved_world
 import json
 import math
 import shutil
@@ -348,7 +349,26 @@ def build():
     style_neighborhood(district)
     style_market(district)
     style_sanctuary_props(district, source.getroot())
-    festival.build(district, scenery)
+    festival.build(district, scenery, harbor_stalls=False)
+    approved_world.apply(district, scenery, review)
+    scenery_root = Element("roblox",version="4")
+    scenery_root.append(scenery)
+    rekey(scenery_root,"ApprovedScenery")
+    ElementTree(scenery_root).write(ROOT / "assets/DistrictSceneryP01.rbxmx",encoding="utf8",xml_declaration=True)
+    # Previous festival decorations belong to the obsolete zone footprints.
+    festival_path = ROOT / "assets/Festival.rbxmx"
+    festival_root = parse(festival_path)
+    for group in festival_root.getroot().find("Item").findall("Item"):
+        label = name(group)
+        if label == "Harbor Lights":
+            approved_world.move(group, (730, -.43, 540))
+            for node in group.findall("Item"):
+                if name(node) in {"Skiff", "Mast", "Spinnaker"}:
+                    approved_world.move(node, (70, 0, 0))
+        elif label == "Lotus Terrace":
+            approved_world.move(group, (692, 1.5, 478))
+    rekey(festival_root.getroot(), "ApprovedFestival")
+    festival_root.write(festival_path, encoding="utf8", xml_declaration=True)
     rekey(source.getroot())
     indent(source)
     output = ROOT / "assets/AlleyDistrictP01.rbxmx"

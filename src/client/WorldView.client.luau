@@ -25,6 +25,34 @@ local look = looks.Sunny
 local transition: Tween?
 local particleToken = 0
 local cameraOffset = Vector3.new(0, 12, 0)
+local dayAmbient = Lighting.Ambient
+local lamps: {[MeshPart]: PointLight} = {}
+local dusk = 0
+local LAMP_BRIGHTNESS = 0.68
+
+local function lightLantern(part: Instance)
+    if part.Name ~= "Lantern" or not part:IsA("MeshPart") or lamps[part] then return end
+    local bulb = part:FindFirstChild("Lamp socket") or Instance.new("Attachment")
+    if not bulb:IsA("Attachment") then return end
+    bulb.Name = "Lamp socket"
+    bulb.Position = Vector3.new(0, part.Size.Y * 0.38, 0)
+    bulb.Parent = part
+    local glow = bulb:FindFirstChildOfClass("PointLight") or part:FindFirstChildOfClass("PointLight") or Instance.new("PointLight")
+    glow.Name = "Lantern Glow"
+    glow.Color = Color3.fromRGB(255, 216, 158)
+    glow.Range = 26
+    glow.Shadows = false
+    glow.Brightness = dusk * LAMP_BRIGHTNESS
+    glow.Enabled = dusk > 0
+    glow.Parent = bulb
+    lamps[part] = glow
+end
+
+workspace.DescendantAdded:Connect(lightLantern)
+workspace.DescendantRemoving:Connect(function(part)
+    if part:IsA("MeshPart") then lamps[part] = nil end
+end)
+for _, part in workspace:GetDescendants() do lightLantern(part) end
 
 local function aimParticles()
     local camera = workspace.CurrentCamera
@@ -82,8 +110,17 @@ while hud.Parent do
         local hour = WorldClock.clockTime(elapsed)
         Lighting.ClockTime = hour
         local sunlight = math.clamp((math.sin((hour - 6) * math.pi / 12) + 0.15) / 0.8, 0, 1)
-        Lighting.Brightness = (0.35 + sunlight * 1.15) * look.light
-        Lighting.OutdoorAmbient = Color3.fromRGB(70, 82, 113):Lerp(Color3.fromRGB(138, 143, 153), sunlight)
+        Lighting.Brightness = 0.72 + sunlight * (1.5 * look.light - 0.72)
+        Lighting.Ambient = Color3.fromRGB(91, 98, 124):Lerp(dayAmbient, sunlight)
+        Lighting.OutdoorAmbient = Color3.fromRGB(104, 118, 151):Lerp(Color3.fromRGB(138, 143, 153), sunlight)
+        local intensity = 1 - sunlight
+        if intensity ~= dusk then
+            dusk = intensity
+            for _, glow in lamps do
+                glow.Enabled = dusk > 0
+                glow.Brightness = dusk * LAMP_BRIGHTNESS
+            end
+        end
         local eventName = state:GetAttribute("ActiveEvent")
         local eventText = if eventName == "BloodMoon" then "Blood Moon · Rooftops"
             elseif eventName == "FishTruckSpill" then "Fish Truck Spill · Pier" else ""

@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='utf-8'?>
 <roblox version="4">
-  <Item class="Model" referent="Art2740">
+  <Item class="Model" referent="Art2694">
     <Properties>
       <string name="Name">Trading Plaza</string>
     </Properties>
-    <Item class="Part" referent="Art2741">
+    <Item class="Part" referent="Art2695">
       <Properties>
         <string name="Name">Market Courtyard</string>
         <Color3uint8 name="Color3uint8">4293444491</Color3uint8>
@@ -36,7 +36,7 @@
         <bool name="CanQuery">true</bool>
       </Properties>
     </Item>
-    <Item class="SpawnLocation" referent="Art2742">
+    <Item class="SpawnLocation" referent="Art2696">
       <Properties>
         <string name="Name">Plaza Entrance</string>
         <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -71,11 +71,11 @@
         <int name="Duration">0</int>
       </Properties>
     </Item>
-    <Item class="Model" referent="Art2743">
+    <Item class="Model" referent="Art2697">
       <Properties>
         <string name="Name">Gardens</string>
       </Properties>
-      <Item class="Part" referent="Art2744">
+      <Item class="Part" referent="Art2698">
         <Properties>
           <string name="Name">Round trim</string>
           <Color3uint8 name="Color3uint8">4292441940</Color3uint8>
@@ -106,7 +106,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2745">
+      <Item class="Part" referent="Art2699">
         <Properties>
           <string name="Name">Round trim</string>
           <Color3uint8 name="Color3uint8">4294963401</Color3uint8>
@@ -137,7 +137,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2746">
+      <Item class="Part" referent="Art2700">
         <Properties>
           <string name="Name">Round trim</string>
           <Color3uint8 name="Color3uint8">4285184856</Color3uint8>
@@ -168,7 +168,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2747">
+      <Item class="MeshPart" referent="Art2701">
         <Properties>
           <string name="Name">MapleGold</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -209,7 +209,7 @@
           </Content>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2748">
+      <Item class="MeshPart" referent="Art2702">
         <Properties>
           <string name="Name">Lotus</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -251,7 +251,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2749">
+      <Item class="MeshPart" referent="Art2703">
         <Properties>
           <string name="Name">Lotus</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -293,7 +293,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2750">
+      <Item class="MeshPart" referent="Art2704">
         <Properties>
           <string name="Name">Lotus</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -335,7 +335,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2751">
+      <Item class="MeshPart" referent="Art2705">
         <Properties>
           <string name="Name">Lotus</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -377,7 +377,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2752">
+      <Item class="MeshPart" referent="Art2706">
         <Properties>
           <string name="Name">Lotus</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -419,7 +419,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2753">
+      <Item class="Part" referent="Art2707">
         <Properties>
           <string name="Name">Round trim</string>
           <Color3uint8 name="Color3uint8">4292441940</Color3uint8>
@@ -450,7 +450,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2754">
+      <Item class="Part" referent="Art2708">
         <Properties>
           <string name="Name">Round trim</string>
           <Color3uint8 name="Color3uint8">4294963401</Color3uint8>
@@ -481,7 +481,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2755">
+      <Item class="Part" referent="Art2709">
         <Properties>
           <string name="Name">Round trim</string>
           <Color3uint8 name="Color3uint8">4285184856</Color3uint8>
@@ -512,7 +512,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2756">
+      <Item class="MeshPart" referent="Art2710">
         <Properties>
           <string name="Name">MapleGreen</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -553,7 +553,7 @@
           </Content>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2757">
+      <Item class="MeshPart" referent="Art2711">
         <Properties>
           <string name="Name">Lotus</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -595,7 +595,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2758">
+      <Item class="MeshPart" referent="Art2712">
         <Properties>
           <string name="Name">Lotus</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -637,7 +637,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2759">
+      <Item class="MeshPart" referent="Art2713">
         <Properties>
           <string name="Name">Lotus</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -679,7 +679,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2760">
+      <Item class="MeshPart" referent="Art2714">
         <Properties>
           <string name="Name">Lotus</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -721,7 +721,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2761">
+      <Item class="MeshPart" referent="Art2715">
         <Properties>
           <string name="Name">Lotus</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -763,7 +763,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2762">
+      <Item class="MeshPart" referent="Art2716">
         <Properties>
           <string name="Name">Bench</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -804,7 +804,7 @@
           </Content>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2763">
+      <Item class="MeshPart" referent="Art2717">
         <Properties>
           <string name="Name">Lantern</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -814,13 +814,13 @@
           <bool name="CanTouch">false</bool>
           <bool name="CanQuery">false</bool>
           <Vector3 name="size">
-            <X>1.2075001214231762</X>
-            <Y>6.805060569729123</Y>
-            <Z>1.140537198100771</Z>
+            <X>2.129297940643443</X>
+            <Y>12</Y>
+            <Z>2.0112159527411886</Z>
           </Vector3>
           <CoordinateFrame name="CFrame">
             <X>-117.000000</X>
-            <Y>4.402530</Y>
+            <Y>7.000000</Y>
             <Z>-103.000000</Z>
             <R00>1.000000</R00>
             <R01>-0.000000</R01>
@@ -845,7 +845,7 @@
           </Content>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2764">
+      <Item class="MeshPart" referent="Art2718">
         <Properties>
           <string name="Name">Lantern</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -855,13 +855,13 @@
           <bool name="CanTouch">false</bool>
           <bool name="CanQuery">false</bool>
           <Vector3 name="size">
-            <X>1.2075001214231762</X>
-            <Y>6.805060569729123</Y>
-            <Z>1.140537198100771</Z>
+            <X>2.129297940643443</X>
+            <Y>12</Y>
+            <Z>2.0112159527411886</Z>
           </Vector3>
           <CoordinateFrame name="CFrame">
             <X>-117.000000</X>
-            <Y>4.402530</Y>
+            <Y>7.000000</Y>
             <Z>-117.000000</Z>
             <R00>1.000000</R00>
             <R01>-0.000000</R01>
@@ -886,7 +886,7 @@
           </Content>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2765">
+      <Item class="Part" referent="Art2719">
         <Properties>
           <string name="Name">Round trim</string>
           <Color3uint8 name="Color3uint8">4292441940</Color3uint8>
@@ -917,7 +917,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2766">
+      <Item class="Part" referent="Art2720">
         <Properties>
           <string name="Name">Round trim</string>
           <Color3uint8 name="Color3uint8">4294963401</Color3uint8>
@@ -948,7 +948,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2767">
+      <Item class="Part" referent="Art2721">
         <Properties>
           <string name="Name">Round trim</string>
           <Color3uint8 name="Color3uint8">4285184856</Color3uint8>
@@ -979,7 +979,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2768">
+      <Item class="MeshPart" referent="Art2722">
         <Properties>
           <string name="Name">MapleGold</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -1020,7 +1020,7 @@
           </Content>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2769">
+      <Item class="MeshPart" referent="Art2723">
         <Properties>
           <string name="Name">Lotus</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -1062,7 +1062,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2770">
+      <Item class="MeshPart" referent="Art2724">
         <Properties>
           <string name="Name">Lotus</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -1104,7 +1104,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2771">
+      <Item class="MeshPart" referent="Art2725">
         <Properties>
           <string name="Name">Lotus</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -1146,7 +1146,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2772">
+      <Item class="MeshPart" referent="Art2726">
         <Properties>
           <string name="Name">Lotus</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -1188,7 +1188,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2773">
+      <Item class="MeshPart" referent="Art2727">
         <Properties>
           <string name="Name">Lotus</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -1230,7 +1230,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2774">
+      <Item class="Part" referent="Art2728">
         <Properties>
           <string name="Name">Round trim</string>
           <Color3uint8 name="Color3uint8">4292441940</Color3uint8>
@@ -1261,7 +1261,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2775">
+      <Item class="Part" referent="Art2729">
         <Properties>
           <string name="Name">Round trim</string>
           <Color3uint8 name="Color3uint8">4294963401</Color3uint8>
@@ -1292,7 +1292,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2776">
+      <Item class="Part" referent="Art2730">
         <Properties>
           <string name="Name">Round trim</string>
           <Color3uint8 name="Color3uint8">4285184856</Color3uint8>
@@ -1323,7 +1323,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2777">
+      <Item class="MeshPart" referent="Art2731">
         <Properties>
           <string name="Name">MapleGreen</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -1364,7 +1364,7 @@
           </Content>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2778">
+      <Item class="MeshPart" referent="Art2732">
         <Properties>
           <string name="Name">Lotus</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -1406,7 +1406,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2779">
+      <Item class="MeshPart" referent="Art2733">
         <Properties>
           <string name="Name">Lotus</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -1448,7 +1448,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2780">
+      <Item class="MeshPart" referent="Art2734">
         <Properties>
           <string name="Name">Lotus</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -1490,7 +1490,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2781">
+      <Item class="MeshPart" referent="Art2735">
         <Properties>
           <string name="Name">Lotus</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -1532,7 +1532,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2782">
+      <Item class="MeshPart" referent="Art2736">
         <Properties>
           <string name="Name">Lotus</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -1574,7 +1574,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2783">
+      <Item class="MeshPart" referent="Art2737">
         <Properties>
           <string name="Name">Bench</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -1615,7 +1615,7 @@
           </Content>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2784">
+      <Item class="MeshPart" referent="Art2738">
         <Properties>
           <string name="Name">Lantern</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -1625,13 +1625,13 @@
           <bool name="CanTouch">false</bool>
           <bool name="CanQuery">false</bool>
           <Vector3 name="size">
-            <X>1.2075001214231762</X>
-            <Y>6.805060569729123</Y>
-            <Z>1.140537198100771</Z>
+            <X>2.129297940643443</X>
+            <Y>12</Y>
+            <Z>2.0112159527411886</Z>
           </Vector3>
           <CoordinateFrame name="CFrame">
             <X>-73.000000</X>
-            <Y>4.402530</Y>
+            <Y>7.000000</Y>
             <Z>-103.000000</Z>
             <R00>1.000000</R00>
             <R01>-0.000000</R01>
@@ -1656,7 +1656,7 @@
           </Content>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2785">
+      <Item class="MeshPart" referent="Art2739">
         <Properties>
           <string name="Name">Lantern</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -1666,13 +1666,13 @@
           <bool name="CanTouch">false</bool>
           <bool name="CanQuery">false</bool>
           <Vector3 name="size">
-            <X>1.2075001214231762</X>
-            <Y>6.805060569729123</Y>
-            <Z>1.140537198100771</Z>
+            <X>2.129297940643443</X>
+            <Y>12</Y>
+            <Z>2.0112159527411886</Z>
           </Vector3>
           <CoordinateFrame name="CFrame">
             <X>-73.000000</X>
-            <Y>4.402530</Y>
+            <Y>7.000000</Y>
             <Z>-117.000000</Z>
             <R00>1.000000</R00>
             <R01>-0.000000</R01>
@@ -1698,11 +1698,11 @@
         </Properties>
       </Item>
     </Item>
-    <Item class="Model" referent="Art2786">
+    <Item class="Model" referent="Art2740">
       <Properties>
         <string name="Name">String Lights</string>
       </Properties>
-      <Item class="Part" referent="Art2787">
+      <Item class="Part" referent="Art2741">
         <Properties>
           <string name="Name">Festival pole</string>
           <Color3uint8 name="Color3uint8">4284630100</Color3uint8>
@@ -1733,7 +1733,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2788">
+      <Item class="Part" referent="Art2742">
         <Properties>
           <string name="Name">Round trim</string>
           <Color3uint8 name="Color3uint8">4294950708</Color3uint8>
@@ -1764,7 +1764,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2789">
+      <Item class="Part" referent="Art2743">
         <Properties>
           <string name="Name">Festival pole</string>
           <Color3uint8 name="Color3uint8">4284630100</Color3uint8>
@@ -1795,7 +1795,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2790">
+      <Item class="Part" referent="Art2744">
         <Properties>
           <string name="Name">Round trim</string>
           <Color3uint8 name="Color3uint8">4294950708</Color3uint8>
@@ -1826,7 +1826,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2791">
+      <Item class="Part" referent="Art2745">
         <Properties>
           <string name="Name">Cord</string>
           <Color3uint8 name="Color3uint8">4282726473</Color3uint8>
@@ -1857,7 +1857,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2792">
+      <Item class="Part" referent="Art2746">
         <Properties>
           <string name="Name">Cord</string>
           <Color3uint8 name="Color3uint8">4282726473</Color3uint8>
@@ -1888,7 +1888,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2793">
+      <Item class="Part" referent="Art2747">
         <Properties>
           <string name="Name">Paper lantern</string>
           <Color3uint8 name="Color3uint8">4293876040</Color3uint8>
@@ -1919,7 +1919,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2794">
+      <Item class="Part" referent="Art2748">
         <Properties>
           <string name="Name">Paper lantern</string>
           <Color3uint8 name="Color3uint8">4294950708</Color3uint8>
@@ -1950,7 +1950,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2795">
+      <Item class="Part" referent="Art2749">
         <Properties>
           <string name="Name">Paper lantern</string>
           <Color3uint8 name="Color3uint8">4279414695</Color3uint8>
@@ -1981,7 +1981,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2796">
+      <Item class="Part" referent="Art2750">
         <Properties>
           <string name="Name">Paper lantern</string>
           <Color3uint8 name="Color3uint8">4294603418</Color3uint8>
@@ -2012,7 +2012,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2797">
+      <Item class="Part" referent="Art2751">
         <Properties>
           <string name="Name">Paper lantern</string>
           <Color3uint8 name="Color3uint8">4294963401</Color3uint8>
@@ -2043,7 +2043,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2798">
+      <Item class="Part" referent="Art2752">
         <Properties>
           <string name="Name">Paper lantern</string>
           <Color3uint8 name="Color3uint8">4293876040</Color3uint8>
@@ -2074,7 +2074,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2799">
+      <Item class="Part" referent="Art2753">
         <Properties>
           <string name="Name">Paper lantern</string>
           <Color3uint8 name="Color3uint8">4294950708</Color3uint8>
@@ -2105,7 +2105,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2800">
+      <Item class="Part" referent="Art2754">
         <Properties>
           <string name="Name">Paper lantern</string>
           <Color3uint8 name="Color3uint8">4279414695</Color3uint8>
@@ -2136,7 +2136,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2801">
+      <Item class="Part" referent="Art2755">
         <Properties>
           <string name="Name">Paper lantern</string>
           <Color3uint8 name="Color3uint8">4294603418</Color3uint8>
@@ -2167,7 +2167,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2802">
+      <Item class="Part" referent="Art2756">
         <Properties>
           <string name="Name">Paper lantern</string>
           <Color3uint8 name="Color3uint8">4294963401</Color3uint8>
@@ -2198,7 +2198,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2803">
+      <Item class="Part" referent="Art2757">
         <Properties>
           <string name="Name">Paper lantern</string>
           <Color3uint8 name="Color3uint8">4293876040</Color3uint8>
@@ -2229,7 +2229,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2804">
+      <Item class="Part" referent="Art2758">
         <Properties>
           <string name="Name">Festival pole</string>
           <Color3uint8 name="Color3uint8">4284630100</Color3uint8>
@@ -2260,7 +2260,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2805">
+      <Item class="Part" referent="Art2759">
         <Properties>
           <string name="Name">Round trim</string>
           <Color3uint8 name="Color3uint8">4294950708</Color3uint8>
@@ -2291,7 +2291,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2806">
+      <Item class="Part" referent="Art2760">
         <Properties>
           <string name="Name">Festival pole</string>
           <Color3uint8 name="Color3uint8">4284630100</Color3uint8>
@@ -2322,7 +2322,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2807">
+      <Item class="Part" referent="Art2761">
         <Properties>
           <string name="Name">Round trim</string>
           <Color3uint8 name="Color3uint8">4294950708</Color3uint8>
@@ -2353,7 +2353,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2808">
+      <Item class="Part" referent="Art2762">
         <Properties>
           <string name="Name">Cord</string>
           <Color3uint8 name="Color3uint8">4282726473</Color3uint8>
@@ -2384,7 +2384,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2809">
+      <Item class="Part" referent="Art2763">
         <Properties>
           <string name="Name">Cord</string>
           <Color3uint8 name="Color3uint8">4282726473</Color3uint8>
@@ -2415,7 +2415,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2810">
+      <Item class="Part" referent="Art2764">
         <Properties>
           <string name="Name">Paper lantern</string>
           <Color3uint8 name="Color3uint8">4293876040</Color3uint8>
@@ -2446,7 +2446,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2811">
+      <Item class="Part" referent="Art2765">
         <Properties>
           <string name="Name">Paper lantern</string>
           <Color3uint8 name="Color3uint8">4294950708</Color3uint8>
@@ -2477,7 +2477,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2812">
+      <Item class="Part" referent="Art2766">
         <Properties>
           <string name="Name">Paper lantern</string>
           <Color3uint8 name="Color3uint8">4279414695</Color3uint8>
@@ -2508,7 +2508,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2813">
+      <Item class="Part" referent="Art2767">
         <Properties>
           <string name="Name">Paper lantern</string>
           <Color3uint8 name="Color3uint8">4294603418</Color3uint8>
@@ -2539,7 +2539,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2814">
+      <Item class="Part" referent="Art2768">
         <Properties>
           <string name="Name">Paper lantern</string>
           <Color3uint8 name="Color3uint8">4294963401</Color3uint8>
@@ -2570,7 +2570,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2815">
+      <Item class="Part" referent="Art2769">
         <Properties>
           <string name="Name">Paper lantern</string>
           <Color3uint8 name="Color3uint8">4293876040</Color3uint8>
@@ -2601,7 +2601,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2816">
+      <Item class="Part" referent="Art2770">
         <Properties>
           <string name="Name">Paper lantern</string>
           <Color3uint8 name="Color3uint8">4294950708</Color3uint8>
@@ -2632,7 +2632,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2817">
+      <Item class="Part" referent="Art2771">
         <Properties>
           <string name="Name">Paper lantern</string>
           <Color3uint8 name="Color3uint8">4279414695</Color3uint8>
@@ -2663,7 +2663,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2818">
+      <Item class="Part" referent="Art2772">
         <Properties>
           <string name="Name">Paper lantern</string>
           <Color3uint8 name="Color3uint8">4294603418</Color3uint8>
@@ -2694,7 +2694,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2819">
+      <Item class="Part" referent="Art2773">
         <Properties>
           <string name="Name">Paper lantern</string>
           <Color3uint8 name="Color3uint8">4294963401</Color3uint8>
@@ -2725,7 +2725,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2820">
+      <Item class="Part" referent="Art2774">
         <Properties>
           <string name="Name">Paper lantern</string>
           <Color3uint8 name="Color3uint8">4293876040</Color3uint8>
@@ -2757,11 +2757,11 @@
         </Properties>
       </Item>
     </Item>
-    <Item class="Model" referent="Art2821">
+    <Item class="Model" referent="Art2775">
       <Properties>
         <string name="Name">Coral Stall</string>
       </Properties>
-      <Item class="Part" referent="Art2822">
+      <Item class="Part" referent="Art2776">
         <Properties>
           <string name="Name">Trade Counter</string>
           <Color3uint8 name="Color3uint8">4282623636</Color3uint8>
@@ -2794,7 +2794,7 @@
           <bool name="CanQuery">true</bool>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2823">
+      <Item class="Part" referent="Art2777">
         <Properties>
           <string name="Name">Canopy</string>
           <Color3uint8 name="Color3uint8">4293029201</Color3uint8>
@@ -2825,7 +2825,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2824">
+      <Item class="Part" referent="Art2778">
         <Properties>
           <string name="Name">Canopy Post</string>
           <Color3uint8 name="Color3uint8">4285288518</Color3uint8>
@@ -2856,7 +2856,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2825">
+      <Item class="Part" referent="Art2779">
         <Properties>
           <string name="Name">Canopy Post</string>
           <Color3uint8 name="Color3uint8">4285288518</Color3uint8>
@@ -2887,7 +2887,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2826">
+      <Item class="MeshPart" referent="Art2780">
         <Properties>
           <string name="Name">Palm pot</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -2929,7 +2929,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2827">
+      <Item class="MeshPart" referent="Art2781">
         <Properties>
           <string name="Name">Planter</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -2970,7 +2970,7 @@
           </Content>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2828">
+      <Item class="MeshPart" referent="Art2782">
         <Properties>
           <string name="Name">Palm pot</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -3012,7 +3012,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2829">
+      <Item class="MeshPart" referent="Art2783">
         <Properties>
           <string name="Name">Planter</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -3053,7 +3053,7 @@
           </Content>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2830">
+      <Item class="Part" referent="Art2784">
         <Properties>
           <string name="Name">Striped canopy</string>
           <Color3uint8 name="Color3uint8">4293876040</Color3uint8>
@@ -3084,7 +3084,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2831">
+      <Item class="Part" referent="Art2785">
         <Properties>
           <string name="Name">Striped valance</string>
           <Color3uint8 name="Color3uint8">4293876040</Color3uint8>
@@ -3115,7 +3115,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2832">
+      <Item class="Part" referent="Art2786">
         <Properties>
           <string name="Name">Striped canopy</string>
           <Color3uint8 name="Color3uint8">4294963401</Color3uint8>
@@ -3146,7 +3146,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2833">
+      <Item class="Part" referent="Art2787">
         <Properties>
           <string name="Name">Striped valance</string>
           <Color3uint8 name="Color3uint8">4294963401</Color3uint8>
@@ -3177,7 +3177,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2834">
+      <Item class="Part" referent="Art2788">
         <Properties>
           <string name="Name">Striped canopy</string>
           <Color3uint8 name="Color3uint8">4293876040</Color3uint8>
@@ -3208,7 +3208,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2835">
+      <Item class="Part" referent="Art2789">
         <Properties>
           <string name="Name">Striped valance</string>
           <Color3uint8 name="Color3uint8">4293876040</Color3uint8>
@@ -3239,7 +3239,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2836">
+      <Item class="Part" referent="Art2790">
         <Properties>
           <string name="Name">Striped canopy</string>
           <Color3uint8 name="Color3uint8">4294963401</Color3uint8>
@@ -3270,7 +3270,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2837">
+      <Item class="Part" referent="Art2791">
         <Properties>
           <string name="Name">Striped valance</string>
           <Color3uint8 name="Color3uint8">4294963401</Color3uint8>
@@ -3301,7 +3301,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2838">
+      <Item class="Part" referent="Art2792">
         <Properties>
           <string name="Name">Striped canopy</string>
           <Color3uint8 name="Color3uint8">4293876040</Color3uint8>
@@ -3332,7 +3332,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2839">
+      <Item class="Part" referent="Art2793">
         <Properties>
           <string name="Name">Striped valance</string>
           <Color3uint8 name="Color3uint8">4293876040</Color3uint8>
@@ -3363,7 +3363,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2840">
+      <Item class="Part" referent="Art2794">
         <Properties>
           <string name="Name">Striped canopy</string>
           <Color3uint8 name="Color3uint8">4294963401</Color3uint8>
@@ -3394,7 +3394,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2841">
+      <Item class="Part" referent="Art2795">
         <Properties>
           <string name="Name">Striped valance</string>
           <Color3uint8 name="Color3uint8">4294963401</Color3uint8>
@@ -3425,7 +3425,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2842">
+      <Item class="Part" referent="Art2796">
         <Properties>
           <string name="Name">Striped canopy</string>
           <Color3uint8 name="Color3uint8">4293876040</Color3uint8>
@@ -3456,7 +3456,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2843">
+      <Item class="Part" referent="Art2797">
         <Properties>
           <string name="Name">Striped valance</string>
           <Color3uint8 name="Color3uint8">4293876040</Color3uint8>
@@ -3487,7 +3487,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2844">
+      <Item class="MeshPart" referent="Art2798">
         <Properties>
           <string name="Name">Lotus</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -3529,7 +3529,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2845">
+      <Item class="MeshPart" referent="Art2799">
         <Properties>
           <string name="Name">Lotus</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -3571,7 +3571,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2846">
+      <Item class="MeshPart" referent="Art2800">
         <Properties>
           <string name="Name">Lotus</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -3614,11 +3614,11 @@
         </Properties>
       </Item>
     </Item>
-    <Item class="Model" referent="Art2847">
+    <Item class="Model" referent="Art2801">
       <Properties>
         <string name="Name">Teal Stall</string>
       </Properties>
-      <Item class="Part" referent="Art2848">
+      <Item class="Part" referent="Art2802">
         <Properties>
           <string name="Name">Trade Counter</string>
           <Color3uint8 name="Color3uint8">4282623636</Color3uint8>
@@ -3651,7 +3651,7 @@
           <bool name="CanQuery">true</bool>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2849">
+      <Item class="Part" referent="Art2803">
         <Properties>
           <string name="Name">Canopy</string>
           <Color3uint8 name="Color3uint8">4293029201</Color3uint8>
@@ -3682,7 +3682,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2850">
+      <Item class="Part" referent="Art2804">
         <Properties>
           <string name="Name">Canopy Post</string>
           <Color3uint8 name="Color3uint8">4285288518</Color3uint8>
@@ -3713,7 +3713,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2851">
+      <Item class="Part" referent="Art2805">
         <Properties>
           <string name="Name">Canopy Post</string>
           <Color3uint8 name="Color3uint8">4285288518</Color3uint8>
@@ -3744,7 +3744,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2852">
+      <Item class="MeshPart" referent="Art2806">
         <Properties>
           <string name="Name">Palm pot</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -3786,7 +3786,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2853">
+      <Item class="MeshPart" referent="Art2807">
         <Properties>
           <string name="Name">Planter</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -3827,7 +3827,7 @@
           </Content>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2854">
+      <Item class="MeshPart" referent="Art2808">
         <Properties>
           <string name="Name">Palm pot</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -3869,7 +3869,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2855">
+      <Item class="MeshPart" referent="Art2809">
         <Properties>
           <string name="Name">Planter</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -3910,7 +3910,7 @@
           </Content>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2856">
+      <Item class="Part" referent="Art2810">
         <Properties>
           <string name="Name">Striped canopy</string>
           <Color3uint8 name="Color3uint8">4279414695</Color3uint8>
@@ -3941,7 +3941,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2857">
+      <Item class="Part" referent="Art2811">
         <Properties>
           <string name="Name">Striped valance</string>
           <Color3uint8 name="Color3uint8">4279414695</Color3uint8>
@@ -3972,7 +3972,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2858">
+      <Item class="Part" referent="Art2812">
         <Properties>
           <string name="Name">Striped canopy</string>
           <Color3uint8 name="Color3uint8">4294963401</Color3uint8>
@@ -4003,7 +4003,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2859">
+      <Item class="Part" referent="Art2813">
         <Properties>
           <string name="Name">Striped valance</string>
           <Color3uint8 name="Color3uint8">4294963401</Color3uint8>
@@ -4034,7 +4034,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2860">
+      <Item class="Part" referent="Art2814">
         <Properties>
           <string name="Name">Striped canopy</string>
           <Color3uint8 name="Color3uint8">4279414695</Color3uint8>
@@ -4065,7 +4065,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2861">
+      <Item class="Part" referent="Art2815">
         <Properties>
           <string name="Name">Striped valance</string>
           <Color3uint8 name="Color3uint8">4279414695</Color3uint8>
@@ -4096,7 +4096,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2862">
+      <Item class="Part" referent="Art2816">
         <Properties>
           <string name="Name">Striped canopy</string>
           <Color3uint8 name="Color3uint8">4294963401</Color3uint8>
@@ -4127,7 +4127,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2863">
+      <Item class="Part" referent="Art2817">
         <Properties>
           <string name="Name">Striped valance</string>
           <Color3uint8 name="Color3uint8">4294963401</Color3uint8>
@@ -4158,7 +4158,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2864">
+      <Item class="Part" referent="Art2818">
         <Properties>
           <string name="Name">Striped canopy</string>
           <Color3uint8 name="Color3uint8">4279414695</Color3uint8>
@@ -4189,7 +4189,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2865">
+      <Item class="Part" referent="Art2819">
         <Properties>
           <string name="Name">Striped valance</string>
           <Color3uint8 name="Color3uint8">4279414695</Color3uint8>
@@ -4220,7 +4220,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2866">
+      <Item class="Part" referent="Art2820">
         <Properties>
           <string name="Name">Striped canopy</string>
           <Color3uint8 name="Color3uint8">4294963401</Color3uint8>
@@ -4251,7 +4251,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2867">
+      <Item class="Part" referent="Art2821">
         <Properties>
           <string name="Name">Striped valance</string>
           <Color3uint8 name="Color3uint8">4294963401</Color3uint8>
@@ -4282,7 +4282,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2868">
+      <Item class="Part" referent="Art2822">
         <Properties>
           <string name="Name">Striped canopy</string>
           <Color3uint8 name="Color3uint8">4279414695</Color3uint8>
@@ -4313,7 +4313,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2869">
+      <Item class="Part" referent="Art2823">
         <Properties>
           <string name="Name">Striped valance</string>
           <Color3uint8 name="Color3uint8">4279414695</Color3uint8>
@@ -4344,7 +4344,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2870">
+      <Item class="MeshPart" referent="Art2824">
         <Properties>
           <string name="Name">Lotus</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -4386,7 +4386,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2871">
+      <Item class="MeshPart" referent="Art2825">
         <Properties>
           <string name="Name">Lotus</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -4428,7 +4428,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2872">
+      <Item class="MeshPart" referent="Art2826">
         <Properties>
           <string name="Name">Lotus</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -4471,11 +4471,11 @@
         </Properties>
       </Item>
     </Item>
-    <Item class="Model" referent="Art2873">
+    <Item class="Model" referent="Art2827">
       <Properties>
         <string name="Name">Paw Fountain</string>
       </Properties>
-      <Item class="Part" referent="Art2874">
+      <Item class="Part" referent="Art2828">
         <Properties>
           <string name="Name">Round trim</string>
           <Color3uint8 name="Color3uint8">4279414695</Color3uint8>
@@ -4506,7 +4506,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2875">
+      <Item class="Part" referent="Art2829">
         <Properties>
           <string name="Name">Round trim</string>
           <Color3uint8 name="Color3uint8">4294963401</Color3uint8>
@@ -4537,7 +4537,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2876">
+      <Item class="Part" referent="Art2830">
         <Properties>
           <string name="Name">Round trim</string>
           <Color3uint8 name="Color3uint8">4281454059</Color3uint8>
@@ -4568,7 +4568,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2877">
+      <Item class="Part" referent="Art2831">
         <Properties>
           <string name="Name">Round trim</string>
           <Color3uint8 name="Color3uint8">4279414695</Color3uint8>
@@ -4599,7 +4599,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2878">
+      <Item class="Part" referent="Art2832">
         <Properties>
           <string name="Name">Round trim</string>
           <Color3uint8 name="Color3uint8">4294950708</Color3uint8>
@@ -4630,7 +4630,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2879">
+      <Item class="Part" referent="Art2833">
         <Properties>
           <string name="Name">Round trim</string>
           <Color3uint8 name="Color3uint8">4281389789</Color3uint8>
@@ -4661,7 +4661,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2880">
+      <Item class="MeshPart" referent="Art2834">
         <Properties>
           <string name="Name">Lotus</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -4703,7 +4703,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2881">
+      <Item class="Part" referent="Art2835">
         <Properties>
           <string name="Name">Waterfall</string>
           <Color3uint8 name="Color3uint8">4284542959</Color3uint8>
@@ -4734,7 +4734,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="MeshPart" referent="Art2882">
+      <Item class="MeshPart" referent="Art2836">
         <Properties>
           <string name="Name">Lotus</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -4776,7 +4776,7 @@
           <bool name="DoubleSided">true</bool>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2883">
+      <Item class="Part" referent="Art2837">
         <Properties>
           <string name="Name">Waterfall</string>
           <Color3uint8 name="Color3uint8">4284542959</Color3uint8>
@@ -4807,7 +4807,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2884">
+      <Item class="Part" referent="Art2838">
         <Properties>
           <string name="Name">Paw medallion</string>
           <Color3uint8 name="Color3uint8">4294219310</Color3uint8>
@@ -4838,7 +4838,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2885">
+      <Item class="Part" referent="Art2839">
         <Properties>
           <string name="Name">Paw gold</string>
           <Color3uint8 name="Color3uint8">4294950708</Color3uint8>
@@ -4869,7 +4869,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2886">
+      <Item class="Part" referent="Art2840">
         <Properties>
           <string name="Name">Paw pad</string>
           <Color3uint8 name="Color3uint8">4286069031</Color3uint8>
@@ -4900,7 +4900,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2887">
+      <Item class="Part" referent="Art2841">
         <Properties>
           <string name="Name">Paw pad</string>
           <Color3uint8 name="Color3uint8">4286069031</Color3uint8>
@@ -4931,7 +4931,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2888">
+      <Item class="Part" referent="Art2842">
         <Properties>
           <string name="Name">Paw pad</string>
           <Color3uint8 name="Color3uint8">4286069031</Color3uint8>
@@ -4962,7 +4962,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2889">
+      <Item class="Part" referent="Art2843">
         <Properties>
           <string name="Name">Paw pad</string>
           <Color3uint8 name="Color3uint8">4286069031</Color3uint8>
@@ -4993,7 +4993,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2890">
+      <Item class="Part" referent="Art2844">
         <Properties>
           <string name="Name">Paw pad</string>
           <Color3uint8 name="Color3uint8">4286069031</Color3uint8>
@@ -5025,11 +5025,11 @@
         </Properties>
       </Item>
     </Item>
-    <Item class="Model" referent="Art2891">
+    <Item class="Model" referent="Art2845">
       <Properties>
         <string name="Name">Walkway</string>
       </Properties>
-      <Item class="Part" referent="Art2892">
+      <Item class="Part" referent="Art2846">
         <Properties>
           <string name="Name">Market tile</string>
           <Color3uint8 name="Color3uint8">4294958486</Color3uint8>
@@ -5060,7 +5060,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2893">
+      <Item class="Part" referent="Art2847">
         <Properties>
           <string name="Name">Market tile</string>
           <Color3uint8 name="Color3uint8">4294963392</Color3uint8>
@@ -5091,7 +5091,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2894">
+      <Item class="Part" referent="Art2848">
         <Properties>
           <string name="Name">Market tile</string>
           <Color3uint8 name="Color3uint8">4294958486</Color3uint8>
@@ -5122,7 +5122,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2895">
+      <Item class="Part" referent="Art2849">
         <Properties>
           <string name="Name">Market tile</string>
           <Color3uint8 name="Color3uint8">4294963392</Color3uint8>
@@ -5153,7 +5153,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2896">
+      <Item class="Part" referent="Art2850">
         <Properties>
           <string name="Name">Market tile</string>
           <Color3uint8 name="Color3uint8">4294958486</Color3uint8>
@@ -5184,7 +5184,7 @@
           </CoordinateFrame>
         </Properties>
       </Item>
-      <Item class="Part" referent="Art2897">
+      <Item class="Part" referent="Art2851">
         <Properties>
           <string name="Name">Market tile</string>
           <Color3uint8 name="Color3uint8">4294963392</Color3uint8>

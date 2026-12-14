@@ -3,37 +3,64 @@
   "tree": {
     "$className": "DataModel",
     "Lighting": {
-      "WorldAtmosphere": { "$path": "assets/WorldAtmosphere.rbxmx" }
+      "WorldAtmosphere": {
+        "$path": "assets/WorldAtmosphere.rbxmx"
+      }
     },
     "Players": {
-      "$properties": { "CharacterAutoLoads": false }
+      "$properties": {
+        "CharacterAutoLoads": false
+      }
     },
     "Workspace": {
-      "Trading Plaza": { "$path": "assets/TradingPlaza.rbxmx" },
+      "Trading Plaza": {
+        "$path": "assets/TradingPlaza.rbxmx"
+      },
       "Alley District": {
-        "$path": "assets/AlleyDistrict.rbxmx",
-        "Scenery": { "$path": "assets/DistrictScenery.rbxmx" }
+        "$path": "assets/AlleyDistrictP01.rbxmx",
+        "Scenery": {
+          "$path": "assets/DistrictSceneryP01.rbxmx"
+        }
+      },
+      "Festival": {
+        "$path": "assets/Festival.rbxmx"
       }
     },
     "StarterGui": {
-      "Sanctuary": { "$path": "assets/SanctuaryHud.rbxmx" }
+      "Sanctuary": {
+        "$path": "assets/SanctuaryHud.rbxmx"
+      }
     },
     "ReplicatedStorage": {
       "CatTemplates": {
         "$path": "assets/CatTemplates.rbxmx",
-        "Coats": { "$path": "assets/ApprovedCats.rbxmx" }
+        "Coats": {
+          "$path": "assets/ApprovedCats.rbxmx"
+        }
       },
-      "WorldState": { "$path": "assets/WorldState.rbxmx" },
-      "SanctuaryRemote": { "$className": "RemoteEvent" },
-      "Shared": { "$path": "src/shared" }
+      "WorldState": {
+        "$path": "assets/WorldState.rbxmx"
+      },
+      "SanctuaryRemote": {
+        "$className": "RemoteEvent"
+      },
+      "Shared": {
+        "$path": "src/shared"
+      }
     },
     "ServerScriptService": {
-      "Server": { "$path": "src/server" },
-      "ProfileStore": { "$path": "vendor/ProfileStore" }
+      "Server": {
+        "$path": "src/server"
+      },
+      "ProfileStore": {
+        "$path": "vendor/ProfileStore"
+      }
     },
     "StarterPlayer": {
       "StarterPlayerScripts": {
-        "Client": { "$path": "src/client" }
+        "Client": {
+          "$path": "src/client"
+        }
       }
     }
   }
