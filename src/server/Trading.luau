@@ -47,7 +47,8 @@ function Trading.start(
     local floor = Instance.new("Part")
     floor.Name = "Market Courtyard"
     floor.Size, floor.CFrame, floor.Anchored = Vector3.new(58, 1, 55), plazaCenter * CFrame.new(0, -3.5, 0), true
-    floor.Color, floor.Material = Color3.fromRGB(158, 118, 93), Enum.Material.Cobblestone
+    floor.Color, floor.Material = Color3.fromRGB(232, 195, 139), Enum.Material.Plastic
+    floor.TopSurface = Enum.SurfaceType.Studs
     floor.Parent = plaza
     local entrance = Instance.new("SpawnLocation")
     entrance.Name, entrance.Enabled, entrance.Neutral = "Plaza Entrance", dedicated, true
@@ -58,12 +59,14 @@ function Trading.start(
         local stand = Instance.new("Part")
         stand.Name, stand.Anchored = "Trade Counter", true
         stand.Size, stand.CFrame = Vector3.new(10, 2.6, 3.5), floor.CFrame * CFrame.new(x, 1.8, -8)
-        stand.Color, stand.Material = Color3.fromRGB(73, 112, 104), Enum.Material.WoodPlanks
+        stand.Color, stand.Material = Color3.fromRGB(67, 166, 148), Enum.Material.Plastic
+        stand.FrontSurface, stand.BackSurface = Enum.SurfaceType.Studs, Enum.SurfaceType.Studs
+        stand.TopSurface = Enum.SurfaceType.Smooth
         stand.Parent = plaza
         local canopy = Instance.new("Part")
         canopy.Name, canopy.Anchored, canopy.CanCollide = "Canopy", true, false
         canopy.Size, canopy.CFrame = Vector3.new(11, 0.3, 5), stand.CFrame * CFrame.new(0, 3.7, 0)
-        canopy.Color, canopy.Material = Color3.fromRGB(176, 105, 100), Enum.Material.Fabric
+        canopy.Color, canopy.Material = Color3.fromRGB(226, 109, 81), Enum.Material.Fabric
         canopy.Parent = plaza
         for _, offset in { -4.2, 4.2 } do
             local post = Instance.new("Part")

@@ -5,7 +5,7 @@ from pathlib import Path
 from xml.etree.ElementTree import SubElement
 
 from build_art import item, part, property_of, vector
-from district_style import name, prop, xyz
+from district_style import name, prop, xyz, stud_surface, paint
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'art/maps/neighborhood-v1'
@@ -68,14 +68,15 @@ def apply(district):
         c,s=math.cos(angle),math.sin(angle)
         for n in list(model.findall('Item')):
             if n.get('class') in {'Part','WedgePart','MeshPart'} and name(n)!='Pivot':model.remove(n)
-        wall,shutter=[('ddd0b4','607a67'),('c4ae9a','6d7d81'),('b9c1ac','737c66'),('b9c2bd','7b6960')][index%4]
+        wall,shutter=[('f5d294','48856b'),('efa881','587c91'),('b7d799','598060'),('9bcfca','995e48')][index%4]
 
         def p(label,position,dimensions,color,material='plastic',turn=0,roll=0,shape='block',solid=False):
             a,b,e=position
             return detail(model,label,(x+c*a+s*e,base+b,z-s*a+c*e),dimensions,color,material,yaw+turn,roll,shape,solid)
 
         p('Plaster walls',(0,h/2,0),(w,h,d),wall,'concrete',solid=True)
-        p('Brick foundation',(0,.7,0),(w+.25,1.4,d+.25),'a79178','brick',solid=True)
+        base_course=p('Brick foundation',(0,.7,0),(w+.25,1.4,d+.25),'b87c55',solid=True)
+        stud_surface(base_course,'Left','Right','Front','Back')
         p('Stone coping',(0,1.4,0),(w+.5,.22,d+.5),'c2bba5','concrete')
         for side in (-1,1):
             p('Corner stone',(side*(w/2-.18),h/2,d/2+.1),(.38,h,.28),'e5d8bd','concrete')
@@ -153,7 +154,16 @@ def apply(district):
     count=0
     for model in scenery.findall('Item'):
         asset=next((v.findtext('Properties/string[@name="Value"]') for v in model.findall('Item') if name(v)=='asset'),'')
-        if asset=='B01':townhouse(model,count);count+=1
+        if name(model)=='L-01 Ground and paths':
+            for patch in model.findall('Item'):
+                if patch.findtext('Properties/Color3uint8[@name="Color3uint8"]') == str(0xffa7bc8b):
+                    paint(patch,'98cc74')
+                    # These lawn triangles lie on their local X axis.
+                    stud_surface(patch,'Left','Right')
+            field=next(n for n in model.findall('Item') if name(n)=='Part 1')
+            paint(field,'e3cfa9')
+            stud_surface(field,'Top')
+        elif asset=='B01':townhouse(model,count);count+=1
         elif asset=='T01':
             trunk=next(n for n in model.findall('Item') if name(n)=='Part 1')
             x,y,z=xyz(trunk);ground=y-size(trunk)[1]/2

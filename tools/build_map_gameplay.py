@@ -1,5 +1,6 @@
 """Build the first playable P01 slice using the existing gameplay object contract."""
 import copy
+import festival
 import json
 import math
 import shutil
@@ -8,13 +9,14 @@ from pathlib import Path
 from xml.etree.ElementTree import Element, ElementTree, SubElement, indent, parse
 
 from build_art import item, part, property_of
-from district_style import apply as style_district
+from district_style import apply as style_district, stud_surface
 from neighborhood_style import apply as style_neighborhood
 from market_style import apply as style_market
 from sanctuary_props import apply as style_sanctuary_props
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "art/maps/gameplay-v1"
+SHELTER_COLOR = "eab97e"
 
 
 def studio_node(node):
@@ -24,7 +26,7 @@ def studio_node(node):
             "RequiresLineOfSight", "HoldDuration", "MaxActivationDistance", "KeyboardKeyCode", "GamepadKeyCode", "Exclusivity",
             "Face", "PixelsPerStud", "Text", "TextColor3", "BackgroundTransparency", "TextScaled", "Size", "Brightness", "Range",
             "MeshId", "TextureID", "ColorMap", "AlphaMode", "RenderFidelity", "CollisionFidelity", "Font", "LightInfluence", "SizingMode",
-            "Disabled", "Scale", "Offset", "UsePartColor"}
+            "Disabled", "Scale", "Offset", "UsePartColor", "FrontSurface", "BackSurface", "LeftSurface", "RightSurface"}
     props = {}
     for prop in node.find("Properties"):
         key = prop.get("name")
@@ -142,6 +144,27 @@ def style_scenery(parent):
 
 
 def style_shelter(visual):
+    # Thin exterior courses leave the collision walls and the doorway intact.
+    for wall in [n for n in visual.findall("Item") if name(n) == "Wall"]:
+        x,y,z = position(wall)
+        w,h,d = size_of(wall)
+        set_property(wall, "Color3uint8", "Color3uint8", int("ff"+SHELTER_COLOR,16))
+        band = min(2.8, h)
+        center_y = y - (h-band)/2
+        if w < d:
+            side = -1 if x < 57 else 1
+            center = (x+side*(w/2+.04), center_y, z)
+            size = (.08,band,d)
+            face = "Left" if side < 0 else "Right"
+        else:
+            side = -1 if z < 423 else 1
+            center = (x, center_y, z+side*(d/2+.04))
+            size = (w,band,.08)
+            face = "Front" if side < 0 else "Back"
+        panel = detail(visual, "Studded trim", center, size, "c28150")
+        for surface in ("TopSurface", "BottomSurface"):
+            set_property(panel, "token", surface, 0)
+        stud_surface(panel, face)
     roof = child(visual, "Part 7")
     # Replace the flat roof once; higher tiers add trim to this roof.
     x, y, z = position(roof)
@@ -230,6 +253,10 @@ def build():
     for model in alley.findall("Item"):
         code = next((value.findtext('Properties/string[@name="Value"]') for value in model.findall("Item") if name(value) == "asset"), "")
         instance = next((value.findtext('Properties/string[@name="Value"]') for value in model.findall("Item") if name(value) == "instance"), "")
+        if code in ("P01", "H01"):
+            lawn = child(model, "Part 1")
+            set_property(lawn, "Color3uint8", "Color3uint8", 0xff93c86e if code == "P01" else 0xff86bc66)
+            stud_surface(lawn, "Top")
         if code == "P01":
             if first_plot_id is None:
                 first_plot_id = instance
@@ -265,7 +292,7 @@ def build():
             control_position[1] += 2.4 if code == "B04" else .7 if code in ("F05", "F06") else 1.5
             if code == "B04":
                 control_position[2] += 8
-            hub = part(plot, target, control_position, (.2, .2, .2), "c3a77c", alpha=1)
+            hub = part(plot, target, control_position, (.2, .2, .2), SHELTER_COLOR if code=="B04" else "c3a77c", alpha=1)
             prompt = copy.deepcopy(next(n for n in child(original_plot, target).findall("Item") if n.get("class") == "ProximityPrompt"))
             hub.append(prompt)
             hub.append(rename(model, "Visual"))
@@ -321,6 +348,7 @@ def build():
     style_neighborhood(district)
     style_market(district)
     style_sanctuary_props(district, source.getroot())
+    festival.build(district, scenery)
     rekey(source.getroot())
     indent(source)
     output = ROOT / "assets/AlleyDistrictP01.rbxmx"
@@ -331,6 +359,8 @@ def build():
         json.dumps(market_nodes, separators=(",", ":")), encoding="utf8")
     project = json.loads((ROOT / "default.project.json").read_text())
     project["name"] = "Alley Cat Sanctuary - P01 Gameplay"
+    project["tree"]["Workspace"]["Festival"] = {"$path":"assets/Festival.rbxmx"}
+    project["tree"]["Workspace"]["Plaza Festival"] = {"$path":"assets/PlazaFestival.rbxmx"}
     project["tree"]["Workspace"]["Alley District"]["$path"] = "assets/AlleyDistrictP01.rbxmx"
     project["tree"]["Workspace"]["Alley District"]["Scenery"]["$path"] = "assets/DistrictSceneryP01.rbxmx"
     project["tree"].setdefault("ServerStorage", {})["Sanctuary Prop Masters"] = {"$path":"assets/SanctuaryPropMasters.rbxmx"}

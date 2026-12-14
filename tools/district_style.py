@@ -37,6 +37,12 @@ def paint(node, color, material=272):
     prop(node, "float", "Reflectance", 0)
 
 
+def stud_surface(node, *faces):
+    prop(node, "token", "Material", 256)  # Plastic
+    for face in faces:
+        prop(node, "token", face+"Surface", 3)  # Studs
+
+
 def piece(label, pos, size, color, shape="block", yaw=0, roll=0):
     return dict(name=label, position=pos, size=size, color=color, shape=shape, yaw=yaw, roll=roll)
 
@@ -190,9 +196,11 @@ def apply(district):
                     prop(n,"token","Material",272)
 
     park, _ = item(relief,"Folder","City Park")
-    paint(child(district,"City Park"),"9eaf82",816)
+    lawn = child(district,"City Park")
+    paint(lawn,"89c96b")
+    stud_surface(lawn,"Top")
     paint(child(district,"Garden Path"),"d2c4a6")
-    paint(child(district,"Pond"),"81aeb0")
+    paint(child(district,"Pond"),"53bdc8")
     prop(child(district,"Pond"),"float","Transparency",0)
     for n in list(district.findall("Item")):
         if name(n) == "Tree Canopy":
@@ -235,8 +243,10 @@ def apply(district):
 
     town=child(district,"Old Town")
     cafe=child(town,"Café")
-    paint(cafe,"b98f75")
-    paint(child(town,"Cobblestone Square"),"b9b39e",816)
+    paint(cafe,"e7a473")
+    square = child(town,"Cobblestone Square")
+    paint(square,"dec69e")
+    stud_surface(square,"Top")
     paint(child(town,"Café Patio"),"d1c2a2")
     oldroof=child(town,"Café Roof")
     x,y,z=xyz(oldroof)
@@ -265,13 +275,14 @@ def apply(district):
         elif label=="Lamp":town.remove(n)
         elif label=="Table Base":paint(n,"536b62")
         elif label=="Brick Terrace":
-            paint(n,"b99a7d")
+            paint(n,"c98658")
+            stud_surface(n,"Left","Right")
             x,y,z=xyz(n)
             detail(town_details,"Terrace coping",(x,3.98,z),(2.5,.3,38.5),"decaab")
         elif label in {"Café Sign","Patio Table","Smoked Salmon Counter","Hidden Chest"}:paint(n,"a4805e")
     for x in (189,223):
         detail(town_details,"Cafe corner pier",(x,6,-137.7),(.6,10.8,.45),"e0c8a1")
-    detail(town_details,"Cafe plinth",(206,1,-137.72),(34.5,.55,.45),"8b9480")
+    stud_surface(detail(town_details,"Cafe plinth",(206,1,-137.72),(34.5,.55,.45),"bb774d"),"Front")
     detail(town_details,"Cafe door",(206,3.75,-137.85),(3.4,5.4,.25),"57766a")
     detail(town_details,"Door inset",(206,4.3,-138),(2.6,3.6,.12),"8aa69a")
     detail(town_details,"Door lintel",(206,6.6,-138),(4,.3,.5),"e0c8a1")
@@ -292,10 +303,12 @@ def apply(district):
     harbor=child(district,"Fisherman's Pier")
     dock,_=item(relief,"Folder","Fisherman's Pier")
     paint(child(harbor,"Pier Deck"),"947958")
-    paint(child(harbor,"Harbor Water"),"81adb0")
+    paint(child(harbor,"Harbor Water"),"45b8c6")
     prop(child(harbor,"Harbor Water"),"float","Transparency",0)
     for i in range(28):
-        detail(dock,"Deck board course",(330,.54,-181+i*2),(75.8,.08,1.9),"b7956e" if i%3 else "c1a17b")
+        board = detail(dock,"Deck board course",(330,.54,-181+i*2),(75.8,.08,1.9),"ce9964" if i%3 else "dbad77")
+        if i in (0,1,26,27):
+            stud_surface(board,"Top")
     for z in (-182,-126):
         detail(dock,"Dock fascia",(330,.05,z),(76.5,1.0,.38),"776a53")
     for z in (-180,-127):
@@ -320,14 +333,17 @@ def apply(district):
     # A wall below the deck gives the elevated space a readable building silhouette.
     detail(roof,"Mansion drum",(330,13.5,-260),(70,28,54),"c6b19a",solid=True)
     for x in (294.4,365.6):
-        detail(roof,"Roof parapet",(x,29.3,-260),(.65,1.6,55.2),"c4b596",solid=True)
+        stud_surface(detail(roof,"Roof parapet",(x,29.3,-260),(.65,1.6,55.2),"d79762",solid=True),"Left","Right")
         detail(roof,"Parapet coping",(x,30.15,-260),(.95,.22,55.7),"e3d0ad")
-    detail(roof,"North parapet",(330,29.3,-287.4),(71.2,1.6,.65),"c4b596",solid=True)
+    stud_surface(detail(roof,"North parapet",(330,29.3,-287.4),(71.2,1.6,.65),"d79762",solid=True),"Back")
     for x in (309,351):
-        detail(roof,"South parapet",(x,29.3,-232.5),(29,1.6,.65),"c4b596",solid=True)
+        stud_surface(detail(roof,"South parapet",(x,29.3,-232.5),(29,1.6,.65),"d79762",solid=True),"Front")
     for x in range(299,364,8):
         for z in (-277,-269,-261,-253,-245,-237):
-            detail(roof,"Terrace paver",(x,28.54,z),(7.8,.06,7.8),"cbbfa4" if (x+z)%3 else "d6c9ab")
+            edge = x in (299,363) or z in (-277,-237)
+            tile = detail(roof,"Terrace paver",(x,28.54,z),(7.8,.06,7.8),"e5b880" if edge else "f2dbaf")
+            if edge:
+                stud_surface(tile,"Top")
     for x in (304,320):
         for z in (-276,-261):
             detail(roof,"Pergola post",(x,32.3,z),(.42,7.6,.42),"8c9c88")
@@ -349,12 +365,13 @@ def apply(district):
                              (roof,child(rooftops,"Pier Return"),8)):
         portal(parent,hub,width,28.5 if parent is roof else .5)
 
-    for parent,hub,color in ((town_details,child(town,"Smoked Salmon Counter"),"9da994"),
-                             (dock,child(harbor,"Bluefin Tuna Counter"),"8da79b"),
-                             (roof,child(rooftops,"Golden Koi Counter"),"bac29b")):
+    for parent,hub,color in ((town_details,child(town,"Smoked Salmon Counter"),"85ba90"),
+                             (dock,child(harbor,"Bluefin Tuna Counter"),"49b3aa"),
+                             (roof,child(rooftops,"Golden Koi Counter"),"98c985")):
         x,y,z=xyz(hub)
         w,h,d=(float(hub.findtext(f'Properties/Vector3[@name="size"]/{k}')) for k in "XYZ")
         paint(hub,color)
+        stud_surface(hub,"Front","Back","Left","Right")
         detail(parent,"Counter top",(x,y+h/2+.1,z),(w+.3,.2,d+.3),"dfceb0")
         detail(parent,"Counter plinth",(x,y-h/2+.12,z),(w+.12,.24,d+.12),"6e8778")
         for dx in (-w*.3,0,w*.3):

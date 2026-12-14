@@ -24,6 +24,12 @@
         "Scenery": {
           "$path": "assets/DistrictSceneryP01.rbxmx"
         }
+      },
+      "Festival": {
+        "$path": "assets/Festival.rbxmx"
+      },
+      "Plaza Festival": {
+        "$path": "assets/PlazaFestival.rbxmx"
       }
     },
     "StarterGui": {
