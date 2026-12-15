@@ -5,7 +5,7 @@ local Activities = require("../src/server/Activities")
 
 local data = Sanctuary.newProfile()
 data.currencies.pawCoins = 4500000
-data.inventory.scrap = 530
+data.inventory.scrap = Sanctuary.upgradeScrap+90+140+250
 
 -- Upgrade Lv.1 -> Lv.5 and verify costs & caps
 assert(Sanctuary.upgrade(data) == "Sanctuary upgraded to Level 2.")

@@ -59,6 +59,9 @@ end)
 
 local Interface = require(script.Parent.Interface)
 local ui = Interface.mount(gui)
+local Feedback = require(script.Parent.GameFeedback)
+Feedback.mount(gui)
+local updateOnboarding = require(script.Parent.Onboarding).start(ui,remote)
 local updateResources = require(script.Parent.ResourceHud).mount(gui)
 local updateIndex = require(script.Parent.CatIndex).mount(ui,claimIndex)
 require(script.Parent.GameMenu).start(gui, remote, ui)
@@ -99,6 +102,9 @@ local function showFeedback(message: string)
     rosterFeedback.Text = message
     rosterFeedback.Visible = true
     feedbackUntil = os.clock() + 4
+    local lower=string.lower(message)
+    if lower:find("not ",1,true) or lower:find("out of",1,true) or lower:find("is full",1,true) or lower:find("needs ",1,true)
+        or lower:find("please",1,true) or lower:find("walk to",1,true) then Feedback.play("error") end
 end
 
 local function setRoster(open: boolean)
@@ -154,6 +160,7 @@ type Status = {
     coins: number, catnip: number?, sardines: number, mackerel: number, salmon: number, tuna: number?, koi: number?,
     foodSeconds: number, scrap: number, tier: number, park: boolean, oldTown: boolean, pier: boolean?, rooftops: boolean?,
     selectedBait: string, bowls: { Bowl }, offlineCoins: number, offlineSeconds: number,
+    journey: string?, crewCount: number?, upgradeCoins: number?, upgradeScrap: number?, parkCoins: number?,
 }
 
 local currentRoster: RosterView? = nil
@@ -303,6 +310,26 @@ local previousPage = Interface.button(pages,"< Previous",function() page=math.ma
 previousPage.Size = UDim2.new(.25,0,1,0)
 local nextPage = Interface.button(pages,"Next >",function() page+=1;if currentRoster then showRoster(currentRoster) end end)
 nextPage.Size, nextPage.Position = UDim2.new(.25,0,1,0), UDim2.fromScale(.75,0)
+local searchOpen = false
+local searchToggle=Interface.button(ui.windows.Cats,"Find",function()
+    searchOpen=not searchOpen
+    gui:SetAttribute("RosterSearchOpen",searchOpen)
+end)
+searchToggle.Name,searchToggle.Size,searchToggle.Position="Find cats",UDim2.fromOffset(58,36),UDim2.new(1,-112,0,4)
+local function fitRoster()
+    local compact=gui.AbsoluteSize.X<1000 or gui.AbsoluteSize.Y<540
+    searchToggle.Visible=compact
+    search.Visible=not compact or searchOpen
+    tools.Size=UDim2.new(1,0,0,if compact then (if searchOpen then 74 else 32) else 96)
+    search.Size=UDim2.new(1,0,0,if compact then 36 else 44)
+    filters.Position=UDim2.fromOffset(0,if compact then (if searchOpen then 42 else 0) else 52)
+    filters.Size=UDim2.new(1,0,0,if compact then 32 else 44)
+    counts.TextSize=if compact then 13 else 17
+    ui.roster.UIListLayout.Padding=UDim.new(0,if compact then 5 else 10)
+end
+gui:GetAttributeChangedSignal("RosterSearchOpen"):Connect(fitRoster)
+gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitRoster)
+fitRoster()
 
 type FishView = { id: string, starts: number, ends: number, target: number, window: number }
 type TameView = { id: string, starts: number, ends: number, breed: string, width: number }
@@ -441,6 +468,16 @@ remote.OnClientEvent:Connect(function(kind, payload)
             else "Food bowl empty  •  Crew earns half"
         bowls = data.bowls
         renderLure()
+        updateOnboarding(data)
+    elseif kind == "CatCaught" then
+        Feedback.caught(payload)
+    elseif kind == "JourneyReward" then
+        showFeedback(payload.name.."  •  +"..payload.coins.." Paw Coins  +"..payload.scrap.." Scrap")
+        Feedback.play("reward")
+    elseif kind == "RareCatCaught" then
+        if payload.playerId ~= Players.LocalPlayer.UserId then
+            showFeedback(payload.player.." found "..payload.breed.."!")
+        end
     elseif kind == "Roster" then
         updateIndex(payload)
         showRoster(payload)

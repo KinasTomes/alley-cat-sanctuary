@@ -7,7 +7,7 @@ docs = Path(__file__).resolve().parent / "docs"
 
 
 def rows(name, section):
-    part = (docs / (name + ".md")).read_text().split(section, 1)[1]
+    part = (docs / (name + ".md")).read_text(encoding="utf8").split(section, 1)[1]
     table = re.search(r"(?m)(?:^\|.*\n?)+", part)[0]
     return [[s.strip().replace("*", "") for s in line.strip("|").split("|")]
             for line in table.splitlines()[2:]]
@@ -48,6 +48,7 @@ upgrade = number(tiers[1][2])
 gate = number(zones[1][2])
 second = rates[0]*number(tiers[1][4])*number(tiers[1][6])/number(tiers[0][4])/number(tiers[0][6])
 out += ["", f"Z1 → Z2 cần {upgrade+gate:g} xu và {number(tiers[1][2].split('+')[1]):g} Scrap. Nếu dùng tốc độ trung bình cố định và bổ sung đủ Common ngay khi nâng nhà, phần tích xu mất {upgrade/rates[0]:.2f} + {gate/second:.2f} = {upgrade/rates[0]+gate/second:.2f} phút. Chưa tính thời gian bắt mèo, kiếm Scrap hoặc chi tiêu khác. Đây không phải kỳ vọng thời gian mở vùng.", "",
+        "Mô hình trên chưa trừ quà các mốc khởi đầu: tổng 850 xu + 30 Scrap. Cushion tốn 50 xu + 15 Scrap. Thực tế người chơi nhận quà theo từng bước, nên cần tính cả thứ tự nhận, cooldown và giá mồi trước khi suy ra thời gian mở khu.", "",
         "## Xác suất không có Mutation", "",
         "| Thời tiết | Ngày | Đêm | Blood Moon |", "|---|---:|---:|---:|"]
 rain,snow,gold,ghost = rows("progression","### C. Đột biến")[1:]
@@ -61,4 +62,4 @@ for luck in (1,8):
     k = 1 + .5*(luck-1)
     secret = wild[-1]*k/(sum(wild[:2])+k*sum(wild[2:]))
     out.append(f"- Luck ×{luck} cho Secret {secret:.3%} khi mọi bậc đều hợp lệ.")
-(docs/"balance.md").write_text("\n".join(out)+"\n")
+(docs/"balance.md").write_text("\n".join(out)+"\n", encoding="utf8")

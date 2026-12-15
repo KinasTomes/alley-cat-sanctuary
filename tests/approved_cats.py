@@ -38,7 +38,12 @@ class ApprovedCats(unittest.TestCase):
                 self.assertRegex(url,r'^rbxassetid://[1-9][0-9]+$')
             ids.add(mesh.findtext('Properties/Content[@name="MeshId"]/url'))
             bones=[n for n in mesh.iter("Item") if n.get("class")=="Bone"]
-            self.assertEqual({b.findtext('Properties/string[@name="Name"]') for b in bones},set(self.source["shared_bones"]))
+            names={b.findtext('Properties/string[@name="Name"]') for b in bones}
+            expected=set(self.source["shared_bones"])
+            if model.findtext('Properties/string[@name="Name"]')=="Chimera":
+                expected.update({"Wing_L_Base","Wing_L_Tip","Wing_R_Base","Wing_R_Tip"})
+                self.assertEqual(mesh.findtext('Properties/Content[@name="MeshId"]/url'),"rbxassetid://108178905975376")
+            self.assertEqual(names,expected)
             for bone in bones:
                 values=[float(n.text) for n in bone.find('Properties/CoordinateFrame[@name="CFrame"]')]
                 self.assertEqual(len(values),12)

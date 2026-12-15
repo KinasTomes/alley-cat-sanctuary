@@ -82,6 +82,19 @@ def roof_route(roof,lantern):
         target(post,(x,y+h/2,z))
         roof.append(post)
 
+def roof_lookouts(roof,masters):
+    # Keep the centre of each hunting/event pad clear; frame it with the approved kit.
+    for number,(x,y,z) in enumerate(((1191,42,101),(1197,42,201)),1):
+        group,_=item(roof,"Model",f"Roof garden lookout {number}")
+        for key,dx,dz in (("Bench",0,10),("Planter",-9,8),("Planter",9,8),("FishCrate",-10,-5)):
+            mesh=copy.deepcopy(masters[key])
+            dims=mesh.find('Properties/Vector3[@name="size"]')
+            for axis in "XYZ":dims.find(axis).text=str(float(dims.findtext(axis))*1.3)
+            height=float(dims.findtext("Y"))
+            target(mesh,(x+dx,y+height/2,z+dz))
+            prop(mesh,"bool","CanCollide","false")
+            group.append(mesh)
+
 def apply(district,scenery,review):
     old_mansion=copy.deepcopy(child(child(district,"District Relief"),"Mansion Rooftops"))
     trees={}
@@ -129,6 +142,7 @@ def apply(district,scenery,review):
     neighborhood(district,houses_only=houses+service)
     roof=child(visuals,"Mansion Rooftops")
     roof_route(roof,masters["Lantern"])
+    roof_lookouts(roof,masters)
     harbor_props(roof,masters,stalls_only=True)
     for deck in roof.findall("Item"):
         if not any(name(v)=="asset" and v.findtext('Properties/string[@name="Value"]')=="R01" for v in deck.findall("Item")):continue
@@ -283,6 +297,30 @@ def apply(district,scenery,review):
                 for side in (-1,1):
                     part(station,"Flap",(px+side*1.5,2.9,pz),(.9,.12,2),"d4a76c","wood",roll=side*22)
             pivot=part(station,"Reveal Origin",(px,1,pz),(.1,.1,.1),"ffffff",alpha=1)
+    # One authored sanctuary kit, reused at all twelve approved plot centres.
+    plots=child(district,"Plots")
+    first=child(plots,"Plot 1")
+    # Face into the plot so the first highlighted bowl is in the initial camera view.
+    spawn=child(first,"Sanctuary Spawn")
+    sx,_,sz=xyz(spawn)
+    bx,_,bz=xyz(child(first,"Lure Bowl"))
+    length=math.hypot(bx-sx,bz-sz)
+    look_x,look_z=(bx-sx)/length,(bz-sz)/length
+    cf=spawn.find('Properties/CoordinateFrame[@name="CFrame"]')
+    for key,value in {"R00":-look_z,"R01":0,"R02":-look_x,"R10":0,"R11":1,"R12":0,"R20":look_x,"R21":0,"R22":-look_z}.items():cf.find(key).text=str(value)
+    # A carton ten studs away can steal the bowl's E prompt from a new player.
+    carton=child(first,"Cardboard Pile")
+    control=next(n for n in carton.findall("Item") if n.get("class")=="ProximityPrompt")
+    prop(control,"float","MaxActivationDistance",5)
+    centres=[]
+    for model in child(review,"The Alley").findall("Item"):
+        if " P01 " in name(model):centres.append(xyz(child(model,"Pivot")))
+    assert len(centres)==12
+    for index,(px,py,pz) in enumerate(centres[1:],2):
+        clone=copy.deepcopy(first)
+        prop(clone,"string","Name",f"Plot {index}")
+        move(clone,(px-44,py,pz-436))
+        plots.append(clone)
     # Pool light at the bowls, the shopfronts, and the outer piers.
     lights,_=item(district,"Model","Path lighting")
     for x,y,z in [(23,.6,428),(49,.8,440),(264,0,351),(386,.155,381),
@@ -292,6 +330,12 @@ def apply(district,scenery,review):
         h=float(lamp.findtext('Properties/Vector3[@name="size"]/Y'))
         target(lamp,(x,y+h/2,z))
         lights.append(lamp)
+    for px,py,pz in centres[1:]:
+        for lx,ly,lz in [(23,.6,428),(49,.8,440)]:
+            lamp=copy.deepcopy(masters["Lantern"])
+            h=float(lamp.findtext('Properties/Vector3[@name="size"]/Y'))
+            target(lamp,(px-44+lx,ly+h/2,pz-436+lz))
+            lights.append(lamp)
     lamps(district,masters["Lantern"])
     nodes=list(district.iter("Item"))
     ids={id(n):f"World_{i}" for i,n in enumerate(nodes)}

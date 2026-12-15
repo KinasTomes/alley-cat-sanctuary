@@ -3,6 +3,7 @@
 local templates = game:GetService("ReplicatedStorage"):WaitForChild("CatTemplates")
 local polished = templates:WaitForChild("Coats")
 local CatModel = {}
+local eyeAnchors = require(script.Parent.EyeAnchors)
 
 function CatModel.create(breed: string, scale: number, trait: string?, mutation: string?, collar: boolean?): Model
     local template = (polished:FindFirstChild(breed) or polished:WaitForChild("Tabby")) :: Model
@@ -16,13 +17,22 @@ function CatModel.create(breed: string, scale: number, trait: string?, mutation:
             body.Size = Vector3.new(body.Size.X * 1.35, body.Size.Y, body.Size.Z * 1.1)
         end
     elseif trait == "OddEyed" then
-        -- shortcut: painted eyes need an alternate coat for this trait; add it with the next coat upload.
-        local eyeIndex = 0
-        for _, part in model:GetDescendants() do
-            if part:IsA("BasePart") and part.Name == "Eye" then
-                eyeIndex += 1
-                part.Material = Enum.Material.Neon
-                part.Color = if eyeIndex == 1 then Color3.fromRGB(92, 224, 255) else Color3.fromRGB(255, 212, 76)
+        local body = model:FindFirstChild("Body")
+        if body and body:IsA("BasePart") then
+            for side, anchor in eyeAnchors[breed] or eyeAnchors.Tabby do
+                local color = if side == 1 then Color3.fromRGB(50,174,224) else Color3.fromRGB(227,171,51)
+                local p = Instance.new("Part")
+                p.Name, p.Size = "Odd Eye", Vector3.new(.30,.36,.035) * scale
+                p.CFrame = body.CFrame * CFrame.new((anchor + Vector3.new(if side==1 then -.055 else .020,-.060,-.029)) * scale)
+                p.Color, p.Material, p.Transparency = color, Enum.Material.SmoothPlastic, .52
+                p.Anchored, p.CanCollide, p.CanTouch, p.CanQuery = true, false, false, false
+                p.CastShadow, p.Parent = false, model
+                -- Ball Parts clamp their visible radius; a sphere mesh preserves the flat oval.
+                local lens = Instance.new("SpecialMesh")
+                lens.MeshType, lens.Parent = Enum.MeshType.Sphere, p
+                local glow = Instance.new("PointLight")
+                glow.Color, glow.Brightness, glow.Range, glow.Shadows = color, .18, 1.2, false
+                glow.Parent = p
             end
         end
     elseif trait == "MidasPaw" then

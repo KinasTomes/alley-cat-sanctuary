@@ -64,6 +64,7 @@ type Session = {
     lastThrottleNotice: number,
     selectedBait: Sanctuary.Bait,
     playtest: { startedAt: number, marks: { [string]: boolean } }?,
+    knownCats: { [string]: boolean },
 }
 local sessions: { [Player]: Session } = {}
 local slots: { [number]: boolean } = {}
@@ -115,6 +116,12 @@ local function syncLures(session: Session)
             bowl:SetAttribute("LureDeadline",if lure then lure.readyAt else nil)
             bowl:SetAttribute("LureEnabled",slot <= Sanctuary.tier(session.profile.Data).bowls)
             bowl:SetAttribute("LureBreed",if lure and workspace:GetServerTimeNow() >= lure.readyAt then lure.result.breedId else nil)
+            local ready = lure and workspace:GetServerTimeNow() >= lure.readyAt
+            bowl:SetAttribute("LureScale",if ready then Sanctuary.catScale(lure.result.weight) else nil)
+            bowl:SetAttribute("LureTrait",if ready then lure.result.trait else nil)
+            bowl:SetAttribute("LureMutation",if ready then lure.result.mutation else nil)
+            bowl:SetAttribute("LureWeight",if ready then lure.result.weight else nil)
+            bowl:SetAttribute("LureRarity",if ready then Sanctuary.breedRarity(lure.result.breedId) else nil)
         end
     end
 end
@@ -122,6 +129,23 @@ end
 local function status(player: Player, session: Session)
     syncLures(session)
     local data = session.profile.Data
+    local currentCats: { [string]: boolean } = {}
+    for uid, cat in data.cats do
+        currentCats[uid] = true
+        if not session.knownCats[uid] then
+            local rarity = Sanctuary.breedRarity(cat.breedId)
+            remote:FireClient(player, "CatCaught", {
+                breed = cat.breedId, name = Sanctuary.breedName(cat.breedId), weight = cat.weight,
+                scale = Sanctuary.catScale(cat.weight), trait = cat.trait, traitName = Sanctuary.traitName(cat.trait), mutation = cat.mutation, rarity = rarity,
+            })
+            if rarity >= 5 then
+                remote:FireAllClients("RareCatCaught", {
+                    player = player.DisplayName, playerId = player.UserId, breed = Sanctuary.breedName(cat.breedId), rarity = rarity,
+                })
+            end
+        end
+    end
+    session.knownCats = currentCats
     local bowls = {}
     for slot = 1, Sanctuary.tier(data).bowls do
         local lure = data.sanctuary.lureBowls[tostring(slot)]
@@ -158,10 +182,18 @@ local function status(player: Player, session: Session)
         pier = data.unlockedZones.FishermansPier,
         rooftops = data.unlockedZones.MansionRooftops,
         bowls = bowls,
+        journey = Sanctuary.journey(data),
+        crewCount = #data.sanctuaryCrew,
+        upgradeCoins = Sanctuary.nextUpgrade(data) and Sanctuary.nextUpgrade(data).coins,
+        upgradeScrap = Sanctuary.nextUpgrade(data) and Sanctuary.nextUpgrade(data).scrap,
+        parkCoins = Sanctuary.parkCoins,
     })
 end
 
 local function snapshot(player: Player, session: Session, message: string?)
+    for _, reward in Sanctuary.claimJourneyRewards(session.profile.Data) do
+        remote:FireClient(player, "JourneyReward", reward)
+    end
     status(player, session)
     local data = session.profile.Data
     local playtest = session.playtest
@@ -224,7 +256,7 @@ local function applySquadMovement(player: Player, data: Sanctuary.PlayerData)
     local humanoid = character and character:FindFirstChildOfClass("Humanoid")
     if humanoid then
         local title = Sanctuary.indexProgress(data).title
-        humanoid.DisplayName = if title ~= "" then player.DisplayName .. " Ã‚Â· " .. title else player.DisplayName
+        humanoid.DisplayName = if title ~= "" then player.DisplayName .. " · " .. title else player.DisplayName
         humanoid.WalkSpeed = if Sanctuary.hasNimble(data) then 18.4 else 16
         humanoid.UseJumpPower = true
         humanoid.JumpPower = if Sanctuary.hasHighJumper(data) then 68 else 50
@@ -285,11 +317,11 @@ local function updatePlot(session: Session)
     local data = session.profile.Data
     local tier = Sanctuary.tier(data)
     local plot = assert(session.plot)
-    plot.food.ObjectText = string.format("Food Bowl Ã‚Â· %d Paw Coins", tier.refill)
+    plot.food.ObjectText = string.format("Food Bowl · %d Paw Coins", tier.refill)
     local upgrade = Sanctuary.nextUpgrade(data)
     plot.upgrade.Enabled = upgrade ~= nil
     if upgrade then
-        plot.upgrade.ObjectText = string.format("%s Ã‚Â· %d coins + %d Scrap", upgrade.name, upgrade.coins, upgrade.scrap)
+        plot.upgrade.ObjectText = string.format("%s · %d coins + %d Scrap", upgrade.name, upgrade.coins, upgrade.scrap)
     end
     showPlotLevel(plot, tier.bowls)
     if data.sanctuary.tier >= 5 then
@@ -536,7 +568,9 @@ local function load(player: Player)
         lastThrottleNotice = -math.huge,
         selectedBait = "DriedSardine",
         playtest = if studio and profile.SessionLoadCount == 1 then { startedAt = os.clock(), marks = {} } else nil,
+        knownCats = {},
     }
+    for uid in profile.Data.cats do session.knownCats[uid] = true end
     sessions[player] = session
     player:SetAttribute("SanctuaryOrigin", if plot then plot.origin else nil)
     player:SetAttribute("SanctuaryCrewOrigin", if plot then plot.crewOrigin else nil)
@@ -616,7 +650,9 @@ local function load(player: Player)
                 return
             end
             settle(session, os.time())
-            snapshot(player, session, action(profile.Data))
+            local message = action(profile.Data)
+            showCats(player, session)
+            snapshot(player, session, message)
         end)
         table.insert(plotConnections, connection)
     end

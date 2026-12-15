@@ -13,8 +13,8 @@ local TIERS = {
     { crew = 14, squad = 5, bowls = 4, buff = 160, refill = 120000 },
     { crew = 18, squad = 6, bowls = 5, buff = 200, refill = 800000 },
 }
-local UPGRADE_COINS, UPGRADE_SCRAP = 1500, 50
-local PARK_COINS = 2500
+local UPGRADE_COINS, UPGRADE_SCRAP = 350, 25
+local PARK_COINS = 650
 local OLD_TOWN_COINS, OLD_TOWN_BREEDS = 25000, 6
 local PIER_COINS = 250000
 local ROOFTOPS_COINS = 2500000
@@ -164,6 +164,7 @@ export type PlayerData = {
         settledAt: number, heaviestTenths: number,
         receipts: { [string]: boolean },
         goldCollar: boolean,
+        journeyRewards: { [string]: boolean }?,
         pendingTrade: PendingTrade?,
         listings: {[string]: Listing},
         purchase: Purchase?,
@@ -205,7 +206,7 @@ function Sanctuary.newProfile(): PlayerData
             MansionRooftops = false,
         },
         catIndex = { breeds = {}, mutations = {}, colossal = {}, claimed = {} },
-        meta = { coinRemainderUnits = 0, settledAt = 0, heaviestTenths = 0, receipts = {}, listings = {}, goldCollar = false, dailyCatnipDrops = { dayIndex = 0, count = 0 } },
+        meta = { coinRemainderUnits = 0, settledAt = 0, heaviestTenths = 0, receipts = {}, listings = {}, goldCollar = false, journeyRewards = {}, dailyCatnipDrops = { dayIndex = 0, count = 0 } },
     }
 end
 
@@ -224,6 +225,35 @@ end
 
 function Sanctuary.tier(data: PlayerData)
     return TIERS[data.sanctuary.tier]
+end
+
+-- Saved milestone flags make these starter rewards safe across Sync, rejoin and retries.
+function Sanctuary.claimJourneyRewards(data: PlayerData): { { id: string, name: string, coins: number, scrap: number } }
+    local claimed = data.meta.journeyRewards or {}
+    data.meta.journeyRewards = claimed
+    local rewards = {}
+    for _, step in {
+        {id="firstCat",name="First friend",done=next(data.catIndex.breeds)~=nil,coins=100,scrap=5},
+        {id="crew",name="A full little crew",done=#data.sanctuaryCrew>=4,coins=250,scrap=10},
+        {id="cushion",name="Make them comfortable",done=data.sanctuary.furniture["1"]==true,coins=150,scrap=10},
+        {id="hideout",name="A cozy home",done=data.sanctuary.tier>=2,coins=350,scrap=5},
+    } do
+        if step.done and not claimed[step.id] then
+            claimed[step.id] = true
+            data.currencies.pawCoins += step.coins
+            data.inventory.scrap += step.scrap
+            table.insert(rewards,{id=step.id,name=step.name,coins=step.coins,scrap=step.scrap})
+        end
+    end
+    return rewards
+end
+
+function Sanctuary.journey(data: PlayerData): string
+    if next(data.catIndex.breeds)==nil then return "firstCat" end
+    if not (data.meta.journeyRewards and data.meta.journeyRewards.crew) and #data.sanctuaryCrew<4 then return "crew" end
+    if not data.sanctuary.furniture["1"] then return "cushion" end
+    if data.sanctuary.tier<2 then return "hideout" end
+    return if data.unlockedZones.CityPark then "done" else "park"
 end
 
 function Sanctuary.nextUpgrade(data: PlayerData)

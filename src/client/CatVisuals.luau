@@ -6,6 +6,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local CatModel = require(ReplicatedStorage.Shared.CatModel)
+local Rarity = require(ReplicatedStorage.Shared.Rarity)
 
 local localPlayer = Players.LocalPlayer
 local folder = Instance.new("Folder")
@@ -32,11 +33,14 @@ local function update(player: Player, visuals: PlayerVisuals)
             for slot, cat in cats do
                 seen[cat.id] = true
                 local visual: Visual? = visuals.cats[cat.id]
-                if visual and visual.cat.collar ~= cat.collar then
+                if visual and (visual.cat.collar ~= cat.collar or visual.cat.breed ~= cat.breed
+                    or visual.cat.scale ~= cat.scale or visual.cat.trait ~= cat.trait
+                    or visual.cat.mutation ~= cat.mutation) then
                     if visual.model then visual.model:Destroy() end
                     visual = nil
                 end
                 if visual then
+                    visual.cat = cat
                     visual.slot, visual.squad = slot, team == "squad"
                 else
                     visuals.cats[cat.id] = { cat = cat, slot = slot, squad = team == "squad" }
@@ -82,10 +86,25 @@ local function updateWild(model: Instance)
     local id = model:GetAttribute("WildId")
     local zone = model:GetAttribute("WildZone")
     local hidden = id ~= nil and typeof(zone) == "number" and id == localPlayer:GetAttribute("ClaimedWildId" .. zone)
+    local body = model:FindFirstChild("Body")
+    if body and body:IsA("BasePart") and not body:FindFirstChild("Wild title") then
+        local rarity=Rarity[model:GetAttribute("Rarity") or 1]
+        local plate=Instance.new("BillboardGui")
+        plate.Name,plate.Size,plate.StudsOffsetWorldSpace="Wild title",UDim2.fromOffset(210,42),Vector3.new(0,2,0)
+        plate.MaxDistance,plate.AlwaysOnTop,plate.Parent=if (model:GetAttribute("Rarity") or 1)>=4 then 100 else 55,true,body
+        local text=Instance.new("TextLabel")
+        text.Size,text.BackgroundTransparency=UDim2.fromScale(1,1),1
+        text.Font,text.TextSize,text.TextWrapped=Enum.Font.FredokaOne,15,true
+        text.Text,text.TextColor3=(model:GetAttribute("BreedName") or model.Name).."\n"..rarity.name,rarity.color
+        text.Parent=plate
+        local stroke=Instance.new("UIStroke",text) stroke.Thickness=1.7
+    end
     for _, child in model:GetDescendants() do
         if child:IsA("BasePart") then
             child.LocalTransparencyModifier = if hidden then 1 else 0
         elseif child:IsA("ProximityPrompt") then
+            child.Enabled = not hidden
+        elseif child:IsA("BillboardGui") then
             child.Enabled = not hidden
         end
     end
@@ -119,14 +138,31 @@ RunService.RenderStepped:Connect(function(frameTime)
     local viewing = camera.CFrame.Position
     local localCharacter = localPlayer.Character
     local treasure = localPlayer:GetAttribute("TreasureSense") == true
-    if treasure and not chest then
+    if treasure and (not chest or not highlight or not highlight.Parent) then
         local district = workspace:FindFirstChild("Alley District")
         local town = district and district:FindFirstChild("Old Town")
         local target = town and town:FindFirstChild("Hidden Chest")
         if target and target:IsA("BasePart") then
             chest = target
-            local effect = target:FindFirstChild("Treasure Sense")
-            if effect and effect:IsA("Highlight") then highlight = effect end
+            local zones = district and district:FindFirstChild("Approved Zones")
+            local approvedTown = zones and zones:FindFirstChild("Old Town")
+            if approvedTown then
+                for _, model in approvedTown:GetChildren() do
+                    if model:IsA("Model") and model.Name:find(" E04 ",1,true) then
+                        local effect = Instance.new("Highlight")
+                        effect.Name = "Treasure Sense"
+                        effect.Adornee = model
+                        effect.FillColor = Color3.fromRGB(255,212,77)
+                        effect.FillTransparency = .68
+                        effect.OutlineColor = Color3.fromRGB(255,242,173)
+                        effect.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+                        effect.Enabled = false
+                        effect.Parent = model
+                        highlight = effect
+                        break
+                    end
+                end
+            end
         end
     end
     if chest and highlight then
@@ -177,10 +213,11 @@ RunService.RenderStepped:Connect(function(frameTime)
                             local relative = rest:ToObjectSpace(part.CFrame)
                             local inverse = (relative.X < 0) ~= (relative.Z < 0)
                             table.insert(selected, { part = part, rest = relative, swing = if inverse then -1 else 1 })
-                        elseif part:IsA("Bone") and (part.Name:match("^Front_Upper_") or part.Name:match("^Hind_Upper_") or part.Name == "Tail_01") then
+                        elseif part:IsA("Bone") and (part.Name:match("^Front_Upper_") or part.Name:match("^Hind_Upper_") or part.Name == "Tail_01" or part.Name:match("^Wing_.*_Base$")) then
                             local left = part.Name:sub(-2) == "_L"
                             local front = part.Name:match("^Front_") ~= nil
-                            table.insert(selected, { part = part, rest = part.CFrame, swing = if left == front then 1 else -1 })
+                            local wing = part.Name:match("^Wing_") ~= nil
+                            table.insert(selected, { part = part, rest = part.CFrame, swing = if wing then (if part.Name:find("_L_",1,true) then 1 else -1) elseif left == front then 1 else -1 })
                         end
                     end
                     visual.model, visual.pose = created, selected
@@ -195,8 +232,10 @@ RunService.RenderStepped:Connect(function(frameTime)
                 if pose then
                     for _, limb in pose do
                         local tail = limb.part.Name == "Tail Tip" or limb.part.Name == "Tail_01"
+                        local wing = limb.part.Name:match("^Wing_") ~= nil
                         local sway = math.sin(now * (if tail then 3 else 9) + visual.slot) * limb.swing
                         local offset = if tail then CFrame.Angles(0, sway * 0.18, 0)
+                            elseif wing then CFrame.Angles(0,0,math.sin(now*(if walking then 4 else 1.8)+visual.slot)*limb.swing*(if walking then .10 else .035))
                             elseif walking then CFrame.Angles(sway * 0.27, 0, 0) else CFrame.identity
                         if limb.part:IsA("Bone") then
                             limb.part.Transform = offset

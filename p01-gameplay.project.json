@@ -3,14 +3,15 @@
   "tree": {
     "$className": "DataModel",
     "Lighting": {
-      "WorldAtmosphere": {
-        "$path": "assets/WorldAtmosphere.rbxmx"
-      },
       "$properties": {
+        "Technology": "Voxel",
         "EnvironmentSpecularScale": 0,
         "EnvironmentDiffuseScale": 0,
         "ShadowSoftness": 0.35,
         "GlobalShadows": true
+      },
+      "WorldAtmosphere": {
+        "$path": "assets/WorldAtmosphere.rbxmx"
       }
     },
     "Players": {

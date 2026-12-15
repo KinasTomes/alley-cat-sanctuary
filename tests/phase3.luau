@@ -5,18 +5,19 @@ local Activities = require("../src/server/Activities")
 
 local data = Sanctuary.newProfile()
 data.currencies.pawCoins = 40000
-data.inventory.scrap = 139
+data.inventory.scrap = Sanctuary.upgradeScrap+89
+local firstCost=assert(Sanctuary.nextUpgrade(data)).coins+Sanctuary.parkCoins
 Sanctuary.upgrade(data)
 local _, park = Sanctuary.unlockPark(data)
 assert(data.sanctuary.tier == 2 and park)
 Sanctuary.upgrade(data)
-assert(data.sanctuary.tier == 2 and data.currencies.pawCoins == 36000)
+assert(data.sanctuary.tier == 2 and data.currencies.pawCoins == 40000-firstCost)
 data.inventory.scrap += 1
 Sanctuary.upgrade(data)
 Sanctuary.upgrade(data)
 local tier = Sanctuary.tier(data)
 assert(data.sanctuary.tier == 3 and tier.crew == 10 and tier.squad == 4 and tier.bowls == 3 and tier.buff == 135)
-assert(data.currencies.pawCoins == 26000 and data.inventory.scrap == 0)
+assert(data.currencies.pawCoins == 30000-firstCost and data.inventory.scrap == 0)
 print("PASS Lv.3 cost, limits and repeat purchase")
 
 data.inventory.bait.SmokedSalmon = 1
@@ -25,11 +26,11 @@ for _, breed in { "Tabby", "Tuxedo", "OrangeCat", "Siamese", "BritishShorthair" 
 end
 data.catIndex.breeds.Invalid = true
 local _, locked = Sanctuary.unlockOldTown(data)
-assert(not locked and data.currencies.pawCoins == 26000)
+assert(not locked and data.currencies.pawCoins == 30000-firstCost)
 data.catIndex.breeds.Persian = true
 local _, unlocked = Sanctuary.unlockOldTown(data)
 local _, revisited = Sanctuary.unlockOldTown(data)
-assert(unlocked and revisited and data.currencies.pawCoins == 1000)
+assert(unlocked and revisited and data.currencies.pawCoins == 5000-firstCost)
 print("PASS Old Town requires six real breeds and charges only once")
 
 local function high(_: number, max: number): number return max end

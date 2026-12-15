@@ -66,7 +66,7 @@ class MapGameplay(unittest.TestCase):
                 self.assertEqual(node.findtext('Properties/bool[@name="CanCollide"]') == "true", node in solids)
 
     def test_plot_supports_existing_interactions(self):
-        self.assertEqual(len(child(self.city, "Plots").findall("Item")), 1)
+        self.assertEqual(len(child(self.city, "Plots").findall("Item")), 12)
         for key in ("Cardboard Shelter", "Cardboard Pile", "Food Bowl", "Lure Bowl", "Lure Bowl 2", "Lure Bowl 3", "Lure Bowl 4", "Lure Bowl 5"):
             hub = child(self.plot, key)
             self.assertEqual(hub.get("class"), "Part")
@@ -79,6 +79,41 @@ class MapGameplay(unittest.TestCase):
         self.assertEqual({name(node) for node in child(self.plot, "Furniture").findall("Item")}, {"1", "2", "3", "4", "5"})
         for slot, asset in (("3", "F07"), ("5", "F09")):
             self.assertEqual(child(child(child(self.plot, "Furniture"), slot), "asset").findtext('Properties/string[@name="Value"]'), asset)
+
+    def test_twelve_plots_have_independent_spawns_prompts_and_primary_parts(self):
+        plots=child(self.city,"Plots").findall("Item")
+        spawns=[]
+        for plot in plots:
+            own={n.get("referent") for n in plot.iter("Item")}
+            self.assertTrue(all(ref.text in own | {"null","nil"} for ref in plot.iter("Ref")))
+            spawn=position(child(plot,"Sanctuary Spawn"))
+            spawns.append(spawn)
+            self.assertAlmostEqual(spawn[0],position(child(plot,"Pivot"))[0])
+            frame=child(plot,"Sanctuary Spawn").find('Properties/CoordinateFrame[@name="CFrame"]')
+            bowl=position(child(plot,"Lure Bowl"))
+            dx,dz=bowl[0]-spawn[0],bowl[2]-spawn[2]
+            facing=(-float(frame.findtext("R02"))*dx-float(frame.findtext("R22"))*dz)/math.hypot(dx,dz)
+            self.assertGreater(facing,.99)
+            for slot in range(1,6):
+                bowl=child(plot,"Lure Bowl"+(f" {slot}" if slot>1 else ""))
+                self.assertIsNotNone(child(bowl,"Lure Hideout"))
+            carton=child(plot,"Cardboard Pile")
+            prompt=next(n for n in carton.findall("Item") if n.get("class")=="ProximityPrompt")
+            radius=float(prompt.findtext('Properties/float[@name="MaxActivationDistance"]'))
+            self.assertLess(radius,math.dist(position(carton),position(child(plot,"Lure Bowl"))))
+        self.assertEqual(len(set(spawns)),12)
+        self.assertTrue(all(math.dist(a,b)>50 for i,a in enumerate(spawns) for b in spawns[i+1:]))
+
+    def test_roof_lookouts_reuse_meshes_and_leave_hunting_centres_clear(self):
+        roof=child(child(self.city,"Approved Zones"),"Mansion Rooftops")
+        for i,centre in enumerate(((1191,42,101),(1197,42,201)),1):
+            group=child(roof,f"Roof garden lookout {i}")
+            meshes=group.findall("Item")
+            self.assertEqual(len(meshes),4)
+            self.assertTrue(all(m.get("class")=="MeshPart" for m in meshes))
+            for mesh in meshes:
+                self.assertGreater(math.hypot(position(mesh)[0]-centre[0],position(mesh)[2]-centre[2]),8)
+                self.assertEqual(mesh.findtext('Properties/bool[@name="CanCollide"]'),"false")
 
     def test_prompt_keys_are_preserved(self):
         original = ET.parse(ROOT / "assets/AlleyDistrict.rbxmx").getroot().find("Item")

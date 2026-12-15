@@ -3,6 +3,8 @@
 local Interface = {}
 local Icons = require(script.Parent.Icons)
 local tweenService = game:GetService("TweenService")
+local Feedback = require(script.Parent.GameFeedback)
+local starterGui = game:GetService("StarterGui")
 local cream = Color3.new(1,1,1)
 local display = Font.fromEnum(Enum.Font.FredokaOne)
 Interface.display = display
@@ -35,7 +37,7 @@ local palettes = {
     Social = {accent="BF83FF", button="884ED0", hover="A264EE", icon="Social"},
 }
 local function tween(target: Instance, properties)
-    local motion = tweenService:Create(target,TweenInfo.new(.2,Enum.EasingStyle.Quart,Enum.EasingDirection.Out),properties)
+    local motion = tweenService:Create(target,TweenInfo.new(if Feedback.reducedMotion() then 0 else .2,Enum.EasingStyle.Quart,Enum.EasingDirection.Out),properties)
     motion:Play()
     return motion
 end
@@ -75,7 +77,7 @@ function Interface.button(parent: Instance, text: string, action: () -> ()): Tex
     button.TextWrapped, button.AutoButtonColor = true, false
     button:AddTag("SanctuaryButton")
     button.Parent = parent
-    button.Activated:Connect(action)
+    button.Activated:Connect(function() Feedback.play("click") action() end)
     return button
 end
 
@@ -182,6 +184,7 @@ function Interface.mount(gui: ScreenGui)
         else
             window.Visible = false
         end
+        if api.resize then api.resize(true) end
     end
     function api.open(name: string)
         local window = windows[name]
@@ -189,6 +192,7 @@ function Interface.mount(gui: ScreenGui)
         if active == name then api.close() return end
         api.close()
         active, shade.Visible = name, not drawers[name]
+        if api.resize then api.resize(true) end
         if shade.Visible then tween(blur,{Size=12}) end
         navButtons[name]:AddTag("ActiveNavigation")
         local goal = positions[name]
@@ -282,6 +286,13 @@ function Interface.mount(gui: ScreenGui)
     guide.TextColor3, guide.Font, guide.TextSize, guide.TextWrapped = cream, Enum.Font.BuilderSansBold, 16, true
     guide.Size, guide.AutomaticSize, guide.LayoutOrder = UDim2.new(1,0,0,46), Enum.AutomaticSize.Y, -1
     guide.Parent = careContent
+    guide.LayoutOrder = 75
+    careContent.FoodLabel.LayoutOrder = 70
+    careContent.BaitLabel.LayoutOrder = 1
+    for i=1,5 do
+        careContent["LureLabel"..i].LayoutOrder = 10+i*2
+        careContent["CollectButton"..i].LayoutOrder = 11+i*2
+    end
     local roster = panel["Cat Roster"]
     local catsWindow, catsContent = api.window("Cats")
     roster.Parent = catsContent
@@ -345,12 +356,37 @@ function Interface.mount(gui: ScreenGui)
     toastLimit.MaxSize, toastLimit.Parent = Vector2.new(580,150), feedback
     api.careContent, api.roster, api.feedback = careContent, roster, feedback
     api.catsContent = catsContent
+    local sound = Interface.button(careContent,"Sound · On",function()
+        Feedback.setMuted(not Feedback.muted)
+        careContent.SoundToggle.Text = if Feedback.muted then "Sound · Off" else "Sound · On"
+    end)
+    sound.Name,sound.LayoutOrder="SoundToggle",90
+    local effects = Interface.button(careContent,"Effects · Full",function()
+        Feedback.reduced = not Feedback.reduced
+        careContent.EffectsToggle.Text = if Feedback.reduced then "Effects · Reduced" else "Effects · Full"
+    end)
+    effects.Name,effects.LayoutOrder="EffectsToggle",91
 
-    local function resize()
+    local previousPlayerList: boolean? = nil
+    local function resize(keepMotion: boolean?)
         local viewport = gui.AbsoluteSize
         local compact = viewport.X < 1000 or viewport.Y < 540
+        -- The default player list covers the close button on phone-sized menus.
+        pcall(function()
+            if compact and active then
+                if previousPlayerList==nil then previousPlayerList=starterGui:GetCoreGuiEnabled(Enum.CoreGuiType.PlayerList) end
+                starterGui:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList,false)
+            elseif previousPlayerList~=nil then
+                starterGui:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList,previousPlayerList)
+                previousPlayerList=nil
+            end
+        end)
         card.Size = UDim2.fromOffset(math.min(330,viewport.X-(if compact then 210 else 24)),0)
         navigation.Size = UDim2.fromScale(1,1)
+        navigation.Visible = not (compact and active ~= nil)
+        card.Visible = not (compact and active ~= nil)
+        local resources = gui:FindFirstChild("Resources")
+        if resources and resources:IsA("GuiObject") then resources.Visible = not (compact and active ~= nil) end
         local width = math.min(96,(viewport.X-20)/5)
         -- Keep the left stack clear of the three resource rows on short desktops.
         local leftCenter = math.min(viewport.Y/2, viewport.Y-308)
@@ -371,17 +407,34 @@ function Interface.mount(gui: ScreenGui)
         for name,window in windows do
             window.Heading.TextSize = if compact then 22 else 32
             local side = drawers[name]
-            local w = if compact then viewport.X-(if side then 82 else 24)
+            local w = if compact then viewport.X-20
                 elseif side then 462 else math.min(920,viewport.X-384)
-            local h = math.min(if side then 486 else 600,viewport.Y-(if compact then 80 else 60))
+            local h = math.min(if side then 486 else 600,viewport.Y-(if compact then 16 else 60))
             window.AnchorPoint = Vector2.new(if side then 1 else .5,.5)
-            positions[name] = UDim2.new(if side then 1 else .5,if side then (if compact then -12 else -170) else 0,.5,if compact then -32 else 0)
-            if motions[name] then motions[name]:Cancel() end
-            motions[name] = nil
-            window.Position, window.Size = positions[name], UDim2.fromOffset(w,h)
-            window.Visible = name==active
+            positions[name] = UDim2.new(if side then 1 else .5,if side then (if compact then -10 else -170) else 0,.5,0)
+            window["Color Header"].Size=UDim2.new(1,0,0,if compact then 44 else 56)
+            window.Heading.Position=UDim2.fromOffset(14,if compact then 5 else 10)
+            window.Content.Position=UDim2.fromOffset(12,if compact then 50 else 66)
+            window.Content.Size=UDim2.new(1,-24,1,if compact then -58 else -78)
+            window.Close.Text=if side and not compact then ">" else "X"
+            window.Close.AnchorPoint=if side and not compact then Vector2.new(1,.5) else Vector2.new(1,0)
+            window.Close.Position=if side and not compact then UDim2.new(0,-10,.5,0) else UDim2.new(1,-6,0,0)
+            if not keepMotion then
+                if motions[name] then motions[name]:Cancel() end
+                motions[name] = nil
+                window.Position, window.Size = positions[name], UDim2.fromOffset(w,h)
+                window.Visible = name==active
+            end
         end
         feedback.Position = UDim2.new(.5,0,1,if compact then -70 else -18)
+        for _,n in careContent:GetChildren() do
+            if n:IsA("TextLabel") and (n.Name=="BaitLabel" or n.Name:match("^LureLabel") or n.Name=="FoodLabel") then
+                n.AutomaticSize=Enum.AutomaticSize.None
+                n.Size=UDim2.new(1,-6,0,if compact then 40 else 60)
+                local icon=n:FindFirstChildWhichIsA("ImageLabel")
+                if icon then icon.Size=UDim2.fromOffset(36,if compact then 40 else 60) end
+            end
+        end
     end
     api.resize = resize
     gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(resize)

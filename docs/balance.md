@@ -12,7 +12,9 @@ Hệ số cân nặng kỳ vọng là 1.215. Giả sử Crew đầy, mỗi mèo 
 | Z4 | 65.00 / 25.00 / 8.50 / 1.50 | 876.36 | 75.31 |
 | Z5 | 65.00 / 25.00 / 8.50 / 1.50 | 1408.43 | 511.21 |
 
-Z1 → Z2 cần 4000 xu và 50 Scrap. Nếu dùng tốc độ trung bình cố định và bổ sung đủ Common ngay khi nâng nhà, phần tích xu mất 30.86 + 25.56 = 56.42 phút. Chưa tính thời gian bắt mèo, kiếm Scrap hoặc chi tiêu khác. Đây không phải kỳ vọng thời gian mở vùng.
+Z1 → Z2 cần 1000 xu và 25 Scrap. Nếu dùng tốc độ trung bình cố định và bổ sung đủ Common ngay khi nâng nhà, phần tích xu mất 7.20 + 6.65 = 13.85 phút. Chưa tính thời gian bắt mèo, kiếm Scrap hoặc chi tiêu khác. Đây không phải kỳ vọng thời gian mở vùng.
+
+Mô hình trên chưa trừ quà các mốc khởi đầu: tổng 850 xu + 30 Scrap. Cushion tốn 50 xu + 15 Scrap. Thực tế người chơi nhận quà theo từng bước, nên cần tính cả thứ tự nhận, cooldown và giá mồi trước khi suy ra thời gian mở khu.
 
 ## Xác suất không có Mutation
 

@@ -220,6 +220,8 @@ function Park.start(
         local spot = area.spots[if spill then (if bonus then 2 else 1) else random:NextInteger(1, #area.spots)]
         model:SetAttribute("WildId", cat.uid)
         model:SetAttribute("WildZone", key)
+        model:SetAttribute("Rarity",Sanctuary.breedRarity(cat.breedId))
+        model:SetAttribute("BreedName",Sanctuary.breedName(cat.breedId))
         model:PivotTo(spot.CFrame)
         local prompt = Alley.wildPrompt(model, spot)
         prompt.ObjectText = (cat.mutation and cat.mutation .. " " or "") .. Sanctuary.breedName(cat.breedId)

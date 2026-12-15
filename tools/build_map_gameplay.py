@@ -6,6 +6,7 @@ import json
 import math
 import shutil
 import subprocess
+import time
 from pathlib import Path
 from xml.etree.ElementTree import Element, ElementTree, SubElement, indent, parse
 
@@ -18,6 +19,29 @@ from sanctuary_props import apply as style_sanctuary_props
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "art/maps/gameplay-v1"
 SHELTER_COLOR = "eab97e"
+
+
+def write_text_atomic(path, text):
+    temporary = path.with_name(path.name+".tmp")
+    temporary.write_text(text, encoding="utf8")
+    replace_with_retry(temporary, path)
+
+
+def write_xml_atomic(tree, path):
+    temporary = path.with_name(path.name+".tmp")
+    tree.write(temporary, encoding="utf-8", xml_declaration=True)
+    replace_with_retry(temporary, path)
+
+
+def replace_with_retry(temporary, path):
+    # Windows diff/index readers can briefly open the old asset without delete sharing.
+    for attempt in range(120):
+        try:
+            temporary.replace(path)
+            return
+        except PermissionError:
+            if attempt==119:raise
+            time.sleep(.25)
 
 
 def studio_node(node):
@@ -354,7 +378,7 @@ def build():
     scenery_root = Element("roblox",version="4")
     scenery_root.append(scenery)
     rekey(scenery_root,"ApprovedScenery")
-    ElementTree(scenery_root).write(ROOT / "assets/DistrictSceneryP01.rbxmx",encoding="utf8",xml_declaration=True)
+    write_xml_atomic(ElementTree(scenery_root), ROOT / "assets/DistrictSceneryP01.rbxmx")
     # Previous festival decorations belong to the obsolete zone footprints.
     festival_path = ROOT / "assets/Festival.rbxmx"
     festival_root = parse(festival_path)
@@ -372,7 +396,7 @@ def build():
     rekey(source.getroot())
     indent(source)
     output = ROOT / "assets/AlleyDistrictP01.rbxmx"
-    source.write(output, encoding="utf-8", xml_declaration=True)
+    write_xml_atomic(source, output)
     market_nodes = [studio_node(n) for n in visuals.findall("Item")
                     if any(name(c) == "Market Counter" for c in n.findall("Item"))]
     (ROOT / "art/maps/market-v1/studio-install.json").write_text(
@@ -383,19 +407,19 @@ def build():
     project["tree"]["Workspace"]["Alley District"]["$path"] = "assets/AlleyDistrictP01.rbxmx"
     project["tree"]["Workspace"]["Alley District"]["Scenery"]["$path"] = "assets/DistrictSceneryP01.rbxmx"
     project["tree"].setdefault("ServerStorage", {})["Sanctuary Prop Masters"] = {"$path":"assets/SanctuaryPropMasters.rbxmx"}
-    lighting = {"EnvironmentSpecularScale":0,"EnvironmentDiffuseScale":0,"ShadowSoftness":.35,"GlobalShadows":True}
+    lighting = {"Technology":"Voxel","EnvironmentSpecularScale":0,"EnvironmentDiffuseScale":0,"ShadowSoftness":.35,"GlobalShadows":True}
     project["tree"]["Lighting"]["$properties"] = lighting
     project_path = ROOT / "p01-gameplay.project.json"
     project_path.write_text(json.dumps(project, indent=2)+"\n", encoding="utf8")
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "studio-install.json").write_text(json.dumps(dict(roots=[studio_node(visuals), studio_node(plots)],
-        anchors=anchors, scraps=[[54,2,348],[134,2,348],[307,2,348]], alley_entry=[378,4,390],lighting=lighting), separators=(",", ":")), encoding="utf8")
+    write_text_atomic(OUT / "studio-install.json", json.dumps(dict(roots=[studio_node(visuals), studio_node(plots)],
+        anchors=anchors, scraps=[[54,2,348],[134,2,348],[307,2,348]], alley_entry=[378,4,390],lighting=lighting), separators=(",", ":")))
     installed = copy.deepcopy(district)
     installed.append(copy.deepcopy(scenery))
     rekey(installed, "DistrictStyle")
-    (ROOT / "art/maps/district-style-v1/studio-install.json").write_text(json.dumps(
-        dict(district=studio_node(installed),lighting=lighting), separators=(",", ":")), encoding="utf8")
-    report = dict(plots=1, bowls=bowls, furniture=5, profile_schema_changed=False,
+    write_text_atomic(ROOT / "art/maps/district-style-v1/studio-install.json", json.dumps(
+        dict(district=studio_node(installed),lighting=lighting), separators=(",", ":")))
+    report = dict(plots=len(plots.findall("Item")), bowls=bowls, furniture=5, profile_schema_changed=False,
                   district="assets/AlleyDistrictP01.rbxmx", project=project_path.name,
                   place="AlleyCatSanctuary-P01.rbxlx", crew_origin=[43,.8,447],style_revision="sanctuary-store-props-1")
     (OUT / "build-validation.json").write_text(json.dumps(report, indent=2)+"\n", encoding="utf8")

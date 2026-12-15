@@ -5,8 +5,8 @@ local Activities = require("../src/server/Activities")
 type Data = Sanctuary.PlayerData
 
 local function openPark(data: Data)
-    data.currencies.pawCoins = 4000
-    data.inventory.scrap = 50
+    data.currencies.pawCoins = assert(Sanctuary.nextUpgrade(data)).coins+Sanctuary.parkCoins
+    data.inventory.scrap = Sanctuary.upgradeScrap
     Sanctuary.upgrade(data)
     local _, open = Sanctuary.unlockPark(data)
     assert(open)
@@ -42,14 +42,15 @@ test("level and park purchases enforce requirements and charge once", function()
     local data = Sanctuary.newProfile()
     local _, noPark = Sanctuary.unlockPark(data)
     assert(not noPark)
-    data.currencies.pawCoins = 4000
-    data.inventory.scrap = 49
+    local cost=assert(Sanctuary.nextUpgrade(data)).coins
+    data.currencies.pawCoins = cost+Sanctuary.parkCoins
+    data.inventory.scrap = Sanctuary.upgradeScrap-1
     Sanctuary.upgrade(data)
-    assert(data.sanctuary.tier == 1 and data.currencies.pawCoins == 4000)
+    assert(data.sanctuary.tier == 1 and data.currencies.pawCoins == cost+Sanctuary.parkCoins)
     data.inventory.scrap += 1
     Sanctuary.upgrade(data)
     Sanctuary.upgrade(data)
-    assert(data.sanctuary.tier == 2 and data.inventory.scrap == 0 and data.currencies.pawCoins == 2500)
+    assert(data.sanctuary.tier == 2 and data.inventory.scrap == 0 and data.currencies.pawCoins == Sanctuary.parkCoins)
     assert(Sanctuary.tier(data).crew == 7 and Sanctuary.tier(data).bowls == 2 and Sanctuary.tier(data).squad == 3)
     local _, open = Sanctuary.unlockPark(data)
     local _, again = Sanctuary.unlockPark(data)

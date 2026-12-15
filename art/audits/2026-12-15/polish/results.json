@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-15",
+  "profileStore": "Mock only",
+  "twoClients": {
+    "uniquePlots": true,
+    "independentBowls": true,
+    "crossPlotPromptRejected": true,
+    "remoteCollectOutsideOwnRangeRejected": true,
+    "crewModelsReplicate": true,
+    "frontDoorUpgradePrompt": true
+  },
+  "traits": {
+    "sameUidChonkyRebuilt": true,
+    "widthMultiplier": 1.35,
+    "treasureVisibleAdornee": true,
+    "treasureDisabledWhenPassiveRemoved": true,
+    "wingLegTailTransformsMove": true
+  },
+  "audio": {
+    "allFourLoaded": true
+  },
+  "limits": [
+    "Studio device simulation is not mobile GPU performance",
+    "No two real accounts or production DataStore test",
+    "Starter timing uses scripted prompt input and teleports, with QA delays"
+  ],
+  "starter": {
+    "steps": [
+      {
+        "cat": 2,
+        "seconds": 11.148979187011719
+      },
+      {
+        "cat": 3,
+        "seconds": 22.281185150146484
+      },
+      {
+        "cat": 4,
+        "seconds": 33.414247035980225
+      },
+      {
+        "step": "cushion",
+        "seconds": 47.69502520561218
+      },
+      {
+        "seconds": 235.63804006576538,
+        "step": "upgradeScrap",
+        "scrap": 25
+      },
+      {
+        "seconds": 320.55104303359985,
+        "step": "hideout",
+        "coins": 727
+      },
+      {
+        "seconds": 321.1670331954956,
+        "step": "park",
+        "coins": 82
+      }
+    ],
+    "journey": "done",
+    "tier": 2,
+    "park": true
+  },
+  "performance": {
+    "p95Ms": 19.425800070166588,
+    "models": 28,
+    "viewport": "1096, 660",
+    "memoryMb": 1349.35546875,
+    "medianMs": 16.635099425911903,
+    "sampleSeconds": 5.014866010285914,
+    "frames": 301,
+    "meanMs": 16.66068441955453
+  },
+  "phoneMenu": {
+    "opensAndCloses": true,
+    "hidesPlayerList": true,
+    "restoresPlayerList": true
+  }
+}

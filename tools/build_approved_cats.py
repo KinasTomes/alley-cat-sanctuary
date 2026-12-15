@@ -20,6 +20,9 @@ def build():
     source=json.loads((ART / "roblox-export-validation.json").read_text(encoding="utf8"))
     expected={row["breed"]:row for row in source["models"]}
     assert set(imported)==set(expected)
+    winged=ROOT / "art/models/winged-chimera"
+    imported["Chimera"]=json.loads((winged / "studio-cat.json").read_text(encoding="utf8"))
+    expected["Chimera"]=json.loads((winged / "roblox-export-validation.json").read_text(encoding="utf8"))
     root=Element("roblox",version="4")
     coats,_=item(root,"Folder","Coats")
     for breed,entry in sorted(imported.items()):

@@ -3,6 +3,9 @@
   "tree": {
     "$className": "DataModel",
     "Lighting": {
+      "$properties": {
+        "Technology": "Voxel"
+      },
       "WorldAtmosphere": {
         "$path": "assets/WorldAtmosphere.rbxmx"
       }

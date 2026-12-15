@@ -1000,13 +1000,13 @@
           <bool name="CanTouch">false</bool>
           <bool name="CanQuery">false</bool>
           <Vector3 name="size">
-            <X>1.6999998092651367</X>
-            <Y>1.6989940488711</Y>
+            <X>3.8677756786346436</X>
+            <Y>1.851429590024054</Y>
             <Z>2.1719555854797363</Z>
           </Vector3>
           <CoordinateFrame name="CFrame">
             <X>0.000000</X>
-            <Y>0.849497</Y>
+            <Y>0.925715</Y>
             <Z>0.000000</Z>
             <R00>1.000000</R00>
             <R01>-0.000000</R01>
@@ -1019,16 +1019,16 @@
             <R22>1.000000</R22>
           </CoordinateFrame>
           <Vector3 name="InitialSize">
-            <X>1.6999998092651367</X>
-            <Y>1.6989939212799072</Y>
+            <X>3.8677759170532227</X>
+            <Y>1.8514294624328613</Y>
             <Z>2.1719555854797363</Z>
           </Vector3>
           <bool name="HasSkinnedMesh">true</bool>
           <Content name="MeshId">
-            <url>rbxassetid://89360891229451</url>
+            <url>rbxassetid://108178905975376</url>
           </Content>
           <Content name="TextureID">
-            <url>rbxassetid://70915192015209</url>
+            <url>rbxassetid://112389129473110</url>
           </Content>
           <float name="Reflectance">0</float>
         </Properties>
@@ -1037,7 +1037,7 @@
             <string name="Name">Root</string>
             <CoordinateFrame name="CFrame">
               <X>0.0</X>
-              <Y>-0.8475028872489929</Y>
+              <Y>-0.92372065782547</Y>
               <Z>-0.04680740833282471</Z>
               <R00>1.0</R00>
               <R01>0.0</R01>
@@ -1295,8 +1295,84 @@
                   </Item>
                 </Item>
               </Item>
+              <Item class="Bone" referent="Art70">
+                <Properties>
+                  <string name="Name">Wing_R_Base</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0.4000000059604645</X>
+                    <Y>-0.017640136182308197</Y>
+                    <Z>0.3052520155906677</Z>
+                    <R00>0.4641866981983185</R00>
+                    <R01>0.8120136260986328</R01>
+                    <R02>0.35378602147102356</R02>
+                    <R10>0.7824877500534058</R10>
+                    <R11>-0.18878883123397827</R11>
+                    <R12>-0.5933563709259033</R12>
+                    <R20>-0.4150226414203644</R20>
+                    <R21>0.5522613525390625</R21>
+                    <R22>-0.7230239510536194</R22>
+                  </CoordinateFrame>
+                </Properties>
+                <Item class="Bone" referent="Art71">
+                  <Properties>
+                    <string name="Name">Wing_R_Tip</string>
+                    <CoordinateFrame name="CFrame">
+                      <X>-5.960464477539063e-08</X>
+                      <Y>0.7068848013877869</Y>
+                      <Z>5.960464477539063e-08</Z>
+                      <R00>0.9801968336105347</R00>
+                      <R01>0.1251860409975052</R01>
+                      <R02>0.1534358263015747</R02>
+                      <R10>-0.09621614217758179</R10>
+                      <R11>0.9782961010932922</R11>
+                      <R12>-0.183518648147583</R12>
+                      <R20>-0.17307963967323303</R20>
+                      <R21>0.165121391415596</R21>
+                      <R22>0.9709678292274475</R22>
+                    </CoordinateFrame>
+                  </Properties>
+                </Item>
+              </Item>
+              <Item class="Bone" referent="Art72">
+                <Properties>
+                  <string name="Name">Wing_L_Base</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>-0.4000000059604645</X>
+                    <Y>-0.017640136182308197</Y>
+                    <Z>0.3052520155906677</Z>
+                    <R00>0.4641866981983185</R00>
+                    <R01>-0.8120136260986328</R01>
+                    <R02>-0.35378602147102356</R02>
+                    <R10>-0.7824877500534058</R10>
+                    <R11>-0.18878883123397827</R11>
+                    <R12>-0.5933563709259033</R12>
+                    <R20>0.4150226414203644</R20>
+                    <R21>0.5522613525390625</R21>
+                    <R22>-0.7230239510536194</R22>
+                  </CoordinateFrame>
+                </Properties>
+                <Item class="Bone" referent="Art73">
+                  <Properties>
+                    <string name="Name">Wing_L_Tip</string>
+                    <CoordinateFrame name="CFrame">
+                      <X>5.960464477539063e-08</X>
+                      <Y>0.7068848013877869</Y>
+                      <Z>5.960464477539063e-08</Z>
+                      <R00>0.9801968336105347</R00>
+                      <R01>-0.1251860409975052</R01>
+                      <R02>-0.1534358263015747</R02>
+                      <R10>0.09621614217758179</R10>
+                      <R11>0.9782961010932922</R11>
+                      <R12>-0.183518648147583</R12>
+                      <R20>0.17307963967323303</R20>
+                      <R21>0.165121391415596</R21>
+                      <R22>0.9709678292274475</R22>
+                    </CoordinateFrame>
+                  </Properties>
+                </Item>
+              </Item>
             </Item>
-            <Item class="Bone" referent="Art70">
+            <Item class="Bone" referent="Art74">
               <Properties>
                 <string name="Name">Hind_Upper_R</string>
                 <CoordinateFrame name="CFrame">
@@ -1314,7 +1390,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art71">
+              <Item class="Bone" referent="Art75">
                 <Properties>
                   <string name="Name">Hind_Lower_R</string>
                   <CoordinateFrame name="CFrame">
@@ -1332,7 +1408,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art72">
+                <Item class="Bone" referent="Art76">
                   <Properties>
                     <string name="Name">Hind_Paw_R</string>
                     <CoordinateFrame name="CFrame">
@@ -1353,7 +1429,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art73">
+            <Item class="Bone" referent="Art77">
               <Properties>
                 <string name="Name">Hind_Upper_L</string>
                 <CoordinateFrame name="CFrame">
@@ -1371,7 +1447,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art74">
+              <Item class="Bone" referent="Art78">
                 <Properties>
                   <string name="Name">Hind_Lower_L</string>
                   <CoordinateFrame name="CFrame">
@@ -1389,7 +1465,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art75">
+                <Item class="Bone" referent="Art79">
                   <Properties>
                     <string name="Name">Hind_Paw_L</string>
                     <CoordinateFrame name="CFrame">
@@ -1410,7 +1486,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art76">
+            <Item class="Bone" referent="Art80">
               <Properties>
                 <string name="Name">Tail_01</string>
                 <CoordinateFrame name="CFrame">
@@ -1428,7 +1504,7 @@
                   <R22>-0.7836139798164368</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art77">
+              <Item class="Bone" referent="Art81">
                 <Properties>
                   <string name="Name">Tail_02</string>
                   <CoordinateFrame name="CFrame">
@@ -1446,7 +1522,7 @@
                     <R22>0.9101254343986511</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art78">
+                <Item class="Bone" referent="Art82">
                   <Properties>
                     <string name="Name">Tail_03</string>
                     <CoordinateFrame name="CFrame">
@@ -1470,18 +1546,18 @@
           </Item>
         </Item>
       </Item>
-      <Item class="BoolValue" referent="Art79">
+      <Item class="BoolValue" referent="Art83">
         <Properties>
           <string name="Name">Approved Mesh</string>
           <bool name="Value">true</bool>
         </Properties>
       </Item>
     </Item>
-    <Item class="Model" referent="Art80">
+    <Item class="Model" referent="Art84">
       <Properties>
         <string name="Name">KhaoManee</string>
       </Properties>
-      <Item class="MeshPart" referent="Art81">
+      <Item class="MeshPart" referent="Art85">
         <Properties>
           <string name="Name">Body</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -1523,7 +1599,7 @@
           </Content>
           <float name="Reflectance">0</float>
         </Properties>
-        <Item class="Bone" referent="Art82">
+        <Item class="Bone" referent="Art86">
           <Properties>
             <string name="Name">Root</string>
             <CoordinateFrame name="CFrame">
@@ -1541,7 +1617,7 @@
               <R22>1.0</R22>
             </CoordinateFrame>
           </Properties>
-          <Item class="Bone" referent="Art83">
+          <Item class="Bone" referent="Art87">
             <Properties>
               <string name="Name">Pelvis</string>
               <CoordinateFrame name="CFrame">
@@ -1559,7 +1635,7 @@
                 <R22>0.15799063444137573</R22>
               </CoordinateFrame>
             </Properties>
-            <Item class="Bone" referent="Art84">
+            <Item class="Bone" referent="Art88">
               <Properties>
                 <string name="Name">Spine</string>
                 <CoordinateFrame name="CFrame">
@@ -1577,7 +1653,7 @@
                   <R22>0.9966495037078857</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art85">
+              <Item class="Bone" referent="Art89">
                 <Properties>
                   <string name="Name">Chest</string>
                   <CoordinateFrame name="CFrame">
@@ -1595,7 +1671,7 @@
                     <R22>0.9998347759246826</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art86">
+                <Item class="Bone" referent="Art90">
                   <Properties>
                     <string name="Name">Neck</string>
                     <CoordinateFrame name="CFrame">
@@ -1613,7 +1689,7 @@
                       <R22>0.7709620594978333</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art87">
+                  <Item class="Bone" referent="Art91">
                     <Properties>
                       <string name="Name">Head</string>
                       <CoordinateFrame name="CFrame">
@@ -1631,7 +1707,7 @@
                         <R22>0.8645073175430298</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art88">
+                    <Item class="Bone" referent="Art92">
                       <Properties>
                         <string name="Name">Ear_R</string>
                         <CoordinateFrame name="CFrame">
@@ -1650,7 +1726,7 @@
                         </CoordinateFrame>
                       </Properties>
                     </Item>
-                    <Item class="Bone" referent="Art89">
+                    <Item class="Bone" referent="Art93">
                       <Properties>
                         <string name="Name">Ear_L</string>
                         <CoordinateFrame name="CFrame">
@@ -1671,7 +1747,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art90">
+                <Item class="Bone" referent="Art94">
                   <Properties>
                     <string name="Name">Front_Upper_R</string>
                     <CoordinateFrame name="CFrame">
@@ -1689,7 +1765,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art91">
+                  <Item class="Bone" referent="Art95">
                     <Properties>
                       <string name="Name">Front_Lower_R</string>
                       <CoordinateFrame name="CFrame">
@@ -1707,7 +1783,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art92">
+                    <Item class="Bone" referent="Art96">
                       <Properties>
                         <string name="Name">Front_Paw_R</string>
                         <CoordinateFrame name="CFrame">
@@ -1728,7 +1804,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art93">
+                <Item class="Bone" referent="Art97">
                   <Properties>
                     <string name="Name">Front_Upper_L</string>
                     <CoordinateFrame name="CFrame">
@@ -1746,7 +1822,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art94">
+                  <Item class="Bone" referent="Art98">
                     <Properties>
                       <string name="Name">Front_Lower_L</string>
                       <CoordinateFrame name="CFrame">
@@ -1764,7 +1840,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art95">
+                    <Item class="Bone" referent="Art99">
                       <Properties>
                         <string name="Name">Front_Paw_L</string>
                         <CoordinateFrame name="CFrame">
@@ -1787,7 +1863,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art96">
+            <Item class="Bone" referent="Art100">
               <Properties>
                 <string name="Name">Hind_Upper_R</string>
                 <CoordinateFrame name="CFrame">
@@ -1805,7 +1881,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art97">
+              <Item class="Bone" referent="Art101">
                 <Properties>
                   <string name="Name">Hind_Lower_R</string>
                   <CoordinateFrame name="CFrame">
@@ -1823,7 +1899,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art98">
+                <Item class="Bone" referent="Art102">
                   <Properties>
                     <string name="Name">Hind_Paw_R</string>
                     <CoordinateFrame name="CFrame">
@@ -1844,7 +1920,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art99">
+            <Item class="Bone" referent="Art103">
               <Properties>
                 <string name="Name">Hind_Upper_L</string>
                 <CoordinateFrame name="CFrame">
@@ -1862,7 +1938,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art100">
+              <Item class="Bone" referent="Art104">
                 <Properties>
                   <string name="Name">Hind_Lower_L</string>
                   <CoordinateFrame name="CFrame">
@@ -1880,7 +1956,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art101">
+                <Item class="Bone" referent="Art105">
                   <Properties>
                     <string name="Name">Hind_Paw_L</string>
                     <CoordinateFrame name="CFrame">
@@ -1901,7 +1977,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art102">
+            <Item class="Bone" referent="Art106">
               <Properties>
                 <string name="Name">Tail_01</string>
                 <CoordinateFrame name="CFrame">
@@ -1919,7 +1995,7 @@
                   <R22>-0.7836139798164368</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art103">
+              <Item class="Bone" referent="Art107">
                 <Properties>
                   <string name="Name">Tail_02</string>
                   <CoordinateFrame name="CFrame">
@@ -1937,7 +2013,7 @@
                     <R22>0.9101254343986511</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art104">
+                <Item class="Bone" referent="Art108">
                   <Properties>
                     <string name="Name">Tail_03</string>
                     <CoordinateFrame name="CFrame">
@@ -1961,18 +2037,18 @@
           </Item>
         </Item>
       </Item>
-      <Item class="BoolValue" referent="Art105">
+      <Item class="BoolValue" referent="Art109">
         <Properties>
           <string name="Name">Approved Mesh</string>
           <bool name="Value">true</bool>
         </Properties>
       </Item>
     </Item>
-    <Item class="Model" referent="Art106">
+    <Item class="Model" referent="Art110">
       <Properties>
         <string name="Name">Lykoi</string>
       </Properties>
-      <Item class="MeshPart" referent="Art107">
+      <Item class="MeshPart" referent="Art111">
         <Properties>
           <string name="Name">Body</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -2014,7 +2090,7 @@
           </Content>
           <float name="Reflectance">0</float>
         </Properties>
-        <Item class="Bone" referent="Art108">
+        <Item class="Bone" referent="Art112">
           <Properties>
             <string name="Name">Root</string>
             <CoordinateFrame name="CFrame">
@@ -2032,7 +2108,7 @@
               <R22>1.0</R22>
             </CoordinateFrame>
           </Properties>
-          <Item class="Bone" referent="Art109">
+          <Item class="Bone" referent="Art113">
             <Properties>
               <string name="Name">Pelvis</string>
               <CoordinateFrame name="CFrame">
@@ -2050,7 +2126,7 @@
                 <R22>0.15799063444137573</R22>
               </CoordinateFrame>
             </Properties>
-            <Item class="Bone" referent="Art110">
+            <Item class="Bone" referent="Art114">
               <Properties>
                 <string name="Name">Spine</string>
                 <CoordinateFrame name="CFrame">
@@ -2068,7 +2144,7 @@
                   <R22>0.9966495037078857</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art111">
+              <Item class="Bone" referent="Art115">
                 <Properties>
                   <string name="Name">Chest</string>
                   <CoordinateFrame name="CFrame">
@@ -2086,7 +2162,7 @@
                     <R22>0.9998347759246826</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art112">
+                <Item class="Bone" referent="Art116">
                   <Properties>
                     <string name="Name">Neck</string>
                     <CoordinateFrame name="CFrame">
@@ -2104,7 +2180,7 @@
                       <R22>0.7709620594978333</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art113">
+                  <Item class="Bone" referent="Art117">
                     <Properties>
                       <string name="Name">Head</string>
                       <CoordinateFrame name="CFrame">
@@ -2122,7 +2198,7 @@
                         <R22>0.8645073175430298</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art114">
+                    <Item class="Bone" referent="Art118">
                       <Properties>
                         <string name="Name">Ear_R</string>
                         <CoordinateFrame name="CFrame">
@@ -2141,7 +2217,7 @@
                         </CoordinateFrame>
                       </Properties>
                     </Item>
-                    <Item class="Bone" referent="Art115">
+                    <Item class="Bone" referent="Art119">
                       <Properties>
                         <string name="Name">Ear_L</string>
                         <CoordinateFrame name="CFrame">
@@ -2162,7 +2238,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art116">
+                <Item class="Bone" referent="Art120">
                   <Properties>
                     <string name="Name">Front_Upper_R</string>
                     <CoordinateFrame name="CFrame">
@@ -2180,7 +2256,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art117">
+                  <Item class="Bone" referent="Art121">
                     <Properties>
                       <string name="Name">Front_Lower_R</string>
                       <CoordinateFrame name="CFrame">
@@ -2198,7 +2274,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art118">
+                    <Item class="Bone" referent="Art122">
                       <Properties>
                         <string name="Name">Front_Paw_R</string>
                         <CoordinateFrame name="CFrame">
@@ -2219,7 +2295,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art119">
+                <Item class="Bone" referent="Art123">
                   <Properties>
                     <string name="Name">Front_Upper_L</string>
                     <CoordinateFrame name="CFrame">
@@ -2237,7 +2313,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art120">
+                  <Item class="Bone" referent="Art124">
                     <Properties>
                       <string name="Name">Front_Lower_L</string>
                       <CoordinateFrame name="CFrame">
@@ -2255,7 +2331,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art121">
+                    <Item class="Bone" referent="Art125">
                       <Properties>
                         <string name="Name">Front_Paw_L</string>
                         <CoordinateFrame name="CFrame">
@@ -2278,7 +2354,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art122">
+            <Item class="Bone" referent="Art126">
               <Properties>
                 <string name="Name">Hind_Upper_R</string>
                 <CoordinateFrame name="CFrame">
@@ -2296,7 +2372,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art123">
+              <Item class="Bone" referent="Art127">
                 <Properties>
                   <string name="Name">Hind_Lower_R</string>
                   <CoordinateFrame name="CFrame">
@@ -2314,7 +2390,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art124">
+                <Item class="Bone" referent="Art128">
                   <Properties>
                     <string name="Name">Hind_Paw_R</string>
                     <CoordinateFrame name="CFrame">
@@ -2335,7 +2411,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art125">
+            <Item class="Bone" referent="Art129">
               <Properties>
                 <string name="Name">Hind_Upper_L</string>
                 <CoordinateFrame name="CFrame">
@@ -2353,7 +2429,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art126">
+              <Item class="Bone" referent="Art130">
                 <Properties>
                   <string name="Name">Hind_Lower_L</string>
                   <CoordinateFrame name="CFrame">
@@ -2371,7 +2447,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art127">
+                <Item class="Bone" referent="Art131">
                   <Properties>
                     <string name="Name">Hind_Paw_L</string>
                     <CoordinateFrame name="CFrame">
@@ -2392,7 +2468,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art128">
+            <Item class="Bone" referent="Art132">
               <Properties>
                 <string name="Name">Tail_01</string>
                 <CoordinateFrame name="CFrame">
@@ -2410,7 +2486,7 @@
                   <R22>-0.7836139798164368</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art129">
+              <Item class="Bone" referent="Art133">
                 <Properties>
                   <string name="Name">Tail_02</string>
                   <CoordinateFrame name="CFrame">
@@ -2428,7 +2504,7 @@
                     <R22>0.9101254343986511</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art130">
+                <Item class="Bone" referent="Art134">
                   <Properties>
                     <string name="Name">Tail_03</string>
                     <CoordinateFrame name="CFrame">
@@ -2452,18 +2528,18 @@
           </Item>
         </Item>
       </Item>
-      <Item class="BoolValue" referent="Art131">
+      <Item class="BoolValue" referent="Art135">
         <Properties>
           <string name="Name">Approved Mesh</string>
           <bool name="Value">true</bool>
         </Properties>
       </Item>
     </Item>
-    <Item class="Model" referent="Art132">
+    <Item class="Model" referent="Art136">
       <Properties>
         <string name="Name">MaineCoon</string>
       </Properties>
-      <Item class="MeshPart" referent="Art133">
+      <Item class="MeshPart" referent="Art137">
         <Properties>
           <string name="Name">Body</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -2505,7 +2581,7 @@
           </Content>
           <float name="Reflectance">0</float>
         </Properties>
-        <Item class="Bone" referent="Art134">
+        <Item class="Bone" referent="Art138">
           <Properties>
             <string name="Name">Root</string>
             <CoordinateFrame name="CFrame">
@@ -2523,7 +2599,7 @@
               <R22>1.0</R22>
             </CoordinateFrame>
           </Properties>
-          <Item class="Bone" referent="Art135">
+          <Item class="Bone" referent="Art139">
             <Properties>
               <string name="Name">Pelvis</string>
               <CoordinateFrame name="CFrame">
@@ -2541,7 +2617,7 @@
                 <R22>0.15799063444137573</R22>
               </CoordinateFrame>
             </Properties>
-            <Item class="Bone" referent="Art136">
+            <Item class="Bone" referent="Art140">
               <Properties>
                 <string name="Name">Spine</string>
                 <CoordinateFrame name="CFrame">
@@ -2559,7 +2635,7 @@
                   <R22>0.9966495037078857</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art137">
+              <Item class="Bone" referent="Art141">
                 <Properties>
                   <string name="Name">Chest</string>
                   <CoordinateFrame name="CFrame">
@@ -2577,7 +2653,7 @@
                     <R22>0.9998347759246826</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art138">
+                <Item class="Bone" referent="Art142">
                   <Properties>
                     <string name="Name">Neck</string>
                     <CoordinateFrame name="CFrame">
@@ -2595,7 +2671,7 @@
                       <R22>0.7709620594978333</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art139">
+                  <Item class="Bone" referent="Art143">
                     <Properties>
                       <string name="Name">Head</string>
                       <CoordinateFrame name="CFrame">
@@ -2613,7 +2689,7 @@
                         <R22>0.8645073175430298</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art140">
+                    <Item class="Bone" referent="Art144">
                       <Properties>
                         <string name="Name">Ear_R</string>
                         <CoordinateFrame name="CFrame">
@@ -2632,7 +2708,7 @@
                         </CoordinateFrame>
                       </Properties>
                     </Item>
-                    <Item class="Bone" referent="Art141">
+                    <Item class="Bone" referent="Art145">
                       <Properties>
                         <string name="Name">Ear_L</string>
                         <CoordinateFrame name="CFrame">
@@ -2653,7 +2729,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art142">
+                <Item class="Bone" referent="Art146">
                   <Properties>
                     <string name="Name">Front_Upper_R</string>
                     <CoordinateFrame name="CFrame">
@@ -2671,7 +2747,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art143">
+                  <Item class="Bone" referent="Art147">
                     <Properties>
                       <string name="Name">Front_Lower_R</string>
                       <CoordinateFrame name="CFrame">
@@ -2689,7 +2765,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art144">
+                    <Item class="Bone" referent="Art148">
                       <Properties>
                         <string name="Name">Front_Paw_R</string>
                         <CoordinateFrame name="CFrame">
@@ -2710,7 +2786,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art145">
+                <Item class="Bone" referent="Art149">
                   <Properties>
                     <string name="Name">Front_Upper_L</string>
                     <CoordinateFrame name="CFrame">
@@ -2728,7 +2804,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art146">
+                  <Item class="Bone" referent="Art150">
                     <Properties>
                       <string name="Name">Front_Lower_L</string>
                       <CoordinateFrame name="CFrame">
@@ -2746,7 +2822,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art147">
+                    <Item class="Bone" referent="Art151">
                       <Properties>
                         <string name="Name">Front_Paw_L</string>
                         <CoordinateFrame name="CFrame">
@@ -2769,7 +2845,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art148">
+            <Item class="Bone" referent="Art152">
               <Properties>
                 <string name="Name">Hind_Upper_R</string>
                 <CoordinateFrame name="CFrame">
@@ -2787,7 +2863,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art149">
+              <Item class="Bone" referent="Art153">
                 <Properties>
                   <string name="Name">Hind_Lower_R</string>
                   <CoordinateFrame name="CFrame">
@@ -2805,7 +2881,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art150">
+                <Item class="Bone" referent="Art154">
                   <Properties>
                     <string name="Name">Hind_Paw_R</string>
                     <CoordinateFrame name="CFrame">
@@ -2826,7 +2902,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art151">
+            <Item class="Bone" referent="Art155">
               <Properties>
                 <string name="Name">Hind_Upper_L</string>
                 <CoordinateFrame name="CFrame">
@@ -2844,7 +2920,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art152">
+              <Item class="Bone" referent="Art156">
                 <Properties>
                   <string name="Name">Hind_Lower_L</string>
                   <CoordinateFrame name="CFrame">
@@ -2862,7 +2938,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art153">
+                <Item class="Bone" referent="Art157">
                   <Properties>
                     <string name="Name">Hind_Paw_L</string>
                     <CoordinateFrame name="CFrame">
@@ -2883,7 +2959,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art154">
+            <Item class="Bone" referent="Art158">
               <Properties>
                 <string name="Name">Tail_01</string>
                 <CoordinateFrame name="CFrame">
@@ -2901,7 +2977,7 @@
                   <R22>-0.7836139798164368</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art155">
+              <Item class="Bone" referent="Art159">
                 <Properties>
                   <string name="Name">Tail_02</string>
                   <CoordinateFrame name="CFrame">
@@ -2919,7 +2995,7 @@
                     <R22>0.9101254343986511</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art156">
+                <Item class="Bone" referent="Art160">
                   <Properties>
                     <string name="Name">Tail_03</string>
                     <CoordinateFrame name="CFrame">
@@ -2943,18 +3019,18 @@
           </Item>
         </Item>
       </Item>
-      <Item class="BoolValue" referent="Art157">
+      <Item class="BoolValue" referent="Art161">
         <Properties>
           <string name="Name">Approved Mesh</string>
           <bool name="Value">true</bool>
         </Properties>
       </Item>
     </Item>
-    <Item class="Model" referent="Art158">
+    <Item class="Model" referent="Art162">
       <Properties>
         <string name="Name">MaleCalico</string>
       </Properties>
-      <Item class="MeshPart" referent="Art159">
+      <Item class="MeshPart" referent="Art163">
         <Properties>
           <string name="Name">Body</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -2996,7 +3072,7 @@
           </Content>
           <float name="Reflectance">0</float>
         </Properties>
-        <Item class="Bone" referent="Art160">
+        <Item class="Bone" referent="Art164">
           <Properties>
             <string name="Name">Root</string>
             <CoordinateFrame name="CFrame">
@@ -3014,7 +3090,7 @@
               <R22>1.0</R22>
             </CoordinateFrame>
           </Properties>
-          <Item class="Bone" referent="Art161">
+          <Item class="Bone" referent="Art165">
             <Properties>
               <string name="Name">Pelvis</string>
               <CoordinateFrame name="CFrame">
@@ -3032,7 +3108,7 @@
                 <R22>0.15799063444137573</R22>
               </CoordinateFrame>
             </Properties>
-            <Item class="Bone" referent="Art162">
+            <Item class="Bone" referent="Art166">
               <Properties>
                 <string name="Name">Spine</string>
                 <CoordinateFrame name="CFrame">
@@ -3050,7 +3126,7 @@
                   <R22>0.9966495037078857</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art163">
+              <Item class="Bone" referent="Art167">
                 <Properties>
                   <string name="Name">Chest</string>
                   <CoordinateFrame name="CFrame">
@@ -3068,7 +3144,7 @@
                     <R22>0.9998347759246826</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art164">
+                <Item class="Bone" referent="Art168">
                   <Properties>
                     <string name="Name">Neck</string>
                     <CoordinateFrame name="CFrame">
@@ -3086,7 +3162,7 @@
                       <R22>0.7709620594978333</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art165">
+                  <Item class="Bone" referent="Art169">
                     <Properties>
                       <string name="Name">Head</string>
                       <CoordinateFrame name="CFrame">
@@ -3104,7 +3180,7 @@
                         <R22>0.8645073175430298</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art166">
+                    <Item class="Bone" referent="Art170">
                       <Properties>
                         <string name="Name">Ear_R</string>
                         <CoordinateFrame name="CFrame">
@@ -3123,7 +3199,7 @@
                         </CoordinateFrame>
                       </Properties>
                     </Item>
-                    <Item class="Bone" referent="Art167">
+                    <Item class="Bone" referent="Art171">
                       <Properties>
                         <string name="Name">Ear_L</string>
                         <CoordinateFrame name="CFrame">
@@ -3144,7 +3220,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art168">
+                <Item class="Bone" referent="Art172">
                   <Properties>
                     <string name="Name">Front_Upper_R</string>
                     <CoordinateFrame name="CFrame">
@@ -3162,7 +3238,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art169">
+                  <Item class="Bone" referent="Art173">
                     <Properties>
                       <string name="Name">Front_Lower_R</string>
                       <CoordinateFrame name="CFrame">
@@ -3180,7 +3256,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art170">
+                    <Item class="Bone" referent="Art174">
                       <Properties>
                         <string name="Name">Front_Paw_R</string>
                         <CoordinateFrame name="CFrame">
@@ -3201,7 +3277,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art171">
+                <Item class="Bone" referent="Art175">
                   <Properties>
                     <string name="Name">Front_Upper_L</string>
                     <CoordinateFrame name="CFrame">
@@ -3219,7 +3295,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art172">
+                  <Item class="Bone" referent="Art176">
                     <Properties>
                       <string name="Name">Front_Lower_L</string>
                       <CoordinateFrame name="CFrame">
@@ -3237,7 +3313,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art173">
+                    <Item class="Bone" referent="Art177">
                       <Properties>
                         <string name="Name">Front_Paw_L</string>
                         <CoordinateFrame name="CFrame">
@@ -3260,7 +3336,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art174">
+            <Item class="Bone" referent="Art178">
               <Properties>
                 <string name="Name">Hind_Upper_R</string>
                 <CoordinateFrame name="CFrame">
@@ -3278,7 +3354,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art175">
+              <Item class="Bone" referent="Art179">
                 <Properties>
                   <string name="Name">Hind_Lower_R</string>
                   <CoordinateFrame name="CFrame">
@@ -3296,7 +3372,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art176">
+                <Item class="Bone" referent="Art180">
                   <Properties>
                     <string name="Name">Hind_Paw_R</string>
                     <CoordinateFrame name="CFrame">
@@ -3317,7 +3393,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art177">
+            <Item class="Bone" referent="Art181">
               <Properties>
                 <string name="Name">Hind_Upper_L</string>
                 <CoordinateFrame name="CFrame">
@@ -3335,7 +3411,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art178">
+              <Item class="Bone" referent="Art182">
                 <Properties>
                   <string name="Name">Hind_Lower_L</string>
                   <CoordinateFrame name="CFrame">
@@ -3353,7 +3429,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art179">
+                <Item class="Bone" referent="Art183">
                   <Properties>
                     <string name="Name">Hind_Paw_L</string>
                     <CoordinateFrame name="CFrame">
@@ -3374,7 +3450,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art180">
+            <Item class="Bone" referent="Art184">
               <Properties>
                 <string name="Name">Tail_01</string>
                 <CoordinateFrame name="CFrame">
@@ -3392,7 +3468,7 @@
                   <R22>-0.7836139798164368</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art181">
+              <Item class="Bone" referent="Art185">
                 <Properties>
                   <string name="Name">Tail_02</string>
                   <CoordinateFrame name="CFrame">
@@ -3410,7 +3486,7 @@
                     <R22>0.9101254343986511</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art182">
+                <Item class="Bone" referent="Art186">
                   <Properties>
                     <string name="Name">Tail_03</string>
                     <CoordinateFrame name="CFrame">
@@ -3434,18 +3510,18 @@
           </Item>
         </Item>
       </Item>
-      <Item class="BoolValue" referent="Art183">
+      <Item class="BoolValue" referent="Art187">
         <Properties>
           <string name="Name">Approved Mesh</string>
           <bool name="Value">true</bool>
         </Properties>
       </Item>
     </Item>
-    <Item class="Model" referent="Art184">
+    <Item class="Model" referent="Art188">
       <Properties>
         <string name="Name">Munchkin</string>
       </Properties>
-      <Item class="MeshPart" referent="Art185">
+      <Item class="MeshPart" referent="Art189">
         <Properties>
           <string name="Name">Body</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -3487,7 +3563,7 @@
           </Content>
           <float name="Reflectance">0</float>
         </Properties>
-        <Item class="Bone" referent="Art186">
+        <Item class="Bone" referent="Art190">
           <Properties>
             <string name="Name">Root</string>
             <CoordinateFrame name="CFrame">
@@ -3505,7 +3581,7 @@
               <R22>1.0</R22>
             </CoordinateFrame>
           </Properties>
-          <Item class="Bone" referent="Art187">
+          <Item class="Bone" referent="Art191">
             <Properties>
               <string name="Name">Pelvis</string>
               <CoordinateFrame name="CFrame">
@@ -3523,7 +3599,7 @@
                 <R22>0.15799063444137573</R22>
               </CoordinateFrame>
             </Properties>
-            <Item class="Bone" referent="Art188">
+            <Item class="Bone" referent="Art192">
               <Properties>
                 <string name="Name">Spine</string>
                 <CoordinateFrame name="CFrame">
@@ -3541,7 +3617,7 @@
                   <R22>0.9966495037078857</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art189">
+              <Item class="Bone" referent="Art193">
                 <Properties>
                   <string name="Name">Chest</string>
                   <CoordinateFrame name="CFrame">
@@ -3559,7 +3635,7 @@
                     <R22>0.9998347759246826</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art190">
+                <Item class="Bone" referent="Art194">
                   <Properties>
                     <string name="Name">Neck</string>
                     <CoordinateFrame name="CFrame">
@@ -3577,7 +3653,7 @@
                       <R22>0.7709620594978333</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art191">
+                  <Item class="Bone" referent="Art195">
                     <Properties>
                       <string name="Name">Head</string>
                       <CoordinateFrame name="CFrame">
@@ -3595,7 +3671,7 @@
                         <R22>0.8645073175430298</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art192">
+                    <Item class="Bone" referent="Art196">
                       <Properties>
                         <string name="Name">Ear_R</string>
                         <CoordinateFrame name="CFrame">
@@ -3614,7 +3690,7 @@
                         </CoordinateFrame>
                       </Properties>
                     </Item>
-                    <Item class="Bone" referent="Art193">
+                    <Item class="Bone" referent="Art197">
                       <Properties>
                         <string name="Name">Ear_L</string>
                         <CoordinateFrame name="CFrame">
@@ -3635,7 +3711,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art194">
+                <Item class="Bone" referent="Art198">
                   <Properties>
                     <string name="Name">Front_Upper_R</string>
                     <CoordinateFrame name="CFrame">
@@ -3653,7 +3729,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art195">
+                  <Item class="Bone" referent="Art199">
                     <Properties>
                       <string name="Name">Front_Lower_R</string>
                       <CoordinateFrame name="CFrame">
@@ -3671,7 +3747,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art196">
+                    <Item class="Bone" referent="Art200">
                       <Properties>
                         <string name="Name">Front_Paw_R</string>
                         <CoordinateFrame name="CFrame">
@@ -3692,7 +3768,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art197">
+                <Item class="Bone" referent="Art201">
                   <Properties>
                     <string name="Name">Front_Upper_L</string>
                     <CoordinateFrame name="CFrame">
@@ -3710,7 +3786,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art198">
+                  <Item class="Bone" referent="Art202">
                     <Properties>
                       <string name="Name">Front_Lower_L</string>
                       <CoordinateFrame name="CFrame">
@@ -3728,7 +3804,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art199">
+                    <Item class="Bone" referent="Art203">
                       <Properties>
                         <string name="Name">Front_Paw_L</string>
                         <CoordinateFrame name="CFrame">
@@ -3751,7 +3827,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art200">
+            <Item class="Bone" referent="Art204">
               <Properties>
                 <string name="Name">Hind_Upper_R</string>
                 <CoordinateFrame name="CFrame">
@@ -3769,7 +3845,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art201">
+              <Item class="Bone" referent="Art205">
                 <Properties>
                   <string name="Name">Hind_Lower_R</string>
                   <CoordinateFrame name="CFrame">
@@ -3787,7 +3863,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art202">
+                <Item class="Bone" referent="Art206">
                   <Properties>
                     <string name="Name">Hind_Paw_R</string>
                     <CoordinateFrame name="CFrame">
@@ -3808,7 +3884,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art203">
+            <Item class="Bone" referent="Art207">
               <Properties>
                 <string name="Name">Hind_Upper_L</string>
                 <CoordinateFrame name="CFrame">
@@ -3826,7 +3902,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art204">
+              <Item class="Bone" referent="Art208">
                 <Properties>
                   <string name="Name">Hind_Lower_L</string>
                   <CoordinateFrame name="CFrame">
@@ -3844,7 +3920,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art205">
+                <Item class="Bone" referent="Art209">
                   <Properties>
                     <string name="Name">Hind_Paw_L</string>
                     <CoordinateFrame name="CFrame">
@@ -3865,7 +3941,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art206">
+            <Item class="Bone" referent="Art210">
               <Properties>
                 <string name="Name">Tail_01</string>
                 <CoordinateFrame name="CFrame">
@@ -3883,7 +3959,7 @@
                   <R22>-0.7836139798164368</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art207">
+              <Item class="Bone" referent="Art211">
                 <Properties>
                   <string name="Name">Tail_02</string>
                   <CoordinateFrame name="CFrame">
@@ -3901,7 +3977,7 @@
                     <R22>0.9101254343986511</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art208">
+                <Item class="Bone" referent="Art212">
                   <Properties>
                     <string name="Name">Tail_03</string>
                     <CoordinateFrame name="CFrame">
@@ -3925,18 +4001,18 @@
           </Item>
         </Item>
       </Item>
-      <Item class="BoolValue" referent="Art209">
+      <Item class="BoolValue" referent="Art213">
         <Properties>
           <string name="Name">Approved Mesh</string>
           <bool name="Value">true</bool>
         </Properties>
       </Item>
     </Item>
-    <Item class="Model" referent="Art210">
+    <Item class="Model" referent="Art214">
       <Properties>
         <string name="Name">NorwegianForest</string>
       </Properties>
-      <Item class="MeshPart" referent="Art211">
+      <Item class="MeshPart" referent="Art215">
         <Properties>
           <string name="Name">Body</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -3978,7 +4054,7 @@
           </Content>
           <float name="Reflectance">0</float>
         </Properties>
-        <Item class="Bone" referent="Art212">
+        <Item class="Bone" referent="Art216">
           <Properties>
             <string name="Name">Root</string>
             <CoordinateFrame name="CFrame">
@@ -3996,7 +4072,7 @@
               <R22>1.0</R22>
             </CoordinateFrame>
           </Properties>
-          <Item class="Bone" referent="Art213">
+          <Item class="Bone" referent="Art217">
             <Properties>
               <string name="Name">Pelvis</string>
               <CoordinateFrame name="CFrame">
@@ -4014,7 +4090,7 @@
                 <R22>0.15799063444137573</R22>
               </CoordinateFrame>
             </Properties>
-            <Item class="Bone" referent="Art214">
+            <Item class="Bone" referent="Art218">
               <Properties>
                 <string name="Name">Spine</string>
                 <CoordinateFrame name="CFrame">
@@ -4032,7 +4108,7 @@
                   <R22>0.9966495037078857</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art215">
+              <Item class="Bone" referent="Art219">
                 <Properties>
                   <string name="Name">Chest</string>
                   <CoordinateFrame name="CFrame">
@@ -4050,7 +4126,7 @@
                     <R22>0.9998347759246826</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art216">
+                <Item class="Bone" referent="Art220">
                   <Properties>
                     <string name="Name">Neck</string>
                     <CoordinateFrame name="CFrame">
@@ -4068,7 +4144,7 @@
                       <R22>0.7709620594978333</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art217">
+                  <Item class="Bone" referent="Art221">
                     <Properties>
                       <string name="Name">Head</string>
                       <CoordinateFrame name="CFrame">
@@ -4086,7 +4162,7 @@
                         <R22>0.8645073175430298</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art218">
+                    <Item class="Bone" referent="Art222">
                       <Properties>
                         <string name="Name">Ear_R</string>
                         <CoordinateFrame name="CFrame">
@@ -4105,7 +4181,7 @@
                         </CoordinateFrame>
                       </Properties>
                     </Item>
-                    <Item class="Bone" referent="Art219">
+                    <Item class="Bone" referent="Art223">
                       <Properties>
                         <string name="Name">Ear_L</string>
                         <CoordinateFrame name="CFrame">
@@ -4126,7 +4202,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art220">
+                <Item class="Bone" referent="Art224">
                   <Properties>
                     <string name="Name">Front_Upper_R</string>
                     <CoordinateFrame name="CFrame">
@@ -4144,7 +4220,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art221">
+                  <Item class="Bone" referent="Art225">
                     <Properties>
                       <string name="Name">Front_Lower_R</string>
                       <CoordinateFrame name="CFrame">
@@ -4162,7 +4238,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art222">
+                    <Item class="Bone" referent="Art226">
                       <Properties>
                         <string name="Name">Front_Paw_R</string>
                         <CoordinateFrame name="CFrame">
@@ -4183,7 +4259,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art223">
+                <Item class="Bone" referent="Art227">
                   <Properties>
                     <string name="Name">Front_Upper_L</string>
                     <CoordinateFrame name="CFrame">
@@ -4201,7 +4277,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art224">
+                  <Item class="Bone" referent="Art228">
                     <Properties>
                       <string name="Name">Front_Lower_L</string>
                       <CoordinateFrame name="CFrame">
@@ -4219,7 +4295,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art225">
+                    <Item class="Bone" referent="Art229">
                       <Properties>
                         <string name="Name">Front_Paw_L</string>
                         <CoordinateFrame name="CFrame">
@@ -4242,7 +4318,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art226">
+            <Item class="Bone" referent="Art230">
               <Properties>
                 <string name="Name">Hind_Upper_R</string>
                 <CoordinateFrame name="CFrame">
@@ -4260,7 +4336,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art227">
+              <Item class="Bone" referent="Art231">
                 <Properties>
                   <string name="Name">Hind_Lower_R</string>
                   <CoordinateFrame name="CFrame">
@@ -4278,7 +4354,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art228">
+                <Item class="Bone" referent="Art232">
                   <Properties>
                     <string name="Name">Hind_Paw_R</string>
                     <CoordinateFrame name="CFrame">
@@ -4299,7 +4375,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art229">
+            <Item class="Bone" referent="Art233">
               <Properties>
                 <string name="Name">Hind_Upper_L</string>
                 <CoordinateFrame name="CFrame">
@@ -4317,7 +4393,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art230">
+              <Item class="Bone" referent="Art234">
                 <Properties>
                   <string name="Name">Hind_Lower_L</string>
                   <CoordinateFrame name="CFrame">
@@ -4335,7 +4411,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art231">
+                <Item class="Bone" referent="Art235">
                   <Properties>
                     <string name="Name">Hind_Paw_L</string>
                     <CoordinateFrame name="CFrame">
@@ -4356,7 +4432,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art232">
+            <Item class="Bone" referent="Art236">
               <Properties>
                 <string name="Name">Tail_01</string>
                 <CoordinateFrame name="CFrame">
@@ -4374,7 +4450,7 @@
                   <R22>-0.7836139798164368</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art233">
+              <Item class="Bone" referent="Art237">
                 <Properties>
                   <string name="Name">Tail_02</string>
                   <CoordinateFrame name="CFrame">
@@ -4392,7 +4468,7 @@
                     <R22>0.9101254343986511</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art234">
+                <Item class="Bone" referent="Art238">
                   <Properties>
                     <string name="Name">Tail_03</string>
                     <CoordinateFrame name="CFrame">
@@ -4416,18 +4492,18 @@
           </Item>
         </Item>
       </Item>
-      <Item class="BoolValue" referent="Art235">
+      <Item class="BoolValue" referent="Art239">
         <Properties>
           <string name="Name">Approved Mesh</string>
           <bool name="Value">true</bool>
         </Properties>
       </Item>
     </Item>
-    <Item class="Model" referent="Art236">
+    <Item class="Model" referent="Art240">
       <Properties>
         <string name="Name">OrangeCat</string>
       </Properties>
-      <Item class="MeshPart" referent="Art237">
+      <Item class="MeshPart" referent="Art241">
         <Properties>
           <string name="Name">Body</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -4469,7 +4545,7 @@
           </Content>
           <float name="Reflectance">0</float>
         </Properties>
-        <Item class="Bone" referent="Art238">
+        <Item class="Bone" referent="Art242">
           <Properties>
             <string name="Name">Root</string>
             <CoordinateFrame name="CFrame">
@@ -4487,7 +4563,7 @@
               <R22>1.0</R22>
             </CoordinateFrame>
           </Properties>
-          <Item class="Bone" referent="Art239">
+          <Item class="Bone" referent="Art243">
             <Properties>
               <string name="Name">Pelvis</string>
               <CoordinateFrame name="CFrame">
@@ -4505,7 +4581,7 @@
                 <R22>0.15799063444137573</R22>
               </CoordinateFrame>
             </Properties>
-            <Item class="Bone" referent="Art240">
+            <Item class="Bone" referent="Art244">
               <Properties>
                 <string name="Name">Spine</string>
                 <CoordinateFrame name="CFrame">
@@ -4523,7 +4599,7 @@
                   <R22>0.9966495037078857</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art241">
+              <Item class="Bone" referent="Art245">
                 <Properties>
                   <string name="Name">Chest</string>
                   <CoordinateFrame name="CFrame">
@@ -4541,7 +4617,7 @@
                     <R22>0.9998347759246826</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art242">
+                <Item class="Bone" referent="Art246">
                   <Properties>
                     <string name="Name">Neck</string>
                     <CoordinateFrame name="CFrame">
@@ -4559,7 +4635,7 @@
                       <R22>0.7709620594978333</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art243">
+                  <Item class="Bone" referent="Art247">
                     <Properties>
                       <string name="Name">Head</string>
                       <CoordinateFrame name="CFrame">
@@ -4577,7 +4653,7 @@
                         <R22>0.8645073175430298</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art244">
+                    <Item class="Bone" referent="Art248">
                       <Properties>
                         <string name="Name">Ear_R</string>
                         <CoordinateFrame name="CFrame">
@@ -4596,7 +4672,7 @@
                         </CoordinateFrame>
                       </Properties>
                     </Item>
-                    <Item class="Bone" referent="Art245">
+                    <Item class="Bone" referent="Art249">
                       <Properties>
                         <string name="Name">Ear_L</string>
                         <CoordinateFrame name="CFrame">
@@ -4617,7 +4693,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art246">
+                <Item class="Bone" referent="Art250">
                   <Properties>
                     <string name="Name">Front_Upper_R</string>
                     <CoordinateFrame name="CFrame">
@@ -4635,7 +4711,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art247">
+                  <Item class="Bone" referent="Art251">
                     <Properties>
                       <string name="Name">Front_Lower_R</string>
                       <CoordinateFrame name="CFrame">
@@ -4653,7 +4729,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art248">
+                    <Item class="Bone" referent="Art252">
                       <Properties>
                         <string name="Name">Front_Paw_R</string>
                         <CoordinateFrame name="CFrame">
@@ -4674,7 +4750,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art249">
+                <Item class="Bone" referent="Art253">
                   <Properties>
                     <string name="Name">Front_Upper_L</string>
                     <CoordinateFrame name="CFrame">
@@ -4692,7 +4768,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art250">
+                  <Item class="Bone" referent="Art254">
                     <Properties>
                       <string name="Name">Front_Lower_L</string>
                       <CoordinateFrame name="CFrame">
@@ -4710,7 +4786,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art251">
+                    <Item class="Bone" referent="Art255">
                       <Properties>
                         <string name="Name">Front_Paw_L</string>
                         <CoordinateFrame name="CFrame">
@@ -4733,7 +4809,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art252">
+            <Item class="Bone" referent="Art256">
               <Properties>
                 <string name="Name">Hind_Upper_R</string>
                 <CoordinateFrame name="CFrame">
@@ -4751,7 +4827,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art253">
+              <Item class="Bone" referent="Art257">
                 <Properties>
                   <string name="Name">Hind_Lower_R</string>
                   <CoordinateFrame name="CFrame">
@@ -4769,7 +4845,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art254">
+                <Item class="Bone" referent="Art258">
                   <Properties>
                     <string name="Name">Hind_Paw_R</string>
                     <CoordinateFrame name="CFrame">
@@ -4790,7 +4866,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art255">
+            <Item class="Bone" referent="Art259">
               <Properties>
                 <string name="Name">Hind_Upper_L</string>
                 <CoordinateFrame name="CFrame">
@@ -4808,7 +4884,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art256">
+              <Item class="Bone" referent="Art260">
                 <Properties>
                   <string name="Name">Hind_Lower_L</string>
                   <CoordinateFrame name="CFrame">
@@ -4826,7 +4902,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art257">
+                <Item class="Bone" referent="Art261">
                   <Properties>
                     <string name="Name">Hind_Paw_L</string>
                     <CoordinateFrame name="CFrame">
@@ -4847,7 +4923,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art258">
+            <Item class="Bone" referent="Art262">
               <Properties>
                 <string name="Name">Tail_01</string>
                 <CoordinateFrame name="CFrame">
@@ -4865,7 +4941,7 @@
                   <R22>-0.7836139798164368</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art259">
+              <Item class="Bone" referent="Art263">
                 <Properties>
                   <string name="Name">Tail_02</string>
                   <CoordinateFrame name="CFrame">
@@ -4883,7 +4959,7 @@
                     <R22>0.9101254343986511</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art260">
+                <Item class="Bone" referent="Art264">
                   <Properties>
                     <string name="Name">Tail_03</string>
                     <CoordinateFrame name="CFrame">
@@ -4907,18 +4983,18 @@
           </Item>
         </Item>
       </Item>
-      <Item class="BoolValue" referent="Art261">
+      <Item class="BoolValue" referent="Art265">
         <Properties>
           <string name="Name">Approved Mesh</string>
           <bool name="Value">true</bool>
         </Properties>
       </Item>
     </Item>
-    <Item class="Model" referent="Art262">
+    <Item class="Model" referent="Art266">
       <Properties>
         <string name="Name">Persian</string>
       </Properties>
-      <Item class="MeshPart" referent="Art263">
+      <Item class="MeshPart" referent="Art267">
         <Properties>
           <string name="Name">Body</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -4960,7 +5036,7 @@
           </Content>
           <float name="Reflectance">0</float>
         </Properties>
-        <Item class="Bone" referent="Art264">
+        <Item class="Bone" referent="Art268">
           <Properties>
             <string name="Name">Root</string>
             <CoordinateFrame name="CFrame">
@@ -4978,7 +5054,7 @@
               <R22>1.0</R22>
             </CoordinateFrame>
           </Properties>
-          <Item class="Bone" referent="Art265">
+          <Item class="Bone" referent="Art269">
             <Properties>
               <string name="Name">Pelvis</string>
               <CoordinateFrame name="CFrame">
@@ -4996,7 +5072,7 @@
                 <R22>0.15799063444137573</R22>
               </CoordinateFrame>
             </Properties>
-            <Item class="Bone" referent="Art266">
+            <Item class="Bone" referent="Art270">
               <Properties>
                 <string name="Name">Spine</string>
                 <CoordinateFrame name="CFrame">
@@ -5014,7 +5090,7 @@
                   <R22>0.9966495037078857</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art267">
+              <Item class="Bone" referent="Art271">
                 <Properties>
                   <string name="Name">Chest</string>
                   <CoordinateFrame name="CFrame">
@@ -5032,7 +5108,7 @@
                     <R22>0.9998347759246826</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art268">
+                <Item class="Bone" referent="Art272">
                   <Properties>
                     <string name="Name">Neck</string>
                     <CoordinateFrame name="CFrame">
@@ -5050,7 +5126,7 @@
                       <R22>0.7709620594978333</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art269">
+                  <Item class="Bone" referent="Art273">
                     <Properties>
                       <string name="Name">Head</string>
                       <CoordinateFrame name="CFrame">
@@ -5068,7 +5144,7 @@
                         <R22>0.8645073175430298</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art270">
+                    <Item class="Bone" referent="Art274">
                       <Properties>
                         <string name="Name">Ear_R</string>
                         <CoordinateFrame name="CFrame">
@@ -5087,7 +5163,7 @@
                         </CoordinateFrame>
                       </Properties>
                     </Item>
-                    <Item class="Bone" referent="Art271">
+                    <Item class="Bone" referent="Art275">
                       <Properties>
                         <string name="Name">Ear_L</string>
                         <CoordinateFrame name="CFrame">
@@ -5108,7 +5184,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art272">
+                <Item class="Bone" referent="Art276">
                   <Properties>
                     <string name="Name">Front_Upper_R</string>
                     <CoordinateFrame name="CFrame">
@@ -5126,7 +5202,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art273">
+                  <Item class="Bone" referent="Art277">
                     <Properties>
                       <string name="Name">Front_Lower_R</string>
                       <CoordinateFrame name="CFrame">
@@ -5144,7 +5220,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art274">
+                    <Item class="Bone" referent="Art278">
                       <Properties>
                         <string name="Name">Front_Paw_R</string>
                         <CoordinateFrame name="CFrame">
@@ -5165,7 +5241,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art275">
+                <Item class="Bone" referent="Art279">
                   <Properties>
                     <string name="Name">Front_Upper_L</string>
                     <CoordinateFrame name="CFrame">
@@ -5183,7 +5259,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art276">
+                  <Item class="Bone" referent="Art280">
                     <Properties>
                       <string name="Name">Front_Lower_L</string>
                       <CoordinateFrame name="CFrame">
@@ -5201,7 +5277,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art277">
+                    <Item class="Bone" referent="Art281">
                       <Properties>
                         <string name="Name">Front_Paw_L</string>
                         <CoordinateFrame name="CFrame">
@@ -5224,7 +5300,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art278">
+            <Item class="Bone" referent="Art282">
               <Properties>
                 <string name="Name">Hind_Upper_R</string>
                 <CoordinateFrame name="CFrame">
@@ -5242,7 +5318,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art279">
+              <Item class="Bone" referent="Art283">
                 <Properties>
                   <string name="Name">Hind_Lower_R</string>
                   <CoordinateFrame name="CFrame">
@@ -5260,7 +5336,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art280">
+                <Item class="Bone" referent="Art284">
                   <Properties>
                     <string name="Name">Hind_Paw_R</string>
                     <CoordinateFrame name="CFrame">
@@ -5281,7 +5357,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art281">
+            <Item class="Bone" referent="Art285">
               <Properties>
                 <string name="Name">Hind_Upper_L</string>
                 <CoordinateFrame name="CFrame">
@@ -5299,7 +5375,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art282">
+              <Item class="Bone" referent="Art286">
                 <Properties>
                   <string name="Name">Hind_Lower_L</string>
                   <CoordinateFrame name="CFrame">
@@ -5317,7 +5393,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art283">
+                <Item class="Bone" referent="Art287">
                   <Properties>
                     <string name="Name">Hind_Paw_L</string>
                     <CoordinateFrame name="CFrame">
@@ -5338,7 +5414,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art284">
+            <Item class="Bone" referent="Art288">
               <Properties>
                 <string name="Name">Tail_01</string>
                 <CoordinateFrame name="CFrame">
@@ -5356,7 +5432,7 @@
                   <R22>-0.7836139798164368</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art285">
+              <Item class="Bone" referent="Art289">
                 <Properties>
                   <string name="Name">Tail_02</string>
                   <CoordinateFrame name="CFrame">
@@ -5374,7 +5450,7 @@
                     <R22>0.9101254343986511</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art286">
+                <Item class="Bone" referent="Art290">
                   <Properties>
                     <string name="Name">Tail_03</string>
                     <CoordinateFrame name="CFrame">
@@ -5398,18 +5474,18 @@
           </Item>
         </Item>
       </Item>
-      <Item class="BoolValue" referent="Art287">
+      <Item class="BoolValue" referent="Art291">
         <Properties>
           <string name="Name">Approved Mesh</string>
           <bool name="Value">true</bool>
         </Properties>
       </Item>
     </Item>
-    <Item class="Model" referent="Art288">
+    <Item class="Model" referent="Art292">
       <Properties>
         <string name="Name">Peterbald</string>
       </Properties>
-      <Item class="MeshPart" referent="Art289">
+      <Item class="MeshPart" referent="Art293">
         <Properties>
           <string name="Name">Body</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -5451,7 +5527,7 @@
           </Content>
           <float name="Reflectance">0</float>
         </Properties>
-        <Item class="Bone" referent="Art290">
+        <Item class="Bone" referent="Art294">
           <Properties>
             <string name="Name">Root</string>
             <CoordinateFrame name="CFrame">
@@ -5469,7 +5545,7 @@
               <R22>1.0</R22>
             </CoordinateFrame>
           </Properties>
-          <Item class="Bone" referent="Art291">
+          <Item class="Bone" referent="Art295">
             <Properties>
               <string name="Name">Pelvis</string>
               <CoordinateFrame name="CFrame">
@@ -5487,7 +5563,7 @@
                 <R22>0.15799063444137573</R22>
               </CoordinateFrame>
             </Properties>
-            <Item class="Bone" referent="Art292">
+            <Item class="Bone" referent="Art296">
               <Properties>
                 <string name="Name">Spine</string>
                 <CoordinateFrame name="CFrame">
@@ -5505,7 +5581,7 @@
                   <R22>0.9966495037078857</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art293">
+              <Item class="Bone" referent="Art297">
                 <Properties>
                   <string name="Name">Chest</string>
                   <CoordinateFrame name="CFrame">
@@ -5523,7 +5599,7 @@
                     <R22>0.9998347759246826</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art294">
+                <Item class="Bone" referent="Art298">
                   <Properties>
                     <string name="Name">Neck</string>
                     <CoordinateFrame name="CFrame">
@@ -5541,7 +5617,7 @@
                       <R22>0.7709620594978333</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art295">
+                  <Item class="Bone" referent="Art299">
                     <Properties>
                       <string name="Name">Head</string>
                       <CoordinateFrame name="CFrame">
@@ -5559,7 +5635,7 @@
                         <R22>0.8645073175430298</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art296">
+                    <Item class="Bone" referent="Art300">
                       <Properties>
                         <string name="Name">Ear_R</string>
                         <CoordinateFrame name="CFrame">
@@ -5578,7 +5654,7 @@
                         </CoordinateFrame>
                       </Properties>
                     </Item>
-                    <Item class="Bone" referent="Art297">
+                    <Item class="Bone" referent="Art301">
                       <Properties>
                         <string name="Name">Ear_L</string>
                         <CoordinateFrame name="CFrame">
@@ -5599,7 +5675,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art298">
+                <Item class="Bone" referent="Art302">
                   <Properties>
                     <string name="Name">Front_Upper_R</string>
                     <CoordinateFrame name="CFrame">
@@ -5617,7 +5693,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art299">
+                  <Item class="Bone" referent="Art303">
                     <Properties>
                       <string name="Name">Front_Lower_R</string>
                       <CoordinateFrame name="CFrame">
@@ -5635,7 +5711,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art300">
+                    <Item class="Bone" referent="Art304">
                       <Properties>
                         <string name="Name">Front_Paw_R</string>
                         <CoordinateFrame name="CFrame">
@@ -5656,7 +5732,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art301">
+                <Item class="Bone" referent="Art305">
                   <Properties>
                     <string name="Name">Front_Upper_L</string>
                     <CoordinateFrame name="CFrame">
@@ -5674,7 +5750,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art302">
+                  <Item class="Bone" referent="Art306">
                     <Properties>
                       <string name="Name">Front_Lower_L</string>
                       <CoordinateFrame name="CFrame">
@@ -5692,7 +5768,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art303">
+                    <Item class="Bone" referent="Art307">
                       <Properties>
                         <string name="Name">Front_Paw_L</string>
                         <CoordinateFrame name="CFrame">
@@ -5715,7 +5791,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art304">
+            <Item class="Bone" referent="Art308">
               <Properties>
                 <string name="Name">Hind_Upper_R</string>
                 <CoordinateFrame name="CFrame">
@@ -5733,7 +5809,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art305">
+              <Item class="Bone" referent="Art309">
                 <Properties>
                   <string name="Name">Hind_Lower_R</string>
                   <CoordinateFrame name="CFrame">
@@ -5751,7 +5827,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art306">
+                <Item class="Bone" referent="Art310">
                   <Properties>
                     <string name="Name">Hind_Paw_R</string>
                     <CoordinateFrame name="CFrame">
@@ -5772,7 +5848,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art307">
+            <Item class="Bone" referent="Art311">
               <Properties>
                 <string name="Name">Hind_Upper_L</string>
                 <CoordinateFrame name="CFrame">
@@ -5790,7 +5866,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art308">
+              <Item class="Bone" referent="Art312">
                 <Properties>
                   <string name="Name">Hind_Lower_L</string>
                   <CoordinateFrame name="CFrame">
@@ -5808,7 +5884,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art309">
+                <Item class="Bone" referent="Art313">
                   <Properties>
                     <string name="Name">Hind_Paw_L</string>
                     <CoordinateFrame name="CFrame">
@@ -5829,7 +5905,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art310">
+            <Item class="Bone" referent="Art314">
               <Properties>
                 <string name="Name">Tail_01</string>
                 <CoordinateFrame name="CFrame">
@@ -5847,7 +5923,7 @@
                   <R22>-0.7836139798164368</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art311">
+              <Item class="Bone" referent="Art315">
                 <Properties>
                   <string name="Name">Tail_02</string>
                   <CoordinateFrame name="CFrame">
@@ -5865,7 +5941,7 @@
                     <R22>0.9101254343986511</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art312">
+                <Item class="Bone" referent="Art316">
                   <Properties>
                     <string name="Name">Tail_03</string>
                     <CoordinateFrame name="CFrame">
@@ -5889,18 +5965,18 @@
           </Item>
         </Item>
       </Item>
-      <Item class="BoolValue" referent="Art313">
+      <Item class="BoolValue" referent="Art317">
         <Properties>
           <string name="Name">Approved Mesh</string>
           <bool name="Value">true</bool>
         </Properties>
       </Item>
     </Item>
-    <Item class="Model" referent="Art314">
+    <Item class="Model" referent="Art318">
       <Properties>
         <string name="Name">Ragdoll</string>
       </Properties>
-      <Item class="MeshPart" referent="Art315">
+      <Item class="MeshPart" referent="Art319">
         <Properties>
           <string name="Name">Body</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -5942,7 +6018,7 @@
           </Content>
           <float name="Reflectance">0</float>
         </Properties>
-        <Item class="Bone" referent="Art316">
+        <Item class="Bone" referent="Art320">
           <Properties>
             <string name="Name">Root</string>
             <CoordinateFrame name="CFrame">
@@ -5960,7 +6036,7 @@
               <R22>1.0</R22>
             </CoordinateFrame>
           </Properties>
-          <Item class="Bone" referent="Art317">
+          <Item class="Bone" referent="Art321">
             <Properties>
               <string name="Name">Pelvis</string>
               <CoordinateFrame name="CFrame">
@@ -5978,7 +6054,7 @@
                 <R22>0.15799063444137573</R22>
               </CoordinateFrame>
             </Properties>
-            <Item class="Bone" referent="Art318">
+            <Item class="Bone" referent="Art322">
               <Properties>
                 <string name="Name">Spine</string>
                 <CoordinateFrame name="CFrame">
@@ -5996,7 +6072,7 @@
                   <R22>0.9966495037078857</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art319">
+              <Item class="Bone" referent="Art323">
                 <Properties>
                   <string name="Name">Chest</string>
                   <CoordinateFrame name="CFrame">
@@ -6014,7 +6090,7 @@
                     <R22>0.9998347759246826</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art320">
+                <Item class="Bone" referent="Art324">
                   <Properties>
                     <string name="Name">Neck</string>
                     <CoordinateFrame name="CFrame">
@@ -6032,7 +6108,7 @@
                       <R22>0.7709620594978333</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art321">
+                  <Item class="Bone" referent="Art325">
                     <Properties>
                       <string name="Name">Head</string>
                       <CoordinateFrame name="CFrame">
@@ -6050,7 +6126,7 @@
                         <R22>0.8645073175430298</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art322">
+                    <Item class="Bone" referent="Art326">
                       <Properties>
                         <string name="Name">Ear_R</string>
                         <CoordinateFrame name="CFrame">
@@ -6069,7 +6145,7 @@
                         </CoordinateFrame>
                       </Properties>
                     </Item>
-                    <Item class="Bone" referent="Art323">
+                    <Item class="Bone" referent="Art327">
                       <Properties>
                         <string name="Name">Ear_L</string>
                         <CoordinateFrame name="CFrame">
@@ -6090,7 +6166,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art324">
+                <Item class="Bone" referent="Art328">
                   <Properties>
                     <string name="Name">Front_Upper_R</string>
                     <CoordinateFrame name="CFrame">
@@ -6108,7 +6184,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art325">
+                  <Item class="Bone" referent="Art329">
                     <Properties>
                       <string name="Name">Front_Lower_R</string>
                       <CoordinateFrame name="CFrame">
@@ -6126,7 +6202,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art326">
+                    <Item class="Bone" referent="Art330">
                       <Properties>
                         <string name="Name">Front_Paw_R</string>
                         <CoordinateFrame name="CFrame">
@@ -6147,7 +6223,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art327">
+                <Item class="Bone" referent="Art331">
                   <Properties>
                     <string name="Name">Front_Upper_L</string>
                     <CoordinateFrame name="CFrame">
@@ -6165,7 +6241,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art328">
+                  <Item class="Bone" referent="Art332">
                     <Properties>
                       <string name="Name">Front_Lower_L</string>
                       <CoordinateFrame name="CFrame">
@@ -6183,7 +6259,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art329">
+                    <Item class="Bone" referent="Art333">
                       <Properties>
                         <string name="Name">Front_Paw_L</string>
                         <CoordinateFrame name="CFrame">
@@ -6206,7 +6282,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art330">
+            <Item class="Bone" referent="Art334">
               <Properties>
                 <string name="Name">Hind_Upper_R</string>
                 <CoordinateFrame name="CFrame">
@@ -6224,7 +6300,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art331">
+              <Item class="Bone" referent="Art335">
                 <Properties>
                   <string name="Name">Hind_Lower_R</string>
                   <CoordinateFrame name="CFrame">
@@ -6242,7 +6318,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art332">
+                <Item class="Bone" referent="Art336">
                   <Properties>
                     <string name="Name">Hind_Paw_R</string>
                     <CoordinateFrame name="CFrame">
@@ -6263,7 +6339,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art333">
+            <Item class="Bone" referent="Art337">
               <Properties>
                 <string name="Name">Hind_Upper_L</string>
                 <CoordinateFrame name="CFrame">
@@ -6281,7 +6357,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art334">
+              <Item class="Bone" referent="Art338">
                 <Properties>
                   <string name="Name">Hind_Lower_L</string>
                   <CoordinateFrame name="CFrame">
@@ -6299,7 +6375,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art335">
+                <Item class="Bone" referent="Art339">
                   <Properties>
                     <string name="Name">Hind_Paw_L</string>
                     <CoordinateFrame name="CFrame">
@@ -6320,7 +6396,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art336">
+            <Item class="Bone" referent="Art340">
               <Properties>
                 <string name="Name">Tail_01</string>
                 <CoordinateFrame name="CFrame">
@@ -6338,7 +6414,7 @@
                   <R22>-0.7836139798164368</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art337">
+              <Item class="Bone" referent="Art341">
                 <Properties>
                   <string name="Name">Tail_02</string>
                   <CoordinateFrame name="CFrame">
@@ -6356,7 +6432,7 @@
                     <R22>0.9101254343986511</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art338">
+                <Item class="Bone" referent="Art342">
                   <Properties>
                     <string name="Name">Tail_03</string>
                     <CoordinateFrame name="CFrame">
@@ -6380,18 +6456,18 @@
           </Item>
         </Item>
       </Item>
-      <Item class="BoolValue" referent="Art339">
+      <Item class="BoolValue" referent="Art343">
         <Properties>
           <string name="Name">Approved Mesh</string>
           <bool name="Value">true</bool>
         </Properties>
       </Item>
     </Item>
-    <Item class="Model" referent="Art340">
+    <Item class="Model" referent="Art344">
       <Properties>
         <string name="Name">RussianBlue</string>
       </Properties>
-      <Item class="MeshPart" referent="Art341">
+      <Item class="MeshPart" referent="Art345">
         <Properties>
           <string name="Name">Body</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -6433,7 +6509,7 @@
           </Content>
           <float name="Reflectance">0</float>
         </Properties>
-        <Item class="Bone" referent="Art342">
+        <Item class="Bone" referent="Art346">
           <Properties>
             <string name="Name">Root</string>
             <CoordinateFrame name="CFrame">
@@ -6451,7 +6527,7 @@
               <R22>1.0</R22>
             </CoordinateFrame>
           </Properties>
-          <Item class="Bone" referent="Art343">
+          <Item class="Bone" referent="Art347">
             <Properties>
               <string name="Name">Pelvis</string>
               <CoordinateFrame name="CFrame">
@@ -6469,7 +6545,7 @@
                 <R22>0.15799063444137573</R22>
               </CoordinateFrame>
             </Properties>
-            <Item class="Bone" referent="Art344">
+            <Item class="Bone" referent="Art348">
               <Properties>
                 <string name="Name">Spine</string>
                 <CoordinateFrame name="CFrame">
@@ -6487,7 +6563,7 @@
                   <R22>0.9966495037078857</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art345">
+              <Item class="Bone" referent="Art349">
                 <Properties>
                   <string name="Name">Chest</string>
                   <CoordinateFrame name="CFrame">
@@ -6505,7 +6581,7 @@
                     <R22>0.9998347759246826</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art346">
+                <Item class="Bone" referent="Art350">
                   <Properties>
                     <string name="Name">Neck</string>
                     <CoordinateFrame name="CFrame">
@@ -6523,7 +6599,7 @@
                       <R22>0.7709620594978333</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art347">
+                  <Item class="Bone" referent="Art351">
                     <Properties>
                       <string name="Name">Head</string>
                       <CoordinateFrame name="CFrame">
@@ -6541,7 +6617,7 @@
                         <R22>0.8645073175430298</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art348">
+                    <Item class="Bone" referent="Art352">
                       <Properties>
                         <string name="Name">Ear_R</string>
                         <CoordinateFrame name="CFrame">
@@ -6560,7 +6636,7 @@
                         </CoordinateFrame>
                       </Properties>
                     </Item>
-                    <Item class="Bone" referent="Art349">
+                    <Item class="Bone" referent="Art353">
                       <Properties>
                         <string name="Name">Ear_L</string>
                         <CoordinateFrame name="CFrame">
@@ -6581,7 +6657,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art350">
+                <Item class="Bone" referent="Art354">
                   <Properties>
                     <string name="Name">Front_Upper_R</string>
                     <CoordinateFrame name="CFrame">
@@ -6599,7 +6675,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art351">
+                  <Item class="Bone" referent="Art355">
                     <Properties>
                       <string name="Name">Front_Lower_R</string>
                       <CoordinateFrame name="CFrame">
@@ -6617,7 +6693,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art352">
+                    <Item class="Bone" referent="Art356">
                       <Properties>
                         <string name="Name">Front_Paw_R</string>
                         <CoordinateFrame name="CFrame">
@@ -6638,7 +6714,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art353">
+                <Item class="Bone" referent="Art357">
                   <Properties>
                     <string name="Name">Front_Upper_L</string>
                     <CoordinateFrame name="CFrame">
@@ -6656,7 +6732,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art354">
+                  <Item class="Bone" referent="Art358">
                     <Properties>
                       <string name="Name">Front_Lower_L</string>
                       <CoordinateFrame name="CFrame">
@@ -6674,7 +6750,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art355">
+                    <Item class="Bone" referent="Art359">
                       <Properties>
                         <string name="Name">Front_Paw_L</string>
                         <CoordinateFrame name="CFrame">
@@ -6697,7 +6773,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art356">
+            <Item class="Bone" referent="Art360">
               <Properties>
                 <string name="Name">Hind_Upper_R</string>
                 <CoordinateFrame name="CFrame">
@@ -6715,7 +6791,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art357">
+              <Item class="Bone" referent="Art361">
                 <Properties>
                   <string name="Name">Hind_Lower_R</string>
                   <CoordinateFrame name="CFrame">
@@ -6733,7 +6809,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art358">
+                <Item class="Bone" referent="Art362">
                   <Properties>
                     <string name="Name">Hind_Paw_R</string>
                     <CoordinateFrame name="CFrame">
@@ -6754,7 +6830,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art359">
+            <Item class="Bone" referent="Art363">
               <Properties>
                 <string name="Name">Hind_Upper_L</string>
                 <CoordinateFrame name="CFrame">
@@ -6772,7 +6848,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art360">
+              <Item class="Bone" referent="Art364">
                 <Properties>
                   <string name="Name">Hind_Lower_L</string>
                   <CoordinateFrame name="CFrame">
@@ -6790,7 +6866,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art361">
+                <Item class="Bone" referent="Art365">
                   <Properties>
                     <string name="Name">Hind_Paw_L</string>
                     <CoordinateFrame name="CFrame">
@@ -6811,7 +6887,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art362">
+            <Item class="Bone" referent="Art366">
               <Properties>
                 <string name="Name">Tail_01</string>
                 <CoordinateFrame name="CFrame">
@@ -6829,7 +6905,7 @@
                   <R22>-0.7836139798164368</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art363">
+              <Item class="Bone" referent="Art367">
                 <Properties>
                   <string name="Name">Tail_02</string>
                   <CoordinateFrame name="CFrame">
@@ -6847,7 +6923,7 @@
                     <R22>0.9101254343986511</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art364">
+                <Item class="Bone" referent="Art368">
                   <Properties>
                     <string name="Name">Tail_03</string>
                     <CoordinateFrame name="CFrame">
@@ -6871,18 +6947,18 @@
           </Item>
         </Item>
       </Item>
-      <Item class="BoolValue" referent="Art365">
+      <Item class="BoolValue" referent="Art369">
         <Properties>
           <string name="Name">Approved Mesh</string>
           <bool name="Value">true</bool>
         </Properties>
       </Item>
     </Item>
-    <Item class="Model" referent="Art366">
+    <Item class="Model" referent="Art370">
       <Properties>
         <string name="Name">SavannahF1</string>
       </Properties>
-      <Item class="MeshPart" referent="Art367">
+      <Item class="MeshPart" referent="Art371">
         <Properties>
           <string name="Name">Body</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -6924,7 +7000,7 @@
           </Content>
           <float name="Reflectance">0</float>
         </Properties>
-        <Item class="Bone" referent="Art368">
+        <Item class="Bone" referent="Art372">
           <Properties>
             <string name="Name">Root</string>
             <CoordinateFrame name="CFrame">
@@ -6942,7 +7018,7 @@
               <R22>1.0</R22>
             </CoordinateFrame>
           </Properties>
-          <Item class="Bone" referent="Art369">
+          <Item class="Bone" referent="Art373">
             <Properties>
               <string name="Name">Pelvis</string>
               <CoordinateFrame name="CFrame">
@@ -6960,7 +7036,7 @@
                 <R22>0.15799063444137573</R22>
               </CoordinateFrame>
             </Properties>
-            <Item class="Bone" referent="Art370">
+            <Item class="Bone" referent="Art374">
               <Properties>
                 <string name="Name">Spine</string>
                 <CoordinateFrame name="CFrame">
@@ -6978,7 +7054,7 @@
                   <R22>0.9966495037078857</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art371">
+              <Item class="Bone" referent="Art375">
                 <Properties>
                   <string name="Name">Chest</string>
                   <CoordinateFrame name="CFrame">
@@ -6996,7 +7072,7 @@
                     <R22>0.9998347759246826</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art372">
+                <Item class="Bone" referent="Art376">
                   <Properties>
                     <string name="Name">Neck</string>
                     <CoordinateFrame name="CFrame">
@@ -7014,7 +7090,7 @@
                       <R22>0.7709620594978333</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art373">
+                  <Item class="Bone" referent="Art377">
                     <Properties>
                       <string name="Name">Head</string>
                       <CoordinateFrame name="CFrame">
@@ -7032,7 +7108,7 @@
                         <R22>0.8645073175430298</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art374">
+                    <Item class="Bone" referent="Art378">
                       <Properties>
                         <string name="Name">Ear_R</string>
                         <CoordinateFrame name="CFrame">
@@ -7051,7 +7127,7 @@
                         </CoordinateFrame>
                       </Properties>
                     </Item>
-                    <Item class="Bone" referent="Art375">
+                    <Item class="Bone" referent="Art379">
                       <Properties>
                         <string name="Name">Ear_L</string>
                         <CoordinateFrame name="CFrame">
@@ -7072,7 +7148,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art376">
+                <Item class="Bone" referent="Art380">
                   <Properties>
                     <string name="Name">Front_Upper_R</string>
                     <CoordinateFrame name="CFrame">
@@ -7090,7 +7166,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art377">
+                  <Item class="Bone" referent="Art381">
                     <Properties>
                       <string name="Name">Front_Lower_R</string>
                       <CoordinateFrame name="CFrame">
@@ -7108,7 +7184,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art378">
+                    <Item class="Bone" referent="Art382">
                       <Properties>
                         <string name="Name">Front_Paw_R</string>
                         <CoordinateFrame name="CFrame">
@@ -7129,7 +7205,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art379">
+                <Item class="Bone" referent="Art383">
                   <Properties>
                     <string name="Name">Front_Upper_L</string>
                     <CoordinateFrame name="CFrame">
@@ -7147,7 +7223,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art380">
+                  <Item class="Bone" referent="Art384">
                     <Properties>
                       <string name="Name">Front_Lower_L</string>
                       <CoordinateFrame name="CFrame">
@@ -7165,7 +7241,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art381">
+                    <Item class="Bone" referent="Art385">
                       <Properties>
                         <string name="Name">Front_Paw_L</string>
                         <CoordinateFrame name="CFrame">
@@ -7188,7 +7264,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art382">
+            <Item class="Bone" referent="Art386">
               <Properties>
                 <string name="Name">Hind_Upper_R</string>
                 <CoordinateFrame name="CFrame">
@@ -7206,7 +7282,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art383">
+              <Item class="Bone" referent="Art387">
                 <Properties>
                   <string name="Name">Hind_Lower_R</string>
                   <CoordinateFrame name="CFrame">
@@ -7224,7 +7300,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art384">
+                <Item class="Bone" referent="Art388">
                   <Properties>
                     <string name="Name">Hind_Paw_R</string>
                     <CoordinateFrame name="CFrame">
@@ -7245,7 +7321,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art385">
+            <Item class="Bone" referent="Art389">
               <Properties>
                 <string name="Name">Hind_Upper_L</string>
                 <CoordinateFrame name="CFrame">
@@ -7263,7 +7339,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art386">
+              <Item class="Bone" referent="Art390">
                 <Properties>
                   <string name="Name">Hind_Lower_L</string>
                   <CoordinateFrame name="CFrame">
@@ -7281,7 +7357,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art387">
+                <Item class="Bone" referent="Art391">
                   <Properties>
                     <string name="Name">Hind_Paw_L</string>
                     <CoordinateFrame name="CFrame">
@@ -7302,7 +7378,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art388">
+            <Item class="Bone" referent="Art392">
               <Properties>
                 <string name="Name">Tail_01</string>
                 <CoordinateFrame name="CFrame">
@@ -7320,7 +7396,7 @@
                   <R22>-0.7836139798164368</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art389">
+              <Item class="Bone" referent="Art393">
                 <Properties>
                   <string name="Name">Tail_02</string>
                   <CoordinateFrame name="CFrame">
@@ -7338,7 +7414,7 @@
                     <R22>0.9101254343986511</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art390">
+                <Item class="Bone" referent="Art394">
                   <Properties>
                     <string name="Name">Tail_03</string>
                     <CoordinateFrame name="CFrame">
@@ -7362,18 +7438,18 @@
           </Item>
         </Item>
       </Item>
-      <Item class="BoolValue" referent="Art391">
+      <Item class="BoolValue" referent="Art395">
         <Properties>
           <string name="Name">Approved Mesh</string>
           <bool name="Value">true</bool>
         </Properties>
       </Item>
     </Item>
-    <Item class="Model" referent="Art392">
+    <Item class="Model" referent="Art396">
       <Properties>
         <string name="Name">ScottishFold</string>
       </Properties>
-      <Item class="MeshPart" referent="Art393">
+      <Item class="MeshPart" referent="Art397">
         <Properties>
           <string name="Name">Body</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -7415,7 +7491,7 @@
           </Content>
           <float name="Reflectance">0</float>
         </Properties>
-        <Item class="Bone" referent="Art394">
+        <Item class="Bone" referent="Art398">
           <Properties>
             <string name="Name">Root</string>
             <CoordinateFrame name="CFrame">
@@ -7433,7 +7509,7 @@
               <R22>1.0</R22>
             </CoordinateFrame>
           </Properties>
-          <Item class="Bone" referent="Art395">
+          <Item class="Bone" referent="Art399">
             <Properties>
               <string name="Name">Pelvis</string>
               <CoordinateFrame name="CFrame">
@@ -7451,7 +7527,7 @@
                 <R22>0.15799063444137573</R22>
               </CoordinateFrame>
             </Properties>
-            <Item class="Bone" referent="Art396">
+            <Item class="Bone" referent="Art400">
               <Properties>
                 <string name="Name">Spine</string>
                 <CoordinateFrame name="CFrame">
@@ -7469,7 +7545,7 @@
                   <R22>0.9966495037078857</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art397">
+              <Item class="Bone" referent="Art401">
                 <Properties>
                   <string name="Name">Chest</string>
                   <CoordinateFrame name="CFrame">
@@ -7487,7 +7563,7 @@
                     <R22>0.9998347759246826</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art398">
+                <Item class="Bone" referent="Art402">
                   <Properties>
                     <string name="Name">Neck</string>
                     <CoordinateFrame name="CFrame">
@@ -7505,7 +7581,7 @@
                       <R22>0.7709620594978333</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art399">
+                  <Item class="Bone" referent="Art403">
                     <Properties>
                       <string name="Name">Head</string>
                       <CoordinateFrame name="CFrame">
@@ -7523,7 +7599,7 @@
                         <R22>0.8645073175430298</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art400">
+                    <Item class="Bone" referent="Art404">
                       <Properties>
                         <string name="Name">Ear_R</string>
                         <CoordinateFrame name="CFrame">
@@ -7542,7 +7618,7 @@
                         </CoordinateFrame>
                       </Properties>
                     </Item>
-                    <Item class="Bone" referent="Art401">
+                    <Item class="Bone" referent="Art405">
                       <Properties>
                         <string name="Name">Ear_L</string>
                         <CoordinateFrame name="CFrame">
@@ -7563,7 +7639,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art402">
+                <Item class="Bone" referent="Art406">
                   <Properties>
                     <string name="Name">Front_Upper_R</string>
                     <CoordinateFrame name="CFrame">
@@ -7581,7 +7657,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art403">
+                  <Item class="Bone" referent="Art407">
                     <Properties>
                       <string name="Name">Front_Lower_R</string>
                       <CoordinateFrame name="CFrame">
@@ -7599,7 +7675,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art404">
+                    <Item class="Bone" referent="Art408">
                       <Properties>
                         <string name="Name">Front_Paw_R</string>
                         <CoordinateFrame name="CFrame">
@@ -7620,7 +7696,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art405">
+                <Item class="Bone" referent="Art409">
                   <Properties>
                     <string name="Name">Front_Upper_L</string>
                     <CoordinateFrame name="CFrame">
@@ -7638,7 +7714,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art406">
+                  <Item class="Bone" referent="Art410">
                     <Properties>
                       <string name="Name">Front_Lower_L</string>
                       <CoordinateFrame name="CFrame">
@@ -7656,7 +7732,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art407">
+                    <Item class="Bone" referent="Art411">
                       <Properties>
                         <string name="Name">Front_Paw_L</string>
                         <CoordinateFrame name="CFrame">
@@ -7679,7 +7755,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art408">
+            <Item class="Bone" referent="Art412">
               <Properties>
                 <string name="Name">Hind_Upper_R</string>
                 <CoordinateFrame name="CFrame">
@@ -7697,7 +7773,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art409">
+              <Item class="Bone" referent="Art413">
                 <Properties>
                   <string name="Name">Hind_Lower_R</string>
                   <CoordinateFrame name="CFrame">
@@ -7715,7 +7791,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art410">
+                <Item class="Bone" referent="Art414">
                   <Properties>
                     <string name="Name">Hind_Paw_R</string>
                     <CoordinateFrame name="CFrame">
@@ -7736,7 +7812,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art411">
+            <Item class="Bone" referent="Art415">
               <Properties>
                 <string name="Name">Hind_Upper_L</string>
                 <CoordinateFrame name="CFrame">
@@ -7754,7 +7830,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art412">
+              <Item class="Bone" referent="Art416">
                 <Properties>
                   <string name="Name">Hind_Lower_L</string>
                   <CoordinateFrame name="CFrame">
@@ -7772,7 +7848,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art413">
+                <Item class="Bone" referent="Art417">
                   <Properties>
                     <string name="Name">Hind_Paw_L</string>
                     <CoordinateFrame name="CFrame">
@@ -7793,7 +7869,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art414">
+            <Item class="Bone" referent="Art418">
               <Properties>
                 <string name="Name">Tail_01</string>
                 <CoordinateFrame name="CFrame">
@@ -7811,7 +7887,7 @@
                   <R22>-0.7836139798164368</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art415">
+              <Item class="Bone" referent="Art419">
                 <Properties>
                   <string name="Name">Tail_02</string>
                   <CoordinateFrame name="CFrame">
@@ -7829,7 +7905,7 @@
                     <R22>0.9101254343986511</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art416">
+                <Item class="Bone" referent="Art420">
                   <Properties>
                     <string name="Name">Tail_03</string>
                     <CoordinateFrame name="CFrame">
@@ -7853,18 +7929,18 @@
           </Item>
         </Item>
       </Item>
-      <Item class="BoolValue" referent="Art417">
+      <Item class="BoolValue" referent="Art421">
         <Properties>
           <string name="Name">Approved Mesh</string>
           <bool name="Value">true</bool>
         </Properties>
       </Item>
     </Item>
-    <Item class="Model" referent="Art418">
+    <Item class="Model" referent="Art422">
       <Properties>
         <string name="Name">Siamese</string>
       </Properties>
-      <Item class="MeshPart" referent="Art419">
+      <Item class="MeshPart" referent="Art423">
         <Properties>
           <string name="Name">Body</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -7906,7 +7982,7 @@
           </Content>
           <float name="Reflectance">0</float>
         </Properties>
-        <Item class="Bone" referent="Art420">
+        <Item class="Bone" referent="Art424">
           <Properties>
             <string name="Name">Root</string>
             <CoordinateFrame name="CFrame">
@@ -7924,7 +8000,7 @@
               <R22>1.0</R22>
             </CoordinateFrame>
           </Properties>
-          <Item class="Bone" referent="Art421">
+          <Item class="Bone" referent="Art425">
             <Properties>
               <string name="Name">Pelvis</string>
               <CoordinateFrame name="CFrame">
@@ -7942,7 +8018,7 @@
                 <R22>0.15799063444137573</R22>
               </CoordinateFrame>
             </Properties>
-            <Item class="Bone" referent="Art422">
+            <Item class="Bone" referent="Art426">
               <Properties>
                 <string name="Name">Spine</string>
                 <CoordinateFrame name="CFrame">
@@ -7960,7 +8036,7 @@
                   <R22>0.9966495037078857</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art423">
+              <Item class="Bone" referent="Art427">
                 <Properties>
                   <string name="Name">Chest</string>
                   <CoordinateFrame name="CFrame">
@@ -7978,7 +8054,7 @@
                     <R22>0.9998347759246826</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art424">
+                <Item class="Bone" referent="Art428">
                   <Properties>
                     <string name="Name">Neck</string>
                     <CoordinateFrame name="CFrame">
@@ -7996,7 +8072,7 @@
                       <R22>0.7709620594978333</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art425">
+                  <Item class="Bone" referent="Art429">
                     <Properties>
                       <string name="Name">Head</string>
                       <CoordinateFrame name="CFrame">
@@ -8014,7 +8090,7 @@
                         <R22>0.8645073175430298</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art426">
+                    <Item class="Bone" referent="Art430">
                       <Properties>
                         <string name="Name">Ear_R</string>
                         <CoordinateFrame name="CFrame">
@@ -8033,7 +8109,7 @@
                         </CoordinateFrame>
                       </Properties>
                     </Item>
-                    <Item class="Bone" referent="Art427">
+                    <Item class="Bone" referent="Art431">
                       <Properties>
                         <string name="Name">Ear_L</string>
                         <CoordinateFrame name="CFrame">
@@ -8054,7 +8130,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art428">
+                <Item class="Bone" referent="Art432">
                   <Properties>
                     <string name="Name">Front_Upper_R</string>
                     <CoordinateFrame name="CFrame">
@@ -8072,7 +8148,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art429">
+                  <Item class="Bone" referent="Art433">
                     <Properties>
                       <string name="Name">Front_Lower_R</string>
                       <CoordinateFrame name="CFrame">
@@ -8090,7 +8166,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art430">
+                    <Item class="Bone" referent="Art434">
                       <Properties>
                         <string name="Name">Front_Paw_R</string>
                         <CoordinateFrame name="CFrame">
@@ -8111,7 +8187,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art431">
+                <Item class="Bone" referent="Art435">
                   <Properties>
                     <string name="Name">Front_Upper_L</string>
                     <CoordinateFrame name="CFrame">
@@ -8129,7 +8205,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art432">
+                  <Item class="Bone" referent="Art436">
                     <Properties>
                       <string name="Name">Front_Lower_L</string>
                       <CoordinateFrame name="CFrame">
@@ -8147,7 +8223,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art433">
+                    <Item class="Bone" referent="Art437">
                       <Properties>
                         <string name="Name">Front_Paw_L</string>
                         <CoordinateFrame name="CFrame">
@@ -8170,7 +8246,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art434">
+            <Item class="Bone" referent="Art438">
               <Properties>
                 <string name="Name">Hind_Upper_R</string>
                 <CoordinateFrame name="CFrame">
@@ -8188,7 +8264,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art435">
+              <Item class="Bone" referent="Art439">
                 <Properties>
                   <string name="Name">Hind_Lower_R</string>
                   <CoordinateFrame name="CFrame">
@@ -8206,7 +8282,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art436">
+                <Item class="Bone" referent="Art440">
                   <Properties>
                     <string name="Name">Hind_Paw_R</string>
                     <CoordinateFrame name="CFrame">
@@ -8227,7 +8303,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art437">
+            <Item class="Bone" referent="Art441">
               <Properties>
                 <string name="Name">Hind_Upper_L</string>
                 <CoordinateFrame name="CFrame">
@@ -8245,7 +8321,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art438">
+              <Item class="Bone" referent="Art442">
                 <Properties>
                   <string name="Name">Hind_Lower_L</string>
                   <CoordinateFrame name="CFrame">
@@ -8263,7 +8339,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art439">
+                <Item class="Bone" referent="Art443">
                   <Properties>
                     <string name="Name">Hind_Paw_L</string>
                     <CoordinateFrame name="CFrame">
@@ -8284,7 +8360,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art440">
+            <Item class="Bone" referent="Art444">
               <Properties>
                 <string name="Name">Tail_01</string>
                 <CoordinateFrame name="CFrame">
@@ -8302,7 +8378,7 @@
                   <R22>-0.7836139798164368</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art441">
+              <Item class="Bone" referent="Art445">
                 <Properties>
                   <string name="Name">Tail_02</string>
                   <CoordinateFrame name="CFrame">
@@ -8320,7 +8396,7 @@
                     <R22>0.9101254343986511</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art442">
+                <Item class="Bone" referent="Art446">
                   <Properties>
                     <string name="Name">Tail_03</string>
                     <CoordinateFrame name="CFrame">
@@ -8344,18 +8420,18 @@
           </Item>
         </Item>
       </Item>
-      <Item class="BoolValue" referent="Art443">
+      <Item class="BoolValue" referent="Art447">
         <Properties>
           <string name="Name">Approved Mesh</string>
           <bool name="Value">true</bool>
         </Properties>
       </Item>
     </Item>
-    <Item class="Model" referent="Art444">
+    <Item class="Model" referent="Art448">
       <Properties>
         <string name="Name">Sokoke</string>
       </Properties>
-      <Item class="MeshPart" referent="Art445">
+      <Item class="MeshPart" referent="Art449">
         <Properties>
           <string name="Name">Body</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -8397,7 +8473,7 @@
           </Content>
           <float name="Reflectance">0</float>
         </Properties>
-        <Item class="Bone" referent="Art446">
+        <Item class="Bone" referent="Art450">
           <Properties>
             <string name="Name">Root</string>
             <CoordinateFrame name="CFrame">
@@ -8415,7 +8491,7 @@
               <R22>1.0</R22>
             </CoordinateFrame>
           </Properties>
-          <Item class="Bone" referent="Art447">
+          <Item class="Bone" referent="Art451">
             <Properties>
               <string name="Name">Pelvis</string>
               <CoordinateFrame name="CFrame">
@@ -8433,7 +8509,7 @@
                 <R22>0.15799063444137573</R22>
               </CoordinateFrame>
             </Properties>
-            <Item class="Bone" referent="Art448">
+            <Item class="Bone" referent="Art452">
               <Properties>
                 <string name="Name">Spine</string>
                 <CoordinateFrame name="CFrame">
@@ -8451,7 +8527,7 @@
                   <R22>0.9966495037078857</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art449">
+              <Item class="Bone" referent="Art453">
                 <Properties>
                   <string name="Name">Chest</string>
                   <CoordinateFrame name="CFrame">
@@ -8469,7 +8545,7 @@
                     <R22>0.9998347759246826</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art450">
+                <Item class="Bone" referent="Art454">
                   <Properties>
                     <string name="Name">Neck</string>
                     <CoordinateFrame name="CFrame">
@@ -8487,7 +8563,7 @@
                       <R22>0.7709620594978333</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art451">
+                  <Item class="Bone" referent="Art455">
                     <Properties>
                       <string name="Name">Head</string>
                       <CoordinateFrame name="CFrame">
@@ -8505,7 +8581,7 @@
                         <R22>0.8645073175430298</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art452">
+                    <Item class="Bone" referent="Art456">
                       <Properties>
                         <string name="Name">Ear_R</string>
                         <CoordinateFrame name="CFrame">
@@ -8524,7 +8600,7 @@
                         </CoordinateFrame>
                       </Properties>
                     </Item>
-                    <Item class="Bone" referent="Art453">
+                    <Item class="Bone" referent="Art457">
                       <Properties>
                         <string name="Name">Ear_L</string>
                         <CoordinateFrame name="CFrame">
@@ -8545,7 +8621,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art454">
+                <Item class="Bone" referent="Art458">
                   <Properties>
                     <string name="Name">Front_Upper_R</string>
                     <CoordinateFrame name="CFrame">
@@ -8563,7 +8639,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art455">
+                  <Item class="Bone" referent="Art459">
                     <Properties>
                       <string name="Name">Front_Lower_R</string>
                       <CoordinateFrame name="CFrame">
@@ -8581,7 +8657,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art456">
+                    <Item class="Bone" referent="Art460">
                       <Properties>
                         <string name="Name">Front_Paw_R</string>
                         <CoordinateFrame name="CFrame">
@@ -8602,7 +8678,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art457">
+                <Item class="Bone" referent="Art461">
                   <Properties>
                     <string name="Name">Front_Upper_L</string>
                     <CoordinateFrame name="CFrame">
@@ -8620,7 +8696,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art458">
+                  <Item class="Bone" referent="Art462">
                     <Properties>
                       <string name="Name">Front_Lower_L</string>
                       <CoordinateFrame name="CFrame">
@@ -8638,7 +8714,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art459">
+                    <Item class="Bone" referent="Art463">
                       <Properties>
                         <string name="Name">Front_Paw_L</string>
                         <CoordinateFrame name="CFrame">
@@ -8661,7 +8737,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art460">
+            <Item class="Bone" referent="Art464">
               <Properties>
                 <string name="Name">Hind_Upper_R</string>
                 <CoordinateFrame name="CFrame">
@@ -8679,7 +8755,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art461">
+              <Item class="Bone" referent="Art465">
                 <Properties>
                   <string name="Name">Hind_Lower_R</string>
                   <CoordinateFrame name="CFrame">
@@ -8697,7 +8773,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art462">
+                <Item class="Bone" referent="Art466">
                   <Properties>
                     <string name="Name">Hind_Paw_R</string>
                     <CoordinateFrame name="CFrame">
@@ -8718,7 +8794,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art463">
+            <Item class="Bone" referent="Art467">
               <Properties>
                 <string name="Name">Hind_Upper_L</string>
                 <CoordinateFrame name="CFrame">
@@ -8736,7 +8812,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art464">
+              <Item class="Bone" referent="Art468">
                 <Properties>
                   <string name="Name">Hind_Lower_L</string>
                   <CoordinateFrame name="CFrame">
@@ -8754,7 +8830,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art465">
+                <Item class="Bone" referent="Art469">
                   <Properties>
                     <string name="Name">Hind_Paw_L</string>
                     <CoordinateFrame name="CFrame">
@@ -8775,7 +8851,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art466">
+            <Item class="Bone" referent="Art470">
               <Properties>
                 <string name="Name">Tail_01</string>
                 <CoordinateFrame name="CFrame">
@@ -8793,7 +8869,7 @@
                   <R22>-0.7836139798164368</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art467">
+              <Item class="Bone" referent="Art471">
                 <Properties>
                   <string name="Name">Tail_02</string>
                   <CoordinateFrame name="CFrame">
@@ -8811,7 +8887,7 @@
                     <R22>0.9101254343986511</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art468">
+                <Item class="Bone" referent="Art472">
                   <Properties>
                     <string name="Name">Tail_03</string>
                     <CoordinateFrame name="CFrame">
@@ -8835,18 +8911,18 @@
           </Item>
         </Item>
       </Item>
-      <Item class="BoolValue" referent="Art469">
+      <Item class="BoolValue" referent="Art473">
         <Properties>
           <string name="Name">Approved Mesh</string>
           <bool name="Value">true</bool>
         </Properties>
       </Item>
     </Item>
-    <Item class="Model" referent="Art470">
+    <Item class="Model" referent="Art474">
       <Properties>
         <string name="Name">Sphynx</string>
       </Properties>
-      <Item class="MeshPart" referent="Art471">
+      <Item class="MeshPart" referent="Art475">
         <Properties>
           <string name="Name">Body</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -8888,7 +8964,7 @@
           </Content>
           <float name="Reflectance">0</float>
         </Properties>
-        <Item class="Bone" referent="Art472">
+        <Item class="Bone" referent="Art476">
           <Properties>
             <string name="Name">Root</string>
             <CoordinateFrame name="CFrame">
@@ -8906,7 +8982,7 @@
               <R22>1.0</R22>
             </CoordinateFrame>
           </Properties>
-          <Item class="Bone" referent="Art473">
+          <Item class="Bone" referent="Art477">
             <Properties>
               <string name="Name">Pelvis</string>
               <CoordinateFrame name="CFrame">
@@ -8924,7 +9000,7 @@
                 <R22>0.15799063444137573</R22>
               </CoordinateFrame>
             </Properties>
-            <Item class="Bone" referent="Art474">
+            <Item class="Bone" referent="Art478">
               <Properties>
                 <string name="Name">Spine</string>
                 <CoordinateFrame name="CFrame">
@@ -8942,7 +9018,7 @@
                   <R22>0.9966495037078857</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art475">
+              <Item class="Bone" referent="Art479">
                 <Properties>
                   <string name="Name">Chest</string>
                   <CoordinateFrame name="CFrame">
@@ -8960,7 +9036,7 @@
                     <R22>0.9998347759246826</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art476">
+                <Item class="Bone" referent="Art480">
                   <Properties>
                     <string name="Name">Neck</string>
                     <CoordinateFrame name="CFrame">
@@ -8978,7 +9054,7 @@
                       <R22>0.7709620594978333</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art477">
+                  <Item class="Bone" referent="Art481">
                     <Properties>
                       <string name="Name">Head</string>
                       <CoordinateFrame name="CFrame">
@@ -8996,7 +9072,7 @@
                         <R22>0.8645073175430298</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art478">
+                    <Item class="Bone" referent="Art482">
                       <Properties>
                         <string name="Name">Ear_R</string>
                         <CoordinateFrame name="CFrame">
@@ -9015,7 +9091,7 @@
                         </CoordinateFrame>
                       </Properties>
                     </Item>
-                    <Item class="Bone" referent="Art479">
+                    <Item class="Bone" referent="Art483">
                       <Properties>
                         <string name="Name">Ear_L</string>
                         <CoordinateFrame name="CFrame">
@@ -9036,7 +9112,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art480">
+                <Item class="Bone" referent="Art484">
                   <Properties>
                     <string name="Name">Front_Upper_R</string>
                     <CoordinateFrame name="CFrame">
@@ -9054,7 +9130,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art481">
+                  <Item class="Bone" referent="Art485">
                     <Properties>
                       <string name="Name">Front_Lower_R</string>
                       <CoordinateFrame name="CFrame">
@@ -9072,7 +9148,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art482">
+                    <Item class="Bone" referent="Art486">
                       <Properties>
                         <string name="Name">Front_Paw_R</string>
                         <CoordinateFrame name="CFrame">
@@ -9093,7 +9169,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art483">
+                <Item class="Bone" referent="Art487">
                   <Properties>
                     <string name="Name">Front_Upper_L</string>
                     <CoordinateFrame name="CFrame">
@@ -9111,7 +9187,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art484">
+                  <Item class="Bone" referent="Art488">
                     <Properties>
                       <string name="Name">Front_Lower_L</string>
                       <CoordinateFrame name="CFrame">
@@ -9129,7 +9205,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art485">
+                    <Item class="Bone" referent="Art489">
                       <Properties>
                         <string name="Name">Front_Paw_L</string>
                         <CoordinateFrame name="CFrame">
@@ -9152,7 +9228,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art486">
+            <Item class="Bone" referent="Art490">
               <Properties>
                 <string name="Name">Hind_Upper_R</string>
                 <CoordinateFrame name="CFrame">
@@ -9170,7 +9246,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art487">
+              <Item class="Bone" referent="Art491">
                 <Properties>
                   <string name="Name">Hind_Lower_R</string>
                   <CoordinateFrame name="CFrame">
@@ -9188,7 +9264,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art488">
+                <Item class="Bone" referent="Art492">
                   <Properties>
                     <string name="Name">Hind_Paw_R</string>
                     <CoordinateFrame name="CFrame">
@@ -9209,7 +9285,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art489">
+            <Item class="Bone" referent="Art493">
               <Properties>
                 <string name="Name">Hind_Upper_L</string>
                 <CoordinateFrame name="CFrame">
@@ -9227,7 +9303,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art490">
+              <Item class="Bone" referent="Art494">
                 <Properties>
                   <string name="Name">Hind_Lower_L</string>
                   <CoordinateFrame name="CFrame">
@@ -9245,7 +9321,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art491">
+                <Item class="Bone" referent="Art495">
                   <Properties>
                     <string name="Name">Hind_Paw_L</string>
                     <CoordinateFrame name="CFrame">
@@ -9266,7 +9342,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art492">
+            <Item class="Bone" referent="Art496">
               <Properties>
                 <string name="Name">Tail_01</string>
                 <CoordinateFrame name="CFrame">
@@ -9284,7 +9360,7 @@
                   <R22>-0.7836139798164368</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art493">
+              <Item class="Bone" referent="Art497">
                 <Properties>
                   <string name="Name">Tail_02</string>
                   <CoordinateFrame name="CFrame">
@@ -9302,7 +9378,7 @@
                     <R22>0.9101254343986511</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art494">
+                <Item class="Bone" referent="Art498">
                   <Properties>
                     <string name="Name">Tail_03</string>
                     <CoordinateFrame name="CFrame">
@@ -9326,18 +9402,18 @@
           </Item>
         </Item>
       </Item>
-      <Item class="BoolValue" referent="Art495">
+      <Item class="BoolValue" referent="Art499">
         <Properties>
           <string name="Name">Approved Mesh</string>
           <bool name="Value">true</bool>
         </Properties>
       </Item>
     </Item>
-    <Item class="Model" referent="Art496">
+    <Item class="Model" referent="Art500">
       <Properties>
         <string name="Name">Tabby</string>
       </Properties>
-      <Item class="MeshPart" referent="Art497">
+      <Item class="MeshPart" referent="Art501">
         <Properties>
           <string name="Name">Body</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -9379,7 +9455,7 @@
           </Content>
           <float name="Reflectance">0</float>
         </Properties>
-        <Item class="Bone" referent="Art498">
+        <Item class="Bone" referent="Art502">
           <Properties>
             <string name="Name">Root</string>
             <CoordinateFrame name="CFrame">
@@ -9397,7 +9473,7 @@
               <R22>1.0</R22>
             </CoordinateFrame>
           </Properties>
-          <Item class="Bone" referent="Art499">
+          <Item class="Bone" referent="Art503">
             <Properties>
               <string name="Name">Pelvis</string>
               <CoordinateFrame name="CFrame">
@@ -9415,7 +9491,7 @@
                 <R22>0.15799063444137573</R22>
               </CoordinateFrame>
             </Properties>
-            <Item class="Bone" referent="Art500">
+            <Item class="Bone" referent="Art504">
               <Properties>
                 <string name="Name">Spine</string>
                 <CoordinateFrame name="CFrame">
@@ -9433,7 +9509,7 @@
                   <R22>0.9966495037078857</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art501">
+              <Item class="Bone" referent="Art505">
                 <Properties>
                   <string name="Name">Chest</string>
                   <CoordinateFrame name="CFrame">
@@ -9451,7 +9527,7 @@
                     <R22>0.9998347759246826</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art502">
+                <Item class="Bone" referent="Art506">
                   <Properties>
                     <string name="Name">Neck</string>
                     <CoordinateFrame name="CFrame">
@@ -9469,7 +9545,7 @@
                       <R22>0.7709620594978333</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art503">
+                  <Item class="Bone" referent="Art507">
                     <Properties>
                       <string name="Name">Head</string>
                       <CoordinateFrame name="CFrame">
@@ -9487,7 +9563,7 @@
                         <R22>0.8645073175430298</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art504">
+                    <Item class="Bone" referent="Art508">
                       <Properties>
                         <string name="Name">Ear_R</string>
                         <CoordinateFrame name="CFrame">
@@ -9506,7 +9582,7 @@
                         </CoordinateFrame>
                       </Properties>
                     </Item>
-                    <Item class="Bone" referent="Art505">
+                    <Item class="Bone" referent="Art509">
                       <Properties>
                         <string name="Name">Ear_L</string>
                         <CoordinateFrame name="CFrame">
@@ -9527,7 +9603,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art506">
+                <Item class="Bone" referent="Art510">
                   <Properties>
                     <string name="Name">Front_Upper_R</string>
                     <CoordinateFrame name="CFrame">
@@ -9545,7 +9621,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art507">
+                  <Item class="Bone" referent="Art511">
                     <Properties>
                       <string name="Name">Front_Lower_R</string>
                       <CoordinateFrame name="CFrame">
@@ -9563,7 +9639,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art508">
+                    <Item class="Bone" referent="Art512">
                       <Properties>
                         <string name="Name">Front_Paw_R</string>
                         <CoordinateFrame name="CFrame">
@@ -9584,7 +9660,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art509">
+                <Item class="Bone" referent="Art513">
                   <Properties>
                     <string name="Name">Front_Upper_L</string>
                     <CoordinateFrame name="CFrame">
@@ -9602,7 +9678,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art510">
+                  <Item class="Bone" referent="Art514">
                     <Properties>
                       <string name="Name">Front_Lower_L</string>
                       <CoordinateFrame name="CFrame">
@@ -9620,7 +9696,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art511">
+                    <Item class="Bone" referent="Art515">
                       <Properties>
                         <string name="Name">Front_Paw_L</string>
                         <CoordinateFrame name="CFrame">
@@ -9643,7 +9719,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art512">
+            <Item class="Bone" referent="Art516">
               <Properties>
                 <string name="Name">Hind_Upper_R</string>
                 <CoordinateFrame name="CFrame">
@@ -9661,7 +9737,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art513">
+              <Item class="Bone" referent="Art517">
                 <Properties>
                   <string name="Name">Hind_Lower_R</string>
                   <CoordinateFrame name="CFrame">
@@ -9679,7 +9755,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art514">
+                <Item class="Bone" referent="Art518">
                   <Properties>
                     <string name="Name">Hind_Paw_R</string>
                     <CoordinateFrame name="CFrame">
@@ -9700,7 +9776,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art515">
+            <Item class="Bone" referent="Art519">
               <Properties>
                 <string name="Name">Hind_Upper_L</string>
                 <CoordinateFrame name="CFrame">
@@ -9718,7 +9794,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art516">
+              <Item class="Bone" referent="Art520">
                 <Properties>
                   <string name="Name">Hind_Lower_L</string>
                   <CoordinateFrame name="CFrame">
@@ -9736,7 +9812,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art517">
+                <Item class="Bone" referent="Art521">
                   <Properties>
                     <string name="Name">Hind_Paw_L</string>
                     <CoordinateFrame name="CFrame">
@@ -9757,7 +9833,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art518">
+            <Item class="Bone" referent="Art522">
               <Properties>
                 <string name="Name">Tail_01</string>
                 <CoordinateFrame name="CFrame">
@@ -9775,7 +9851,7 @@
                   <R22>-0.7836139798164368</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art519">
+              <Item class="Bone" referent="Art523">
                 <Properties>
                   <string name="Name">Tail_02</string>
                   <CoordinateFrame name="CFrame">
@@ -9793,7 +9869,7 @@
                     <R22>0.9101254343986511</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art520">
+                <Item class="Bone" referent="Art524">
                   <Properties>
                     <string name="Name">Tail_03</string>
                     <CoordinateFrame name="CFrame">
@@ -9817,18 +9893,18 @@
           </Item>
         </Item>
       </Item>
-      <Item class="BoolValue" referent="Art521">
+      <Item class="BoolValue" referent="Art525">
         <Properties>
           <string name="Name">Approved Mesh</string>
           <bool name="Value">true</bool>
         </Properties>
       </Item>
     </Item>
-    <Item class="Model" referent="Art522">
+    <Item class="Model" referent="Art526">
       <Properties>
         <string name="Name">Tuxedo</string>
       </Properties>
-      <Item class="MeshPart" referent="Art523">
+      <Item class="MeshPart" referent="Art527">
         <Properties>
           <string name="Name">Body</string>
           <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
@@ -9870,7 +9946,7 @@
           </Content>
           <float name="Reflectance">0</float>
         </Properties>
-        <Item class="Bone" referent="Art524">
+        <Item class="Bone" referent="Art528">
           <Properties>
             <string name="Name">Root</string>
             <CoordinateFrame name="CFrame">
@@ -9888,7 +9964,7 @@
               <R22>1.0</R22>
             </CoordinateFrame>
           </Properties>
-          <Item class="Bone" referent="Art525">
+          <Item class="Bone" referent="Art529">
             <Properties>
               <string name="Name">Pelvis</string>
               <CoordinateFrame name="CFrame">
@@ -9906,7 +9982,7 @@
                 <R22>0.15799063444137573</R22>
               </CoordinateFrame>
             </Properties>
-            <Item class="Bone" referent="Art526">
+            <Item class="Bone" referent="Art530">
               <Properties>
                 <string name="Name">Spine</string>
                 <CoordinateFrame name="CFrame">
@@ -9924,7 +10000,7 @@
                   <R22>0.9966495037078857</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art527">
+              <Item class="Bone" referent="Art531">
                 <Properties>
                   <string name="Name">Chest</string>
                   <CoordinateFrame name="CFrame">
@@ -9942,7 +10018,7 @@
                     <R22>0.9998347759246826</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art528">
+                <Item class="Bone" referent="Art532">
                   <Properties>
                     <string name="Name">Neck</string>
                     <CoordinateFrame name="CFrame">
@@ -9960,7 +10036,7 @@
                       <R22>0.7709620594978333</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art529">
+                  <Item class="Bone" referent="Art533">
                     <Properties>
                       <string name="Name">Head</string>
                       <CoordinateFrame name="CFrame">
@@ -9978,7 +10054,7 @@
                         <R22>0.8645073175430298</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art530">
+                    <Item class="Bone" referent="Art534">
                       <Properties>
                         <string name="Name">Ear_R</string>
                         <CoordinateFrame name="CFrame">
@@ -9997,7 +10073,7 @@
                         </CoordinateFrame>
                       </Properties>
                     </Item>
-                    <Item class="Bone" referent="Art531">
+                    <Item class="Bone" referent="Art535">
                       <Properties>
                         <string name="Name">Ear_L</string>
                         <CoordinateFrame name="CFrame">
@@ -10018,7 +10094,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art532">
+                <Item class="Bone" referent="Art536">
                   <Properties>
                     <string name="Name">Front_Upper_R</string>
                     <CoordinateFrame name="CFrame">
@@ -10036,7 +10112,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art533">
+                  <Item class="Bone" referent="Art537">
                     <Properties>
                       <string name="Name">Front_Lower_R</string>
                       <CoordinateFrame name="CFrame">
@@ -10054,7 +10130,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art534">
+                    <Item class="Bone" referent="Art538">
                       <Properties>
                         <string name="Name">Front_Paw_R</string>
                         <CoordinateFrame name="CFrame">
@@ -10075,7 +10151,7 @@
                     </Item>
                   </Item>
                 </Item>
-                <Item class="Bone" referent="Art535">
+                <Item class="Bone" referent="Art539">
                   <Properties>
                     <string name="Name">Front_Upper_L</string>
                     <CoordinateFrame name="CFrame">
@@ -10093,7 +10169,7 @@
                       <R22>-0.37213146686553955</R22>
                     </CoordinateFrame>
                   </Properties>
-                  <Item class="Bone" referent="Art536">
+                  <Item class="Bone" referent="Art540">
                     <Properties>
                       <string name="Name">Front_Lower_L</string>
                       <CoordinateFrame name="CFrame">
@@ -10111,7 +10187,7 @@
                         <R22>0.76952064037323</R22>
                       </CoordinateFrame>
                     </Properties>
-                    <Item class="Bone" referent="Art537">
+                    <Item class="Bone" referent="Art541">
                       <Properties>
                         <string name="Name">Front_Paw_L</string>
                         <CoordinateFrame name="CFrame">
@@ -10134,7 +10210,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art538">
+            <Item class="Bone" referent="Art542">
               <Properties>
                 <string name="Name">Hind_Upper_R</string>
                 <CoordinateFrame name="CFrame">
@@ -10152,7 +10228,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art539">
+              <Item class="Bone" referent="Art543">
                 <Properties>
                   <string name="Name">Hind_Lower_R</string>
                   <CoordinateFrame name="CFrame">
@@ -10170,7 +10246,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art540">
+                <Item class="Bone" referent="Art544">
                   <Properties>
                     <string name="Name">Hind_Paw_R</string>
                     <CoordinateFrame name="CFrame">
@@ -10191,7 +10267,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art541">
+            <Item class="Bone" referent="Art545">
               <Properties>
                 <string name="Name">Hind_Upper_L</string>
                 <CoordinateFrame name="CFrame">
@@ -10209,7 +10285,7 @@
                   <R22>-0.38309967517852783</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art542">
+              <Item class="Bone" referent="Art546">
                 <Properties>
                   <string name="Name">Hind_Lower_L</string>
                   <CoordinateFrame name="CFrame">
@@ -10227,7 +10303,7 @@
                     <R22>0.8775861859321594</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art543">
+                <Item class="Bone" referent="Art547">
                   <Properties>
                     <string name="Name">Hind_Paw_L</string>
                     <CoordinateFrame name="CFrame">
@@ -10248,7 +10324,7 @@
                 </Item>
               </Item>
             </Item>
-            <Item class="Bone" referent="Art544">
+            <Item class="Bone" referent="Art548">
               <Properties>
                 <string name="Name">Tail_01</string>
                 <CoordinateFrame name="CFrame">
@@ -10266,7 +10342,7 @@
                   <R22>-0.7836139798164368</R22>
                 </CoordinateFrame>
               </Properties>
-              <Item class="Bone" referent="Art545">
+              <Item class="Bone" referent="Art549">
                 <Properties>
                   <string name="Name">Tail_02</string>
                   <CoordinateFrame name="CFrame">
@@ -10284,7 +10360,7 @@
                     <R22>0.9101254343986511</R22>
                   </CoordinateFrame>
                 </Properties>
-                <Item class="Bone" referent="Art546">
+                <Item class="Bone" referent="Art550">
                   <Properties>
                     <string name="Name">Tail_03</string>
                     <CoordinateFrame name="CFrame">
@@ -10308,7 +10384,7 @@
           </Item>
         </Item>
       </Item>
-      <Item class="BoolValue" referent="Art547">
+      <Item class="BoolValue" referent="Art551">
         <Properties>
           <string name="Name">Approved Mesh</string>
           <bool name="Value">true</bool>

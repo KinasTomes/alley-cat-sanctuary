@@ -7,7 +7,7 @@ Mở map kết hợp **Paw Coins + Yêu cầu kỹ năng/tiến độ** để gi
 | Zone | Tên EN (Source) | Điều kiện mở khóa | Mèo đặc trưng | Hoạt động chính |
 | :--- | :--- | :--- | :--- | :--- |
 | **1** | **The Alley** | Mặc định | Tabby, Orange Cat, Tuxedo (Common) | Lục thùng rác (Scrap cơ bản), khu Sanctuary khởi đầu |
-| **2** | **City Park** | 2,500 Paw Coins + Sanctuary Lv.2 | Siamese, British Shorthair, Persian (Uncommon) | Hồ câu cá (Bait cơ bản), NPC Errands |
+| **2** | **City Park** | 650 Paw Coins + Sanctuary Lv.2 | Siamese, British Shorthair, Persian (Uncommon) | Hồ câu cá (Bait cơ bản), NPC Errands |
 | **3** | **Old Town** | 25,000 Paw Coins + 6 giống trong Cat Index | Maine Coon, Ragdoll, Russian Blue, Scottish Fold (Rare) | Tiệm cà phê, rương ẩn (*Treasure Sense*) |
 | **4** | **Fisherman's Pier** | 250,000 Paw Coins + Sanctuary Lv.4 | Sphynx, Bengal, Munchkin, Norwegian Forest (Epic) | Cảng câu cá xịn (Cá hồi/Cá ngừ), nơi diễn ra *Fish Truck Spill* |
 | **5** | **Mansion Rooftops** | 2,500,000 Paw Coins + có mèo **High Jumper** trong Active Squad | Savannah F1, Lykoi, Sokoke, Peterbald (Legendary) + **Secret** | Leo mái nhà, săn mèo đột biến ban đêm & *Blood Moon* |
@@ -21,10 +21,16 @@ Nâng cấp bằng **Paw Coins + Scrap**. Mỗi cấp thay đổi ngoại hình 
 | Tier | Tên EN (Source) | Chi phí nâng cấp | Lure Bowls (Bát dụ) | Sanctuary Crew (Mèo cày) | Active Squad | Tier Buff |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Lv.1** | Cardboard Shelter | Mặc định | 1 | 4 | 3 | x1.0 |
-| **Lv.2** | Cozy Hideout | 1,500 Paw Coins + 50 Scrap | 2 | 7 | 3 | x1.15 |
+| **Lv.2** | Cozy Hideout | 350 Paw Coins + 25 Scrap | 2 | 7 | 3 | x1.15 |
 | **Lv.3** | Cat Tree Park | 10,000 Paw Coins + 90 Scrap | 3 | 10 | 4 | x1.35 |
 | **Lv.4** | Luxury Cat Villa | 80,000 Paw Coins + 140 Scrap | 4 | 14 | 5 | x1.6 |
 | **Lv.5** | Royal Cat Mansion | 1,200,000 Paw Coins + 250 Scrap | 5 *(+2 Gamepass)* | 18 | 6 | x2.0 |
+
+Luồng khởi đầu hướng tới bát mồi trước, sau đó đủ 4 Crew, mua Cardboard Cushion,
+nâng Cozy Hideout và mở City Park. Quà nhận một lần, lưu trong profile:
+First friend: 100 xu + 5 Scrap; đủ 4 Crew: 250 xu + 10 Scrap;
+Cardboard Cushion: 150 xu + 10 Scrap; Cozy Hideout: 350 xu + 5 Scrap.
+Profile cũ đủ điều kiện cũng nhận mỗi mốc một lần. Các giá khu/cấp sau giữ nguyên.
 
 ### Đồ trang trí Khu trú ẩn (Furniture — Trần tổng +60% Mood)
 

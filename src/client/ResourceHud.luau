@@ -1,6 +1,8 @@
 --!strict
 local Interface = require(script.Parent.Interface)
 local Icons = require(script.Parent.Icons)
+local Feedback = require(script.Parent.GameFeedback)
+local TweenService = game:GetService("TweenService")
 local ResourceHud = {}
 
 local function exact(value: number): string
@@ -47,7 +49,10 @@ function ResourceHud.mount(gui: ScreenGui)
         row.MouseEnter:Connect(function() show(true) end)
         row.MouseLeave:Connect(function() show(false) end)
         row.Activated:Connect(function() show(not detail) end)
-        rows[i] = {row=row,icon=icon,count=count,label=label,show=show}
+        local delta=Interface.label(row,"",17)
+        delta.Name,delta.AnchorPoint,delta.Position,delta.Size="Delta",Vector2.new(1,0),UDim2.new(1,0,0,0),UDim2.fromOffset(110,28)
+        delta.TextColor3,delta.TextXAlignment,delta.Visible=Color3.fromRGB(144,255,135),Enum.TextXAlignment.Right,false
+        rows[i] = {row=row,icon=icon,count=count,label=label,show=show,delta=delta,token=0}
     end
     local function resize()
         local compact = gui.AbsoluteSize.X<1000 or gui.AbsoluteSize.Y<540
@@ -72,8 +77,25 @@ function ResourceHud.mount(gui: ScreenGui)
     gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(resize)
     resize()
     return function(coins: number, scrap: number, catnip: number)
+        local previous=values
         values = {coins,scrap,catnip}
-        for _,entry in rows do entry.show() end
+        for i,entry in rows do
+            entry.show()
+            local difference=values[i]-previous[i]
+            if difference~=0 then
+                entry.token+=1
+                local token=entry.token
+                entry.delta.Text=(if difference>0 then "+" else "")..ResourceHud.format(difference)
+                entry.delta.TextColor3=if difference>0 then Color3.fromRGB(144,255,135) else Color3.fromRGB(255,151,153)
+                entry.delta.Visible=true
+                if difference>0 then Feedback.play("reward") end
+                task.delay(1.2,function() if token==entry.token then entry.delta.Visible=false end end)
+                if not Feedback.reducedMotion() then
+                    entry.icon.Rotation=-8
+                    TweenService:Create(entry.icon,TweenInfo.new(.25,Enum.EasingStyle.Back),{Rotation=0}):Play()
+                end
+            end
+        end
     end
 end
 return ResourceHud
