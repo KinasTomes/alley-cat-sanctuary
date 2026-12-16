@@ -30,7 +30,8 @@ function Park.start(
     getData: (Player) -> Sanctuary.PlayerData?,
     isNear: (Player, ProximityPrompt) -> boolean,
     selectedBait: (Player) -> Sanctuary.Bait,
-    publish: (Player, string, boolean?) -> ()
+    publish: (Player, string, boolean?) -> (),
+    announceCatch: (Player, Sanctuary.Cat, boolean) -> ()
 )
     local city = Alley.getCity()
     city.enter.ObjectText = string.format("City Park · Level 2 + %d coins to unlock", Sanctuary.parkCoins)
@@ -371,7 +372,9 @@ function Park.start(
                         if progress >= 1 then
                             local adopted = table.clone(activity.cat)
                             adopted.uid = HttpService:GenerateGUID(false)
+                            local newBreed = not data.catIndex.breeds[adopted.breedId]
                             local message, changed = Sanctuary.adoptCat(data, adopted, now)
+                            if changed then announceCatch(player, adopted, newBreed) end
                             finish(player, message, changed)
                         else
                             data.inventory.scrap += 1

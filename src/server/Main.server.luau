@@ -64,7 +64,6 @@ type Session = {
     lastThrottleNotice: number,
     selectedBait: Sanctuary.Bait,
     playtest: { startedAt: number, marks: { [string]: boolean } }?,
-    knownCats: { [string]: boolean },
 }
 local sessions: { [Player]: Session } = {}
 local slots: { [number]: boolean } = {}
@@ -126,26 +125,31 @@ local function syncLures(session: Session)
     end
 end
 
+local function announceCatch(player: Player, cat: Sanctuary.Cat, newBreed: boolean)
+    local rarity = Sanctuary.breedRarity(cat.breedId)
+    local name = Sanctuary.breedName(cat.breedId)
+    remote:FireClient(player, "CatCaught", {
+        breed = cat.breedId, name = name, weight = cat.weight, newBreed = newBreed,
+        trait = cat.trait, traitName = Sanctuary.traitName(cat.trait), mutation = cat.mutation, rarity = rarity,
+    })
+    if rarity >= 5 then
+        remote:FireAllClients("RareCatCaught", {
+            player = player.DisplayName, playerId = player.UserId, breed = name, rarity = rarity,
+        })
+    end
+end
+
+local function collectBowl(player: Player, data: Sanctuary.PlayerData, slot: number): (string, boolean)
+    local lure = data.sanctuary.lureBowls[tostring(slot)]
+    local newBreed = lure ~= nil and not data.catIndex.breeds[lure.result.breedId]
+    local message, caught = Sanctuary.collectLure(data, workspace:GetServerTimeNow(), slot)
+    if caught and lure then announceCatch(player, lure.result, newBreed) end
+    return message, caught
+end
+
 local function status(player: Player, session: Session)
     syncLures(session)
     local data = session.profile.Data
-    local currentCats: { [string]: boolean } = {}
-    for uid, cat in data.cats do
-        currentCats[uid] = true
-        if not session.knownCats[uid] then
-            local rarity = Sanctuary.breedRarity(cat.breedId)
-            remote:FireClient(player, "CatCaught", {
-                breed = cat.breedId, name = Sanctuary.breedName(cat.breedId), weight = cat.weight,
-                scale = Sanctuary.catScale(cat.weight), trait = cat.trait, traitName = Sanctuary.traitName(cat.trait), mutation = cat.mutation, rarity = rarity,
-            })
-            if rarity >= 5 then
-                remote:FireAllClients("RareCatCaught", {
-                    player = player.DisplayName, playerId = player.UserId, breed = Sanctuary.breedName(cat.breedId), rarity = rarity,
-                })
-            end
-        end
-    end
-    session.knownCats = currentCats
     local bowls = {}
     for slot = 1, Sanctuary.tier(data).bowls do
         local lure = data.sanctuary.lureBowls[tostring(slot)]
@@ -404,7 +408,7 @@ end, function(player, message, changed)
         end
         snapshot(player, session, message)
     end
-end)
+end, announceCatch)
 
 remote.OnServerEvent:Connect(function(player: Player, action: unknown, uid: unknown, destination: unknown)
     local session = active(player)
@@ -467,7 +471,7 @@ remote.OnServerEvent:Connect(function(player: Player, action: unknown, uid: unkn
             message = "Walk to your lure bowl to collect."
         else
             settle(session, now)
-            message, changed = Sanctuary.collectLure(data, workspace:GetServerTimeNow(), uid)
+            message, changed = collectBowl(player, data, uid)
         end
     elseif type(uid) == "string" and #uid == 36 then
         if action == "Move" and type(destination) == "string" then
@@ -568,9 +572,7 @@ local function load(player: Player)
         lastThrottleNotice = -math.huge,
         selectedBait = "DriedSardine",
         playtest = if studio and profile.SessionLoadCount == 1 then { startedAt = os.clock(), marks = {} } else nil,
-        knownCats = {},
     }
-    for uid in profile.Data.cats do session.knownCats[uid] = true end
     sessions[player] = session
     player:SetAttribute("SanctuaryOrigin", if plot then plot.origin else nil)
     player:SetAttribute("SanctuaryCrewOrigin", if plot then plot.crewOrigin else nil)
@@ -661,7 +663,7 @@ local function load(player: Player)
         for bowlSlot, prompt in plot.lures do
             connect(prompt, function(data)
                 if data.sanctuary.lureBowls[tostring(bowlSlot)] then
-                    return Sanctuary.collectLure(data, workspace:GetServerTimeNow(), bowlSlot)
+                    return collectBowl(player, data, bowlSlot)
                 end
                 local context = rollContext(os.time())
                 context.luck = Sanctuary.indexProgress(data).luck
@@ -730,7 +732,7 @@ task.spawn(function()
                 if session.plot and commerce.ownsPass(player) then
                     local lastMessage
                     for slot = 1, Sanctuary.tier(session.profile.Data).bowls do
-                        local message, caught = Sanctuary.collectLure(session.profile.Data, workspace:GetServerTimeNow(), slot)
+                        local message, caught = collectBowl(player, session.profile.Data, slot)
                         if caught then lastMessage = message end
                     end
                     if lastMessage then
