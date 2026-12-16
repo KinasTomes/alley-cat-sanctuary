@@ -1,0 +1,295 @@
+{
+  "commit": "6e39ad1",
+  "universe": 10783782861,
+  "place": 105140881061800,
+  "version": 5,
+  "stores": [
+    "CupQA_5d96c52a_PawCup_v1",
+    "CupQA_5d96c52a_Profiles"
+  ],
+  "tasks": {
+    "A": {
+      "path": "universes/10783782861/places/105140881061800/versions/5/luau-execution-sessions/dbedc65c-7d2e-47bf-9708-44e0a39e4e53/tasks/dbedc65c-7d2e-47bf-9708-44e0a39e4e53",
+      "createTime": "2026-12-16T03:47:30.654Z",
+      "updateTime": "2026-12-16T03:48:34.853Z",
+      "user": "5529474915",
+      "state": "COMPLETE",
+      "timeout": "150s",
+      "output": {
+        "results": [
+          {
+            "stage": "A",
+            "first": 970,
+            "submitted": 1797392852,
+            "cutoff": 700,
+            "worldCount": 10,
+            "prefix": "CupQA_5d96c52a",
+            "week": 2971,
+            "rank4": 4,
+            "seeded": 5,
+            "job": "3a296eaa-df47-4005-98e6-fe0179ee02ea",
+            "rows": 100,
+            "frozen": false,
+            "profileState": "Access"
+          }
+        ]
+      },
+      "enableBinaryOutput": false
+    },
+    "B": {
+      "path": "universes/10783782861/places/105140881061800/versions/5/luau-execution-sessions/868e2224-f658-47d0-9a22-17e9b197321b/tasks/868e2224-f658-47d0-9a22-17e9b197321b",
+      "createTime": "2026-12-16T03:47:36.412Z",
+      "updateTime": "2026-12-16T03:48:09.888Z",
+      "user": "5529474915",
+      "state": "COMPLETE",
+      "timeout": "150s",
+      "output": {
+        "results": [
+          {
+            "stage": "B",
+            "first": 970,
+            "submitted": 1797392857,
+            "cutoff": 700,
+            "worldCount": 10,
+            "prefix": "CupQA_5d96c52a",
+            "week": 2971,
+            "rank4": 4,
+            "seeded": 5,
+            "job": "ad6cf897-ac7c-4ed2-b8a5-5ba99b861f2a",
+            "rows": 100,
+            "frozen": false,
+            "profileState": "Access"
+          }
+        ]
+      },
+      "enableBinaryOutput": false
+    },
+    "C": {
+      "path": "universes/10783782861/places/105140881061800/versions/5/luau-execution-sessions/fc238cba-c4e2-4ddb-b4f6-849f11b144a3/tasks/fc238cba-c4e2-4ddb-b4f6-849f11b144a3",
+      "createTime": "2026-12-16T03:48:15.136Z",
+      "updateTime": "2026-12-16T03:48:17.577Z",
+      "user": "5529474915",
+      "state": "COMPLETE",
+      "timeout": "150s",
+      "output": {
+        "results": [
+          {
+            "frozen": false,
+            "stage": "C",
+            "prefix": "CupQA_5d96c52a",
+            "week": 2971,
+            "first": 970,
+            "tiedRank": 2,
+            "job": "e23507ed-9ba6-4bce-9128-b741b0456028",
+            "rows": 100,
+            "profileState": "Access",
+            "cutoff": 700
+          }
+        ]
+      },
+      "enableBinaryOutput": false
+    },
+    "D": {
+      "path": "universes/10783782861/places/105140881061800/versions/5/luau-execution-sessions/a1fe4280-d22e-4273-980e-fb763b992571/tasks/a1fe4280-d22e-4273-980e-fb763b992571",
+      "createTime": "2026-12-16T03:48:40.872Z",
+      "updateTime": "2026-12-16T03:48:49.246Z",
+      "user": "5529474915",
+      "state": "COMPLETE",
+      "timeout": "150s",
+      "output": {
+        "results": [
+          {
+            "frozen": true,
+            "first": 970,
+            "awards": [
+              {
+                "loads": 2,
+                "prize": "Rainbow Crown",
+                "rank": 1,
+                "fixture": 1
+              },
+              {
+                "loads": 2,
+                "prize": "Gold Crown",
+                "rank": 2,
+                "fixture": 3
+              },
+              {
+                "loads": 2,
+                "prize": "Elite Tamer",
+                "rank": 11,
+                "fixture": 11
+              },
+              {
+                "loads": 2,
+                "prize": "Elite Tamer",
+                "rank": 100,
+                "fixture": 101
+              },
+              {
+                "loads": 2,
+                "prize": "none",
+                "rank": 0,
+                "fixture": 103
+              }
+            ],
+            "prefix": "CupQA_5d96c52a",
+            "week": 2971,
+            "stage": "D",
+            "grants": 4,
+            "job": "6afc8b52-078a-45a3-b8fc-0cd58b6228ec",
+            "rows": 100,
+            "profileState": "Access",
+            "cutoff": 700
+          }
+        ]
+      },
+      "enableBinaryOutput": false
+    },
+    "E": {
+      "path": "universes/10783782861/places/105140881061800/versions/5/luau-execution-sessions/2b0c1a6f-e7bd-449c-8ef4-dee0dac58318/tasks/2b0c1a6f-e7bd-449c-8ef4-dee0dac58318",
+      "createTime": "2026-12-16T03:48:41.662Z",
+      "updateTime": "2026-12-16T03:48:50.248Z",
+      "user": "5529474915",
+      "state": "COMPLETE",
+      "timeout": "150s",
+      "output": {
+        "results": [
+          {
+            "frozen": true,
+            "first": 970,
+            "awards": [
+              {
+                "loads": 2,
+                "prize": "Gold Crown",
+                "rank": 2,
+                "fixture": 2
+              },
+              {
+                "loads": 2,
+                "prize": "Star Aura",
+                "rank": 4,
+                "fixture": 4
+              },
+              {
+                "loads": 2,
+                "prize": "Star Aura",
+                "rank": 10,
+                "fixture": 10
+              },
+              {
+                "loads": 2,
+                "prize": "Elite Tamer",
+                "rank": 100,
+                "fixture": 100
+              },
+              {
+                "loads": 2,
+                "prize": "none",
+                "rank": 0,
+                "fixture": 102
+              }
+            ],
+            "prefix": "CupQA_5d96c52a",
+            "week": 2971,
+            "stage": "E",
+            "grants": 4,
+            "job": "357b6200-089f-49c5-aae8-1a49d3e383e4",
+            "rows": 100,
+            "profileState": "Access",
+            "cutoff": 700
+          }
+        ]
+      },
+      "enableBinaryOutput": false
+    },
+    "F": {
+      "path": "universes/10783782861/places/105140881061800/versions/5/luau-execution-sessions/c5bd0379-ed41-4bca-8593-5012f5362850/tasks/c5bd0379-ed41-4bca-8593-5012f5362850",
+      "createTime": "2026-12-16T03:48:59.165Z",
+      "updateTime": "2026-12-16T03:49:13.603Z",
+      "user": "5529474915",
+      "state": "COMPLETE",
+      "timeout": "150s",
+      "output": {
+        "results": [
+          {
+            "first": 970,
+            "cutoff": 700,
+            "prefix": "CupQA_5d96c52a",
+            "grants": 0,
+            "week": 2971,
+            "awards": [
+              {
+                "loads": 3,
+                "prize": "Rainbow Crown",
+                "rank": 1,
+                "fixture": 1
+              },
+              {
+                "loads": 3,
+                "prize": "Gold Crown",
+                "rank": 2,
+                "fixture": 2
+              },
+              {
+                "loads": 3,
+                "prize": "Gold Crown",
+                "rank": 2,
+                "fixture": 3
+              },
+              {
+                "loads": 3,
+                "prize": "Star Aura",
+                "rank": 4,
+                "fixture": 4
+              },
+              {
+                "loads": 3,
+                "prize": "Star Aura",
+                "rank": 10,
+                "fixture": 10
+              },
+              {
+                "loads": 3,
+                "prize": "Elite Tamer",
+                "rank": 11,
+                "fixture": 11
+              },
+              {
+                "loads": 3,
+                "prize": "Elite Tamer",
+                "rank": 100,
+                "fixture": 100
+              },
+              {
+                "loads": 3,
+                "prize": "Elite Tamer",
+                "rank": 100,
+                "fixture": 101
+              },
+              {
+                "loads": 3,
+                "prize": "none",
+                "rank": 0,
+                "fixture": 102
+              },
+              {
+                "loads": 3,
+                "prize": "none",
+                "rank": 0,
+                "fixture": 103
+              }
+            ],
+            "job": "0b225736-b042-42cb-be5f-135a5a90516f",
+            "stage": "F",
+            "rows": 100,
+            "reset": true,
+            "frozen": true,
+            "profileState": "Access"
+          }
+        ]
+      },
+      "enableBinaryOutput": false
+    }
+  }
+}
