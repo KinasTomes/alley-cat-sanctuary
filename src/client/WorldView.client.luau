@@ -27,6 +27,7 @@ local particleToken = 0
 local cameraOffset = Vector3.new(0, 12, 0)
 local dayAmbient = Lighting.Ambient
 local lamps: {[MeshPart]: PointLight} = {}
+local lampLenses: {[MeshPart]: Part} = {}
 local dusk = 0
 local LAMP_BRIGHTNESS = 0.68
 
@@ -45,12 +46,42 @@ local function lightLantern(part: Instance)
     glow.Brightness = dusk * LAMP_BRIGHTNESS
     glow.Enabled = dusk > 0
     glow.Parent = bulb
+    -- The imported mesh has an opaque, painted lens; a light alone cannot make it glow.
+    local lens = part:FindFirstChild("Lantern Lens")
+    if not lens then
+        local pane = Instance.new("Part")
+        pane.Name = "Lantern Lens"
+        pane.Anchored = false
+        pane.Massless = true
+        pane.CanCollide = false
+        pane.CanTouch = false
+        pane.CanQuery = false
+        pane.CastShadow = false
+        pane.Material = Enum.Material.Neon
+        pane.Color = glow.Color
+        pane.Size = part.Size * Vector3.new(0.63, 0.125, 0.667)
+        pane.CFrame = part.CFrame * bulb.CFrame
+        pane.Transparency = 1 - dusk
+        local weld = Instance.new("WeldConstraint")
+        weld.Part0 = part
+        weld.Part1 = pane
+        weld.Parent = pane
+        pane.Parent = part
+        lens = pane
+    end
+    if lens:IsA("Part") then
+        lens.Transparency = 1 - dusk
+        lampLenses[part] = lens
+    end
     lamps[part] = glow
 end
 
 workspace.DescendantAdded:Connect(lightLantern)
 workspace.DescendantRemoving:Connect(function(part)
-    if part:IsA("MeshPart") then lamps[part] = nil end
+    if part:IsA("MeshPart") then
+        lamps[part] = nil
+        lampLenses[part] = nil
+    end
 end)
 for _, part in workspace:GetDescendants() do lightLantern(part) end
 
@@ -116,9 +147,11 @@ while hud.Parent do
         local intensity = 1 - sunlight
         if intensity ~= dusk then
             dusk = intensity
-            for _, glow in lamps do
+            for part, glow in lamps do
                 glow.Enabled = dusk > 0
                 glow.Brightness = dusk * LAMP_BRIGHTNESS
+                local lens = lampLenses[part]
+                if lens then lens.Transparency = 1 - dusk end
             end
         end
         local eventName = state:GetAttribute("ActiveEvent")
