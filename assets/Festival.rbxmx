@@ -1102,6 +1102,97 @@
             <url>rbxassetid://82413722952568</url>
           </Content>
         </Properties>
+        <Item class="Attachment" referent="MapEdit_Festival_0">
+          <Properties>
+            <CoordinateFrame name="CFrame">
+              <X>0</X>
+              <Y>4.55999994</Y>
+              <Z>0</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <string name="Name">Lamp socket</string>
+          </Properties>
+          <Item class="PointLight" referent="MapEdit_Festival_1">
+            <Properties>
+              <float name="Range">26</float>
+              <float name="Brightness">0.680000007</float>
+              <Color3 name="Color">
+                <R>1</R>
+                <G>0.847058833</G>
+                <B>0.619607866</B>
+              </Color3>
+              <bool name="Enabled">true</bool>
+              <bool name="Shadows">false</bool>
+              <string name="Name">Lantern Glow</string>
+            </Properties>
+          </Item>
+        </Item>
+        <Item class="Part" referent="MapEdit_Festival_2">
+          <Properties>
+            <token name="shape">1</token>
+            <bool name="Anchored">false</bool>
+            <token name="BottomSurface">4</token>
+            <CoordinateFrame name="CFrame">
+              <X>1028</X>
+              <Y>10.71</Y>
+              <Z>378</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <bool name="CanTouch">false</bool>
+            <bool name="CastShadow">false</bool>
+            <Color3uint8 name="Color3uint8">4294957214</Color3uint8>
+            <bool name="Massless">true</bool>
+            <token name="Material">288</token>
+            <token name="TopSurface">3</token>
+            <float name="Transparency">0</float>
+            <Vector3 name="size">
+              <X>1.34145772</X>
+              <Y>1.5</Y>
+              <Z>1.34148097</Z>
+            </Vector3>
+            <string name="Name">Lantern Lens</string>
+          </Properties>
+          <Item class="WeldConstraint" referent="MapEdit_Festival_3">
+            <Properties>
+              <CoordinateFrame name="CFrame0">
+                <X>0</X>
+                <Y>4.55999994</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+              <Ref name="Part0Internal">ApprovedFestival_36</Ref>
+              <Ref name="Part1Internal">MapEdit_Festival_2</Ref>
+              <int name="State">3</int>
+              <string name="Name">WeldConstraint</string>
+            </Properties>
+          </Item>
+        </Item>
       </Item>
       <Item class="MeshPart" referent="ApprovedFestival_37">
         <Properties>
@@ -1185,6 +1276,97 @@
             <url>rbxassetid://82413722952568</url>
           </Content>
         </Properties>
+        <Item class="Attachment" referent="MapEdit_Festival_4">
+          <Properties>
+            <CoordinateFrame name="CFrame">
+              <X>0</X>
+              <Y>4.55999994</Y>
+              <Z>0</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <string name="Name">Lamp socket</string>
+          </Properties>
+          <Item class="PointLight" referent="MapEdit_Festival_5">
+            <Properties>
+              <float name="Range">26</float>
+              <float name="Brightness">0.680000007</float>
+              <Color3 name="Color">
+                <R>1</R>
+                <G>0.847058833</G>
+                <B>0.619607866</B>
+              </Color3>
+              <bool name="Enabled">true</bool>
+              <bool name="Shadows">false</bool>
+              <string name="Name">Lantern Glow</string>
+            </Properties>
+          </Item>
+        </Item>
+        <Item class="Part" referent="MapEdit_Festival_6">
+          <Properties>
+            <token name="shape">1</token>
+            <bool name="Anchored">false</bool>
+            <token name="BottomSurface">4</token>
+            <CoordinateFrame name="CFrame">
+              <X>1088</X>
+              <Y>10.71</Y>
+              <Z>405</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <bool name="CanTouch">false</bool>
+            <bool name="CastShadow">false</bool>
+            <Color3uint8 name="Color3uint8">4294957214</Color3uint8>
+            <bool name="Massless">true</bool>
+            <token name="Material">288</token>
+            <token name="TopSurface">3</token>
+            <float name="Transparency">0</float>
+            <Vector3 name="size">
+              <X>1.34145772</X>
+              <Y>1.5</Y>
+              <Z>1.34148097</Z>
+            </Vector3>
+            <string name="Name">Lantern Lens</string>
+          </Properties>
+          <Item class="WeldConstraint" referent="MapEdit_Festival_7">
+            <Properties>
+              <CoordinateFrame name="CFrame0">
+                <X>0</X>
+                <Y>4.55999994</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+              <Ref name="Part0Internal">ApprovedFestival_38</Ref>
+              <Ref name="Part1Internal">MapEdit_Festival_6</Ref>
+              <int name="State">3</int>
+              <string name="Name">WeldConstraint</string>
+            </Properties>
+          </Item>
+        </Item>
       </Item>
       <Item class="MeshPart" referent="ApprovedFestival_39">
         <Properties>
@@ -1268,6 +1450,97 @@
             <url>rbxassetid://82413722952568</url>
           </Content>
         </Properties>
+        <Item class="Attachment" referent="MapEdit_Festival_8">
+          <Properties>
+            <CoordinateFrame name="CFrame">
+              <X>0</X>
+              <Y>4.55999994</Y>
+              <Z>0</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <string name="Name">Lamp socket</string>
+          </Properties>
+          <Item class="PointLight" referent="MapEdit_Festival_9">
+            <Properties>
+              <float name="Range">26</float>
+              <float name="Brightness">0.680000007</float>
+              <Color3 name="Color">
+                <R>1</R>
+                <G>0.847058833</G>
+                <B>0.619607866</B>
+              </Color3>
+              <bool name="Enabled">true</bool>
+              <bool name="Shadows">false</bool>
+              <string name="Name">Lantern Glow</string>
+            </Properties>
+          </Item>
+        </Item>
+        <Item class="Part" referent="MapEdit_Festival_10">
+          <Properties>
+            <token name="shape">1</token>
+            <bool name="Anchored">false</bool>
+            <token name="BottomSurface">4</token>
+            <CoordinateFrame name="CFrame">
+              <X>1035</X>
+              <Y>10.71</Y>
+              <Z>389</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <bool name="CanTouch">false</bool>
+            <bool name="CastShadow">false</bool>
+            <Color3uint8 name="Color3uint8">4294957214</Color3uint8>
+            <bool name="Massless">true</bool>
+            <token name="Material">288</token>
+            <token name="TopSurface">3</token>
+            <float name="Transparency">0</float>
+            <Vector3 name="size">
+              <X>1.34145772</X>
+              <Y>1.5</Y>
+              <Z>1.34148097</Z>
+            </Vector3>
+            <string name="Name">Lantern Lens</string>
+          </Properties>
+          <Item class="WeldConstraint" referent="MapEdit_Festival_11">
+            <Properties>
+              <CoordinateFrame name="CFrame0">
+                <X>0</X>
+                <Y>4.55999994</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+              <Ref name="Part0Internal">ApprovedFestival_40</Ref>
+              <Ref name="Part1Internal">MapEdit_Festival_10</Ref>
+              <int name="State">3</int>
+              <string name="Name">WeldConstraint</string>
+            </Properties>
+          </Item>
+        </Item>
       </Item>
       <Item class="MeshPart" referent="ApprovedFestival_41">
         <Properties>
@@ -1351,6 +1624,97 @@
             <url>rbxassetid://82413722952568</url>
           </Content>
         </Properties>
+        <Item class="Attachment" referent="MapEdit_Festival_12">
+          <Properties>
+            <CoordinateFrame name="CFrame">
+              <X>0</X>
+              <Y>4.55999994</Y>
+              <Z>0</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <string name="Name">Lamp socket</string>
+          </Properties>
+          <Item class="PointLight" referent="MapEdit_Festival_13">
+            <Properties>
+              <float name="Range">26</float>
+              <float name="Brightness">0.680000007</float>
+              <Color3 name="Color">
+                <R>1</R>
+                <G>0.847058833</G>
+                <B>0.619607866</B>
+              </Color3>
+              <bool name="Enabled">true</bool>
+              <bool name="Shadows">false</bool>
+              <string name="Name">Lantern Glow</string>
+            </Properties>
+          </Item>
+        </Item>
+        <Item class="Part" referent="MapEdit_Festival_14">
+          <Properties>
+            <token name="shape">1</token>
+            <bool name="Anchored">false</bool>
+            <token name="BottomSurface">4</token>
+            <CoordinateFrame name="CFrame">
+              <X>1100</X>
+              <Y>10.71</Y>
+              <Z>355</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <bool name="CanTouch">false</bool>
+            <bool name="CastShadow">false</bool>
+            <Color3uint8 name="Color3uint8">4294957214</Color3uint8>
+            <bool name="Massless">true</bool>
+            <token name="Material">288</token>
+            <token name="TopSurface">3</token>
+            <float name="Transparency">0</float>
+            <Vector3 name="size">
+              <X>1.34145772</X>
+              <Y>1.5</Y>
+              <Z>1.34148097</Z>
+            </Vector3>
+            <string name="Name">Lantern Lens</string>
+          </Properties>
+          <Item class="WeldConstraint" referent="MapEdit_Festival_15">
+            <Properties>
+              <CoordinateFrame name="CFrame0">
+                <X>0</X>
+                <Y>4.55999994</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+              <Ref name="Part0Internal">ApprovedFestival_42</Ref>
+              <Ref name="Part1Internal">MapEdit_Festival_14</Ref>
+              <int name="State">3</int>
+              <string name="Name">WeldConstraint</string>
+            </Properties>
+          </Item>
+        </Item>
       </Item>
       <Item class="MeshPart" referent="ApprovedFestival_43">
         <Properties>
@@ -4978,6 +5342,97 @@
             <url>rbxassetid://82413722952568</url>
           </Content>
         </Properties>
+        <Item class="Attachment" referent="MapEdit_Festival_16">
+          <Properties>
+            <CoordinateFrame name="CFrame">
+              <X>0</X>
+              <Y>4.55999994</Y>
+              <Z>0</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <string name="Name">Lamp socket</string>
+          </Properties>
+          <Item class="PointLight" referent="MapEdit_Festival_17">
+            <Properties>
+              <float name="Range">26</float>
+              <float name="Brightness">0.680000007</float>
+              <Color3 name="Color">
+                <R>1</R>
+                <G>0.847058833</G>
+                <B>0.619607866</B>
+              </Color3>
+              <bool name="Enabled">true</bool>
+              <bool name="Shadows">false</bool>
+              <string name="Name">Lantern Glow</string>
+            </Properties>
+          </Item>
+        </Item>
+        <Item class="Part" referent="MapEdit_Festival_18">
+          <Properties>
+            <token name="shape">1</token>
+            <bool name="Anchored">false</bool>
+            <token name="BottomSurface">4</token>
+            <CoordinateFrame name="CFrame">
+              <X>980</X>
+              <Y>40.6300011</Y>
+              <Z>196</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <bool name="CanTouch">false</bool>
+            <bool name="CastShadow">false</bool>
+            <Color3uint8 name="Color3uint8">4294957214</Color3uint8>
+            <bool name="Massless">true</bool>
+            <token name="Material">288</token>
+            <token name="TopSurface">3</token>
+            <float name="Transparency">0</float>
+            <Vector3 name="size">
+              <X>1.34145772</X>
+              <Y>1.5</Y>
+              <Z>1.34148097</Z>
+            </Vector3>
+            <string name="Name">Lantern Lens</string>
+          </Properties>
+          <Item class="WeldConstraint" referent="MapEdit_Festival_19">
+            <Properties>
+              <CoordinateFrame name="CFrame0">
+                <X>0</X>
+                <Y>4.56000137</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+              <Ref name="Part0Internal">ApprovedFestival_148</Ref>
+              <Ref name="Part1Internal">MapEdit_Festival_18</Ref>
+              <int name="State">3</int>
+              <string name="Name">WeldConstraint</string>
+            </Properties>
+          </Item>
+        </Item>
       </Item>
       <Item class="MeshPart" referent="ApprovedFestival_149">
         <Properties>
@@ -5019,6 +5474,97 @@
             <url>rbxassetid://82413722952568</url>
           </Content>
         </Properties>
+        <Item class="Attachment" referent="MapEdit_Festival_20">
+          <Properties>
+            <CoordinateFrame name="CFrame">
+              <X>0</X>
+              <Y>4.55999994</Y>
+              <Z>0</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <string name="Name">Lamp socket</string>
+          </Properties>
+          <Item class="PointLight" referent="MapEdit_Festival_21">
+            <Properties>
+              <float name="Range">26</float>
+              <float name="Brightness">0.680000007</float>
+              <Color3 name="Color">
+                <R>1</R>
+                <G>0.847058833</G>
+                <B>0.619607866</B>
+              </Color3>
+              <bool name="Enabled">true</bool>
+              <bool name="Shadows">false</bool>
+              <string name="Name">Lantern Glow</string>
+            </Properties>
+          </Item>
+        </Item>
+        <Item class="Part" referent="MapEdit_Festival_22">
+          <Properties>
+            <token name="shape">1</token>
+            <bool name="Anchored">false</bool>
+            <token name="BottomSurface">4</token>
+            <CoordinateFrame name="CFrame">
+              <X>1047</X>
+              <Y>40.6300011</Y>
+              <Z>225</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <bool name="CanTouch">false</bool>
+            <bool name="CastShadow">false</bool>
+            <Color3uint8 name="Color3uint8">4294957214</Color3uint8>
+            <bool name="Massless">true</bool>
+            <token name="Material">288</token>
+            <token name="TopSurface">3</token>
+            <float name="Transparency">0</float>
+            <Vector3 name="size">
+              <X>1.34145772</X>
+              <Y>1.5</Y>
+              <Z>1.34148097</Z>
+            </Vector3>
+            <string name="Name">Lantern Lens</string>
+          </Properties>
+          <Item class="WeldConstraint" referent="MapEdit_Festival_23">
+            <Properties>
+              <CoordinateFrame name="CFrame0">
+                <X>0</X>
+                <Y>4.56000137</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+              <Ref name="Part0Internal">ApprovedFestival_149</Ref>
+              <Ref name="Part1Internal">MapEdit_Festival_22</Ref>
+              <int name="State">3</int>
+              <string name="Name">WeldConstraint</string>
+            </Properties>
+          </Item>
+        </Item>
       </Item>
       <Item class="MeshPart" referent="ApprovedFestival_150">
         <Properties>
@@ -5060,6 +5606,97 @@
             <url>rbxassetid://82413722952568</url>
           </Content>
         </Properties>
+        <Item class="Attachment" referent="MapEdit_Festival_24">
+          <Properties>
+            <CoordinateFrame name="CFrame">
+              <X>0</X>
+              <Y>4.55999994</Y>
+              <Z>0</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <string name="Name">Lamp socket</string>
+          </Properties>
+          <Item class="PointLight" referent="MapEdit_Festival_25">
+            <Properties>
+              <float name="Range">26</float>
+              <float name="Brightness">0.680000007</float>
+              <Color3 name="Color">
+                <R>1</R>
+                <G>0.847058833</G>
+                <B>0.619607866</B>
+              </Color3>
+              <bool name="Enabled">true</bool>
+              <bool name="Shadows">false</bool>
+              <string name="Name">Lantern Glow</string>
+            </Properties>
+          </Item>
+        </Item>
+        <Item class="Part" referent="MapEdit_Festival_26">
+          <Properties>
+            <token name="shape">1</token>
+            <bool name="Anchored">false</bool>
+            <token name="BottomSurface">4</token>
+            <CoordinateFrame name="CFrame">
+              <X>1042</X>
+              <Y>40.6300011</Y>
+              <Z>200</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <bool name="CanTouch">false</bool>
+            <bool name="CastShadow">false</bool>
+            <Color3uint8 name="Color3uint8">4294957214</Color3uint8>
+            <bool name="Massless">true</bool>
+            <token name="Material">288</token>
+            <token name="TopSurface">3</token>
+            <float name="Transparency">0</float>
+            <Vector3 name="size">
+              <X>1.34145772</X>
+              <Y>1.5</Y>
+              <Z>1.34148097</Z>
+            </Vector3>
+            <string name="Name">Lantern Lens</string>
+          </Properties>
+          <Item class="WeldConstraint" referent="MapEdit_Festival_27">
+            <Properties>
+              <CoordinateFrame name="CFrame0">
+                <X>0</X>
+                <Y>4.56000137</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+              <Ref name="Part0Internal">ApprovedFestival_150</Ref>
+              <Ref name="Part1Internal">MapEdit_Festival_26</Ref>
+              <int name="State">3</int>
+              <string name="Name">WeldConstraint</string>
+            </Properties>
+          </Item>
+        </Item>
       </Item>
       <Item class="MeshPart" referent="ApprovedFestival_151">
         <Properties>
@@ -5101,6 +5738,97 @@
             <url>rbxassetid://82413722952568</url>
           </Content>
         </Properties>
+        <Item class="Attachment" referent="MapEdit_Festival_28">
+          <Properties>
+            <CoordinateFrame name="CFrame">
+              <X>0</X>
+              <Y>4.55999994</Y>
+              <Z>0</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <string name="Name">Lamp socket</string>
+          </Properties>
+          <Item class="PointLight" referent="MapEdit_Festival_29">
+            <Properties>
+              <float name="Range">26</float>
+              <float name="Brightness">0.680000007</float>
+              <Color3 name="Color">
+                <R>1</R>
+                <G>0.847058833</G>
+                <B>0.619607866</B>
+              </Color3>
+              <bool name="Enabled">true</bool>
+              <bool name="Shadows">false</bool>
+              <string name="Name">Lantern Glow</string>
+            </Properties>
+          </Item>
+        </Item>
+        <Item class="Part" referent="MapEdit_Festival_30">
+          <Properties>
+            <token name="shape">1</token>
+            <bool name="Anchored">false</bool>
+            <token name="BottomSurface">4</token>
+            <CoordinateFrame name="CFrame">
+              <X>1014</X>
+              <Y>40.6300011</Y>
+              <Z>227</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">false</bool>
+            <bool name="CanTouch">false</bool>
+            <bool name="CastShadow">false</bool>
+            <Color3uint8 name="Color3uint8">4294957214</Color3uint8>
+            <bool name="Massless">true</bool>
+            <token name="Material">288</token>
+            <token name="TopSurface">3</token>
+            <float name="Transparency">0</float>
+            <Vector3 name="size">
+              <X>1.34145772</X>
+              <Y>1.5</Y>
+              <Z>1.34148097</Z>
+            </Vector3>
+            <string name="Name">Lantern Lens</string>
+          </Properties>
+          <Item class="WeldConstraint" referent="MapEdit_Festival_31">
+            <Properties>
+              <CoordinateFrame name="CFrame0">
+                <X>0</X>
+                <Y>4.56000137</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+              <Ref name="Part0Internal">ApprovedFestival_151</Ref>
+              <Ref name="Part1Internal">MapEdit_Festival_30</Ref>
+              <int name="State">3</int>
+              <string name="Name">WeldConstraint</string>
+            </Properties>
+          </Item>
+        </Item>
       </Item>
       <Item class="Part" referent="ApprovedFestival_152">
         <Properties>

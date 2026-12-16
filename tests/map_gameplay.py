@@ -61,9 +61,41 @@ class MapGameplay(unittest.TestCase):
             solids.add(child(stall, "Trade Counter"))
             self.assertEqual(sum(name(p) == "Canopy Post" for p in stall.findall("Item")), 2)
         for node in plaza.iter("Item"):
-            if node.get("class") != "Model":
-                self.assertEqual(node.findtext('Properties/bool[@name="Anchored"]'), "true")
+            if node.get("class") in {"Part", "WedgePart", "MeshPart", "UnionOperation"}:
+                self.assertEqual(node.findtext('Properties/bool[@name="Anchored"]'),
+                                 "false" if name(node) == "Lantern Lens" else "true")
                 self.assertEqual(node.findtext('Properties/bool[@name="CanCollide"]') == "true", node in solids)
+
+    def test_lantern_sources_have_lights_and_nonblocking_welded_lenses(self):
+        for filename in ("AlleyDistrictP01", "Festival", "TradingPlaza"):
+            root = ET.parse(ROOT / "assets" / (filename + ".rbxmx")).getroot()
+            nodes = list(root.iter("Item"))
+            refs = {node.get("referent") for node in nodes}
+            self.assertEqual(len(refs), len(nodes))
+            self.assertTrue(all(ref.text in refs | {"null", "nil"} for ref in root.iter("Ref")))
+            self.assertFalse(list(root.iter("UniqueId")))
+            lamps = [node for node in nodes if node.get("class") == "MeshPart" and name(node) == "Lantern"]
+            self.assertTrue(lamps)
+            for lamp in lamps:
+                with self.subTest(asset=filename, lamp=position(lamp)):
+                    socket = child(lamp, "Lamp socket")
+                    self.assertEqual(socket.get("class"), "Attachment")
+                    lights = [node for node in lamp.iter("Item") if node.get("class") == "PointLight"]
+                    self.assertEqual(len(lights), 1)
+                    light = child(socket, "Lantern Glow")
+                    self.assertIs(light, lights[0])
+                    self.assertEqual(float(light.findtext('Properties/float[@name="Range"]')), 26)
+                    self.assertAlmostEqual(float(light.findtext('Properties/float[@name="Brightness"]')), .68)
+                    self.assertEqual(light.findtext('Properties/bool[@name="Enabled"]'), "true")
+                    lens = child(lamp, "Lantern Lens")
+                    self.assertEqual(lens.findtext('Properties/token[@name="Material"]'), "288")
+                    self.assertEqual(lens.findtext('Properties/bool[@name="Massless"]'), "true")
+                    for key in ("Anchored", "CanCollide", "CanTouch", "CanQuery", "CastShadow"):
+                        self.assertEqual(lens.findtext(f'Properties/bool[@name="{key}"]'), "false")
+                    weld = child(lens, "WeldConstraint")
+                    self.assertEqual(weld.findtext('Properties/Ref[@name="Part0Internal"]'), lamp.get("referent"))
+                    self.assertEqual(weld.findtext('Properties/Ref[@name="Part1Internal"]'), lens.get("referent"))
+                    self.assertEqual(weld.findtext('Properties/int[@name="State"]'), "3")
 
     def test_plot_supports_existing_interactions(self):
         self.assertEqual(len(child(self.city, "Plots").findall("Item")), 12)
