@@ -1,6 +1,7 @@
 --!strict
 
 local CollectionService = game:GetService("CollectionService")
+local Players = game:GetService("Players")
 local HttpService = game:GetService("HttpService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Activities = require(script.Parent.Activities)
@@ -14,7 +15,7 @@ local SCRAP_COOLDOWN = 10
 local CAST_COOLDOWN = 10
 local START_DELAY = 0.5
 
-type Fishing = { kind: "Fishing", zone: number, id: string, prompt: ProximityPrompt, run: Activities.Fishing }
+type Fishing = { kind: "Fishing", zone: number, id: string, prompt: ProximityPrompt, run: Activities.Fishing, hit: boolean? }
 type Taming = { kind: "Taming", zone: number, id: string, prompt: ProximityPrompt, run: Activities.Taming, cat: Sanctuary.Cat }
 type Activity = Fishing | Taming
 type Wild = {
@@ -31,7 +32,8 @@ function Park.start(
     isNear: (Player, ProximityPrompt) -> boolean,
     selectedBait: (Player) -> Sanctuary.Bait,
     publish: (Player, string, boolean?) -> (),
-    announceCatch: (Player, Sanctuary.Cat, boolean) -> ()
+    announceCatch: (Player, Sanctuary.Cat, boolean) -> (),
+    isSessionActive: (Player) -> boolean
 )
     local city = Alley.getCity()
     city.enter.ObjectText = string.format("City Park · Level 2 + %d coins to unlock", Sanctuary.parkCoins)
@@ -60,8 +62,10 @@ function Park.start(
 
     local function finish(player: Player, message: string, changed: boolean?)
         activities[player] = nil
-        remote:FireClient(player, "ActivityEnd", message)
-        publish(player, message, changed)
+        if player.Parent == Players then
+            remote:FireClient(player, "ActivityEnd", message)
+            publish(player, message, changed)
+        end
     end
 
     local function connect(prompt: ProximityPrompt, run: (Player, Sanctuary.PlayerData) -> ())
@@ -325,27 +329,13 @@ function Park.start(
             return true
         end
         local data = getData(player)
-        if not data or Sanctuary.zone(data) < activity.zone or not isNear(player, activity.prompt) then
+        if not isSessionActive(player) or (data and Sanctuary.zone(data) < activity.zone) or not isNear(player, activity.prompt) then
             return true
         end
         local now = time()
-        if action == "FishTap" and activity.kind == "Fishing" and now >= activity.run.starts then
-            if Activities.hitFish(activity.run, now) then
-                if activity.zone >= 4 then
-                    if random:NextInteger(1, 4) == 1 then
-                        data.inventory.bait.BluefinTuna = (data.inventory.bait.BluefinTuna or 0) + 1
-                        finish(player, "Caught one Bluefin Tuna.")
-                    else
-                        data.inventory.bait.SmokedSalmon = (data.inventory.bait.SmokedSalmon or 0) + 1
-                        finish(player, "Caught one Smoked Salmon.")
-                    end
-                else
-                    data.inventory.bait.FreshMackerel += 1
-                    finish(player, "Caught one Fresh Mackerel.")
-                end
-            else
-                finish(player, "The fish got away.")
-            end
+        if action == "FishTap" and activity.kind == "Fishing" and activity.hit == nil and now >= activity.run.starts then
+            -- Record timing now; only resolve inventory changes after the economy lock clears.
+            activity.hit = Activities.hitFish(activity.run, now)
         elseif action == "TameHold" and activity.kind == "Taming" and type(value) == "boolean"
             and activity.run.held ~= value and now < activity.run.ends
         then
@@ -361,19 +351,35 @@ function Park.start(
             local now = time()
             for player, activity in activities do
                 local data = getData(player)
-                if not data then
-                    activities[player] = nil
-                elseif Sanctuary.zone(data) < activity.zone or not isNear(player, activity.prompt) then
+                if not isSessionActive(player) then
+                    finish(player, "Your activity session ended.")
+                elseif (data and Sanctuary.zone(data) < activity.zone) or not isNear(player, activity.prompt) then
                     finish(player, "You left the activity.")
                 elseif activity.kind == "Fishing" then
-                    if now > activity.run.ends then
-                        finish(player, "The fish got away.")
+                    if data and (activity.hit ~= nil or now > activity.run.ends) then
+                        if activity.hit then
+                            if activity.zone >= 4 then
+                                if random:NextInteger(1, 4) == 1 then
+                                    data.inventory.bait.BluefinTuna = (data.inventory.bait.BluefinTuna or 0) + 1
+                                    finish(player, "Caught one Bluefin Tuna.")
+                                else
+                                    data.inventory.bait.SmokedSalmon = (data.inventory.bait.SmokedSalmon or 0) + 1
+                                    finish(player, "Caught one Smoked Salmon.")
+                                end
+                            else
+                                data.inventory.bait.FreshMackerel += 1
+                                finish(player, "Caught one Fresh Mackerel.")
+                            end
+                        else
+                            finish(player, "The fish got away.")
+                        end
                     end
                 else
                     local run = activity.run
                     Activities.advance(run, now)
                     local progress = Activities.progress(run)
                     if now >= run.ends then
+                        if not data then continue end
                         if progress >= 1 then
                             local adopted = table.clone(activity.cat)
                             adopted.uid = HttpService:GenerateGUID(false)
@@ -438,7 +444,7 @@ function Park.start(
             end
         end,
         remove = function(player: Player)
-            activities[player] = nil
+            if activities[player] then finish(player, "Your activity session ended.") end
             castAt[player] = nil
             scrapsAt[player] = nil
             searchStarted[player] = nil

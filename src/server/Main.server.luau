@@ -374,10 +374,15 @@ end
 
 local function active(player: Player): Session?
     local session = sessions[player]
-    if session and not session.trading and session.profile:IsActive() then
+    if session and session.profile:IsActive() and player.Parent == Players then
         return session
     end
     return nil
+end
+
+local function writable(player: Player): Session?
+    local session = active(player)
+    return if session and not session.trading then session else nil
 end
 
 for _, plot in Alley.allPlots() do
@@ -387,7 +392,7 @@ end
 
 local dedicatedPlaza = Trading.isDedicatedPlaza()
 local function getProfile(player: Player)
-    local session = active(player)
+    local session = writable(player)
     if session then
         settle(session, os.time())
         return (session.profile :: any) :: SaveBarrier.Profile
@@ -399,7 +404,7 @@ local function setBusy(player: Player, busy: boolean)
     if session then session.trading = busy end
 end
 local function publish(player: Player, message: string)
-    local session = active(player)
+    local session = writable(player)
     if session and player.Parent == Players then
         showCats(player, session)
         snapshot(player, session, message)
@@ -413,24 +418,26 @@ if dedicatedPlaza then
 end
 
 local park = if dedicatedPlaza then nil else Park.start(remote, rollContext, function(player)
-    local session = active(player)
+    local session = writable(player)
     if session then
         settle(session, os.time())
         return session.profile.Data
     end
     return nil
 end, isNear, function(player)
-    local session = active(player)
+    local session = writable(player)
     return if session then session.selectedBait else "DriedSardine"
 end, function(player, message, changed)
-    local session = active(player)
+    local session = writable(player)
     if session then
         if changed then
             showCats(player, session)
         end
         snapshot(player, session, message)
     end
-end, announceCatch)
+end, announceCatch, function(player)
+    return active(player) ~= nil
+end)
 
 local weekly=require(script.Parent.Weekly).start(remote,useMock,storeName,function(player)
     local session=sessions[player]
@@ -452,6 +459,8 @@ remote.OnServerEvent:Connect(function(player: Player, action: unknown, uid: unkn
     if park and park.onAction(player, action, uid, destination) then
         return
     end
+    session = writable(player)
+    if not session then return end
     local receivedAt = os.clock()
     if receivedAt - session.lastRequest < 0.1 then
         if receivedAt - session.lastThrottleNotice >= 1 then
@@ -707,7 +716,7 @@ local function load(player: Player)
     local function connect(prompt: ProximityPrompt, action: (Sanctuary.PlayerData) -> string)
         prompt.Enabled = true
         local connection = prompt.Triggered:Connect(function(requester)
-            if requester ~= player or active(player) ~= session or not isNear(player, prompt) then
+            if requester ~= player or writable(player) ~= session or not isNear(player, prompt) then
                 return
             end
             settle(session, os.time())

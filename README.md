@@ -4,8 +4,8 @@ Phase 1 chạy ở The Alley. Người chơi mới có 4 Dried Sardine. Đặt m
 
 ## Phase 2 · City Park
 
-1. Giữ tương tác ở các thùng **Scrap Crate** ngoài phố. Nâng Sanctuary tại chỗ trú với **1.500 Paw Coins + 50 Scrap**. Lv.2 có hai bát dụ và bảy chỗ Crew.
-2. Đến cổng **City Park** ở cuối phố. Mở cổng với **2.500 Paw Coins**. Sau đó vào lại miễn phí.
+1. Giữ tương tác ở các thùng **Scrap Crate** ngoài phố. Nâng Sanctuary tại chỗ trú với **350 Paw Coins + 25 Scrap**. Lv.2 có hai bát dụ và bảy chỗ Crew.
+2. Đến cổng **City Park** ở cuối phố. Mở cổng với **650 Paw Coins**. Sau đó vào lại miễn phí.
 3. Tại hồ, chọn **Cast line**, rồi bấm nút hoặc Space khi vạch qua vùng xanh để lấy một Fresh Mackerel. Có thể mua mồi ở **Bait Stall**.
 4. Chọn một mèo hoang trong công viên, dùng một Fresh Mackerel rồi giữ hoặc nhả nút để giữ vạch trong vùng xanh. Mỗi người có một lượt với mỗi lần mèo xuất hiện. Xếp mèo vào **Squad** trong Roster để mèo đi theo bạn.
 
@@ -79,6 +79,7 @@ Sau khi chỉnh asset trong Studio, lưu place. Để thay đổi theo vào bả
 ## Kiểm tra
 
 - Trên Linux, chạy `for test in tests/*.luau; do luau "$test" || break; done`. Bộ kiểm tra bao gồm chuyển dữ liệu, thu nhập, tỷ lệ, minigame, thưởng offline, hóa đơn và đối soát giao dịch. Roblox Studio vẫn cần để thử giao diện, mô hình, âm thanh và nhiều người chơi.
+- Chạy `python tests/session_lifecycle.py` để kiểm tra respawn/minigame trong lúc khóa giao dịch bằng profile giả. Cần `luau` trong PATH hoặc `.tools/luau.exe`; test không kết nối Roblox hay DataStore.
 - Khi mở profile mới trong Studio, lọc từ khóa `[Phase 2]` ở **Output** để ghi các mốc mèo đầu tiên, đủ Crew khởi đầu, đủ Scrap và mở City Park. Thoát trước khi mở cổng sẽ ghi thời gian đã chơi.
 - Để thử công viên nhanh, mở một bản sao riêng của file build trong Studio. Trong `ServerScriptService.Server.Sanctuary`, tạm đổi số dư trong `newProfile()` thành 4.000 Paw Coins và 50 Scrap rồi bấm **Play** với kho Mock. Dùng bản build gốc khi đo thời gian chơi từ đầu.
 - Studio mặc định dùng ProfileStore Mock. Kho này tồn tại trong một phiên server Studio, không lưu qua lần **Stop** rồi **Play**.

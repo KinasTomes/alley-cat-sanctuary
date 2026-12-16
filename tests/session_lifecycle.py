@@ -1,0 +1,228 @@
+"""Run the production session/activity callbacks in Luau with fake players and remotes."""
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def between(source, start, end):
+    return source.split(start, 1)[1].split(end, 1)[0]
+
+
+class SessionLifecycleTests(unittest.TestCase):
+    def run_luau(self, checks):
+        main = (ROOT / "src/server/Main.server.luau").read_text(encoding="utf-8-sig")
+        park = (ROOT / "src/server/Park.luau").read_text(encoding="utf-8-sig")
+        callbacks = "local function active(" + between(main, "local function active(", "\nfor _, plot in Alley.allPlots()")
+        callbacks += "\nlocal function getProfile(" + between(main, "local function getProfile(", "\nlocal function publish(")
+        callbacks += "\nlocal function spawnAtPlot()" + between(main, "local function spawnAtPlot()", "\n    if plot then plot.spawn.Enabled")
+        callbacks += "\nlocal function die()\n" + between(main, "humanoid.Died:Once(function()\n", "                end)") + "\nend\n"
+        callbacks += "local function getData(player)\n" + between(main, "Park.start(remote, rollContext, function(player)\n", "\nend, isNear,") + "\nend\n"
+        callbacks += "local function finish(" + between(park, "local function finish(", "\n    local function connect(")
+        callbacks += "\nlocal function onAction(" + between(park, "local function onAction(", "\n    task.spawn(function()")
+        callbacks += "\nlocal function step()\n            for player, activity in activities do" + between(
+            park, "            for player, activity in activities do", "            local name = world"
+        ) + "\nend\n"
+        callbacks += "local function remove(player)\n" + between(park, "        remove = function(player: Player)\n", "        end,\n    }") + "\nend\n"
+        callbacks += "local park = {onAction=onAction}\nlocal function dispatch(player, action, uid, destination)\n" + between(
+            main, "remote.OnServerEvent:Connect(function(player: Player, action: unknown, uid: unknown, destination: unknown)\n",
+            "    local receivedAt = os.clock()"
+        ) + "\n    economyActions += 1\nend\n"
+        fixture = '''--!strict
+local Sanctuary = require("./Sanctuary")
+local Activities = require("./Activities")
+local Players = {RespawnTime=5}
+local loads, kicks, economyActions, settled = 0, 0, 0, 0
+local profileActive, near = true, true
+local player = {Parent=Players, LoadCharacterAsync=function() loads += 1 end, Kick=function() kicks += 1 end}
+local data = Sanctuary.newProfile()
+data.unlockedZones.CityPark = true
+local profile = {Data=data, IsActive=function() return profileActive end}
+local session = {profile=profile, trading=false}
+local sessions = {[player]=session}
+local scheduled = {}
+local task = {delay=function(_,callback) table.insert(scheduled,callback) end}
+local function settle() settled += 1 end
+local function warn() end
+local now = 0
+local function time() return now end
+local activities, castAt, scrapsAt, searchStarted = {}, {}, {}, {}
+local events, announcements = {}, 0
+local remote = {FireClient=function(_,_,kind,message) table.insert(events,{kind=kind,message=message}) end}
+local function publish() end
+local function isNear() return near end
+local isSessionActive
+local random = {NextInteger=function() return 1 end}
+local HttpService = {GenerateGUID=function() return "caught-cat" end}
+local function announceCatch() announcements += 1 end
+'''
+        helpers = '''
+isSessionActive = function(p) return active(p) ~= nil end
+local function fish(id)
+    local entry={kind="Fishing",zone=2,id=id,prompt={},run=Activities.fishing(.5,1)}
+    activities[player]=entry
+    return entry
+end
+local function tame(id)
+    local entry={kind="Taming",zone=2,id=id,prompt={},run=Activities.taming(0,0,1,2,1),
+        cat={uid="wild",breedId="Tabby",weight=2,locked=false,caughtAt=0}}
+    activities[player]=entry
+    return entry
+end
+local function ended(count)
+    local n=0
+    for _,event in events do if event.kind=="ActivityEnd" then n += 1 end end
+    assert(n==count, "wrong number of ActivityEnd events")
+end
+'''
+        with tempfile.TemporaryDirectory(prefix="alley-session-tests-") as directory:
+            directory = Path(directory)
+            for module in ("Sanctuary", "Activities"):
+                shutil.copy2(ROOT / "src/server" / f"{module}.luau", directory / f"{module}.luau")
+            script = directory / "check.luau"
+            script.write_text(fixture + callbacks + helpers + checks, encoding="utf-8")
+            luau = shutil.which("luau") or str(ROOT / ".tools/luau.exe")
+            result = subprocess.run([luau, str(script)], cwd=directory, capture_output=True, text=True, encoding="utf-8")
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_respawn_survives_lock_but_rejects_stale_or_ended_session(self):
+        self.run_luau('''
+die()
+session.trading=true
+assert(active(player)==session and writable(player)==nil)
+assert(getProfile(player)==nil and settled==0)
+table.remove(scheduled,1)()
+assert(loads==1 and kicks==0)
+session.trading=false
+assert(writable(player)==session and getProfile(player)==profile)
+die()
+profileActive=false
+table.remove(scheduled,1)()
+assert(loads==1)
+profileActive=true
+die()
+sessions[player]={profile=profile,trading=false}
+table.remove(scheduled,1)()
+assert(loads==1)
+sessions[player]=session
+die()
+player.Parent=nil
+table.remove(scheduled,1)()
+assert(loads==1 and kicks==0)
+''')
+
+    def test_fishing_keeps_timing_and_awards_once_after_unlock(self):
+        self.run_luau('''
+local before=data.inventory.bait.FreshMackerel
+local run=fish("hit")
+session.trading=true
+now=1.5
+dispatch(player,"FishTap","wrong-id")
+assert(run.hit==nil)
+dispatch(player,"FishTap","hit")
+assert(run.hit==true)
+now=20
+dispatch(player,"FishTap","hit")
+step()
+assert(activities[player]==run and data.inventory.bait.FreshMackerel==before)
+ended(0)
+session.trading=false
+step()
+assert(not activities[player] and data.inventory.bait.FreshMackerel==before+1)
+step()
+ended(1)
+run=fish("miss")
+now=.6
+dispatch(player,"FishTap","miss")
+now=1.5
+dispatch(player,"FishTap","miss")
+assert(run.hit==false)
+step()
+assert(data.inventory.bait.FreshMackerel==before+1)
+ended(2)
+run=fish("timeout")
+session.trading=true
+now=20
+step()
+assert(activities[player]==run)
+session.trading=false
+step()
+assert(not activities[player] and data.inventory.bait.FreshMackerel==before+1)
+ended(3)
+''')
+
+    def test_taming_accepts_input_but_defers_cat_and_scrap_writes(self):
+        self.run_luau('''
+data.inventory.bait.FreshMackerel=1
+assert(Sanctuary.offerWildBait(data,{},101,2,"FreshMackerel"))
+local run=tame("tame")
+session.trading=true
+now=.5
+dispatch(player,"TameHold","tame",true)
+assert(run.run.held)
+now=1
+dispatch(player,"TameHold","tame",false)
+assert(not run.run.held)
+now=7
+step()
+assert(activities[player]==run and Sanctuary.catCount(data)==0)
+assert(data.inventory.bait.FreshMackerel==0 and announcements==0)
+ended(0)
+session.trading=false
+step()
+assert(not activities[player] and Sanctuary.catCount(data)==1 and announcements==1)
+step()
+ended(1)
+run=tame("failed")
+run.run.step,run.run.score=120,0
+local scrap=data.inventory.scrap
+session.trading=true
+step()
+assert(activities[player]==run and data.inventory.scrap==scrap)
+session.trading=false
+step()
+assert(not activities[player] and data.inventory.scrap==scrap+1)
+ended(2)
+''')
+
+    def test_real_cancellation_cleans_ui_and_economy_actions_stay_locked(self):
+        self.run_luau('''
+session.trading=true
+dispatch(player,"BuyTraining","Storage",1)
+dispatch(player,"TradeConfirm","id",1)
+dispatch(player,"MarketBuy","listing",500)
+assert(economyActions==0 and settled==0)
+session.trading=false
+dispatch(player,"BuyTraining","Storage",1)
+assert(economyActions==1)
+fish("session-ended")
+profileActive=false
+step()
+assert(not activities[player])
+ended(1)
+profileActive=true
+tame("left")
+session.trading=true
+near=false
+step()
+assert(not activities[player])
+ended(2)
+near=true
+fish("removed")
+remove(player)
+remove(player)
+assert(not activities[player])
+ended(3)
+fish("disconnected")
+player.Parent=nil
+remove(player)
+assert(not activities[player])
+ended(3)
+''')
+
+
+if __name__ == "__main__":
+    unittest.main()
