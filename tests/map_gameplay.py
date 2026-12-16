@@ -207,7 +207,29 @@ class MapGameplay(unittest.TestCase):
                 found.update(interactions(n, current))
             return found
         # Referents are remapped, but all interaction properties and parent names stay intact.
-        self.assertEqual(interactions(original), interactions(self.city))
+        actual = interactions(self.city)
+        dens = child(self.city, "Wild Hideouts")
+        for zone,area in enumerate((self.city,child(self.city,"Old Town"),child(self.city,"Fisherman's Pier"),child(self.city,"Mansion Rooftops")),2):
+            markers = child(area,"Markers")
+            template = interactions(child(markers,"Wild Spot 1"))
+            self.assertEqual(len(template),1)
+            positions = set()
+            for index in range(1,5):
+                if index <= 2:
+                    marker = child(markers,f"Wild Spot {index}")
+                else:
+                    marker = child(dens,f"Spot {zone}-{index}")
+                    for path,props in template.items():
+                        self.assertEqual(actual.pop(("Wild Hideouts",name(marker))+path),props)
+                x,y,z = position(marker)
+                positions.add((x,z))
+                pieces = child(dens,f"Den {zone}-{index}").findall("Item")
+                self.assertTrue(pieces)
+                for piece in pieces:
+                    self.assertLess(math.dist(position(piece),(x,y,z)),6)
+                    self.assertEqual(piece.findtext('Properties/bool[@name="CanCollide"]'),"false")
+            self.assertEqual(len(positions),4)
+        self.assertEqual(interactions(original), actual)
         for zone,expected in (("Old Town",(691,4,350)),("Fisherman's Pier",(971,4,450)),("Mansion Rooftops",(1000,34,243))):
             self.assertEqual(position(child(child(child(self.city,zone),"Markers"),"Entry")),expected)
         approved=child(self.city,"Approved Zones")

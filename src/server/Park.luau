@@ -80,6 +80,7 @@ function Park.start(
         local message, open = Sanctuary.unlockPark(data)
         if open and player.Character then
             player.Character:PivotTo(city.parkEntry)
+            message ..= " Look for a light column. Offer Fresh Mackerel there."
         end
         publish(player, message)
     end)
@@ -206,6 +207,11 @@ function Park.start(
     connectFishing(city.fish, 2)
     connectFishing(city.pierFish, 4)
 
+    local ground = RaycastParams.new()
+    ground.FilterType = Enum.RaycastFilterType.Include
+    ground.FilterDescendantsInstances = {city.root:FindFirstChild("Approved Zones") or city.root}
+    ground.RespectCanCollide = true
+
     local function spawnWild(zone: number, now: number, bonus: boolean?)
         local key = if bonus then 6 else zone
         local area = city.wildZones[zone]
@@ -218,17 +224,25 @@ function Park.start(
         end, true, world(math.floor(now)))
         local model = CatModel.create(cat.breedId, Sanctuary.catScale(cat.weight), cat.trait, cat.mutation)
         local spill = zone == 4 and world(math.floor(now)).event == "FishTruckSpill"
-        local spot = area.spots[if spill then (if bonus then 2 else 1) else random:NextInteger(1, #area.spots)]
+        local index = if spill then (if bonus then 2 else 1) else random:NextInteger(1, #area.spots)
+        local spot = area.spots[index]
+        local ends = now + random:NextInteger(180, 300)
+        model:SetAttribute("Den", "Den " .. zone .. "-" .. index)
+        model:SetAttribute("LeavesAt", ends)
+        model:SetAttribute("EventHunt", spill or (zone == 5 and shownEvent == "BloodMoon"))
         model:SetAttribute("WildId", cat.uid)
         model:SetAttribute("WildZone", key)
         model:SetAttribute("Rarity",Sanctuary.breedRarity(cat.breedId))
         model:SetAttribute("BreedName",Sanctuary.breedName(cat.breedId))
-        model:PivotTo(spot.CFrame)
+        -- Markers centre the prompt at hand height. Ground the scaled cat separately.
+        local hit = workspace:Raycast(spot.Position + Vector3.yAxis, -Vector3.yAxis * 6, ground)
+        local floor = if hit then hit.Position else spot.Position - Vector3.yAxis
+        model:PivotTo(CFrame.new(floor) * CFrame.Angles(0, math.pi, 0))
         local prompt = Alley.wildPrompt(model, spot)
         prompt.ObjectText = (cat.mutation and cat.mutation .. " " or "") .. Sanctuary.breedName(cat.breedId)
         CollectionService:AddTag(model, "WildCat")
         model.Parent = area.root
-        local encounter: Wild = { cat = cat, model = model, ends = now + random:NextInteger(180, 300), claimed = {} }
+        local encounter: Wild = { cat = cat, model = model, ends = ends, claimed = {} }
         wild[key] = encounter
         connect(prompt, function(player, data)
             local startedAt = time()
@@ -277,17 +291,8 @@ function Park.start(
         shownEvent = name
         if name == "" then return end
 
-        local spot = city.wildZones[if name == "BloodMoon" then 5 else 4].spots[1].Position
-        local beacon = Instance.new("Part")
-        beacon.Name = "Event Beacon"
-        beacon.Anchored, beacon.CanCollide, beacon.CanQuery, beacon.CanTouch = true, false, false, false
-        beacon.Size = Vector3.new(0.65, 34, 0.65)
-        beacon.Position = spot + Vector3.new(0, 17, 5)
-        beacon.Material = Enum.Material.Neon
-        beacon.Color = if name == "BloodMoon" then Color3.fromRGB(255, 95, 125) else Color3.fromRGB(106, 245, 226)
-        beacon.Transparency = 0.35
-        beacon.Parent = eventParts
         if name == "FishTruckSpill" then
+            local spot = city.wildZones[4].spots[1].Position
             for index = 1, 3 do
                 local crate = Instance.new("Part")
                 crate.Name = "Spilled Fish Box"

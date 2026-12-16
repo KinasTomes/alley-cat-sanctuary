@@ -1,12 +1,10 @@
 --!strict
 
-local CollectionService = game:GetService("CollectionService")
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local CatModel = require(ReplicatedStorage.Shared.CatModel)
-local Rarity = require(ReplicatedStorage.Shared.Rarity)
 
 local localPlayer = Players.LocalPlayer
 local folder = Instance.new("Folder")
@@ -80,46 +78,6 @@ Players.PlayerRemoving:Connect(function(player)
 end)
 for _, player in Players:GetPlayers() do
     track(player)
-end
-
-local function updateWild(model: Instance)
-    local id = model:GetAttribute("WildId")
-    local zone = model:GetAttribute("WildZone")
-    local hidden = id ~= nil and typeof(zone) == "number" and id == localPlayer:GetAttribute("ClaimedWildId" .. zone)
-    local body = model:FindFirstChild("Body")
-    if body and body:IsA("BasePart") and not body:FindFirstChild("Wild title") then
-        local rarity=Rarity[model:GetAttribute("Rarity") or 1]
-        local plate=Instance.new("BillboardGui")
-        plate.Name,plate.Size,plate.StudsOffsetWorldSpace="Wild title",UDim2.fromOffset(210,42),Vector3.new(0,2,0)
-        plate.MaxDistance,plate.AlwaysOnTop,plate.Parent=if (model:GetAttribute("Rarity") or 1)>=4 then 100 else 55,true,body
-        local text=Instance.new("TextLabel")
-        text.Size,text.BackgroundTransparency=UDim2.fromScale(1,1),1
-        text.Font,text.TextSize,text.TextWrapped=Enum.Font.FredokaOne,15,true
-        text.Text,text.TextColor3=(model:GetAttribute("BreedName") or model.Name).."\n"..rarity.name,rarity.color
-        text.Parent=plate
-        local stroke=Instance.new("UIStroke",text) stroke.Thickness=1.7
-    end
-    for _, child in model:GetDescendants() do
-        if child:IsA("BasePart") then
-            child.LocalTransparencyModifier = if hidden then 1 else 0
-        elseif child:IsA("ProximityPrompt") then
-            child.Enabled = not hidden
-        elseif child:IsA("BillboardGui") then
-            child.Enabled = not hidden
-        end
-    end
-end
-
-CollectionService:GetInstanceAddedSignal("WildCat"):Connect(updateWild)
-for zone = 2, 6 do
-    localPlayer:GetAttributeChangedSignal("ClaimedWildId" .. zone):Connect(function()
-        for _, model in CollectionService:GetTagged("WildCat") do
-            updateWild(model)
-        end
-    end)
-end
-for _, model in CollectionService:GetTagged("WildCat") do
-    updateWild(model)
 end
 
 local RENDER_DISTANCE = 110

@@ -337,6 +337,7 @@ def apply(district,scenery,review):
             target(lamp,(px-44+lx,ly+h/2,pz-436+lz))
             lights.append(lamp)
     lamps(district,masters["Lantern"])
+    hunting_cover(district, masters)
     nodes=list(district.iter("Item"))
     ids={id(n):f"World_{i}" for i,n in enumerate(nodes)}
     for node in nodes:
@@ -344,3 +345,60 @@ def apply(district,scenery,review):
             match=next((p for p in node.iter("Item") if p.get("referent")==ref.text),None)
             if match is not None:ref.text=ids[id(match)]
     for node in nodes:node.set("referent",ids[id(node)])
+
+
+def hunting_cover(district, masters):
+    # Surface heights sampled on the playable decks, paths and roof tiles in Studio.
+    folder,_=item(district,"Folder","Wild Hideouts")
+    layout=[
+        (district,[(474,.04,431),(609,.04,464),(460,.04,333),(590,.04,306)]),
+        (child(district,"Old Town"),[(865,0,452),(716,0,394),(772,0,478),(895,0,357)]),
+        (child(district,"Fisherman's Pier"),[(1168,.8772,320),(1110,.155,487),(986,.07,387),(1052,.09,455)]),
+        (child(district,"Mansion Rooftops"),[(1191,41.7544,101),(1197,41.7544,201),(1058,30,204),(1100,34,150)]),
+    ]
+    for zone,(root,spots) in enumerate(layout,2):
+        markers=child(root,"Markers")
+        for i,(x,y,z) in enumerate(spots,1):
+            cover,_=item(folder,"Model",f"Den {zone}-{i}")
+            if i<=2:
+                marker=child(markers,f"Wild Spot {i}")
+            else:
+                marker=copy.deepcopy(child(markers,"Wild Spot 1"))
+                folder.append(marker)
+                prop(marker,"string","Name",f"Spot {zone}-{i}")
+            target(marker,(x,y+1,z))
+
+            def piece(label,dx,dy,dz,dims,color,material="wood",shape="block",roll=0,yaw=0):
+                return part(cover,label,(x+dx,y+dy,z+dz),dims,color,material,shape,yaw=yaw,roll=roll)
+
+            def mesh(key,dx,dz,scale):
+                obj=copy.deepcopy(masters[key])
+                dims=obj.find('Properties/Vector3[@name="size"]')
+                for axis in "XYZ":
+                    dims.find(axis).text=str(float(dims.findtext(axis))*scale)
+                target(obj,(x+dx,y+float(dims.findtext("Y"))/2,z+dz))
+                for key in ("CanCollide","CanTouch","CanQuery"):prop(obj,"bool",key,"false")
+                cover.append(obj)
+
+            if zone==3:
+                piece("Box",0,1.2,-3,(4.4,2.4,2.6),"c88646")
+                piece("Tape",0,1.2,-1.68,(.55,2.4,.05),"f6ce83")
+                piece("Label",1.2,1.5,-1.66,(1.1,.66,.06),"fff3c8",roll=8)
+                for side in (-1,1):
+                    piece("Flap",side*2.65,2.12,-3,(1.14,.12,2.6),"e7aa61",roll=-side*30)
+                    piece("Handle",side*1.1,.71,-1.65,(.65,.17,.06),"794328")
+            elif zone==4:
+                mesh("FishCrate",0,-3,1.65)
+                mesh("FishCrate",-3,-2,1)
+            elif zone==5:
+                mesh("Planter",0,-3,1.65)
+            else:
+                for j in range(-2,3):
+                    piece("Shrub",j*1.15,1.05,-2.6+.26*abs(j),(2.6,3.2-.52*abs(j),2.8),
+                          ("27865a","39ae54","57bd48")[abs(j)],"grass","ball")
+            for side in (-1,1):
+                for j in range(5):
+                    piece("Leaf",side*(2.25+.24*j),.79-.08*j,-1.4+.32*j,(.46,2.3-.28*j,.35),
+                          ("239453","7ace41","b0e547")[(j+i)%3],"plastic","wedge",side*(25-18*j),j*25)
+                if zone in (2,5):
+                    piece("Flower",side*2.43,1.58,-1.05,(.48,.45,.48),"ffb84a" if i%2 else "ff83a1","plastic","ball")

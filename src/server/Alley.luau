@@ -75,6 +75,17 @@ function Alley.allPlots(): { [number]: Plot }
     return plots
 end
 
+local function wildSpots(markersFolder: Instance, zone: number): {BasePart}
+    local spots = { markersFolder["Wild Spot 1"] :: BasePart, markersFolder["Wild Spot 2"] :: BasePart }
+    local dens = city:FindFirstChild("Wild Hideouts")
+    if dens then
+        for index = 3, 4 do
+            table.insert(spots, dens["Spot " .. zone .. "-" .. index] :: BasePart)
+        end
+    end
+    return spots
+end
+
 function Alley.getCity()
     local scraps: { ProximityPrompt } = {}
     for _, item in city:GetChildren() do
@@ -108,10 +119,10 @@ function Alley.getCity()
         parkEntry = (markers.ParkEntry :: BasePart).CFrame,
         alleyEntry = (markers.AlleyEntry :: BasePart).CFrame,
         wildZones = {
-            [2] = { root = city, spots = { markers["Wild Spot 1"] :: BasePart, markers["Wild Spot 2"] :: BasePart } },
-            [3] = { root = town, spots = { townMarkers["Wild Spot 1"] :: BasePart, townMarkers["Wild Spot 2"] :: BasePart } },
-            [4] = { root = pier, spots = { pierMarkers["Wild Spot 1"] :: BasePart, pierMarkers["Wild Spot 2"] :: BasePart } },
-            [5] = { root = rooftops, spots = { roofMarkers["Wild Spot 1"] :: BasePart, roofMarkers["Wild Spot 2"] :: BasePart } },
+            [2] = { root = city, spots = wildSpots(markers, 2) },
+            [3] = { root = town, spots = wildSpots(townMarkers, 3) },
+            [4] = { root = pier, spots = wildSpots(pierMarkers, 4) },
+            [5] = { root = rooftops, spots = wildSpots(roofMarkers, 5) },
         },
     }
 end

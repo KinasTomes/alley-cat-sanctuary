@@ -107,6 +107,8 @@ local function showFeedback(message: string)
         or lower:find("please",1,true) or lower:find("walk to",1,true) then Feedback.play("error") end
 end
 
+local updateHunts = require(script.Parent.WildHunts)(showFeedback)
+
 local function setRoster(open: boolean)
     roster.Visible = true
     if open then ui.open("Cats") else ui.close() end
@@ -439,6 +441,7 @@ remote.OnClientEvent:Connect(function(kind, payload)
         oldTown = data.oldTown
         pier = data.pier == true
         rooftops = data.rooftops == true
+        updateHunts(if rooftops then 5 elseif pier then 4 elseif oldTown then 3 elseif data.park then 2 else 1)
         if oldTown then
             baitLabel.Text ..= string.format("   /   Salmon  %d", data.salmon)
         end
