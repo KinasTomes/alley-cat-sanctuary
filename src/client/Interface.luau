@@ -289,7 +289,7 @@ function Interface.mount(gui: ScreenGui)
     guide.LayoutOrder = 75
     careContent.FoodLabel.LayoutOrder = 70
     careContent.BaitLabel.LayoutOrder = 1
-    for i=1,5 do
+    for i=1,7 do
         careContent["LureLabel"..i].LayoutOrder = 10+i*2
         careContent["CollectButton"..i].LayoutOrder = 11+i*2
     end

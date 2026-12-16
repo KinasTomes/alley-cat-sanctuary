@@ -11,7 +11,7 @@ local folder = Instance.new("Folder")
 folder.Name = "Local Cat Models"
 folder.Parent = workspace
 
-type Cat = { id: string, breed: string, scale: number, trait: string?, mutation: string?, collar: boolean? }
+type Cat = { id: string, breed: string, scale: number, trait: string?, mutation: string?, collar: boolean?, halo: boolean? }
 type PosePart = { part: BasePart | Bone, rest: CFrame, swing: number }
 type Visual = {
     cat: Cat, model: Model?, pose: { PosePart }?, slot: number, squad: boolean,
@@ -31,7 +31,7 @@ local function update(player: Player, visuals: PlayerVisuals)
             for slot, cat in cats do
                 seen[cat.id] = true
                 local visual: Visual? = visuals.cats[cat.id]
-                if visual and (visual.cat.collar ~= cat.collar or visual.cat.breed ~= cat.breed
+                if visual and (visual.cat.halo ~= cat.halo or visual.cat.collar ~= cat.collar or visual.cat.breed ~= cat.breed
                     or visual.cat.scale ~= cat.scale or visual.cat.trait ~= cat.trait
                     or visual.cat.mutation ~= cat.mutation) then
                     if visual.model then visual.model:Destroy() end
@@ -164,6 +164,18 @@ RunService.RenderStepped:Connect(function(frameTime)
                 if not model then
                     local cat = visual.cat
                     local created = CatModel.create(cat.breed, cat.scale, cat.trait, cat.mutation, cat.collar)
+                    if cat.halo then
+                        local body = created:FindFirstChild("Body") :: BasePart
+                        local center = body.Position + Vector3.yAxis*(body.Size.Y/2+.32*cat.scale)
+                        for i=1,12 do
+                            local arc = Instance.new("Part")
+                            arc.Name,arc.Material,arc.Color = "Starlight",Enum.Material.Neon,Color3.fromRGB(255,197,48)
+                            arc.Anchored,arc.CanCollide,arc.CanTouch,arc.CanQuery,arc.CastShadow = true,false,false,false,false
+                            arc.Size = Vector3.new(.38,.075,.08)*cat.scale
+                            arc.CFrame = CFrame.new(center)*CFrame.Angles(0,i*math.pi/6,0)*CFrame.new(0,0,.64*cat.scale)
+                            arc.Parent = created
+                        end
+                    end
                     local rest = created:GetPivot()
                     local selected: { PosePart } = {}
                     for _, part in created:GetDescendants() do

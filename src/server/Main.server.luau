@@ -104,7 +104,7 @@ local commerce = Commerce.start(function(player)
     local session = sessions[player]
     if session and not session.trading and session.profile:IsActive() then return (session.profile :: any) :: SaveBarrier.Profile end
     return nil
-end, toast)
+end, toast, useMock)
 local rankings = Rankings.start(useMock, storeName)
 
 local function syncLures(session: Session)
@@ -162,12 +162,12 @@ local function status(player: Player, session: Session)
     end
     remote:FireClient(player, "Status", {
         furniture = decor,
-        passEnabled = commerce.passEnabled,
-        productEnabled = commerce.productEnabled,
-        autoCollect = commerce.ownsPass(player),
+        shopIds = commerce.ids,
+        shopMock = commerce.simulated,
+        shopOwned = commerce.state(data),
+        vip = Sanctuary.hasPass(data,"VIP"),
         collar = data.meta.goldCollar,
         collarPrice = Sanctuary.collarPrice,
-        catnipAmount = Sanctuary.catnipProductAmount,
         offlineCoins = session.offlineCoins,
         offlineSeconds = session.offlineSeconds,
         coins = data.currencies.pawCoins,
@@ -250,7 +250,7 @@ local function snapshot(player: Player, session: Session, message: string?)
         crewLimit = Sanctuary.tier(data).crew,
         squadCount = #data.activeSquad,
         squadLimit = Sanctuary.tier(data).squad,
-        catLimit = Sanctuary.catLimit,
+        catLimit = Sanctuary.capacity(data),
         message = message,
     })
 end
@@ -274,7 +274,7 @@ local function showCats(player: Player, session: Session)
         for _, uid in team do
             local cat = data.cats[uid]
             if cat then
-                table.insert(members, { id = cat.uid, breed = cat.breedId, scale = Sanctuary.catScale(cat.weight), trait = cat.trait, mutation = cat.mutation, collar = data.meta.goldCollar })
+                table.insert(members, { id = cat.uid, breed = cat.breedId, scale = Sanctuary.catScale(cat.weight), trait = cat.trait, mutation = cat.mutation, collar = data.meta.goldCollar, halo = Sanctuary.wearing(data,"Halo") })
             end
         end
         return members
@@ -299,7 +299,7 @@ local function setDecorVisible(model: Model, visible: boolean)
     end
 end
 
-local function showPlotLevel(plot: Alley.Plot, bowls: number)
+local function showPlotLevel(plot: Alley.Plot, bowls: number, level: number?)
     for slot, lure in plot.lures do
         local enabled = slot <= bowls
         lure.Enabled = enabled
@@ -312,9 +312,10 @@ local function showPlotLevel(plot: Alley.Plot, bowls: number)
             part.CanCollide = enabled
         end
     end
-    setDecorVisible(plot.catTree, bowls >= 3)
-    setDecorVisible(plot.villaTrim, bowls >= 4)
-    setDecorVisible(plot.mansionTrim, bowls >= 5)
+    local stage = level or 0
+    setDecorVisible(plot.catTree, stage >= 3)
+    setDecorVisible(plot.villaTrim, stage >= 4)
+    setDecorVisible(plot.mansionTrim, stage >= 5)
 end
 
 local function updatePlot(session: Session)
@@ -327,7 +328,13 @@ local function updatePlot(session: Session)
     if upgrade then
         plot.upgrade.ObjectText = string.format("%s · %d coins + %d Scrap", upgrade.name, upgrade.coins, upgrade.scrap)
     end
-    showPlotLevel(plot, tier.bowls)
+    showPlotLevel(plot, tier.bowls, data.sanctuary.tier)
+    local base = plot.shelter:GetAttribute("BaseColor")
+    if not base then
+        base = plot.shelter.Color
+        plot.shelter:SetAttribute("BaseColor",base)
+    end
+    plot.shelter.Color = base
     if data.sanctuary.tier >= 5 then
         plot.shelter.Color = Color3.fromRGB(244, 232, 204)
         plot.shelter.Material = Enum.Material.Marble
@@ -338,7 +345,16 @@ local function updatePlot(session: Session)
         plot.shelter.Color = Color3.fromRGB(165, 108, 67)
         plot.shelter.Material = Enum.Material.WoodPlanks
     end
+    if Sanctuary.wearing(data,"RoseHouse") then plot.shelter.Color = Color3.fromRGB(255,142,174) end
     Alley.syncShelterStyle(plot)
+end
+
+commerce.changed = function(player)
+    local session = sessions[player]
+    if not session or not session.profile:IsActive() then return end
+    if session.plot then updatePlot(session) end
+    showCats(player,session)
+    snapshot(player,session)
 end
 
 local function isNear(player: Player, prompt: ProximityPrompt): boolean
@@ -546,6 +562,15 @@ local function load(player: Player)
         Sanctuary.recordCat(profile.Data, cat)
     end
     local joinedAt = os.time()
+    if not commerce.load(player,profile.Data) then
+        profile:EndSession()
+        player:Kick("Roblox could not verify your passes. Please rejoin.")
+        return
+    end
+    if player.Parent ~= Players or not profile:IsActive() then
+        if profile:IsActive() then profile:EndSession() end
+        return
+    end
     local offlineCoins, offlineSeconds = Sanctuary.settleOffline(profile.Data, joinedAt)
     local slot = 1
     while slots[slot] do
@@ -577,7 +602,6 @@ local function load(player: Player)
     player:SetAttribute("SanctuaryOrigin", if plot then plot.origin else nil)
     player:SetAttribute("SanctuaryCrewOrigin", if plot then plot.crewOrigin else nil)
     if park then park.restore(player) end
-    commerce.join(player)
     rankings.queue(player, profile.Data)
     profile.OnAfterSave:Connect(function(saved)
         if not saved.meta.pendingTrade and not saved.meta.purchase then rankings.queue(player, saved) end
@@ -729,7 +753,7 @@ task.spawn(function()
                 if Sanctuary.tryMidasDrop(session.profile.Data, now, function(min, max) return random:NextInteger(min, max) end) then
                     remote:FireClient(player, "Feedback", "Midas Paw found 1 Golden Catnip!")
                 end
-                if session.plot and commerce.ownsPass(player) then
+                if session.plot and Sanctuary.hasPass(session.profile.Data,"AutoCollect") then
                     local lastMessage
                     for slot = 1, Sanctuary.tier(session.profile.Data).bowls do
                         local message, caught = collectBowl(player, session.profile.Data, slot)

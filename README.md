@@ -62,7 +62,7 @@ Ba bản âm thanh WAV gốc nằm ở [art/audio](art/audio). Sau khi nhập WA
 
 Chạy `python3 tools/build_plaza.py` để tạo `AlleyCatTradingPlaza.rbxlx`. Có thể thử giao dịch hai client trong bản chính bằng Studio Mock, không cần teleport. Để kiểm tra teleport thật, publish hai file dưới hai place thuộc **cùng một experience test**, đặt `TradingPlazaPlaceId` và `SanctuaryPlaceId` dưới dạng attribute Number trên `Workspace`, rồi chạy trong Roblox app. Kiểm tra rời game giữa chừng bằng kho dữ liệu test riêng.
 
-Các mục mua bằng Robux chỉ hiện khi có `AutoCollectPassId` và/hoặc `CatnipProductId` hợp lệ trên `Workspace`. Developer Product cấp đúng 50 Golden Catnip và chỉ dùng cho mỹ phẩm cố định. Luck Pass, Premium Bait trả phí, mua lượt reroll và Server Boost tăng RNG chưa bật. [Quy định của Roblox về vật phẩm ngẫu nhiên trả phí](https://create.roblox.com/docs/production/monetization/paid-random-items).
+Shop có bốn mục Passes, Catnip, Styles và Decor. Studio mặc định chạy với ProfileStore.Mock, nút Try chỉ mô phỏng và không trừ Robux. Khi phát hành, shop chỉ hiện các gói đã cấu hình ID trên Workspace và lấy giá trực tiếp từ Roblox cho từng người chơi. Xem [cấu hình shop](docs/robux-shop.md).
 
 ## Mở trong Roblox Studio
 

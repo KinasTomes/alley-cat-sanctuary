@@ -145,7 +145,7 @@ function Trading.start(
         end
         local nA = Sanctuary.catCount(a.Data) - (if lo.cat then 1 else 0) + (if ro.cat then 1 else 0)
         local nB = Sanctuary.catCount(b.Data) - (if ro.cat then 1 else 0) + (if lo.cat then 1 else 0)
-        if nA > Sanctuary.catLimit or nB > Sanctuary.catLimit then close(trade, "A roster has no space."); return end
+        if nA > Sanctuary.capacity(a.Data) or nB > Sanctuary.capacity(b.Data) then close(trade, "A roster has no space."); return end
 
         trade.working = true
         show(trade)

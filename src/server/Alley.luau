@@ -56,6 +56,18 @@ for _, model in city.Plots:GetChildren() do
             cardboard = prompt(model["Cardboard Pile"]),
             food = prompt(model["Food Bowl"]),
         }
+        -- Extend the two authored rows with the same bowl and its matching hideout.
+        for index, offset in {Vector3.new(-6,0,0),Vector3.new(6,0,0)} do
+            local source = plot.lures[if index==1 then 4 else 5].Parent :: BasePart
+            local bowl = source:Clone()
+            bowl.Name = "Lure Bowl "..(index+5)
+            bowl.CFrame += offset
+            for _,part in bowl:GetDescendants() do
+                if part:IsA("BasePart") then part.CFrame += offset end
+            end
+            bowl.Parent = model
+            table.insert(plot.lures,prompt(bowl))
+        end
         plots[slot] = plot
         for _, lure in plot.lures do
             lure.Enabled = false

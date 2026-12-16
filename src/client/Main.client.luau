@@ -20,7 +20,15 @@ local toggle = card.ToggleRosterButton :: TextButton
 local feedback = card.FeedbackLabel :: TextLabel
 
 local lureControls = {}
-for slot = 1, 5 do
+for slot = 1, 7 do
+    if slot > 5 then
+        for _,prefix in {"LureLabel","CollectButton"} do
+            local copy = card[prefix.."5"]:Clone()
+            copy.Name = prefix..slot
+            copy.Text = copy.Text:gsub("5",tostring(slot))
+            copy.Parent = card
+        end
+    end
     local lure = card["LureLabel" .. slot] :: TextLabel
     local collect = card["CollectButton" .. slot] :: TextButton
     collect.Activated:Connect(function()
@@ -160,7 +168,7 @@ type RosterView = {
 }
 type Status = {
     coins: number, catnip: number?, sardines: number, mackerel: number, salmon: number, tuna: number?, koi: number?,
-    foodSeconds: number, scrap: number, tier: number, park: boolean, oldTown: boolean, pier: boolean?, rooftops: boolean?,
+    vip: boolean?, foodSeconds: number, scrap: number, tier: number, park: boolean, oldTown: boolean, pier: boolean?, rooftops: boolean?,
     selectedBait: string, bowls: { Bowl }, offlineCoins: number, offlineSeconds: number,
     journey: string?, crewCount: number?, upgradeCoins: number?, upgradeScrap: number?, parkCoins: number?,
 }
@@ -434,7 +442,8 @@ remote.OnClientEvent:Connect(function(kind, payload)
             welcome:SetAttribute("Shown", true)
             welcome.Visible, dismiss.Visible = true, true
         end
-        title.Text = string.format("Sanctuary  ·  Lv.%d", data.tier)
+        title.Text = string.format("%sSanctuary  ·  Lv.%d", if data.vip then "VIP  ★  " else "", data.tier)
+        title.TextColor3 = if data.vip then Color3.fromHex("FFDF54") else Color3.new(1,1,1)
         updateResources(data.coins,data.scrap,data.catnip or 0)
         baitLabel.Text = string.format("Sardine  %d   /   Mackerel  %d", data.sardines, data.mackerel)
         selectedBait = data.selectedBait

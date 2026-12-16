@@ -86,10 +86,7 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent, ui)
     grid.SortOrder,grid.Parent = Enum.SortOrder.LayoutOrder,shelf
     local colors = {"FFB53E","FF749F","34D9FE","9675FF","FFE142"}
     local collar = addButton("Gold Collar", function() remote:FireServer("BuyCollar") end)
-    local pass = addButton("Roblox · Auto-collect ready cats", function() remote:FireServer("ShopPrompt", "AutoCollect") end)
-    local product = addButton("Roblox · Golden Catnip", function() remote:FireServer("ShopPrompt", "Catnip") end)
-    collar.LayoutOrder, pass.LayoutOrder, product.LayoutOrder = 30,31,32
-    pass.Visible, product.Visible = false, false
+    collar.LayoutOrder = 30
     local decor = {}
     for index = 1, 5 do
         local control = addButton("", function() remote:FireServer("BuyFurniture", index) end)
@@ -148,7 +145,6 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent, ui)
     local function fitShelf()
         local compact = shopWindow.AbsoluteSize.Y < 400
         local height = if compact then 148 else 184
-        banner.Visible = not compact
         shelf.Size = UDim2.new(1,-6,0,height*2+14)
         grid.CellSize = UDim2.new(1/3,-8,0,height)
         for _,control in decor do
@@ -160,8 +156,7 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent, ui)
     end
     shopWindow:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitShelf)
     fitShelf()
-    local extras = addLine("Extras / Roblox purchases")
-    extras.LayoutOrder,extras.Visible = 29,false
+    local updateShop = require(script.Parent.RobuxShop)(shopWindow,shop,shelf,banner,remote)
     panel = rankings
     addLine("Leaderboards")
     local standings = { "Paw Coins", "Heaviest Cat", "Breeds Discovered" }
@@ -191,9 +186,7 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent, ui)
                 control.Price.BackgroundColor3 = Color3.fromHex(if control.Interactable then "48D82C" else "454460")
                 control.Price.Text = if payload.tier < id then string.format("Level %d  •  %s",id,offer) else offer
             end
-            pass.Visible, product.Visible = payload.passEnabled and not payload.autoCollect, payload.productEnabled
-            extras.Visible = pass.Visible or product.Visible
-            if product.Visible then product.Text = string.format("Roblox · %d Golden Catnip", payload.catnipAmount) end
+            updateShop(payload)
         elseif kind == "Feedback" and socialWindow.Visible then
             notice.Text, notice.Visible = payload, true
         elseif kind == "Rankings" then

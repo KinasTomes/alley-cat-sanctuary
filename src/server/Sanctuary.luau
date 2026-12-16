@@ -164,6 +164,8 @@ export type PlayerData = {
         settledAt: number, heaviestTenths: number,
         receipts: { [string]: boolean },
         goldCollar: boolean,
+        starterClaimed: boolean?,
+        hiddenStyles: {[string]: boolean}?,
         journeyRewards: { [string]: boolean }?,
         pendingTrade: PendingTrade?,
         listings: {[string]: Listing},
@@ -223,8 +225,39 @@ function Sanctuary.migrateProfile(data: PlayerData)
     end
 end
 
+-- Entitlements belong to the verified session, never to a saved profile snapshot.
+local passes: {[PlayerData]: {[string]: boolean}} = setmetatable({}, {__mode = "k"}) :: any
+
+function Sanctuary.setPasses(data: PlayerData, owned: {[string]: boolean})
+    passes[data] = owned
+    if owned.Starter and not data.meta.starterClaimed then
+        data.meta.starterClaimed = true
+        data.currencies.goldenCatnip += 25
+        data.inventory.scrap += 30
+    end
+end
+
+function Sanctuary.hasPass(data: PlayerData, key: string): boolean
+    local owned = passes[data]
+    return owned ~= nil and owned[key] == true
+end
+
+function Sanctuary.wearing(data: PlayerData, key: string): boolean
+    return Sanctuary.hasPass(data,key) and not (data.meta.hiddenStyles and data.meta.hiddenStyles[key])
+end
+
+function Sanctuary.capacity(data: PlayerData): number
+    return CAT_LIMIT + (if Sanctuary.hasPass(data,"Storage") then 50 else 0)
+end
+
 function Sanctuary.tier(data: PlayerData)
-    return TIERS[data.sanctuary.tier]
+    local base = TIERS[data.sanctuary.tier]
+    local owned = passes[data]
+    if not owned or not (owned.Bowls or owned.Squad) then return base end
+    local tier = table.clone(base)
+    if owned.Bowls then tier.bowls += 2 end
+    if owned.Squad then tier.squad += 2 end
+    return tier
 end
 
 -- Saved milestone flags make these starter rewards safe across Sync, rejoin and retries.
@@ -407,6 +440,8 @@ function Sanctuary.advanceIncome(data: PlayerData, elapsedSeconds: number, weath
 
     -- Weight and tier are integer percentages, with hungry income divided by two.
     local earned = rate * sanctuaryBuff * (elapsedSeconds + fed) * (if offline then 0.3 else 1) / COIN_UNITS
+    if Sanctuary.hasPass(data,"VIP") then earned *= 1.25 end
+    if Sanctuary.hasPass(data,"DoubleCoins") then earned *= 2 end
     local whole = math.floor(earned)
     local units = data.meta.coinRemainderUnits + (earned - whole) * COIN_UNITS
     -- Snap numerical noise near exact coin-unit boundaries without discarding true fractional units.
@@ -514,9 +549,9 @@ function Sanctuary.buyCollar(data: PlayerData): string
     return "Gold Collar equipped on your cats."
 end
 
-function Sanctuary.grantCatnipReceipt(data: PlayerData, receiptId: string): boolean
+function Sanctuary.grantCatnipReceipt(data: PlayerData, receiptId: string, amount: number?): boolean
     if data.meta.receipts[receiptId] then return false end
-    data.currencies.goldenCatnip += Sanctuary.catnipProductAmount
+    data.currencies.goldenCatnip += amount or Sanctuary.catnipProductAmount
     data.meta.receipts[receiptId] = true
     return true
 end
@@ -610,7 +645,7 @@ function Sanctuary.placeLure(
     if data.sanctuary.lureBowls[key] then
         return "The lure bowl already has bait.", false
     end
-    if Sanctuary.catCount(data) >= CAT_LIMIT then
+    if Sanctuary.catCount(data) >= Sanctuary.capacity(data) then
         return "The roster is full. Release a reserve cat first.", false
     end
     if (data.inventory.bait[bait] or 0) < 1 then
@@ -625,7 +660,7 @@ function Sanctuary.placeLure(
 end
 
 function Sanctuary.adoptCat(data: PlayerData, cat: Cat, now: number): (string, boolean)
-    if Sanctuary.catCount(data) >= CAT_LIMIT then
+    if Sanctuary.catCount(data) >= Sanctuary.capacity(data) then
         return "The roster is full. Release a reserve cat first.", false
     end
     local adopted = table.clone(cat)
@@ -665,7 +700,7 @@ function Sanctuary.offerWildBait(
     if claimed[userId] or Sanctuary.zone(data) < encounterZone then
         return false, nil, nil
     end
-    if Sanctuary.catCount(data) >= CAT_LIMIT then
+    if Sanctuary.catCount(data) >= Sanctuary.capacity(data) then
         return false, "The roster is full. Release a reserve cat first.", nil
     end
     local minimum = WILD_BAIT[encounterZone] :: Bait
@@ -903,7 +938,7 @@ end
 
 function Sanctuary.reservePurchase(data: PlayerData, row: Listing, buyer: number, receipt: string, now: number): Purchase?
     if row.status ~= "Open" or now >= row.expires or buyer == row.seller or data.meta.purchase
-        or data.meta.pendingTrade or data.cats[row.cat.uid] or Sanctuary.catCount(data) >= CAT_LIMIT
+        or data.meta.pendingTrade or data.cats[row.cat.uid] or Sanctuary.catCount(data) >= Sanctuary.capacity(data)
         or data.currencies.pawCoins < row.price then return nil end
     local order = {id = row.id, buyer = buyer, receipt = receipt, price = row.price}
     data.currencies.pawCoins -= row.price
