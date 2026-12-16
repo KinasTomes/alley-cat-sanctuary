@@ -355,6 +355,7 @@ local challengeButton = challenge.ChallengeButton :: TextButton
 
 local fish: FishView? = nil
 local tame: TameView? = nil
+local inCup,cupScore=false,0
 local tapped = false
 local held = false
 local heldInput: InputObject? = nil
@@ -367,14 +368,14 @@ local function press()
         remote:FireServer("FishTap", fish.id)
     elseif tame and not held then
         held = true
-        remote:FireServer("TameHold", tame.id, true)
+        remote:FireServer(if inCup then "CupHold" else "TameHold", tame.id, true)
     end
 end
 
 local function release()
     if tame and held then
         held = false
-        remote:FireServer("TameHold", tame.id, false)
+        remote:FireServer(if inCup then "CupHold" else "TameHold", tame.id, false)
     end
 end
 
@@ -429,7 +430,7 @@ RunService.RenderStepped:Connect(function()
     elseif tame then
         zone.Position = UDim2.fromScale(0, 1 - zoneCenter - tame.width / 2)
         mark.Position = UDim2.new(0, 0, 1 - marker, -2)
-        timing.Text = string.format("Bond %d%%   ·   %.1fs", math.floor(bond * 100), math.max(0, tame.ends - math.max(now, tame.starts)))
+        timing.Text = if inCup then (if now<tame.starts then "Ready…" else string.format("%d pts   •   %.1fs",cupScore,math.max(0,tame.ends-now))) else string.format("Bond %d%%   ·   %.1fs", math.floor(bond * 100), math.max(0, tame.ends - math.max(now, tame.starts)))
     end
 end)
 
@@ -510,22 +511,26 @@ remote.OnClientEvent:Connect(function(kind, payload)
         zone.Position = UDim2.fromScale((data.target - data.starts - data.window) / duration, 0)
         mark.Size = UDim2.new(0, 4, 1, 0)
         openChallenge()
-    elseif kind == "TameStart" then
+    elseif kind == "TameStart" or kind=="CupStart" then
+        inCup,cupScore=kind=="CupStart",0
         local data: TameView = payload
         tame = data
         fish = nil
         held = false
         zoneCenter, marker, bond = 0.5, 0.5, 0
-        challengeTitle.Text = "Tame " .. data.breed
+        challengeTitle.Text = if inCup then "Weekly Paw Cup" else "Tame " .. data.breed
         hint.Text = "Hold to raise the green zone. Release to lower it. Keep the marker inside."
         challengeButton.Text = "Hold to pet  ·  Space"
         meter.Size = UDim2.fromOffset(58, 142)
         zone.Size = UDim2.fromScale(1, data.width)
         mark.Size = UDim2.new(1, 0, 0, 4)
         openChallenge()
+    elseif kind=="CupProgress" and tame and inCup then
+        zoneCenter,marker,cupScore=payload.zone,payload.target,payload.score
     elseif kind == "TameProgress" and tame then
         zoneCenter, marker, bond = payload.zone, payload.target, payload.bond
-    elseif kind == "ActivityEnd" then
+    elseif kind == "ActivityEnd" or kind=="CupResult" then
+        inCup=false
         fish = nil
         tame = nil
         held = false
@@ -533,7 +538,7 @@ remote.OnClientEvent:Connect(function(kind, payload)
         ContextActionService:UnbindAction(ACTION_NAME)
         challenge.Visible = false
         card.Visible = true
-        showFeedback(payload)
+        if kind=="ActivityEnd" then showFeedback(payload) end
     end
 end)
 

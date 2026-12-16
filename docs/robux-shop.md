@@ -15,8 +15,8 @@ Tạo pass và developer product trong đúng experience trên Creator Dashboard
 | AutoCollectPassId | 149 | Tự nhận mèo từ bát đã sẵn sàng khi còn chỗ |
 | DoubleCoinsPassId | 299 | Nhân đôi thu nhập Crew |
 | BowlsPassId | 199 | Thêm 2 bát, tối đa 7 |
-| SquadPassId | 249 | Thêm 2 chỗ Squad, tối đa 8 |
-| StoragePassId | 99 | Kho tăng từ 24 lên 74 |
+| SquadPassId | 249 | Thêm 2 chỗ Squad, tối đa 10 khi cộng nâng cấp bằng Paw Coins |
+| StoragePassId | 99 | Thêm 50 chỗ, tối đa 90 khi cộng nâng cấp bằng Paw Coins |
 | RoseHousePassId | 149 | Tường nhà hồng |
 | HaloPassId | 49 | Vòng sáng cho mèo Crew và Squad |
 | CatnipProductId | 49 | 50 Golden Catnip |

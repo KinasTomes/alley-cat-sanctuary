@@ -9,6 +9,7 @@ local ProfileStore = require(script.Parent.Parent.ProfileStore)
 local Sanctuary = require(script.Parent.Sanctuary)
 local Alley = require(script.Parent.Alley)
 local Park = require(script.Parent.Park)
+local Hall = require(script.Parent.CupHall)
 local Commerce = require(script.Parent.Commerce)
 local SaveBarrier = require(script.Parent.SaveBarrier)
 local Rankings = require(script.Parent.Rankings)
@@ -162,6 +163,7 @@ local function status(player: Player, session: Session)
     end
     remote:FireClient(player, "Status", {
         furniture = decor,
+        upgrades = Sanctuary.trainingOffers(data),
         shopIds = commerce.ids,
         shopMock = commerce.simulated,
         shopOwned = commerce.state(data),
@@ -260,8 +262,11 @@ local function applySquadMovement(player: Player, data: Sanctuary.PlayerData)
     local humanoid = character and character:FindFirstChildOfClass("Humanoid")
     if humanoid then
         local title = Sanctuary.indexProgress(data).title
+        local rec=data.meta.cup
+        if rec and rec.rank>0 then title="Elite Tamer" end
+        if rec and rec.best>=700 then title="★ Catch Pro"..(if title=="" then "" else " · "..title) end
         humanoid.DisplayName = if title ~= "" then player.DisplayName .. " · " .. title else player.DisplayName
-        humanoid.WalkSpeed = if Sanctuary.hasNimble(data) then 18.4 else 16
+        humanoid.WalkSpeed = Sanctuary.speed(data)
         humanoid.UseJumpPower = true
         humanoid.JumpPower = if Sanctuary.hasHighJumper(data) then 68 else 50
     end
@@ -284,6 +289,7 @@ local function showCats(player: Player, session: Session)
         crew = visuals(data.sanctuaryCrew), squad = visuals(data.activeSquad),
     }))
     applySquadMovement(player, data)
+    Hall.decorate(player,session.plot,data.meta.cup)
 end
 
 local function setDecorVisible(model: Model, visible: boolean)
@@ -426,7 +432,19 @@ end, function(player, message, changed)
     end
 end, announceCatch)
 
+local weekly=require(script.Parent.Weekly).start(remote,useMock,storeName,function(player)
+    local session=sessions[player]
+    return if session and session.profile:IsActive() then session.profile else nil
+end,function(player)
+    local session=sessions[player]
+    if session then showCats(player,session) end
+end,park)
+
 remote.OnServerEvent:Connect(function(player: Player, action: unknown, uid: unknown, destination: unknown)
+    if action=="CupHold" then
+        weekly.action(player,nil,action,uid,destination)
+        return
+    end
     local session = active(player)
     if not session or type(action) ~= "string" then
         return
@@ -443,6 +461,7 @@ remote.OnServerEvent:Connect(function(player: Player, action: unknown, uid: unkn
         return
     end
     session.lastRequest = receivedAt
+    if weekly.action(player,session.profile.Data,action,uid,destination) then return end
     if trade.onAction(player, action, uid, destination) then return end
     if market.onAction(player, action, uid, destination) then return end
 
@@ -452,6 +471,10 @@ remote.OnServerEvent:Connect(function(player: Player, action: unknown, uid: unkn
     local changed = false
     if action == "Sync" then
         settle(session, now)
+    elseif action == "BuyTraining" and type(uid)=="string" then
+        settle(session,now)
+        message = Sanctuary.buyTraining(data,uid,destination)
+        applySquadMovement(player,data)
     elseif action == "ShopPrompt" then
         commerce.prompt(player, uid)
     elseif action == "BuyFurniture" and type(uid) == "number" and uid % 1 == 0 and uid >= 1 and uid <= #Sanctuary.furniture then
@@ -599,6 +622,7 @@ local function load(player: Player)
         playtest = if studio and profile.SessionLoadCount == 1 then { startedAt = os.clock(), marks = {} } else nil,
     }
     sessions[player] = session
+    weekly.join(player,profile.Data)
     player:SetAttribute("SanctuaryOrigin", if plot then plot.origin else nil)
     player:SetAttribute("SanctuaryCrewOrigin", if plot then plot.crewOrigin else nil)
     if park then park.restore(player) end
@@ -622,10 +646,17 @@ local function load(player: Player)
 
     if plot then plot.spawn.Enabled = true end
     player.RespawnLocation = if plot then plot.spawn else trade.spawn
+    -- Avatar appearance loading can replace the initial Head after CharacterAdded.
+    local appearanceLoaded = player.CharacterAppearanceLoaded:Connect(function(character)
+        if player.Character==character and sessions[player]==session then
+            Hall.decorate(player,plot,profile.Data.meta.cup)
+        end
+    end)
     local characterAdded = player.CharacterAdded:Connect(function(character)
         local humanoid = character:WaitForChild("Humanoid", 10)
         if humanoid and humanoid:IsA("Humanoid") then
             applySquadMovement(player, profile.Data)
+            Hall.decorate(player,plot,profile.Data.meta.cup)
             if humanoid.Health <= 0 then
                 task.delay(Players.RespawnTime, spawnAtPlot)
             else
@@ -637,11 +668,13 @@ local function load(player: Player)
     end)
 
     profile.OnSessionEnd:Connect(function()
+        appearanceLoaded:Disconnect()
         characterAdded:Disconnect()
         if park then park.remove(player) end
         trade.remove(player)
         market.remove(player)
         commerce.remove(player)
+        weekly.remove(player)
         player:SetAttribute("CatVisuals", nil)
         player:SetAttribute("TreasureSense", nil)
         player:SetAttribute("SanctuaryOrigin", nil)
@@ -654,6 +687,8 @@ local function load(player: Player)
             plot.upgrade.Enabled = false
             plot.cardboard.Enabled = false
             plot.food.Enabled = false
+            local awards=plot.model:FindFirstChild("Cup Awards")
+            if awards then awards:Destroy() end
             showPlotLevel(plot, 0)
             plot.spawn.Enabled = false
             local decor = plot.model:FindFirstChild("Purchased Furnishings")

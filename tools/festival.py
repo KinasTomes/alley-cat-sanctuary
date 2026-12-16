@@ -51,22 +51,23 @@ def build(district, scenery, harbor_stalls=True):
             for field in ("MeshId","TextureID"):
                 props.append(copy.deepcopy(source.find(f'Content[@name="{field}"]')))
 
-    def festoon(x,z,length,base,posts=True):
+    def festoon(x,z,length,base,posts=True,lift=0):
         if posts:
             for end in (-1,1):
-                block("Festival pole",x+length/2*end,base+5,z,.24,10,.24,"624454")
-                disc(x+length/2*end,base+10,z,.26,.35,GOLD)
+                block("Festival pole",x+length/2*end,base+5+lift/2,z,.24,10+lift,.24,"624454")
+                disc(x+length/2*end,base+10+lift,z,.26,.35,GOLD)
+        base+=lift
         for sign in (-1,1):
             block("Cord",x+sign*length/4,base+9.2,z,math.hypot(length/2,1.4),.09,.09,"453849",roll=sign*math.degrees(math.atan2(1.4,length/2)))
         for i in range(11):
             t=(i-5)/11
             block("Paper lantern",x+length*t,base+7.98+abs(t)*2.8,z,.95,1.14,.95,COLORS[i%5],"ball",material="neon")
 
-    def garden(x,y,z,tree):
+    def garden(x,y,z,tree,scale=.65):
         disc(x,y+.33,z,3.65,.65,"d97754")
         disc(x,y+.71,z,3.82,.22,CREAM)
         disc(x,y+.87,z,3.55,.16,"6abb58")
-        asset(tree,x,y+.9,z,.65,30)
+        asset(tree,x,y+.9,z,scale,30)
         for i in range(5):
             angle=i*math.tau/5
             asset("Lotus",x+2.4*math.sin(angle),y+.92,z+2.4*math.cos(angle),.9,i*46)
@@ -150,13 +151,16 @@ def build(district, scenery, harbor_stalls=True):
     group,_=item(plaza,"Model","Gardens")
     for x in (-117,-73):
         for z in (-136,-96):
-            garden(x,1.0,z,"MapleGold" if z==-136 else "MapleGreen")
+            if z==-136:
+                garden(x,1.0,z,"MapleGold")
+            else:
+                garden(x+(-2.5 if x<-95 else 2.5),1.0,z,"MapleGreen",.43)
         asset("Bench",x,1,-110,1.25,90 if x==-117 else -90)
         for z in (-103,-117):
             asset("Lantern",x,1,z,1.15)
     group,_=item(plaza,"Model","String Lights")
     for z in (-133,-102):
-        festoon(-95,z,34,1)
+        festoon(-95,z,34,1,lift=8 if z==-102 else 0)
     for x,label in ((-110,"Coral Stall"),(-80,"Teal Stall")):
         group,_=item(plaza,"Model",label)
         counter=block("Trade Counter",x,2.3,-124,10,2.6,3.5,"43a694")
@@ -188,4 +192,21 @@ def build(district, scenery, harbor_stalls=True):
     group,_=item(plaza,"Model","Walkway")
     for i in range(6):
         block("Market tile",x,1.015,-120+i*4,7,.03,3.75,"fff0c0" if i%2 else "ffdd96")
+    group,_=item(plaza,"Model","Weekly Paw Cup")
+    for dx,label,color in [(-16,"Server","22caa4"),(16,"Global","9862ef")]:
+        x=-95+dx
+        for offset in (-4.6,4.6):
+            block("Post",x+offset,7,-92,.55,12,.55,"483450")
+            disc(x+offset,13.2,-92,.48,.5,GOLD)
+        block("Frame",x,7.8,-92,10.5,10.6,.7,color)
+        block(label,x,7.8,-92.4,10,10,.2,"221e40")
+        block("Footing",x,2,-92,11,.6,2,color)
+    for rank,dx,h,color in [(1,0,3,GOLD),(2,6,2.2,"b4d9ee"),(3,-6,1.6,"ea8756")]:
+        x=-95+dx
+        block("Podium "+str(rank),x,1+h/2,-95,5.6,h,5,color)
+        block("Top "+str(rank),x,1+h,-95,5.9,.24,5.3,CREAM)
+        block("Ribbon",x,1.27,-95,5.85,.35,5.2,"453659")
+    block("Marquee",-95,12,-92,19,3,.65,"4b288c")
+    block("Marquee trim",-95,13.6,-92,19.4,.28,.9,GOLD)
+    block("Enter cup",-95,1.08,-100,7,.16,3,"8346e4")
     export(root,"TradingPlaza.rbxmx")

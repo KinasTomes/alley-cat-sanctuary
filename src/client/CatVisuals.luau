@@ -142,8 +142,11 @@ RunService.RenderStepped:Connect(function(frameTime)
                 walking = root.AssemblyLinearVelocity.Magnitude > 1
                 local timeOffset = now * 8 + visual.slot
                 local bob = if walking then math.abs(math.sin(timeOffset)) * 0.16 else 0
-                local stride = (visual.slot - (visuals.squadCount + 1) / 2) * 3.25
-                local point = root.CFrame:PointToWorldSpace(Vector3.new(stride, 0, 3.75))
+                local width = if visuals.squadCount>5 then math.ceil(visuals.squadCount/2) else visuals.squadCount
+                local back = visual.slot>width
+                local count = if back then visuals.squadCount-width else width
+                local stride = ((visual.slot-1)%width - (count-1)/2) * 3.25
+                local point = root.CFrame:PointToWorldSpace(Vector3.new(stride, 0, if back then 7 else 3.75))
                 local ground = workspace:Raycast(point, Vector3.new(0, -12, 0))
                 local baseY = if ground then ground.Position.Y else point.Y - 3
                 local position = Vector3.new(point.X, baseY + bob, point.Z)

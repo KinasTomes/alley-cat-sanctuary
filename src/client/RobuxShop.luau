@@ -23,15 +23,17 @@ return function(window, shop, shelf, banner, remote)
     layout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(fit)
     shop:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
     local cards,buttons,prices = {},{},{}
-    local categories = {"Passes","Catnip","Styles","Decor"}
-    local selected = "Passes"
+    local categories = {"Upgrades","Passes","Catnip","Styles","Decor"}
+    local selected = "Upgrades"
     local status
+    local training = require(script.Parent.TrainingShop)(shop,remote)
     local function render()
         local furniture = selected=="Decor"
-        grid.Visible,shelf.Visible = not furniture,furniture
+        grid.Visible,shelf.Visible = not furniture and selected~="Upgrades",furniture
+        training(selected=="Upgrades",status)
         banner.Visible = furniture and window.AbsoluteSize.Y>=400
         hint.Visible = not furniture
-        hint.Text = if status and status.shopMock then "STUDIO TEST   •   No Robux charged"
+        hint.Text = if selected=="Upgrades" then string.format("Permanent upgrades   •   %d Paw Coins",if status then status.coins else 0) elseif status and status.shopMock then "STUDIO TEST   •   No Robux charged"
             elseif selected=="Catnip" then "Golden Catnip   •   Repeatable purchase"
             else "Permanent unlocks   •   Buy once"
         for key,b in buttons do
@@ -58,7 +60,9 @@ return function(window, shop, shelf, banner, remote)
             shop.CanvasPosition = Vector2.zero
             render()
         end)
-        button.Position,button.Size = UDim2.fromScale((i-1)/4,0),UDim2.new(.25,-6,1,0)
+        button.Position,button.Size = UDim2.fromScale((i-1)/#categories,0),UDim2.new(1/#categories,-6,1,0)
+        button.TextScaled=true
+        Instance.new("UITextSizeConstraint",button).MaxTextSize=16
         buttons[key] = button
     end
     for i,item in Catalog do
@@ -87,7 +91,7 @@ return function(window, shop, shelf, banner, remote)
         local initial = status==nil
         status = data
         if initial and not data.shopMock then
-            local available = {Decor=true}
+            local available = {Upgrades=true,Decor=true}
             for _,item in Catalog do
                 local id = data.shopIds[item.key]
                 if not id then continue end

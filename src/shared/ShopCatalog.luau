@@ -7,7 +7,7 @@ return {
     {key="DoubleCoins", title="Double Paw Coins", detail="2x Crew income, even offline", price=299, icon="Coin", color="FFAD23"},
     {key="Bowls", title="+2 Lure Bowls", detail="Two more bowls at every level", price=199, icon="Food", color="FE697D"},
     {key="Squad", title="+2 Active Squad", detail="Bring two more cats with you", price=249, icon="Cats", color="9770FF"},
-    {key="Storage", title="+50 Cat Storage", detail="Keep up to 74 cats", price=99, icon="Index", color="32BBED"},
+    {key="Storage", title="+50 Cat Storage", detail="Adds 50 on top of upgrades", price=99, icon="Index", color="32BBED"},
     {key="Catnip", title="50 Golden Catnip", detail="Cosmetic currency", price=49, amount=50, icon="Catnip", color="1DBA99"},
     {key="Catnip250", title="250 Golden Catnip", detail="Cosmetic currency", price=199, amount=250, icon="Catnip", color="148FBC"},
     {key="Catnip1000", title="1,000 Golden Catnip", detail="Cosmetic currency", price=699, amount=1000, icon="Catnip", color="9959F3"},

@@ -165,6 +165,8 @@ export type PlayerData = {
         receipts: { [string]: boolean },
         goldCollar: boolean,
         starterClaimed: boolean?,
+        training: {[string]: number}?,
+        cup: {best: number, rank: number, weeks: {[string]: number}}?,
         hiddenStyles: {[string]: boolean}?,
         journeyRewards: { [string]: boolean }?,
         pendingTrade: PendingTrade?,
@@ -246,17 +248,45 @@ function Sanctuary.wearing(data: PlayerData, key: string): boolean
     return Sanctuary.hasPass(data,key) and not (data.meta.hiddenStyles and data.meta.hiddenStyles[key])
 end
 
+local training = {
+    Storage = {cost={900,4000,16000,65000}, gate={2,2,3,4}, step=4},
+    Speed = {cost={1200,5200,22000,90000}, gate={2,2,3,4}, step=1},
+    Squad = {cost={12500,125000}, gate={3,4}, step=1},
+}
+
+local function level(data: PlayerData, key: string): number
+    local levels = data.meta.training
+    return if levels then levels[key] or 0 else 0
+end
+
+function Sanctuary.buyTraining(data: PlayerData, key: string, expected: unknown): string
+    local spec = training[key]
+    if not spec then return "Unknown upgrade." end
+    local current = level(data,key)
+    if expected ~= current then return "Upgrade changed. Check the next price." end
+    local cost = spec.cost[current+1]
+    if not cost then return "Fully upgraded." end
+    if data.sanctuary.tier < spec.gate[current+1] then return "Upgrade your shelter first." end
+    if data.currencies.pawCoins < cost then return "Not enough Paw Coins." end
+    local levels = data.meta.training or {}
+    levels[key] = current+1
+    data.meta.training = levels
+    data.currencies.pawCoins -= cost
+    return key.." +"..spec.step.." unlocked!"
+end
+
 function Sanctuary.capacity(data: PlayerData): number
-    return CAT_LIMIT + (if Sanctuary.hasPass(data,"Storage") then 50 else 0)
+    return CAT_LIMIT + level(data,"Storage")*4 + (if Sanctuary.hasPass(data,"Storage") then 50 else 0)
 end
 
 function Sanctuary.tier(data: PlayerData)
     local base = TIERS[data.sanctuary.tier]
-    local owned = passes[data]
-    if not owned or not (owned.Bowls or owned.Squad) then return base end
+    local owned = passes[data] or {}
+    local extra = level(data,"Squad")
+    if extra==0 and not (owned.Bowls or owned.Squad) then return base end
     local tier = table.clone(base)
     if owned.Bowls then tier.bowls += 2 end
-    if owned.Squad then tier.squad += 2 end
+    tier.squad += extra + (if owned.Squad then 2 else 0)
     return tier
 end
 
@@ -339,6 +369,20 @@ function Sanctuary.hasNimble(data: PlayerData): boolean
         end
     end
     return false
+end
+
+function Sanctuary.speed(data: PlayerData): number
+    return 16 + level(data,"Speed") + (if Sanctuary.hasNimble(data) then 2.4 else 0)
+end
+
+function Sanctuary.trainingOffers(data: PlayerData)
+    local values = {Storage=Sanctuary.capacity(data),Speed=Sanctuary.speed(data),Squad=Sanctuary.tier(data).squad}
+    local offers = {}
+    for key,spec in training do
+        local n = level(data,key)
+        offers[key] = {level=n, max=#spec.cost, value=values[key], step=spec.step, cost=spec.cost[n+1], gate=spec.gate[n+1]}
+    end
+    return offers
 end
 
 function Sanctuary.traitName(trait: string?): string?

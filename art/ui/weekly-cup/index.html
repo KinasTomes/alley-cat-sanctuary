@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alley Cat Sanctuary · Cúp chân mèo</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#211939;color:white;font: bold 17px 'Segoe UI',sans-serif;min-height:100vh;display:grid;place-items:center;padding:20px 10px}body:before{content:"";position:fixed;inset:-12px;background:linear-gradient(#15133460,#23184398),url(../../marketing/virality-v1/captures/sanctuary.jpg) center/cover;filter:blur(5px);z-index:-1}main{width:min(910px,100%);min-width:0}article,button,.box,.row,.track{border:3px solid #17112a;border-radius:11px}article{overflow:hidden;background:radial-gradient(#ffffff09 3px,transparent 4px) 0 0/17px 17px,#302b50;box-shadow:0 8px #15122b,0 15px 50px #10002378}header,nav,.line,button,.wallet,.row,footer{display:flex;align-items:center;gap:10px}header,footer,.line{justify-content:space-between}header{padding:10px 18px;border-bottom:4px solid #19142d;background:repeating-linear-gradient(130deg,transparent 0 56px,#ffffff15 56px 80px),linear-gradient(105deg,#9947fc,#4e80ff)}h1,h2,h3,button,.num,.rank{font-family:'Arial Black','Segoe UI',sans-serif;font-weight:1000;paint-order:stroke fill;-webkit-text-stroke:4px #18112c;text-shadow:0 3px #18112c;margin:0}h1{font-size:32px;display:flex;align-items:center;gap:10px}h2{font-size:26px}h3{font-size:21px}button{justify-content:center;cursor:pointer;color:white;font-size:18px;padding:9px 14px;background:linear-gradient(#7a769c,#524875);box-shadow:inset 0 -5px #0002,inset 0 3px #fff3;min-height:46px}button:hover:enabled{filter:brightness(1.13)}button:active:enabled{transform:translateY(2px)}button:disabled{cursor:default;filter:grayscale(.84)}.green,button[aria-pressed=true]{background:linear-gradient(#a2fa34,#28cd45)}.wallet{border-radius:25px;padding:3px 18px 3px 4px;background:#231b49;color:#ffe25b;font-size:22px}i{display:inline-block;width:46px;height:46px;flex:none;background:url(../icons-v1/atlas.png) 100% 0/300% 300%}i.coin{width:38px;height:38px;background-position:100% 100%}nav{padding:13px 15px 0}nav button{flex:1}section{padding:14px 16px 18px}.split{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}.box{padding:16px;background:#211f3e}.hero{background:linear-gradient(90deg,#181338f7 12%,#241449bc 55%,#18133818),url(../../marketing/virality-v1/generated/t1.png) center/cover;min-height:142px;display:flex;flex-direction:column;justify-content:center}.gold{color:#ffe356}.aqua{color:#57faff}small{font-size:14px;color:#ded8ff}p{margin:7px 0;font-size:16px}.stack{display:grid;gap:10px}.row{padding:7px 12px;background:#474361;min-height:48px}.row.me{background:linear-gradient(110deg,#006995,#00a3ce);border-color:#71efff}.row strong{flex:1}.rank{min-width:38px;font-size:20px}.num{font-size:21px}.track{background:#14112b;position:relative;overflow:hidden;height:20px;margin:12px 0}.track div{height:100%;background:linear-gradient(#b8ff32,#34cb3d)}.wide{width:100%}footer{padding:15px 5px;font-size:14px;text-shadow:0 1px 4px black}footer button{font:inherit;min-height:30px;padding:4px 9px;-webkit-text-stroke:0}.item{display:grid;grid-template-columns:auto 1fr 185px;align-items:center;gap:18px;background:linear-gradient(115deg,var(--tint),#31294f 80%);min-height:115px}.item i{width:76px;height:76px}.item button{flex-wrap:wrap;font-size:17px}.item button i{height:26px;width:26px}.item .track{max-width:290px;height:12px;margin:7px 0}.game{padding:28px 18px;text-align:center}.lane{height:80px;position:relative;background:#111129;border:4px solid #0c0c21;border-radius:14px;margin:32px 0}.zone,#cat{position:absolute;top:0;height:100%;transform:translateX(-50%)}.zone{background:#62ec6480;border:3px solid #84ff60;border-radius:9px;width:32%}#cat{top:11px;height:50px;width:50px;background-position:0 50%}#hold{touch-action:none;user-select:none;height:75px;font-size:22px}#msg{color:#ffeb85;text-align:center}
+@media(max-width:680px){body{font-size:15px;padding:8px}h1{font-size:19px}h1 i{display:none}.wallet{font-size:15px;padding-right:9px}header{padding:8px}.split,.item{grid-template-columns:1fr}.item{gap:7px}.item i{display:none}section,nav{padding:8px}.box{padding:12px}nav button{font-size:15px;padding:6px}footer{font-size:12px}.row{min-height:39px}h2{font-size:22px}}
+</style>
+<main><article><header><h1><i></i>Alley Cat Sanctuary</h1><span class="wallet"><i class="coin"></i><b id="money"></b></span></header>
+<nav><button id="cup">Cúp tuần</button><button id="store">Nâng cấp</button></nav><section id="view"></section></article>
+<footer><span>Chơi thử · Dữ liệu mẫu · Không lưu vào game</span><button onclick="location.reload()">Đặt lại</button></footer></main>
+<script>
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US')
+let coins=48000,level=3,best=635,playing=false,held=false,run=0
+const offers=[
+ ['Kho mèo','Chứa thêm 4 mèo mỗi lần',24,4,[900,4000,16000,65000],[2,2,3,4],'50% 50%','#1974bd'],
+ ['Tốc độ chạy','Nimble vẫn cộng thêm 2,4 stud/s',16,1,[1200,5200,22000,90000],[2,2,3,4],'0 50%','#923bc2'],
+ ['Đội đồng hành','Mèo đi theo bạn, tách riêng với đội kiếm tiền',4,1,[12500,125000],[3,4],'50% 0','#ce542b']]
+const bought=[0,0,0]
+function page(cup){
+ playing=false;held=false;run++
+ $('cup').setAttribute('aria-pressed',cup);$('store').setAttribute('aria-pressed',!cup)
+ $('money').textContent=fmt(coins)
+}
+function upgrades(info=''){
+ page(false)
+ $('view').innerHTML='<div class="stack"><div class="line"><h3 class="gold">Nhà cấp '+level+'</h3><button onclick="late()">Thử nhà cấp 5</button></div>'+offers.map(([name,desc,base,step,prices,gates,pos,color],i)=>{
+ let n=bought[i],price=prices[n],locked=level<gates[n],value=base+n*step+(i===2&&level===5?2:0)
+ return '<div class="box item" style="--tint:'+color+'"><i style="background-position:'+pos+'"></i><div><h3>'+name+' <span class="gold">'+value+(price?' → '+(value+step):' ✓')+'</span></h3><p>'+desc+'</p><div class="track"><div style="width:'+100*n/prices.length+'%"></div></div><small>Bậc '+n+'/'+prices.length+'</small></div><button class="green" onclick="buy('+i+')" '+(!price||locked||price>coins?'disabled':'')+'>'+(!price?'Tối đa':locked?'Cần nhà cấp '+gates[n]:price>coins?'Thiếu '+fmt(price-coins):'<i class="coin"></i>'+fmt(price))+'</button></div>'
+ }).join('')+'<div id="msg" aria-live="polite">'+(info||'Nâng vĩnh viễn bằng Paw Coins. Cúp tuần dùng chỉ số chung.')+'</div></div>'
+}
+function late(){level=5;coins=350000;upgrades('Ví thử nghiệm được đặt về 350,000 Paw Coins.')}
+function buy(i){let n=bought[i],o=offers[i],cost=o[4][n];if(!cost||cost>coins||level<o[5][n])return;coins-=cost;bought[i]++;upgrades(o[0]+' +'+o[3]+'  •  Còn '+fmt(coins)+' Paw Coins')}
+function board(result=''){
+ page(true)
+ const rows=[['MochiMint',889],['BoSua',838],['MiuMiu',793],['Pudding',671],['Bạn',best],['CamCam',509]].sort((a,b)=>b[1]-a[1])
+ const rank=n=>1+rows.filter(r=>r[1]>n).length
+ const above=rows.filter(r=>r[1]>best).pop()
+ const goals=[[400,'Cờ in dấu chân'],[700,'Huy hiệu Bắt khéo'],[850,'Cúp vàng trưng ở sân']]
+ const next=goals.find(g=>g[0]>best)
+ $('view').innerHTML='<div class="split"><div class="stack"><div class="box hero"><small class="gold">TUẦN 01   /   CITY PARK</small><h2>Cúp chân mèo</h2><p>6 giây thuần hóa</p><small>Miễn phí • Thử lại tùy thích</small></div><div class="box"><div class="line"><b>Kỷ lục tuần</b><span class="num gold">'+best+' / 1,000</span></div><div class="track"><div style="width:'+best/10+'%"></div></div><p class="aqua">'+(next?'Thêm '+(next[0]-best)+' điểm để nhận '+next[1]:'Đã đạt mọi mốc!')+'</p>'+goals.map(([goal,title])=>'<p class="'+(goal<=best?'gold':'')+'">'+(goal<=best?'✓':'◇')+' '+goal+'  ·  '+title+'</p>').join('')+'</div><button class="green wide" onclick="start()">'+(result?'Chơi lại':'Thi ngay')+'  ›</button></div><div class="box stack"><div class="line"><h3>Hạng tuần</h3><small>Toàn game</small></div>'+rows.map(([name,n])=>'<div class="row '+(name==='Bạn'?'me':'')+'"><span class="rank '+(rank(n)<=3?'gold':'')+'">#'+rank(n)+'</span><strong>'+name+'</strong><span class="num">'+n+'</span></div>').join('')+'<p class="gold">'+(above&&best<999?'Thêm '+(above[1]-best+1)+' điểm để vượt '+above[0]:rank(best)===1?'Bạn đang dẫn đầu!':'Đạt 1,000 để đồng hạng nhất.')+'</p><small>'+(result||'Tính lượt tốt nhất. Cùng điểm, cùng hạng. Đổi thử thách mỗi thứ Hai.')+'</small></div></div>'
+}
+function start(){
+ playing=true;held=false;const token=++run
+ $('view').innerHTML='<div class="box game"><h2>Giữ chân mèo trong vùng xanh</h2><p>Giữ để đi sang phải, thả để quay về trái.</p><p>Điểm cao nhất khi dấu chân ở chính giữa.</p><h2 id="timer" class="gold">Sẵn sàng</h2><div class="lane"><div class="zone" id="green" style="left:50%"></div><i id="cat" style="left:50%"></i></div><button id="hold" class="green wide">Giữ chuột, chạm hoặc nhấn Space</button><p><small>Chỉ tính độ chính xác. Không cần mồi, không dùng buff.</small></p></div>'
+ $('hold').onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);held=true}
+ $('hold').onlostpointercapture=()=>held=false
+ const t0=performance.now()+1500;let pos=.5,score=0,steps=0
+ function tick(t){
+ if(token!==run)return
+ let elapsed=(t-t0)/1000
+ $('timer').textContent=elapsed<0?'Sẵn sàng… '+Math.ceil(-elapsed):(6-elapsed).toFixed(1)+'s'
+ while(steps<Math.min(120,Math.floor(elapsed*20))){
+ steps++
+ pos=Math.max(.16,Math.min(.84,pos+(held?1:-1)*.55/20))
+ let target=.5+.28*Math.sin(steps/20*.35*2*Math.PI),err=Math.abs(target-pos)
+ score+=Math.max(0,1-err/.16)
+ $('green').style.left=pos*100+'%';$('cat').style.left=target*100+'%'
+ }
+ if(steps<120)requestAnimationFrame(tick)
+ else{let pts=Math.round(score*1000/120),record=pts>best;best=Math.max(best,pts);board('Vừa đạt '+pts+' điểm. '+(record?'Kỷ lục mới!':'Giữ nguyên kỷ lục tuần.'))}
+ } requestAnimationFrame(tick)
+}
+onkeydown=e=>{if(playing&&e.code==='Space'){e.preventDefault();held=true}}
+onkeyup=e=>{if(e.code==='Space')held=false}
+onblur=()=>held=false
+$('cup').onclick=()=>board();$('store').onclick=()=>upgrades();board()
+</script></html>

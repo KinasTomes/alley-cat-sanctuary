@@ -66,7 +66,7 @@ function Park.start(
 
     local function connect(prompt: ProximityPrompt, run: (Player, Sanctuary.PlayerData) -> ())
         prompt.Triggered:Connect(function(player)
-            if not prompt.Enabled or not isNear(player, prompt) then
+            if player:GetAttribute("InPawCup") or not prompt.Enabled or not isNear(player, prompt) then
                 return
             end
             local data = getData(player)
@@ -428,6 +428,7 @@ function Park.start(
     end)
 
     return {
+        busy = function(player: Player) return activities[player] ~= nil end,
         onAction = onAction,
         restore = function(player: Player)
             for zone, encounter in wild do

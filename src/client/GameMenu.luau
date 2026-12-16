@@ -28,6 +28,7 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent, ui)
         return frame
     end
     local rankings, trading, market = section("Rankings"), section("Trading"), section("Marketplace")
+    local cup=section("Paw Cup")
     local tabs = Instance.new("Frame")
     tabs.Name, tabs.BackgroundTransparency = "Social Tabs", 1
     tabs.Size, tabs.LayoutOrder, tabs.Parent = UDim2.new(1,0,0,44), 0, social
@@ -37,22 +38,26 @@ function GameMenu.start(gui: ScreenGui, remote: RemoteEvent, ui)
             frame.Visible = frame == selected
             control.BackgroundColor3 = Color3.fromHex(if frame==selected then "A45AFF" else "444669")
         end
-        socialWindow.Heading.Text = if selected==trading then "Trading Plaza" elseif selected==market then "Cat Marketplace" else "Rankings"
+        socialWindow.Heading.Text = if selected==trading then "Trading Plaza" elseif selected==market then "Cat Marketplace" elseif selected==cup then "Weekly Paw Cup" else "Rankings"
         social.CanvasPosition = Vector2.zero
     end
     local function reveal(frame: Frame)
         if not socialWindow.Visible then ui.open("Social") end
         socialTab(frame)
     end
-    for i,frame in {rankings,trading,market} do
+    for i,frame in {cup,rankings,trading,market} do
         local control = button(tabs,if frame==market then "Market" else frame.Name,function()
             socialTab(frame)
+            if frame==cup then remote:FireServer("CupView") end
             if frame==market then remote:FireServer("MarketBrowse") end
         end)
-        control.Size,control.Position = UDim2.new(1/3,-7,1,0),UDim2.fromScale((i-1)/3,0)
+        control.Size,control.Position = UDim2.new(.25,-7,1,0),UDim2.fromScale((i-1)/4,0)
+        control.TextScaled=true
+        Instance.new("UITextSizeConstraint",control).MaxTextSize=16
         controls[frame] = control
     end
     socialTab(trading)
+    require(script.Parent.CupMenu)(cup,remote,function() reveal(cup) end)
     require(script.Parent.MarketMenu).mount(market,remote,function() reveal(market) end)
     local panel = shop :: Instance
 
