@@ -32,8 +32,8 @@ def publish(place, data):
     metadata = json.dumps({"assetId": place, "assetType": "Place", "published": True})
     body = (f'--{boundary}\r\nContent-Disposition: form-data; name="request"\r\n\r\n'
             f'{metadata}\r\n--{boundary}\r\n'
-            'Content-Disposition: form-data; name="fileContent"; filename="Sanctuary.rbxl"\r\n'
-            'Content-Type: application/octet-stream\r\n\r\n').encode() + data + f'\r\n--{boundary}--\r\n'.encode()
+            'Content-Disposition: form-data; name="fileContent"; filename="Sanctuary.rbxlx"\r\n'
+            'Content-Type: application/xml\r\n\r\n').encode() + data + f'\r\n--{boundary}--\r\n'.encode()
     result = request("PATCH", f"assets/{place}", body, {"Content-Type": f"multipart/form-data; boundary={boundary}"})
     path = result.get("path", "")
     if not re.fullmatch(r"operations/[a-zA-Z0-9_-]+", path):
@@ -63,9 +63,9 @@ def main():
         raise SystemExit("Unexpected source commit")
     if (folder / "geometry").read_text().splitlines() != BASELINE:
         raise SystemExit("Assets/project changed. Review Studio-only objects per docs/deployment.md.")
-    data = (folder / "Sanctuary.rbxl").read_bytes()
+    data = (folder / "Sanctuary.rbxlx").read_bytes()
     digest = hashlib.sha256(data).hexdigest()
-    if not data.startswith(b"<roblox!") or digest != (folder / "SHA256SUMS").read_text().split()[0]:
+    if not data.startswith(b"<roblox ") or digest != (folder / "SHA256SUMS").read_text().split()[0]:
         raise SystemExit("Invalid build or checksum")
     place = PLACES[args.target]
     print(args.target, place, commit, digest, flush=True)

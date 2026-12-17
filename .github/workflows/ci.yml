@@ -36,11 +36,11 @@ jobs:
       - name: Build from tracked sources
         run: |
           mkdir dist
-          rojo build default.project.json -o dist/Sanctuary.rbxl
+          rojo build default.project.json -o dist/Sanctuary.rbxlx
           git rev-parse HEAD > dist/commit
           git rev-parse HEAD:assets HEAD:default.project.json > dist/geometry
           cd dist
-          sha256sum Sanctuary.rbxl > SHA256SUMS
+          sha256sum Sanctuary.rbxlx > SHA256SUMS
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
