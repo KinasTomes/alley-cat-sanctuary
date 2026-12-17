@@ -12,7 +12,7 @@ folder.Name = "Local Cat Models"
 folder.Parent = workspace
 
 type Cat = { id: string, breed: string, scale: number, trait: string?, mutation: string?, collar: boolean?, halo: boolean? }
-type PosePart = { part: BasePart | Bone, rest: CFrame, swing: number }
+type PosePart = { part: BasePart | Bone, rest: CFrame, swing: number, kind: "tail" | "wing" | "leg" }
 type Visual = {
     cat: Cat, model: Model?, pose: { PosePart }?, slot: number, squad: boolean,
 }
@@ -135,34 +135,37 @@ RunService.RenderStepped:Connect(function(frameTime)
         local root = character and character:FindFirstChild("HumanoidRootPart")
         local humanoid = character and character:FindFirstChildOfClass("Humanoid")
         local alive = root and root:IsA("BasePart") and humanoid and humanoid.Health > 0
+        local leader = if alive and root and root:IsA("BasePart") and (root.Position - viewing).Magnitude < RENDER_DISTANCE then root else nil
+        local moving = leader ~= nil and leader.AssemblyLinearVelocity.Magnitude > 1
+        local crewBase = if typeof(origin) == "Vector3" and (origin - viewing).Magnitude < RENDER_DISTANCE
+            then (if typeof(crewOrigin) == "Vector3" then crewOrigin else origin + Vector3.new(0,.58,7.5)) else nil
         for _, visual in visuals.cats do
             local goal: CFrame? = nil
             local walking = false
-            if visual.squad and alive and root and root:IsA("BasePart") and (root.Position - viewing).Magnitude < RENDER_DISTANCE then
-                walking = root.AssemblyLinearVelocity.Magnitude > 1
+            if visual.squad and leader then
+                walking = moving
                 local timeOffset = now * 8 + visual.slot
                 local bob = if walking then math.abs(math.sin(timeOffset)) * 0.16 else 0
                 local width = if visuals.squadCount>5 then math.ceil(visuals.squadCount/2) else visuals.squadCount
                 local back = visual.slot>width
                 local count = if back then visuals.squadCount-width else width
                 local stride = ((visual.slot-1)%width - (count-1)/2) * 3.25
-                local point = root.CFrame:PointToWorldSpace(Vector3.new(stride, 0, if back then 7 else 3.75))
+                local point = leader.CFrame:PointToWorldSpace(Vector3.new(stride, 0, if back then 7 else 3.75))
                 local ground = workspace:Raycast(point, Vector3.new(0, -12, 0))
                 local baseY = if ground then ground.Position.Y else point.Y - 3
                 local position = Vector3.new(point.X, baseY + bob, point.Z)
-                goal = CFrame.lookAlong(position, root.CFrame.LookVector)
-            elseif not visual.squad and typeof(origin) == "Vector3" and (origin - viewing).Magnitude < RENDER_DISTANCE then
+                goal = CFrame.lookAlong(position, leader.CFrame.LookVector)
+            elseif not visual.squad and crewBase then
                 walking = true
                 local angle = now * 0.58 + visual.slot
                 local row = math.floor((visual.slot - 1) / 7)
                 local column = (visual.slot - 1) % 7
-                local point = origin + Vector3.new((column - 3) * 3.4 + math.cos(angle), 0.58, 11 - row * 3.5 + math.sin(angle) * 1.45)
-                if typeof(crewOrigin) == "Vector3" then
-                    point = crewOrigin + Vector3.new((column - 3) * 3.4 + math.cos(angle), 0, 3.5 - row * 3.5 + math.sin(angle) * 1.45)
-                end
-                goal = CFrame.lookAlong(point, Vector3.new(-math.sin(angle), 0, math.cos(angle)))
+                local x, z = math.cos(angle), math.sin(angle)
+                local point = crewBase + Vector3.new((column - 3) * 3.4 + x, 0, 3.5 - row * 3.5 + z * 1.45)
+                goal = CFrame.lookAlong(point, Vector3.new(-z, 0, x))
             end
             if goal then
+                local pivot = goal
                 local model = visual.model
                 if not model then
                     local cat = visual.cat
@@ -185,12 +188,14 @@ RunService.RenderStepped:Connect(function(frameTime)
                         if part:IsA("BasePart") and (part.Name == "Leg" or part.Name == "Paw" or part.Name == "Tail Tip") then
                             local relative = rest:ToObjectSpace(part.CFrame)
                             local inverse = (relative.X < 0) ~= (relative.Z < 0)
-                            table.insert(selected, { part = part, rest = relative, swing = if inverse then -1 else 1 })
+                            table.insert(selected, { part = part, rest = relative, kind = if part.Name == "Tail Tip" then "tail" else "leg", swing = if inverse then -1 else 1 })
                         elseif part:IsA("Bone") and (part.Name:match("^Front_Upper_") or part.Name:match("^Hind_Upper_") or part.Name == "Tail_01" or part.Name:match("^Wing_.*_Base$")) then
                             local left = part.Name:sub(-2) == "_L"
                             local front = part.Name:match("^Front_") ~= nil
                             local wing = part.Name:match("^Wing_") ~= nil
-                            table.insert(selected, { part = part, rest = part.CFrame, swing = if wing then (if part.Name:find("_L_",1,true) then 1 else -1) elseif left == front then 1 else -1 })
+                            table.insert(selected, { part = part, rest = part.CFrame,
+                                kind = if wing then "wing" elseif part.Name == "Tail_01" then "tail" else "leg",
+                                swing = if wing then (if part.Name:find("_L_",1,true) then 1 else -1) elseif left == front then 1 else -1 })
                         end
                     end
                     visual.model, visual.pose = created, selected
@@ -198,18 +203,17 @@ RunService.RenderStepped:Connect(function(frameTime)
                     created.Parent = folder
                 else
                     local current = model:GetPivot()
-                    model:PivotTo(if (current.Position - goal.Position).Magnitude > 30 then goal else current:Lerp(goal, 1 - math.exp(-10 * dt)))
+                    pivot = if (current.Position - goal.Position).Magnitude > 30 then goal else current:Lerp(goal, 1 - math.exp(-10 * dt))
+                    model:PivotTo(pivot)
                 end
-                local pivot = assert(visual.model):GetPivot()
                 local pose = visual.pose
                 if pose then
+                    local stride = if walking then math.sin(now * 9 + visual.slot) * .27 else 0
+                    local forward, backward = CFrame.Angles(stride,0,0), CFrame.Angles(-stride,0,0)
                     for _, limb in pose do
-                        local tail = limb.part.Name == "Tail Tip" or limb.part.Name == "Tail_01"
-                        local wing = limb.part.Name:match("^Wing_") ~= nil
-                        local sway = math.sin(now * (if tail then 3 else 9) + visual.slot) * limb.swing
-                        local offset = if tail then CFrame.Angles(0, sway * 0.18, 0)
-                            elseif wing then CFrame.Angles(0,0,math.sin(now*(if walking then 4 else 1.8)+visual.slot)*limb.swing*(if walking then .10 else .035))
-                            elseif walking then CFrame.Angles(sway * 0.27, 0, 0) else CFrame.identity
+                        local offset = if limb.kind == "tail" then CFrame.Angles(0, math.sin(now * 3 + visual.slot) * limb.swing * .18, 0)
+                            elseif limb.kind == "wing" then CFrame.Angles(0,0,math.sin(now*(if walking then 4 else 1.8)+visual.slot)*limb.swing*(if walking then .10 else .035))
+                            elseif limb.swing == 1 then forward else backward
                         if limb.part:IsA("Bone") then
                             limb.part.Transform = offset
                         else

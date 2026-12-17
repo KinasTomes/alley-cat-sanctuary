@@ -368,9 +368,12 @@ function Interface.mount(gui: ScreenGui)
     effects.Name,effects.LayoutOrder="EffectsToggle",91
 
     local previousPlayerList: boolean? = nil
+    local input = game:GetService("UserInputService")
     local function resize(keepMotion: boolean?)
         local viewport = gui.AbsoluteSize
-        local compact = viewport.X < 1000 or viewport.Y < 540
+        local mobile = input.PreferredInput == Enum.PreferredInput.Touch
+        local compact = mobile or viewport.X < 1000 or viewport.Y < 540
+        gui:SetAttribute("TouchHud",mobile)
         -- The default player list covers the close button on phone-sized menus.
         pcall(function()
             if compact and active then
@@ -381,24 +384,51 @@ function Interface.mount(gui: ScreenGui)
                 previousPlayerList=nil
             end
         end)
-        card.Size = UDim2.fromOffset(math.min(330,viewport.X-(if compact then 210 else 24)),0)
+        -- Reserve the center for the release countdown and world prompts.
+        local badgeWidth = if viewport.X < 700 then 190 else 238
+        local cardWidth = math.clamp((viewport.X-badgeWidth)/2-24,140,330)
+        card.Size = UDim2.fromOffset(cardWidth,0)
+        card.TitleLabel.TextSize = if cardWidth < 230 then 15 else 18
+        card.ObjectiveLabel.TextSize = if compact then 13 else 14
+        gui:SetAttribute("CompactMenuOpen", compact and active ~= nil)
         navigation.Size = UDim2.fromScale(1,1)
         navigation.Visible = not (compact and active ~= nil)
-        card.Visible = not (compact and active ~= nil)
+        card.Visible = not mobile and navigation.Visible
         local resources = gui:FindFirstChild("Resources")
         if resources and resources:IsA("GuiObject") then resources.Visible = not (compact and active ~= nil) end
-        local width = math.min(96,(viewport.X-20)/5)
+        -- Keep the thumbstick and jump button clear on phones.
+        local width = math.clamp((viewport.X-220)/5,52,96)
         -- Keep the left stack clear of the three resource rows on short desktops.
         local leftCenter = math.min(viewport.Y/2, viewport.Y-308)
         for i,name in labels do
             local button = navButtons[name]
             local right = i>3
+            if mobile then
+                local size = math.clamp(math.floor((viewport.Y-130)/3)-10,44,64)
+                local row = if right then i-4 else i-1
+                local top = math.max(8,(viewport.Y-110-3*(size+10))/2)
+                button.Size = UDim2.fromOffset(size,size)
+                button.Position = UDim2.new(if right then 1 else 0,if right then -size-12 else 12,0,
+                    top+(row+(if right then .8 else 0))*(size+10))
+                button.Icon.Size = UDim2.fromOffset(size-4,size-4)
+                button.Icon.Position = UDim2.fromOffset(2,-3)
+                button.Caption.Size = UDim2.new(1,6,0,18)
+                button.Caption.Position = UDim2.new(0,-3,1,-15)
+                button.Caption.TextSize = math.floor(size*.23)+2
+                button.Caption.ZIndex = 3
+                continue
+            end
             local offset = if compact then 22 else 42
             button.Caption.Position = UDim2.fromOffset(offset,0)
             button.Caption.Size = UDim2.new(1,-offset,1,0)
             button.Caption.TextSize = if compact then 12 else 23
             button.Icon.Size = if compact then UDim2.fromOffset(30,38) else UDim2.fromOffset(64,64)
             button.Icon.Position = if compact then UDim2.fromOffset(-2,6) else UDim2.fromOffset(-6,-2)
+            if compact and width < 82 then
+                button.Icon.Position = UDim2.new(.5,-15,0,-4)
+                button.Caption.Position = UDim2.fromOffset(0,30)
+                button.Caption.Size = UDim2.new(1,0,0,18)
+            end
             button.Size = UDim2.fromOffset(if compact then width-8 elseif right then 134 else 158,if compact then 50 else 60)
             button.Position = if compact then UDim2.new(.5,(i-3.5)*width+4,1,-60)
                 elseif right then UDim2.new(1,-150,.5,(i-5)*76+6)
@@ -414,8 +444,11 @@ function Interface.mount(gui: ScreenGui)
             positions[name] = UDim2.new(if side then 1 else .5,if side then (if compact then -10 else -170) else 0,.5,0)
             window["Color Header"].Size=UDim2.new(1,0,0,if compact then 44 else 56)
             window.Heading.Position=UDim2.fromOffset(14,if compact then 5 else 10)
-            window.Content.Position=UDim2.fromOffset(12,if compact then 50 else 66)
-            window.Content.Size=UDim2.new(1,-24,1,if compact then -58 else -78)
+            -- CatIndex sizes its own grid beside the selected cat and below progress.
+            if name ~= "Index" then
+                window.Content.Position=UDim2.fromOffset(12,if compact then 50 else 66)
+                window.Content.Size=UDim2.new(1,-24,1,if compact then -58 else -78)
+            end
             window.Close.Text=if side and not compact then ">" else "X"
             window.Close.AnchorPoint=if side and not compact then Vector2.new(1,.5) else Vector2.new(1,0)
             window.Close.Position=if side and not compact then UDim2.new(0,-10,.5,0) else UDim2.new(1,-6,0,0)
@@ -427,6 +460,8 @@ function Interface.mount(gui: ScreenGui)
             end
         end
         feedback.Position = UDim2.new(.5,0,1,if compact then -70 else -18)
+        feedback.Size = UDim2.new(if mobile then .44 else .65,0,0,44)
+        feedback.TextXAlignment = if mobile then Enum.TextXAlignment.Center else Enum.TextXAlignment.Left
         for _,n in careContent:GetChildren() do
             if n:IsA("TextLabel") and (n.Name=="BaitLabel" or n.Name:match("^LureLabel") or n.Name=="FoodLabel") then
                 n.AutomaticSize=Enum.AutomaticSize.None
@@ -438,6 +473,7 @@ function Interface.mount(gui: ScreenGui)
     end
     api.resize = resize
     gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(resize)
+    input:GetPropertyChangedSignal("PreferredInput"):Connect(function() resize() end)
     resize()
     return api
 end

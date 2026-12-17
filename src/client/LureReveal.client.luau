@@ -29,21 +29,28 @@ local function add(station)
 end
 for _,v in district:GetDescendants() do add(v) end
 district.DescendantAdded:Connect(add)
+local nextScan=0
 Run.RenderStepped:Connect(function()
     local now=workspace:GetServerTimeNow()
     local camera=workspace.CurrentCamera
     if not camera then return end
+    local scan=now>=nextScan
+    if scan then nextScan=now+.1 end
+    local viewing=camera.CFrame.Position
     for station,s in tracked do
+        -- Poll idle bowls at 10 Hz. Keep rustles and leaps at render speed.
+        if not scan and not s.shaking and not s.leaping then continue end
         if not station.Parent then
             if s.cat then s.cat:Destroy() end
             tracked[station]=nil
             continue
         end
         local enabled=s.bowl:GetAttribute("LureEnabled")==true
-        local nearby=(s.origin.Position-camera.CFrame.Position).Magnitude<100
+        local nearby=(s.origin.Position-viewing).Magnitude<100
         -- Idle hideouts across all 12 plots only need a visibility update on state changes.
-        if enabled==s.enabled and not nearby then
+        if enabled==s.enabled and not nearby and not s.shaking then
             if s.cat then s.cat:Destroy() s.cat=nil s.signature=nil end
+            s.leaping=false
             continue
         end
         local deadline=s.bowl:GetAttribute("LureDeadline")
@@ -64,6 +71,7 @@ Run.RenderStepped:Connect(function()
         local mutation = s.bowl:GetAttribute("LureMutation")
         local signature = if breed then table.concat({tostring(breed),tostring(scale),tostring(trait),tostring(mutation)},"|") else nil
         if signature~=s.signature then
+            s.leaping=false
             if s.cat then s.cat:Destroy() s.cat=nil end
             s.signature=signature
             if breed then
@@ -80,14 +88,18 @@ Run.RenderStepped:Connect(function()
                     local cf,size=cat:GetBoundingBox()
                     s.offset=cat:GetPivot().Position.Y-cf.Position.Y+size.Y/2
                     s.cat,s.started=cat,now
+                    s.leaping=true
                     Feedback.play("cat")
                 end
             end
         end
-        if s.cat then
+        if s.cat and s.leaping then
             local t=if Feedback.reducedMotion() then 1 else math.clamp((now-s.started)/.6,0,1)
+            s.leaping=t<1
             s.cat:PivotTo(s.origin*CFrame.new(0,0,1.8)*Feedback.catLeap(t,1.8,2.65)
                 *CFrame.new(0,s.offset,0)*CFrame.Angles(0,math.pi,0))
+        end
+        if s.cat then
             local rarity=Rarity[s.bowl:GetAttribute("LureRarity") or 1]
             s.text.Text=(mutation and mutation.." " or "")..(s.breedName or breed).." · "..string.format("%.1f kg",s.bowl:GetAttribute("LureWeight") or 3).."\nCollect · "..rarity.name
             s.text.TextColor3=rarity.color

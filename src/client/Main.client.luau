@@ -71,6 +71,7 @@ local Feedback = require(script.Parent.GameFeedback)
 Feedback.mount(gui)
 local updateOnboarding = require(script.Parent.Onboarding).start(ui,remote)
 local updateResources = require(script.Parent.ResourceHud).mount(gui)
+local updateMobile = require(script.Parent.MobileHud).mount(gui,card)
 local updateIndex = require(script.Parent.CatIndex).mount(ui,claimIndex)
 require(script.Parent.GameMenu).start(gui, remote, ui)
 
@@ -486,6 +487,7 @@ remote.OnClientEvent:Connect(function(kind, payload)
         bowls = data.bowls
         renderLure()
         updateOnboarding(data)
+        updateMobile(data)
     elseif kind == "CatCaught" then
         Feedback.caught(payload)
     elseif kind == "JourneyReward" then

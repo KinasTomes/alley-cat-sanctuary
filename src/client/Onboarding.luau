@@ -34,7 +34,10 @@ function Onboarding.start(ui, remote: RemoteEvent)
     local function render()
         if not data then return end
         local step=data.journey
-        if step=="done" then highlight.Enabled=false arrow.Enabled=false return end
+        if step=="done" then
+            ui.card.ObjectiveLabel:SetAttribute("ShortGoal",nil)
+            highlight.Enabled=false arrow.Enabled=false return
+        end
         local plot=ownPlot()
         local target: Instance? = nil
         local description=""
@@ -69,6 +72,7 @@ function Onboarding.start(ui, remote: RemoteEvent)
             pointer="↓  Explore City Park"
         end
         if description~="" then ui.card.ObjectiveLabel.Text=description end
+        ui.card.ObjectiveLabel:SetAttribute("ShortGoal",if pointer~="" then pointer else nil)
         if step~=lastStep then
             lastStep=step
             if step~="firstCat" then Feedback.play("reward") end

@@ -9,6 +9,12 @@ local Feedback=require(script.Parent.GameFeedback)
 local gui=Instance.new("ScreenGui")
 gui.Name,gui.ResetOnSpawn,gui.DisplayOrder="Sanctuary Updates",false,5
 gui.Parent=player:WaitForChild("PlayerGui")
+local sanctuary=player.PlayerGui:WaitForChild("Sanctuary")
+local function syncMenu()
+    gui.Enabled=sanctuary:GetAttribute("CompactMenuOpen")~=true
+end
+sanctuary:GetAttributeChangedSignal("CompactMenuOpen"):Connect(syncMenu)
+syncMenu()
 local ink=Color3.fromHex("22203B")
 local gold=Color3.fromHex("FFCE66")
 local mint=Color3.fromHex("8AF3D7")
@@ -25,6 +31,8 @@ local function button(parent: Instance, name: string, width: number, height: num
     return b
 end
 local badge=button(gui,"Release",238,38,6)
+badge.TextScaled=true
+local badgeLimit=Instance.new("UITextSizeConstraint",badge)
 badge.Visible=false
 local border=Instance.new("UIStroke",badge)
 border.ApplyStrokeMode,border.Color,border.Thickness=Enum.ApplyStrokeMode.Border,gold,2
@@ -33,12 +41,25 @@ card.Name,card.Visible,card.BackgroundColor3="What's New",false,ink
 card.AnchorPoint,card.Position,card.Size=Vector2.new(.5,.5),UDim2.fromScale(.5,.5),UDim2.fromOffset(378,300)
 round(card,22)
 card.Parent=gui
+-- Lift the gift above the HUD only while open. Keep the timer below desktop menus.
+card.Active=true
+card:GetPropertyChangedSignal("Visible"):Connect(function()
+    gui.DisplayOrder=if card.Visible then 11 else 5
+end)
 local scale=Instance.new("UIScale",card)
 local function fit()
     scale.Scale=math.min(1,gui.AbsoluteSize.X/405,gui.AbsoluteSize.Y/320)
-    badge.TextSize=if gui.AbsoluteSize.X<700 then 14 else 17
+    badgeLimit.MaxTextSize=if gui.AbsoluteSize.X<700 then 14 else 17
     badge.Size=UDim2.fromOffset(if gui.AbsoluteSize.X<700 then 190 else 238,38)
+    local mobile=sanctuary:GetAttribute("TouchHud")==true
+    badge.Position=if mobile then UDim2.new(1,-8,0,4) else UDim2.new(.5,0,0,6)
+    badge.AnchorPoint=Vector2.new(if mobile then 1 else .5,0)
+    if mobile then
+        badge.Size=UDim2.fromOffset(math.min(152,gui.AbsoluteSize.X*.22),36)
+        badgeLimit.MaxTextSize=13
+    end
 end
+sanctuary:GetAttributeChangedSignal("TouchHud"):Connect(fit)
 gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
 fit()
 local function line(y: number, value: string, size: number, color: Color3)
@@ -116,7 +137,7 @@ while gui.Parent do
         noticeUntil=0
     end
     if phase~="live" or playing then card.Visible=false end
-    badge.Visible=not playing and phase~="idle" and (phase~="scheduled" or remaining<=3600)
+    badge.Visible=not playing and not card.Visible and phase~="idle" and (phase~="scheduled" or remaining<=3600)
     if phase=="scheduled" and badge.Visible then
         for _,threshold in {3600,1800,600,60} do
             if previous>threshold and remaining<=threshold then

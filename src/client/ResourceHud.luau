@@ -59,8 +59,17 @@ function ResourceHud.mount(gui: ScreenGui)
         local height = if compact then 37 else 58
         hud.AnchorPoint = if compact then Vector2.new(1,0) else Vector2.new(0,1)
         hud.Position = if compact then UDim2.new(1,-12,0,8) else UDim2.new(0,14,1,-12)
-        hud.Size = UDim2.fromOffset(if compact then 180 else 330,height*3)
+        hud.Size = UDim2.fromOffset(if compact then 132 else 330,height*3)
+        local mobile = gui:GetAttribute("TouchHud")==true
+        if mobile then
+            height=30
+            hud.AnchorPoint=Vector2.new(0,1)
+            hud.Position=UDim2.new(0,if gui.AbsoluteSize.X<600 then 86 else 110,1,-6)
+            hud.Size=UDim2.fromOffset(96,height*3)
+        end
         for i,entry in rows do
+            entry.label.Visible=not mobile
+            entry.delta.Position = if compact then UDim2.fromOffset(-4,0) else UDim2.new(1,0,0,0)
             entry.row.Position,entry.row.Size = UDim2.fromOffset(0,(i-1)*height),UDim2.new(1,0,0,height)
             entry.icon.Size = UDim2.fromOffset(height,height)
             entry.count.Position,entry.count.Size = UDim2.fromOffset(height+6,0),UDim2.new(1,-height-6,0,height-16)
@@ -72,9 +81,16 @@ function ResourceHud.mount(gui: ScreenGui)
             entry.count.TextWrapped = false
             entry.label.Position,entry.label.Size = UDim2.fromOffset(height+6,height-16),UDim2.new(1,-height-6,0,16)
             entry.label.TextSize = if compact then 10 else 12
+            if mobile then
+                entry.count.Size=UDim2.new(1,-32,1,0)
+                entry.count.Position=UDim2.fromOffset(32,0)
+                entry.count.UITextSizeConstraint.MaxTextSize=19
+                entry.delta.Position=UDim2.new(1,0,0,-18)
+            end
         end
     end
     gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(resize)
+    gui:GetAttributeChangedSignal("TouchHud"):Connect(resize)
     resize()
     return function(coins: number, scrap: number, catnip: number)
         local previous=values
