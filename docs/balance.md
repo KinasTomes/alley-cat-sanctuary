@@ -16,6 +16,20 @@ Z1 → Z2 cần 1000 xu và 25 Scrap. Nếu dùng tốc độ trung bình cố �
 
 Mô hình trên chưa trừ quà các mốc khởi đầu: tổng 850 xu + 30 Scrap. Cushion tốn 50 xu + 15 Scrap. Thực tế người chơi nhận quà theo từng bước, nên cần tính cả thứ tự nhận, cooldown và giá mồi trước khi suy ra thời gian mở khu.
 
+## Scrap
+
+Một vòng tính mỗi điểm một lần, chưa tính điểm hồi lại trong lúc di chuyển.
+
+| Khu | Điểm | Scrap mỗi điểm | Trung bình mỗi vòng | Mồi thưởng (5%) |
+|---|---:|---|---:|---|
+| The Alley | 8 | 7 thùng × 2 và 1 túi × 1 | 15 | Dried Sardine |
+| City Park | 6 | 1–2 | 9 | Dried Sardine |
+| Old Town | 8 | 7 điểm × 2–3 và rương × 3 | 20,5 | Fresh Mackerel |
+| Fisherman's Pier | 7 | 2–4 | 21 | Smoked Salmon |
+| Mansion Rooftops | 6 | 3–5 | 24 | Bluefin Tuna |
+
+Sau mốc 4 mèo, mua đệm và nhận quà, người chơi còn 10 Scrap. Một vòng The Alley đủ bù 15 Scrap để lên Lv.2. Với giá 90/140/250 Scrap cho Lv.3/4/5, nếu đã mở lần lượt 2/3/4 khu và bắt đầu từ 0, cần tương đương 3,75 / 3,15 / 3,82 vòng qua các khu đã mở. Đây là tỷ lệ theo sản lượng trung bình, chưa tính thời gian đi bộ, tiền xu, mua nội thất hay nguồn Scrap khác.
+
 ## Xác suất không có Mutation
 
 | Thời tiết | Ngày | Đêm | Blood Moon |

@@ -11,7 +11,7 @@ local CatModel = require(ReplicatedStorage.Shared.CatModel)
 local WorldClock = require(ReplicatedStorage.Shared.WorldClock)
 
 local Park = {}
-local SCRAP_COOLDOWN = 10
+local Scavenging = require(script.Parent.Scavenging)
 local CAST_COOLDOWN = 10
 local START_DELAY = 0.5
 
@@ -44,7 +44,6 @@ function Park.start(
     local random = Random.new()
     local activities: { [Player]: Activity } = {}
     local castAt: { [Player]: number } = {}
-    local scrapsAt: { [Player]: { [ProximityPrompt]: number } } = {}
     local searchStarted: { [Player]: { [ProximityPrompt]: number } } = {}
     local wild: { [number]: {Wild} } = {}
     local eventParts = Instance.new("Folder")
@@ -151,12 +150,12 @@ function Park.start(
     shop(city.shopTuna, "BluefinTuna")
     shop(city.shopKoi, "GoldenKoi")
 
-    local sources = city.scraps
-    table.insert(sources, city.chest)
-    for _, prompt in sources do
+    for prompt, zone in Scavenging.install(city.root, city.scraps, city.chest) do
+        local key = prompt:GetAttribute("RestockKey")
         prompt.PromptButtonHoldBegan:Connect(function(player)
             local data = getData(player)
-            if not isNear(player, prompt) or not data or (prompt == city.chest and not data.unlockedZones.OldTown) then
+            if not isNear(player, prompt) or not data or Sanctuary.zone(data) < zone
+                or (player:GetAttribute(key) or 0) > time() then
                 return
             end
             local started = searchStarted[player] or {}
@@ -171,21 +170,15 @@ function Park.start(
             end
             local now = time()
             if not began or now - began < prompt.HoldDuration - 0.1
-                or (prompt == city.chest and not data.unlockedZones.OldTown) then
+                or now - began > prompt.HoldDuration + 2 or Sanctuary.zone(data) < zone then
                 return
             end
-            local cooldown = if Sanctuary.hasNimble(data) then SCRAP_COOLDOWN * 0.85 else SCRAP_COOLDOWN
-            local picked = scrapsAt[player] or {}
-            local untilRestock = (picked[prompt] or -math.huge) + cooldown - now
-            if untilRestock > 0 then
-                tell(player, string.format("Search again in %ds.", math.ceil(untilRestock)))
-                return
-            end
-            picked[prompt] = now
-            scrapsAt[player] = picked
-            local amount = if prompt == city.chest then 3 else 1
-            data.inventory.scrap += amount
-            publish(player, if prompt == city.chest then "Found 3 Scrap in the hidden chest." else "Found one Scrap.")
+            if (player:GetAttribute(key) or 0) > now then return end
+            local amount, bonus, delay = Sanctuary.scavenge(data, zone, prompt==city.chest,
+                prompt:GetAttribute("SmallCache")==true, function(lo,hi) return random:NextInteger(lo,hi) end)
+            player:SetAttribute(key, now + delay)
+            remote:FireClient(player,"ScrapFound",prompt)
+            publish(player, "+"..amount.." Scrap"..(if bonus then "  •  +1 "..Sanctuary.bait[bonus].name else ""))
         end)
     end
 
@@ -467,7 +460,6 @@ function Park.start(
         remove = function(player: Player)
             if activities[player] then finish(player, "Your activity session ended.") end
             castAt[player] = nil
-            scrapsAt[player] = nil
             searchStarted[player] = nil
         end,
     }

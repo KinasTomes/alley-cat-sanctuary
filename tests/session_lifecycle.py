@@ -88,6 +88,46 @@ end
             result = subprocess.run([luau, str(script)], cwd=directory, capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_scavenging_is_personal_and_requires_an_unlocked_valid_hold(self):
+        park = (ROOT / "src/server/Park.luau").read_text(encoding="utf-8")
+        search = between(park, "    for prompt, zone in Scavenging.install(city.root, city.scraps, city.chest) do",
+                         "\n    end\n\n    local function connectFishing")
+        self.run_luau('''
+local function user()
+    return {data=Sanctuary.newProfile(),GetAttribute=function(self,k) return self[k] end,
+            SetAttribute=function(self,k,v) self[k]=v end}
+end
+local a,b=user(),user()
+local city={chest={}}
+local function getData(p) return if not p.lock then p.data else nil end
+local function isNear(p) return not p.far end
+local function connect(p,callback) p.trigger=callback end
+local random={NextInteger=function(_,lo,hi) return hi end}
+local function time() return now end
+local function site(key,zone)
+    local prompt={HoldDuration=1,GetAttribute=function(_,k) return k=="RestockKey" and key or false end}
+    prompt.PromptButtonHoldBegan={Connect=function(_,callback) prompt.begin=callback end}
+    ''' + search + '''
+    return function(p,duration)
+        prompt.begin(p)
+        now+=duration
+        if getData(p) and isNear(p) then prompt.trigger(p,p.data) end
+    end
+end
+local first,other,roof=site("first",1),site("other",1),site("roof",5)
+first(a,.2) first(a,5) roof(a,1)
+a.lock=true first(a,1) a.lock=false
+a.far=true first(a,1) a.far=false
+assert(a.data.inventory.scrap==0)
+first(a,1) first(a,1) first(b,1)
+assert(a.data.inventory.scrap==2 and b.data.inventory.scrap==2)
+other(a,1)
+assert(a.data.inventory.scrap==4)
+now=a.first
+first(a,1)
+assert(a.data.inventory.scrap==6 and b.data.inventory.scrap==2)
+''')
+
     def test_respawn_survives_lock_but_rejects_stale_or_ended_session(self):
         self.run_luau('''
 die()

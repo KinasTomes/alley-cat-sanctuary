@@ -116,6 +116,7 @@ local function showFeedback(message: string)
 end
 
 local updateHunts = require(script.Parent.WildHunts)(showFeedback)
+local Scavenging = require(script.Parent.Scavenging)
 
 local function setRoster(open: boolean)
     roster.Visible = true
@@ -435,6 +436,7 @@ RunService.RenderStepped:Connect(function()
 end)
 
 remote.OnClientEvent:Connect(function(kind, payload)
+    if kind=="ScrapFound" then Scavenging.found(payload) return end
     if kind == "Status" then
         local data: Status = payload
         if data.offlineCoins > 0 and not welcome.Visible and not welcome:GetAttribute("Shown") then
@@ -451,7 +453,9 @@ remote.OnClientEvent:Connect(function(kind, payload)
         oldTown = data.oldTown
         pier = data.pier == true
         rooftops = data.rooftops == true
-        updateHunts(if rooftops then 5 elseif pier then 4 elseif oldTown then 3 elseif data.park then 2 else 1)
+        local unlocked = if rooftops then 5 elseif pier then 4 elseif oldTown then 3 elseif data.park then 2 else 1
+        updateHunts(unlocked)
+        Scavenging.setZone(unlocked)
         if oldTown then
             baitLabel.Text ..= string.format("   /   Salmon  %d", data.salmon)
         end

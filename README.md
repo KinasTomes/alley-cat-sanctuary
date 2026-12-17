@@ -9,7 +9,7 @@ Phase 1 chạy ở The Alley. Người chơi mới có 4 Dried Sardine. Đặt m
 3. Tại hồ, chọn **Cast line**, rồi bấm nút hoặc Space khi vạch qua vùng xanh để lấy một Fresh Mackerel. Có thể mua mồi ở **Bait Stall**.
 4. Chọn một mèo hoang trong công viên, dùng một Fresh Mackerel rồi giữ hoặc nhả nút để giữ vạch trong vùng xanh. Mỗi người có một lượt với mỗi lần mèo xuất hiện. Xếp mèo vào **Squad** trong Roster để mèo đi theo bạn.
 
-Thông số cho bản chơi thử: mỗi thùng cho 1 Scrap và hồi sau 10 giây theo người chơi. Một lượt câu kéo dài 2 giây, vùng bấm hợp lệ rộng 0,36 giây và mỗi người cách nhau ít nhất 10 giây giữa hai lần thả câu. Thu phục kéo dài 6 giây. Server yêu cầu giữ đúng vùng từ 2,4 đến 3,2 giây tùy cân nặng, tính theo bước 0,05 giây. Một mèo hoang ở công viên luân phiên giữa hai vị trí, xuất hiện trong 3–5 phút mỗi lần. Các thông số này dùng để đo và chỉnh sau khi chơi thử.
+Giữ phím tương tác 1 giây tại một trong [35 điểm lục đồ](docs/balance.md#scrap). Mỗi điểm hồi riêng cho từng người sau 45–90 giây. Đội có Nimble giảm thời gian chờ 15%. Một lượt câu kéo dài 2 giây, vùng bấm hợp lệ rộng 0,36 giây và mỗi người cách nhau ít nhất 10 giây giữa hai lần thả câu. Thu phục kéo dài 6 giây. Server yêu cầu giữ đúng vùng từ 2,4 đến 3,2 giây tùy cân nặng, tính theo bước 0,05 giây. Công viên có 3 mèo hoang cùng lúc, mỗi con xuất hiện trong 3–5 phút.
 
 ## Phase 3 · Old Town và Sanctuary Lv.3
 

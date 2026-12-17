@@ -15,8 +15,11 @@ local rewards=Sanctuary.claimJourneyRewards(data)
 assert(#rewards==1 and rewards[1].id=="cushion")
 assert(data.currencies.pawCoins==450 and data.inventory.scrap==10)
 assert(Sanctuary.journey(data)=="hideout")
--- Search the three street crates across five restocks, rather than waiting for income.
-data.inventory.scrap+=15
+-- One complete Alley circuit after buying the cushion.
+for i=1,8 do
+    Sanctuary.scavenge(data,1,false,i==8,function(_,hi) return hi end)
+end
+assert(data.inventory.scrap==25)
 Sanctuary.upgrade(data)
 Sanctuary.claimJourneyRewards(data)
 assert(data.sanctuary.tier==2 and data.currencies.pawCoins==450)

@@ -2,6 +2,7 @@
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local Feedback = require(script.Parent.GameFeedback)
+local Scavenging = require(script.Parent.Scavenging)
 local Onboarding = {}
 
 function Onboarding.start(ui, remote: RemoteEvent)
@@ -60,7 +61,7 @@ function Onboarding.start(ui, remote: RemoteEvent)
             local need=math.max(0,(data.upgradeScrap or 25)-data.scrap)
             description=if need>0 then "Collect "..need.." more Scrap from street crates, then upgrade your shelter."
                 else "Upgrade at your shelter door. Your Cozy Hideout is ready!"
-            target=if need>0 then workspace["Alley District"]:FindFirstChild("Scrap Crate") else plot and plot:FindFirstChild("Cardboard Shelter")
+            target=if need>0 then Scavenging.nearest() else plot and plot:FindFirstChild("Cardboard Shelter")
             pointer=if need>0 then "↓  Search for Scrap" else "↓  Upgrade your shelter"
         elseif step=="park" then
             description="Next stop · City Park. Save "..tostring(data.parkCoins or 650).." Paw Coins and use the park gate."

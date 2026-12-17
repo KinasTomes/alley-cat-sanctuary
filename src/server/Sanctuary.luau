@@ -868,6 +868,20 @@ function Sanctuary.buyBait(data: PlayerData, kind: Bait, now: number): string
     return "Bought one " .. item.name .. "."
 end
 
+local searchBait: {Bait} = {"DriedSardine","DriedSardine","FreshMackerel","SmokedSalmon","BluefinTuna"}
+
+function Sanctuary.scavenge(data: PlayerData, zone: number, chest: boolean, bag: boolean,
+    nextInteger: (number,number) -> number): (number, Bait?, number)
+    local amount = if chest then 3 elseif zone==1 then (if bag then 1 else 2)
+        elseif zone==2 then nextInteger(1,2) elseif zone==3 then nextInteger(2,3)
+        else nextInteger(zone-2,zone)
+    local bonus = if nextInteger(1,100)<=5 then searchBait[zone] else nil
+    local delay = nextInteger(45,90) * (if Sanctuary.hasNimble(data) then .85 else 1)
+    data.inventory.scrap += amount
+    if bonus then data.inventory.bait[bonus] += 1 end
+    return amount,bonus,delay
+end
+
 function Sanctuary.searchCardboard(data: PlayerData): string
     if data.inventory.bait.DriedSardine > 0 then
         return "Use your remaining Dried Sardines first."
