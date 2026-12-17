@@ -152,7 +152,57 @@ function Park.start(
     shop(city.shopTuna, "BluefinTuna")
     shop(city.shopKoi, "GoldenKoi")
 
-    for prompt, zone in Scavenging.install(city.root, city.scraps, city.chest) do
+    local sites = Scavenging.install(city.root, city.scraps, city.chest)
+    local jobs: {[Player]: ProximityPrompt} = {}
+    local discover: (number, BasePart) -> boolean
+    local function canSearch(player: Player, prompt: ProximityPrompt, character: Model): boolean
+        local part = prompt.Parent
+        local root = character:FindFirstChild("HumanoidRootPart")
+        local humanoid = character:FindFirstChildOfClass("Humanoid")
+        if not part or not part:IsA("BasePart") or not root or not root:IsA("BasePart")
+            or not humanoid or humanoid.Health<=0 or player.Character~=character then return false end
+        local distance = root.Position - part.Position
+        return distance.Magnitude<=26 and math.abs(distance.Y)<=8 and prompt.Enabled
+            and not Update.draining() and not activities[player] and not player:GetAttribute("InPawCup")
+            and (player:GetAttribute(prompt:GetAttribute("RestockKey")) or 0)<=time()
+    end
+
+    local function sendSquad(player: Player, data: Sanctuary.PlayerData, target: unknown)
+        if typeof(target)~="Instance" or not target:IsA("ProximityPrompt") or jobs[player] then return end
+        local prompt = target
+        local zone = sites[prompt]
+        local character = player.Character
+        if not zone or not character or Sanctuary.zone(data)<zone or not canSearch(player,prompt,character) then return end
+        local duration = Sanctuary.searchDuration(data)
+        if not duration then tell(player,"Move a cat to Squad in Cats first.") return end
+        local team = table.concat(data.activeSquad,",")
+        local key = prompt:GetAttribute("RestockKey")
+        jobs[player]=prompt
+        player:SetAttribute("DigUntil",time()+duration)
+        player:SetAttribute("DigTarget",(prompt.Parent :: BasePart).Position)
+        task.delay(duration,function()
+            if jobs[player]~=prompt then return end
+            jobs[player]=nil
+            player:SetAttribute("DigTarget",nil)
+            player:SetAttribute("DigUntil",nil)
+            local current = getData(player)
+            if not current or current~=data or not canSearch(player,prompt,character)
+                or Sanctuary.zone(current)<zone or table.concat(current.activeSquad,",")~=team then
+                if player.Parent==Players then tell(player,"Search cancelled. Stay nearby with your Squad.") end
+                return
+            end
+            local amount, bonus, delay, coins = Sanctuary.squadSearch(current,zone,prompt==city.chest,
+                prompt:GetAttribute("SmallCache")==true,function(lo,hi) return random:NextInteger(lo,hi) end)
+            player:SetAttribute(key,time()+delay)
+            remote:FireClient(player,"ScrapFound",prompt)
+            local found = zone>=2 and random:NextInteger(1,100)<=8 and discover(zone,prompt.Parent :: BasePart)
+            publish(player,string.format("Squad found +%d Scrap  •  +%d coins",amount,coins)
+                ..(if bonus then "  •  +1 "..Sanctuary.bait[bonus].name else "")
+                ..(if found then "  •  Wild cat nearby!" else ""))
+        end)
+    end
+
+    for prompt, zone in sites do
         local key = prompt:GetAttribute("RestockKey")
         prompt.PromptButtonHoldBegan:Connect(function(player)
             local data = getData(player)
@@ -175,7 +225,7 @@ function Park.start(
                 or now - began > prompt.HoldDuration + 2 or Sanctuary.zone(data) < zone then
                 return
             end
-            if (player:GetAttribute(key) or 0) > now then return end
+            if jobs[player]==prompt or (player:GetAttribute(key) or 0) > now then return end
             local amount, bonus, delay = Sanctuary.scavenge(data, zone, prompt==city.chest,
                 prompt:GetAttribute("SmallCache")==true, function(lo,hi) return random:NextInteger(lo,hi) end)
             player:SetAttribute(key, now + delay)
@@ -212,7 +262,7 @@ function Park.start(
     ground.FilterDescendantsInstances = {city.root:FindFirstChild("Approved Zones") or city.root}
     ground.RespectCanCollide = true
 
-    local function spawnWild(zone: number, slot: number, now: number)
+    local function spawnWild(zone: number, slot: number, now: number, cacheFloor: Vector3?)
         local key = zone .. "_" .. slot
         local area = city.wildZones[zone]
         local pack = wild[zone]
@@ -220,7 +270,9 @@ function Park.start(
         -- Start randomly, then maximize distance to the nearest active den.
         local spill = zone == 4 and shownEvent == "FishTruckSpill"
         local index = if previous then previous.index else slot
-        if spill and slot <= 2 then
+        if cacheFloor then
+            index = 1 -- Reuse only the zone's prompt template.
+        elseif spill and slot <= 2 then
             index = slot
         elseif #pack == 0 then
             index = random:NextInteger(1, #area.spots)
@@ -230,7 +282,7 @@ function Park.start(
                 if previous and previous.index == i then continue end
                 local score = math.huge
                 for other, active in pack do
-                    if other ~= slot then
+                    if other ~= slot and other ~= 0 then
                         score = math.min(score, (candidate.Position - area.spots[active.index].Position).Magnitude)
                     end
                 end
@@ -245,8 +297,8 @@ function Park.start(
         end, true, world(math.floor(now)))
         local model = CatModel.create(cat.breedId, Sanctuary.catScale(cat.weight), cat.trait, cat.mutation)
         local spot = area.spots[index]
-        local ends = now + random:NextInteger(180, 300)
-        model:SetAttribute("Den", "Den " .. zone .. "-" .. index)
+        local ends = now + (if cacheFloor then 60 else random:NextInteger(180, 300))
+        model:SetAttribute("Den", if cacheFloor then "Search cache" else "Den " .. zone .. "-" .. index)
         model:SetAttribute("LeavesAt", ends)
         model:SetAttribute("EventHunt", spill or (zone == 5 and shownEvent == "BloodMoon"))
         model:SetAttribute("WildId", cat.uid)
@@ -256,9 +308,10 @@ function Park.start(
         model:SetAttribute("BreedName",Sanctuary.breedName(cat.breedId))
         -- Markers centre the prompt at hand height. Ground the scaled cat separately.
         local hit = workspace:Raycast(spot.Position + Vector3.yAxis, -Vector3.yAxis * 6, ground)
-        local floor = if hit then hit.Position else spot.Position - Vector3.yAxis
+        local floor = cacheFloor or (if hit then hit.Position else spot.Position - Vector3.yAxis)
         model:PivotTo(CFrame.new(floor) * CFrame.Angles(0, math.pi, 0))
         local prompt = Alley.wildPrompt(model, spot)
+        if cacheFloor then (prompt.Parent :: BasePart).Position=cacheFloor+Vector3.yAxis end
         prompt.ObjectText = (cat.mutation and cat.mutation .. " " or "") .. Sanctuary.breedName(cat.breedId)
         CollectionService:AddTag(model, "WildCat")
         model.Parent = area.root
@@ -296,13 +349,21 @@ function Park.start(
             })
         end)
     end
+    -- Slot zero is a temporary shared encounter. Normal dens keep their own timers.
+    discover=function(zone,part)
+        if wild[zone][0] or scheduledRefresh[zone] then return false end
+        local hit=workspace:Raycast(part.Position+Vector3.new(0,4,3),-Vector3.yAxis*8,ground)
+        if not hit or hit.Normal.Y<.8 or math.abs(hit.Position.Y-part.Position.Y)>2 then return false end
+        spawnWild(zone,0,time(),hit.Position)
+        return true
+    end
     local function refreshZone(zone: number, now: number)
         for _, encounter in wild[zone] or {} do encounter.model:Destroy() end
         wild[zone] = {}
         local extra = (zone == 4 and shownEvent == "FishTruckSpill") or (zone == 5 and shownEvent == "BloodMoon")
         local count = if zone <= 3 or extra then 3 else 2
         for slot = 1, math.min(count, #city.wildZones[zone].spots) do
-            spawnWild(zone, slot, now)
+            spawnWild(zone, slot, now, nil)
         end
     end
     for zone in city.wildZones do
@@ -428,7 +489,14 @@ function Park.start(
             for zone, pack in wild do
                 if scheduledRefresh[zone] then continue end
                 for slot, encounter in pack do
-                    if now >= encounter.ends then spawnWild(zone, slot, now) end
+                    if now >= encounter.ends then
+                        if slot==0 then
+                            encounter.model:Destroy()
+                            pack[0]=nil
+                        else
+                            spawnWild(zone, slot, now, nil)
+                        end
+                    end
                 end
             end
             for zone in scheduledRefresh do
@@ -450,6 +518,7 @@ function Park.start(
     return {
         busy = function(player: Player) return activities[player] ~= nil end,
         onAction = onAction,
+        sendSquad = sendSquad,
         restore = function(player: Player)
             for _, pack in wild do
                 for _, encounter in pack do
@@ -463,6 +532,7 @@ function Park.start(
             if activities[player] then finish(player, "Your activity session ended.") end
             castAt[player] = nil
             searchStarted[player] = nil
+            jobs[player] = nil
         end,
     }
 end

@@ -5,6 +5,11 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local CatModel = require(ReplicatedStorage.Shared.CatModel)
+local Feedback = require(script.Parent.GameFeedback)
+local Icons = require(script.Parent.Icons)
+local TweenService = game:GetService("TweenService")
+local rates: {[string]:number} = {}
+local nextCoin=0
 
 local localPlayer = Players.LocalPlayer
 local folder = Instance.new("Folder")
@@ -18,6 +23,58 @@ type Visual = {
 }
 type PlayerVisuals = { cats: { [string]: Visual }, squadCount: number, connections: { RBXScriptConnection } }
 local players: { [Player]: PlayerVisuals } = {}
+
+-- A loose coin rolls ahead of a working cat, which pounces and paws it back.
+-- Keep the prop separate so changing a team's pivot never moves it twice.
+local finds: {[Model]:Part}={}
+local function rollCoin(model: Model, pose: CFrame, phase: number)
+    local coin=finds[model]
+    if not coin then
+        coin=Instance.new("Part")
+        coin.Name,coin.Shape,coin.Size="Found coin",Enum.PartType.Cylinder,Vector3.new(.14,.72,.72)
+        coin.Anchored,coin.CanCollide,coin.CanTouch,coin.CanQuery,coin.CastShadow=true,false,false,false,false
+        coin.Material,coin.Color=Enum.Material.Metal,Color3.fromHex("FFCA31")
+        finds[model]=coin
+        model.Destroying:Once(function() coin:Destroy() finds[model]=nil end)
+    end
+    local t=math.clamp(phase/2,0,1)
+    coin.CFrame=pose*CFrame.new(.35*math.sin(t*math.pi*2),.38,-1.9+.9*t)
+        *CFrame.Angles(0,t*math.pi*4,.18*math.sin(t*math.pi*4))
+    coin.Parent=workspace
+end
+
+local function showWork(model: Model, rate: number)
+    local part=model:FindFirstChildWhichIsA("BasePart",true)
+    if not part then return end
+    local pop=Instance.new("BillboardGui")
+    pop.Name,pop.Size,pop.MaxDistance="Crew earnings",UDim2.fromOffset(128,32),45
+    pop.StudsOffsetWorldSpace=Vector3.yAxis*2
+    pop.Parent=part
+    local gui=localPlayer.PlayerGui:FindFirstChild("Sanctuary")
+    local camera=workspace.CurrentCamera
+    if gui and gui:FindFirstChild("Resources") and gui.Resources.Visible and camera then
+        local from,visible=camera:WorldToScreenPoint(part.Position+Vector3.yAxis*2)
+        if visible then
+            local wallet=gui.Resources.Coin.Icon
+            local dest=wallet.AbsolutePosition+wallet.AbsoluteSize/2
+            local coin=Icons.new(gui,"Coin")
+            coin.AnchorPoint,coin.Size=Vector2.new(.5,.5),UDim2.fromOffset(32,32)
+            coin.Position=UDim2.fromOffset(from.X,from.Y)
+            TweenService:Create(coin,TweenInfo.new(.7,Enum.EasingStyle.Quad,Enum.EasingDirection.In),{
+                Position=UDim2.fromOffset(dest.X,dest.Y),Size=UDim2.fromOffset(18,18),Rotation=320,
+            }):Play()
+            game:GetService("Debris"):AddItem(coin,.72)
+        end
+    end
+    local label=Instance.new("TextLabel")
+    label.BackgroundTransparency,label.Font,label.TextSize=1,Enum.Font.FredokaOne,15
+    label.TextColor3,label.Text=Color3.fromHex("FFDF59"),string.format("+%.1f/min",rate)
+    label.Size=UDim2.fromScale(1,1)
+    label.Parent=pop
+    Instance.new("UIStroke",label).Thickness=2
+    TweenService:Create(pop,TweenInfo.new(1.2),{StudsOffsetWorldSpace=Vector3.yAxis*4}):Play()
+    game:GetService("Debris"):AddItem(pop,1.25)
+end
 
 local function update(player: Player, visuals: PlayerVisuals)
     local encoded = player:GetAttribute("CatVisuals")
@@ -71,6 +128,7 @@ Players.PlayerRemoving:Connect(function(player)
             connection:Disconnect()
         end
         for _, visual in visuals.cats do
+            local prop=visual.model and finds[visual.model]
             if visual.model then visual.model:Destroy() end
         end
         players[player] = nil
@@ -128,6 +186,7 @@ RunService.RenderStepped:Connect(function(frameTime)
             and (chest.Position - localCharacter:GetPivot().Position).Magnitude <= 55
     end
     local now = workspace:GetServerTimeNow()
+    local reduced=Feedback.reducedMotion()
     for player, visuals in players do
         local origin = player:GetAttribute("SanctuaryOrigin")
         local crewOrigin = player:GetAttribute("SanctuaryCrewOrigin")
@@ -137,11 +196,13 @@ RunService.RenderStepped:Connect(function(frameTime)
         local alive = root and root:IsA("BasePart") and humanoid and humanoid.Health > 0
         local leader = if alive and root and root:IsA("BasePart") and (root.Position - viewing).Magnitude < RENDER_DISTANCE then root else nil
         local moving = leader ~= nil and leader.AssemblyLinearVelocity.Magnitude > 1
+        local dig=player:GetAttribute("DigTarget")
         local crewBase = if typeof(origin) == "Vector3" and (origin - viewing).Magnitude < RENDER_DISTANCE
             then (if typeof(crewOrigin) == "Vector3" then crewOrigin else origin + Vector3.new(0,.58,7.5)) else nil
         for _, visual in visuals.cats do
             local goal: CFrame? = nil
             local walking = false
+            local working=false
             if visual.squad and leader then
                 walking = moving
                 local timeOffset = now * 8 + visual.slot
@@ -151,10 +212,16 @@ RunService.RenderStepped:Connect(function(frameTime)
                 local count = if back then visuals.squadCount-width else width
                 local stride = ((visual.slot-1)%width - (count-1)/2) * 3.25
                 local point = leader.CFrame:PointToWorldSpace(Vector3.new(stride, 0, if back then 7 else 3.75))
+                if typeof(dig)=="Vector3" then
+                    local angle=visual.slot*2*math.pi/visuals.squadCount
+                    point=dig+Vector3.new(math.cos(angle)*2.6,4,math.sin(angle)*2.6)
+                    walking,working=true,true
+                end
                 local ground = workspace:Raycast(point, Vector3.new(0, -12, 0))
                 local baseY = if ground then ground.Position.Y else point.Y - 3
                 local position = Vector3.new(point.X, baseY + bob, point.Z)
-                goal = CFrame.lookAlong(position, leader.CFrame.LookVector)
+                goal = if working then CFrame.lookAt(position,Vector3.new(dig.X,baseY,dig.Z))
+                    else CFrame.lookAlong(position, leader.CFrame.LookVector)
             elseif not visual.squad and crewBase then
                 walking = true
                 local angle = now * 0.58 + visual.slot
@@ -163,8 +230,24 @@ RunService.RenderStepped:Connect(function(frameTime)
                 local x, z = math.cos(angle), math.sin(angle)
                 local point = crewBase + Vector3.new((column - 3) * 3.4 + x, 0, 3.5 - row * 3.5 + z * 1.45)
                 goal = CFrame.lookAlong(point, Vector3.new(-z, 0, x))
+                local phase=(now+visual.slot*1.75)%7
+                working=phase<2 and not reduced and (point-viewing).Magnitude<40
+                if working and visual.model and player==localPlayer then
+                    rollCoin(visual.model,goal,phase)
+                    local leap=math.clamp((phase-.8)/.55,0,1)
+                    goal*=CFrame.new(0,2.2*leap*(1-leap),-.45*math.sin(leap*math.pi))
+                    if phase>1.65 and now>=nextCoin and rates[visual.cat.id] then
+                        nextCoin=now+1.5
+                        showWork(visual.model,rates[visual.cat.id])
+                    end
+                end
             end
+            if prop and prop.Parent and (not working or visual.squad) then prop.Parent=nil end
             if goal then
+                if working and not reduced then
+                    local scratch=math.sin(now*16+visual.slot)
+                    goal*=CFrame.new(0,.08*(1+scratch),0)*CFrame.Angles(-.19+.12*scratch,0,0)
+                end
                 local pivot = goal
                 local model = visual.model
                 if not model then
@@ -203,12 +286,16 @@ RunService.RenderStepped:Connect(function(frameTime)
                     created.Parent = folder
                 else
                     local current = model:GetPivot()
-                    pivot = if (current.Position - goal.Position).Magnitude > 30 then goal else current:Lerp(goal, 1 - math.exp(-10 * dt))
+                    local distance=(current.Position-goal.Position).Magnitude
+                    local alpha=1-math.exp(-10*dt)
+                    if visual.squad and distance>2 then alpha=math.min(alpha,32*dt/distance) end
+                    pivot = if distance > 36 then goal else current:Lerp(goal,alpha)
                     model:PivotTo(pivot)
                 end
                 local pose = visual.pose
                 if pose then
-                    local stride = if walking then math.sin(now * 9 + visual.slot) * .27 else 0
+                    local stride = if working and not reduced then math.sin(now*16+visual.slot)*.52
+                        elseif walking then math.sin(now * 9 + visual.slot) * .27 else 0
                     local forward, backward = CFrame.Angles(stride,0,0), CFrame.Angles(-stride,0,0)
                     for _, limb in pose do
                         local offset = if limb.kind == "tail" then CFrame.Angles(0, math.sin(now * 3 + visual.slot) * limb.swing * .18, 0)
@@ -229,4 +316,11 @@ RunService.RenderStepped:Connect(function(frameTime)
     end
 end)
 
-return true
+return {
+    setRates=function(cats, multiplier: number)
+        table.clear(rates)
+        for _,cat in cats do
+            if cat.team=="Crew" then rates[cat.uid]=cat.baseRate*multiplier end
+        end
+    end,
+}

@@ -456,38 +456,82 @@ function Sanctuary.pruneMissingTeamCats(data: PlayerData)
     end
 end
 
-function Sanctuary.advanceIncome(data: PlayerData, elapsedSeconds: number, weatherMoodPct: number?, offline: boolean?)
-    if #data.sanctuaryCrew == 0 then
-        return
-    end
-    local fed = math.min(elapsedSeconds, data.sanctuary.foodSeconds)
-    data.sanctuary.foodSeconds -= fed
+-- Coins/minute at full food, before bonuses shared by the whole Crew.
+function Sanctuary.catRate(cat: Cat): number
+    local personal = if cat.trait then traitPersonalPct[cat.trait] or 100 else 100
+    local mutation = if cat.mutation then MUTATIONS[cat.mutation] or 100 else 100
+    return (breedIncome[cat.breedId] or 10) * weightTier(cat.weight).income * personal * mutation / 1000000
+end
 
-    local rate = 0
-    local lazyCount = 0
+local function crewMultiplier(data: PlayerData, lazy: number, weather: number): number
+    local mood = weather + math.min(LAZY_MOOD_CAP, lazy * LAZY_MOOD_PER_CAT)
+    for index, item in FURNITURE do
+        if data.sanctuary.furniture[tostring(index)] then mood += item.mood end
+    end
+    local multiplier = Sanctuary.tier(data).buff * (100 + mood) / 10000
+    if Sanctuary.hasPass(data,"VIP") then multiplier *= 1.25 end
+    if Sanctuary.hasPass(data,"DoubleCoins") then multiplier *= 2 end
+    return multiplier
+end
+
+function Sanctuary.crewRate(data: PlayerData, weather: number): (number, number)
+    local base, lazy = 0, 0
     for _, uid in data.sanctuaryCrew do
         local cat = data.cats[uid]
         if cat then
-            local personalPct = if cat.trait then (traitPersonalPct[cat.trait] or 100) else 100
-            if cat.trait == "Lazy" then
-                lazyCount += 1
-            end
-            local mutationPct = if cat.mutation then MUTATIONS[cat.mutation] or 100 else 100
-            rate += (breedIncome[cat.breedId] or 10) * weightTier(cat.weight).income * personalPct * mutationPct / 10000
+            base += Sanctuary.catRate(cat)
+            if cat.trait == "Lazy" then lazy += 1 end
         end
     end
+    local multiplier = crewMultiplier(data, lazy, weather)
+    return base * multiplier, multiplier
+end
 
-    local lazyMoodPct = math.min(LAZY_MOOD_CAP, lazyCount * LAZY_MOOD_PER_CAT)
-    local furnishings = 0
-    for index, item in FURNITURE do
-        if data.sanctuary.furniture[tostring(index)] then furnishings += item.mood end
+-- For each possible Lazy count the highest individual rates win within each group.
+-- Never pull a companion out of the player's Squad.
+function Sanctuary.equipBest(data: PlayerData, weather: number): (string, boolean)
+    local ordinary: {string}, lazy: {string} = {}, {}
+    local rates: {[string]: number} = {}
+    for uid, cat in data.cats do
+        if not table.find(data.activeSquad, uid) then
+            rates[uid] = Sanctuary.catRate(cat)
+            table.insert(if cat.trait == "Lazy" then lazy else ordinary, uid)
+        end
     end
-    local sanctuaryBuff = Sanctuary.tier(data).buff * (100 + lazyMoodPct + furnishings + (weatherMoodPct or 0)) / 100
+    local function better(a: string, b: string): boolean
+        if rates[a] ~= rates[b] then return rates[a] > rates[b] end
+        return a < b
+    end
+    table.sort(ordinary, better)
+    table.sort(lazy, better)
+    local slots = math.min(Sanctuary.tier(data).crew, #ordinary + #lazy)
+    if slots == 0 then return "No cats outside Squad.", false end
+    local best = Sanctuary.crewRate(data, weather)
+    local selected: {string}? = nil
+    for count = math.max(0, slots - #ordinary), math.min(#lazy, slots) do
+        local team: {string} = {}
+        local base = 0
+        for i = 1, slots do
+            local uid = if i <= count then lazy[i] else ordinary[i-count]
+            table.insert(team,uid)
+            base += rates[uid]
+        end
+        local rate = base * crewMultiplier(data,count,weather)
+        if rate > best + 1e-7 then
+            best, selected = rate, team
+        end
+    end
+    if not selected then return "Best Crew already equipped. Squad unchanged.", false end
+    data.sanctuaryCrew = selected
+    return "Best Crew equipped! Squad unchanged.", true
+end
 
-    -- Weight and tier are integer percentages, with hungry income divided by two.
-    local earned = rate * sanctuaryBuff * (elapsedSeconds + fed) * (if offline then 0.3 else 1) / COIN_UNITS
-    if Sanctuary.hasPass(data,"VIP") then earned *= 1.25 end
-    if Sanctuary.hasPass(data,"DoubleCoins") then earned *= 2 end
+function Sanctuary.advanceIncome(data: PlayerData, elapsedSeconds: number, weatherMoodPct: number?, offline: boolean?)
+    if #data.sanctuaryCrew == 0 then return end
+    local fed = math.min(elapsedSeconds, data.sanctuary.foodSeconds)
+    data.sanctuary.foodSeconds -= fed
+    local rate = Sanctuary.crewRate(data, weatherMoodPct or 0)
+    local earned = rate * (elapsedSeconds + fed) / 120 * (if offline then 0.3 else 1)
     local whole = math.floor(earned)
     local units = data.meta.coinRemainderUnits + (earned - whole) * COIN_UNITS
     -- Snap numerical noise near exact coin-unit boundaries without discarding true fractional units.
@@ -882,6 +926,30 @@ function Sanctuary.scavenge(data: PlayerData, zone: number, chest: boolean, bag:
     data.inventory.scrap += amount
     if bonus then data.inventory.bait[bonus] += 1 end
     return amount,bonus,delay
+end
+
+local squadCoins = {5, 16, 65, 280, 1150}
+
+function Sanctuary.searchDuration(data: PlayerData): number?
+    local power = 0
+    for _,uid in data.activeSquad do
+        local cat = data.cats[uid]
+        if not cat then return nil end
+        power += 1 + (Sanctuary.breedRarity(cat.breedId)-1)*.5
+    end
+    return if power > 0 then math.max(1.8, 3.2 - (power-1)*.2) else nil
+end
+
+function Sanctuary.squadSearch(data: PlayerData, zone: number, chest: boolean, bag: boolean,
+    nextInteger: (number,number) -> number)
+    local amount, bonus, delay = Sanctuary.scavenge(data,zone,chest,bag,nextInteger)
+    if nextInteger(1,100) <= 20 then
+        data.inventory.scrap += 1
+        amount += 1
+    end
+    local coins = squadCoins[zone]
+    data.currencies.pawCoins += coins
+    return amount, bonus, delay, coins
 end
 
 function Sanctuary.searchCardboard(data: PlayerData): string

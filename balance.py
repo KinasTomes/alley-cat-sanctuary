@@ -49,6 +49,28 @@ gate = number(zones[1][2])
 second = rates[0]*number(tiers[1][4])*number(tiers[1][6])/number(tiers[0][4])/number(tiers[0][6])
 out += ["", f"Z1 → Z2 cần {upgrade+gate:g} xu và {number(tiers[1][2].split('+')[1]):g} Scrap. Nếu dùng tốc độ trung bình cố định và bổ sung đủ Common ngay khi nâng nhà, phần tích xu mất {upgrade/rates[0]:.2f} + {gate/second:.2f} = {upgrade/rates[0]+gate/second:.2f} phút. Chưa tính thời gian bắt mèo, kiếm Scrap hoặc chi tiêu khác. Đây không phải kỳ vọng thời gian mở vùng.", "",
         "Mô hình trên chưa trừ quà các mốc khởi đầu: tổng 850 xu + 30 Scrap. Cushion tốn 50 xu + 15 Scrap. Thực tế người chơi nhận quà theo từng bước, nên cần tính cả thứ tự nhận, cooldown và giá mồi trước khi suy ra thời gian mở khu.", "",
+        """## Scrap
+
+Một vòng tính mỗi điểm một lần, chưa tính điểm hồi lại trong lúc di chuyển.
+
+| Khu | Điểm | Scrap mỗi điểm | Trung bình mỗi vòng | Mồi thưởng (5%) |
+|---|---:|---|---:|---|
+| The Alley | 8 | 7 thùng × 2 và 1 túi × 1 | 15 | Dried Sardine |
+| City Park | 6 | 1–2 | 9 | Dried Sardine |
+| Old Town | 8 | 7 điểm × 2–3 và rương × 3 | 20,5 | Fresh Mackerel |
+| Fisherman's Pier | 7 | 2–4 | 21 | Smoked Salmon |
+| Mansion Rooftops | 6 | 3–5 | 24 | Bluefin Tuna |
+
+Sau mốc 4 mèo, mua đệm và nhận quà, người chơi còn 10 Scrap. Một vòng The Alley đủ bù 15 Scrap để lên Lv.2. Với giá 90/140/250 Scrap cho Lv.3/4/5, nếu đã mở lần lượt 2/3/4 khu và bắt đầu từ 0, cần tương đương 3,75 / 3,15 / 3,82 vòng qua các khu đã mở. Đây là tỷ lệ theo sản lượng trung bình, chưa tính thời gian đi bộ, tiền xu, mua nội thất hay nguồn Scrap khác.""", "",
+        "### Send Squad", "",
+        "Mỗi lần thành công cho lượng Scrap và cơ hội mồi như lục tay, cộng thêm 20% cơ hội nhận 1 Scrap. Xu tính theo khu. Bảng giả định mỗi điểm được lục một lần, chưa cộng xu thụ động của Crew hoặc phần thưởng thuần hóa.", "",
+        "| Khu | Xu/lượt | Xu/vòng | Scrap trung bình/vòng |", "|---|---:|---:|---:|"]
+for name, count, coins, scrap in [
+    ("The Alley", 8, 5, 15), ("City Park", 6, 16, 9), ("Old Town", 8, 65, 20.5),
+    ("Fisherman's Pier", 7, 280, 21), ("Mansion Rooftops", 6, 1150, 24),
+]:
+    out.append(f"| {name} | {coins} | {coins*count} | {scrap + 0.2*count:.1f} |")
+out += ["", "Mèo Common đi một mình mất 3,2 giây. Tăng số lượng và độ hiếm giúp rút xuống tối thiểu 1,8 giây. Từ City Park, mỗi lượt có 8% cơ hội phát hiện mèo hoang nếu khu còn chỗ cho lượt đặc biệt. Mỗi khu có tối đa một lượt như vậy cùng lúc, các điểm xuất hiện thường vẫn giữ nguyên.", "",
         "## Xác suất không có Mutation", "",
         "| Thời tiết | Ngày | Đêm | Blood Moon |", "|---|---:|---:|---:|"]
 rain,snow,gold,ghost = rows("progression","### C. Đột biến")[1:]

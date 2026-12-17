@@ -7,6 +7,34 @@ local Icons = require(script.Parent.Icons)
 local Scavenging = {}
 local unlocked = 1
 local markers: {[ProximityPrompt]: BillboardGui} = {}
+local squadCount=0
+local target: ProximityPrompt?=nil
+local gui=player:WaitForChild("PlayerGui"):WaitForChild("Sanctuary")
+local order=Instance.new("Highlight")
+order.Name,order.FillTransparency,order.OutlineColor="Squad target",.78,Color3.fromHex("8CFFB6")
+order.FillColor,order.Enabled,order.Parent=Color3.fromHex("39D890"),false,workspace
+local visuals: {[Instance]:Instance}={}
+local send=Instance.new("TextButton")
+send.Name,send.Size,send.Font,send.TextSize="Send Squad",UDim2.fromOffset(176,46),Enum.Font.FredokaOne,17
+send.AnchorPoint,send.Position,send.Visible=Vector2.new(.5,1),UDim2.new(.5,0,1,-12),false
+send.TextColor3,send.BackgroundColor3=Color3.new(1,1,1),Color3.fromHex("298553")
+Instance.new("UICorner",send).CornerRadius=UDim.new(0,12)
+Instance.new("UIStroke",send).Thickness=2
+send.Parent=gui:WaitForChild("Navigation")
+local paw=Icons.new(send,"Cats")
+local padding=Instance.new("UIPadding",send)
+padding.PaddingLeft=UDim.new(0,25)
+paw.Position=UDim2.fromOffset(-42,-2)
+require(script.Parent.Interface).gradient(send,"FFFFFF","A0D7BC",90)
+send.Activated:Connect(function()
+    if target and not player:GetAttribute("DigTarget") then
+        game.ReplicatedStorage.SanctuaryRemote:FireServer("SendSquad",target)
+    end
+end)
+
+function Scavenging.setSquad(count: number)
+    squadCount=count
+end
 
 local function watch(obj: Instance)
     if not obj:IsA("ProximityPrompt") or markers[obj] then return end
@@ -34,6 +62,7 @@ local function watch(obj: Instance)
                 and (m:GetPivot().Position-part.Position).Magnitude<4 then visual=m break end
         end
     end
+    visuals[obj]=visual or part
     local shaking,held = false,false
     obj.PromptButtonHoldBegan:Connect(function()
         if shaking or Feedback.reducedMotion() or not visual or not visual:IsA("Model") then return end
@@ -55,6 +84,7 @@ Collection:GetInstanceRemovedSignal("ScrapSearch"):Connect(function(obj)
     if obj:IsA("ProximityPrompt") and markers[obj] then
         markers[obj]:Destroy()
         markers[obj]=nil
+        visuals[obj]=nil
     end
 end)
 for _,obj in Collection:GetTagged("ScrapSearch") do watch(obj) end
@@ -62,15 +92,35 @@ for _,obj in Collection:GetTagged("ScrapSearch") do watch(obj) end
 task.spawn(function()
     while true do
         local now=workspace:GetServerTimeNow()
+        local origin=player.Character and player.Character:GetPivot().Position
+        local digging=player:GetAttribute("DigTarget")
+        local closest=26
+        target=nil
         for prompt,marker in markers do
             local allowed=unlocked>=prompt:GetAttribute("SearchZone")
             local left=math.ceil((player:GetAttribute(prompt:GetAttribute("RestockKey")) or 0)-now)
-            prompt.Enabled=allowed and left<=0
+            local part=prompt.Parent
+            local busy=part and part:IsA("BasePart") and digging==part.Position
+            prompt.Enabled=allowed and left<=0 and not busy
+            if squadCount>0 and origin and allowed and left<=0 and part and part:IsA("BasePart") then
+                local delta=part.Position-origin
+                if busy or (not digging and delta.Magnitude<closest and math.abs(delta.Y)<=8) then
+                    closest,target=delta.Magnitude,prompt
+                end
+            end
             marker.Enabled=allowed
             local text=marker.TextLabel
             text.Text=if left>0 then "Empty · "..left.."s" else "✦ Scrap"
             text.TextColor3=if left>0 then Color3.fromRGB(205,209,218) else Color3.fromRGB(255,224,119)
         end
+        local mobile=gui.Navigation:FindFirstChild("Mobile HUD")
+        order.Adornee=if target then visuals[target] else nil
+        order.Enabled=target~=nil and gui.Navigation.Visible
+            and not (mobile and mobile.Visible and mobile.Action.Visible)
+            and not gui["Sanctuary Panel"]["Park Activity"].Visible and not player:GetAttribute("InPawCup")
+        send.Visible=order.Enabled
+        send.Text=if digging then string.format("Digging  %.1fs",math.max(0,(player:GetAttribute("DigUntil") or now)-now))
+            else "Send Squad  ›"
         task.wait(.25)
     end
 end)

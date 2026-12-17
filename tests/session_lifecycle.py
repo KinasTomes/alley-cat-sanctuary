@@ -49,7 +49,7 @@ local function settle() settled += 1 end
 local function warn() end
 local now = 0
 local function time() return now end
-local activities, castAt, scrapsAt, searchStarted = {}, {}, {}, {}
+local activities, castAt, jobs, searchStarted = {}, {}, {}, {}
 local events, announcements = {}, 0
 local remote = {FireClient=function(_,_,kind,message) table.insert(events,{kind=kind,message=message}) end}
 local function publish() end
@@ -90,7 +90,7 @@ end
 
     def test_scavenging_is_personal_and_requires_an_unlocked_valid_hold(self):
         park = (ROOT / "src/server/Park.luau").read_text(encoding="utf-8")
-        search = between(park, "    for prompt, zone in Scavenging.install(city.root, city.scraps, city.chest) do",
+        search = between(park, "    for prompt, zone in sites do",
                          "\n    end\n\n    local function connectFishing")
         self.run_luau('''
 local function user()
@@ -126,6 +126,47 @@ assert(a.data.inventory.scrap==4)
 now=a.first
 first(a,1)
 assert(a.data.inventory.scrap==6 and b.data.inventory.scrap==2)
+''')
+
+    def test_squad_checks_target_and_session_before_awarding_once(self):
+        park = (ROOT / "src/server/Park.luau").read_text(encoding="utf-8")
+        search = between(park, "    local function canSearch(", "    for prompt, zone in sites do")
+        self.run_luau('''
+local Update={draining=function() return false end}
+local function tell() end
+local city={}
+local delta={Magnitude=12,Y=1}
+local root={IsA=function() return true end,Position=setmetatable({},{__sub=function() return delta end})}
+local humanoid={Health=100}
+player.Character={FindFirstChild=function() return root end,FindFirstChildOfClass=function() return humanoid end}
+function player:SetAttribute(k,v) self[k]=v end
+local prompt={Enabled=true,Parent={Position={},IsA=function() return true end},IsA=function() return true end,
+    GetAttribute=function(_,key) if key=="RestockKey" then return "crate" end end}
+local sites={[prompt]=1}
+local function typeof(x) return if x==prompt then "Instance" else type(x) end
+local function canSearch(''' + search + '''
+local function send() sendSquad(player,data,prompt) end
+send()
+assert(#scheduled==0)
+data.cats.helper={breedId="Tabby"}
+data.activeSquad={"helper"}
+sites[prompt]=5 send() sites[prompt]=1
+delta.Magnitude=40 send() delta.Magnitude=12
+assert(#scheduled==0)
+send() send()
+assert(#scheduled==1)
+session.trading=true table.remove(scheduled,1)() session.trading=false
+send() data.activeSquad={} table.remove(scheduled,1)() data.activeSquad={"helper"}
+send() humanoid.Health=0 table.remove(scheduled,1)() humanoid.Health=100
+send() delta.Magnitude=40 table.remove(scheduled,1)() delta.Magnitude=12
+assert(data.inventory.scrap==0 and data.currencies.pawCoins==0 and not player.crate)
+send() table.remove(scheduled,1)()
+assert(data.currencies.pawCoins==5 and data.inventory.scrap==3 and player.crate and not player.DigTarget)
+send()
+assert(#scheduled==0)
+now=player.crate
+send() remove(player) table.remove(scheduled,1)()
+assert(data.currencies.pawCoins==5)
 ''')
 
     def test_respawn_survives_lock_but_rejects_stale_or_ended_session(self):

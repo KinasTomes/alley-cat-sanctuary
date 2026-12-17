@@ -6,7 +6,7 @@ local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local remote = ReplicatedStorage:WaitForChild("SanctuaryRemote") :: RemoteEvent
-require(script.Parent.CatVisuals)
+local CatVisuals = require(script.Parent.CatVisuals)
 local gui = Players.LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("Sanctuary") :: typeof(game:GetService("StarterGui").Sanctuary)
 local panel = gui["Sanctuary Panel"]
 local card = panel.HudCard
@@ -107,7 +107,7 @@ end
 
 local function showFeedback(message: string)
     feedback.Text = message
-    feedback.Visible = true
+    feedback.Visible = not ui.windows.Cats.Visible and not panel["Park Activity"].Visible
     rosterFeedback.Text = message
     rosterFeedback.Visible = true
     feedbackUntil = os.clock() + 4
@@ -156,7 +156,7 @@ chooseBait.Activated:Connect(function()
     end
 end)
 
-type CatView = { mutation: string?, uid: string, name: string, weight: number, trait: string?, team: string, locked: boolean }
+type CatView = { baseRate: number, mutation: string?, uid: string, name: string, weight: number, trait: string?, team: string, locked: boolean }
 type RosterView = {
     cats: { CatView },
     index: { string }, variants: { string }, colossal: { string },
@@ -169,6 +169,7 @@ type RosterView = {
     message: string?,
 }
 type Status = {
+    crewRate: number, crewMultiplier: number,
     coins: number, catnip: number?, sardines: number, mackerel: number, salmon: number, tuna: number?, koi: number?,
     vip: boolean?, foodSeconds: number, scrap: number, tier: number, park: boolean, oldTown: boolean, pier: boolean?, rooftops: boolean?,
     selectedBait: string, bowls: { Bowl }, offlineCoins: number, offlineSeconds: number,
@@ -176,6 +177,7 @@ type Status = {
 }
 
 local currentRoster: RosterView? = nil
+local multiplier = 1
 local teamFilter, searchText, page = "All", "", 1
 local tools = Instance.new("Frame")
 tools.Name, tools.BackgroundTransparency = "Roster Tools", 1
@@ -210,9 +212,14 @@ local function showRoster(data: RosterView)
     toggle.Visible = true
     counts.Text = string.format("Crew %d/%d   Squad %d/%d   Owned %d/%d",
         data.crewCount, data.crewLimit, data.squadCount, data.squadLimit, #data.cats, data.catLimit)
+        ..(if data.squadCount==0 then "    •    Add a Squad cat to search for loot" else "    •    Send Squad near Scrap")
+    counts.TextScaled=true
     currentRoster = data
+    CatVisuals.setRates(data.cats,multiplier)
+    Scavenging.setSquad(data.squadCount)
     if data.message then
         showFeedback(data.message)
+        data.message=nil
     end
     confirmUid = nil
     confirmButton = nil
@@ -260,6 +267,10 @@ local function showRoster(data: RosterView)
         preview.Size,preview.Position = UDim2.fromOffset(78,78),UDim2.fromOffset(4,10)
         local traitTag = if cat.trait then "  •  " .. cat.trait else ""
         summary.Text = string.format("%s  •  %.1f kg%s  •  %s", (cat.mutation and cat.mutation .. " " or "") .. cat.name, cat.weight, traitTag, cat.team)
+        summary.Text ..= if cat.team=="Crew" then string.format("\n+%.1f coins/min",cat.baseRate*multiplier)
+            else string.format("\n%s  •  Base %.1f/min in Crew",if cat.team=="Squad" then "Searches for loot" else "Resting",cat.baseRate)
+        summary.TextScaled=true
+        Instance.new("UITextSizeConstraint",summary).MaxTextSize=16
 
         local actions = {}
         for _, team in { "Crew", "Squad", "Reserve" } do
@@ -328,6 +339,9 @@ local searchToggle=Interface.button(ui.windows.Cats,"Find",function()
     gui:SetAttribute("RosterSearchOpen",searchOpen)
 end)
 searchToggle.Name,searchToggle.Size,searchToggle.Position="Find cats",UDim2.fromOffset(58,36),UDim2.new(1,-112,0,4)
+local best=Interface.button(ui.windows.Cats,"Equip Best",function() remote:FireServer("EquipBest") end)
+best.Name,best.Size,best.Position="Equip Best",UDim2.fromOffset(116,36),UDim2.new(1,-236,0,4)
+best.BackgroundColor3,best.TextSize=Color3.fromHex("208C57"),16
 local function fitRoster()
     local compact=gui.AbsoluteSize.X<1000 or gui.AbsoluteSize.Y<540
     searchToggle.Visible=compact
@@ -336,7 +350,8 @@ local function fitRoster()
     search.Size=UDim2.new(1,0,0,if compact then 36 else 44)
     filters.Position=UDim2.fromOffset(0,if compact then (if searchOpen then 42 else 0) else 52)
     filters.Size=UDim2.new(1,0,0,if compact then 32 else 44)
-    counts.TextSize=if compact then 13 else 17
+    local limit=counts:FindFirstChildWhichIsA("UITextSizeConstraint") or Instance.new("UITextSizeConstraint",counts)
+    limit.MaxTextSize=if compact then 13 else 17
     ui.roster.UIListLayout.Padding=UDim.new(0,if compact then 5 else 10)
 end
 gui:GetAttributeChangedSignal("RosterSearchOpen"):Connect(fitRoster)
@@ -408,8 +423,9 @@ end)
 
 local function openChallenge()
     ui.close()
-    card.Visible = false
+    feedback.Visible = false
     challenge.Visible = true
+    ui.resize(true)
     ContextActionService:BindActionAtPriority(ACTION_NAME, function(_, state)
         if state == Enum.UserInputState.Begin then
             press()
@@ -448,7 +464,11 @@ remote.OnClientEvent:Connect(function(kind, payload)
         end
         title.Text = string.format("%sSanctuary  ·  Lv.%d", if data.vip then "VIP  ★  " else "", data.tier)
         title.TextColor3 = if data.vip then Color3.fromHex("FFDF54") else Color3.new(1,1,1)
-        updateResources(data.coins,data.scrap,data.catnip or 0)
+        updateResources(data.coins,data.scrap,data.catnip or 0,data.crewRate)
+        if multiplier~=data.crewMultiplier then
+            multiplier=data.crewMultiplier
+            if currentRoster then showRoster(currentRoster) end
+        end
         baitLabel.Text = string.format("Sardine  %d   /   Mackerel  %d", data.sardines, data.mackerel)
         selectedBait = data.selectedBait
         oldTown = data.oldTown
@@ -526,7 +546,7 @@ remote.OnClientEvent:Connect(function(kind, payload)
         zoneCenter, marker, bond = 0.5, 0.5, 0
         challengeTitle.Text = if inCup then "Weekly Paw Cup" else "Tame " .. data.breed
         hint.Text = "Hold to raise the green zone. Release to lower it. Keep the marker inside."
-        challengeButton.Text = "Hold to pet  ·  Space"
+        challengeButton.Text = if gui:GetAttribute("TouchHud") then "Hold to pet" else "Hold to pet  ·  Space"
         meter.Size = UDim2.fromOffset(58, 142)
         zone.Size = UDim2.fromScale(1, data.width)
         mark.Size = UDim2.new(1, 0, 0, 4)
@@ -543,7 +563,7 @@ remote.OnClientEvent:Connect(function(kind, payload)
         heldInput = nil
         ContextActionService:UnbindAction(ACTION_NAME)
         challenge.Visible = false
-        card.Visible = true
+        ui.resize(true)
         if kind=="ActivityEnd" then showFeedback(payload) end
     end
 end)
@@ -555,7 +575,7 @@ end
 
 while gui.Parent do
     renderLure()
-    if feedback.Visible and os.clock() >= feedbackUntil then
+    if (feedback.Visible or rosterFeedback.Visible) and os.clock() >= feedbackUntil then
         feedback.Visible = false
         rosterFeedback.Visible = false
     end

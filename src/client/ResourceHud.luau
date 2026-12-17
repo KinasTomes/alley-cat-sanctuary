@@ -54,6 +54,10 @@ function ResourceHud.mount(gui: ScreenGui)
         delta.TextColor3,delta.TextXAlignment,delta.Visible=Color3.fromRGB(144,255,135),Enum.TextXAlignment.Right,false
         rows[i] = {row=row,icon=icon,count=count,label=label,show=show,delta=delta,token=0}
     end
+    local income=Interface.label(hud,"",15)
+    income.Name,income.TextColor3,income.TextScaled="Crew income",Color3.fromHex("9CFF6D"),true
+    income.TextXAlignment=Enum.TextXAlignment.Left
+    Instance.new("UITextSizeConstraint",income).MaxTextSize=16
     local function resize()
         local compact = gui.AbsoluteSize.X<1000 or gui.AbsoluteSize.Y<540
         local height = if compact then 37 else 58
@@ -67,6 +71,9 @@ function ResourceHud.mount(gui: ScreenGui)
             hud.Position=UDim2.new(0,if gui.AbsoluteSize.X<600 then 86 else 110,1,-6)
             hud.Size=UDim2.fromOffset(96,height*3)
         end
+        income.Position=if mobile then UDim2.fromOffset(0,-21)
+            elseif compact then UDim2.fromOffset(0,height*3) else UDim2.fromOffset(6,-22)
+        income.Size=UDim2.new(1,0,0,20)
         for i,entry in rows do
             entry.label.Visible=not mobile
             entry.delta.Position = if compact then UDim2.fromOffset(-4,0) else UDim2.new(1,0,0,0)
@@ -85,14 +92,15 @@ function ResourceHud.mount(gui: ScreenGui)
                 entry.count.Size=UDim2.new(1,-32,1,0)
                 entry.count.Position=UDim2.fromOffset(32,0)
                 entry.count.UITextSizeConstraint.MaxTextSize=19
-                entry.delta.Position=UDim2.new(1,0,0,-18)
+                entry.delta.Position=UDim2.new(1,0,0,if i==1 then -48 else -18)
             end
         end
     end
     gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(resize)
     gui:GetAttributeChangedSignal("TouchHud"):Connect(resize)
     resize()
-    return function(coins: number, scrap: number, catnip: number)
+    return function(coins: number, scrap: number, catnip: number, rate: number)
+        income.Text="+"..(if rate>=1000 then ResourceHud.format(rate) else string.format("%.1f",rate)).."/min"
         local previous=values
         values = {coins,scrap,catnip}
         for i,entry in rows do

@@ -2,6 +2,10 @@
 
 Phase 1 chạy ở The Alley. Người chơi mới có 4 Dried Sardine. Đặt một mồi ở Lure Bowl, chờ 10 giây rồi bấm **Collect cat** gần bát. Mèo tự vào Crew nếu còn chỗ và bắt đầu kiếm Paw Coins. Khi hết mồi, giữ tương tác ở Cardboard Pile để lấy một mồi.
 
+Trong **Cats**, chọn **Equip Best** để tối đa hóa thu nhập Crew từ các mèo ở nhà và trong Reserve. Squad vẫn đi theo bạn. HUD hiện tổng xu/phút. Từng mèo Crew hiện thu nhập thực tế, còn các mèo khác hiện mức cơ bản nếu vào Crew.
+
+Đưa ít nhất một mèo vào **Squad**, đến gần điểm Scrap có viền xanh và bấm **Send Squad**. Đứng trong phạm vi 26 stud đến khi mèo đào xong. Mỗi người có lượt riêng, dùng chung thời gian hồi giữa lục tay và sai mèo. Squad kiếm xu theo nhiệm vụ và không cộng vào thu nhập thụ động. Từ City Park, Squad còn có thể tìm ra mèo hoang trong 60 giây. Bạn cần mồi để thuần hóa như thường.
+
 ## Phase 2 · City Park
 
 1. Giữ tương tác ở các thùng **Scrap Crate** ngoài phố. Nâng Sanctuary tại chỗ trú với **350 Paw Coins + 25 Scrap**. Lv.2 có hai bát dụ và bảy chỗ Crew.

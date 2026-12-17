@@ -392,10 +392,10 @@ function Interface.mount(gui: ScreenGui)
         card.ObjectiveLabel.TextSize = if compact then 13 else 14
         gui:SetAttribute("CompactMenuOpen", compact and active ~= nil)
         navigation.Size = UDim2.fromScale(1,1)
-        navigation.Visible = not (compact and active ~= nil)
+        navigation.Visible = not panel["Park Activity"].Visible and not (compact and active ~= nil)
         card.Visible = not mobile and navigation.Visible
         local resources = gui:FindFirstChild("Resources")
-        if resources and resources:IsA("GuiObject") then resources.Visible = not (compact and active ~= nil) end
+        if resources and resources:IsA("GuiObject") then resources.Visible = navigation.Visible end
         -- Keep the thumbstick and jump button clear on phones.
         local width = math.clamp((viewport.X-220)/5,52,96)
         -- Keep the left stack clear of the three resource rows on short desktops.
@@ -459,7 +459,7 @@ function Interface.mount(gui: ScreenGui)
                 window.Visible = name==active
             end
         end
-        feedback.Position = UDim2.new(.5,0,1,if compact then -70 else -18)
+        feedback.Position = UDim2.new(.5,0,1,-70)
         feedback.Size = UDim2.new(if mobile then .44 else .65,0,0,44)
         feedback.TextXAlignment = if mobile then Enum.TextXAlignment.Center else Enum.TextXAlignment.Left
         for _,n in careContent:GetChildren() do

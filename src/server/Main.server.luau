@@ -154,6 +154,8 @@ end
 local function status(player: Player, session: Session)
     syncLures(session)
     local data = session.profile.Data
+    local rate, multiplier = Sanctuary.crewRate(data,WorldClock.weatherMood(weather))
+    local fed = if data.sanctuary.foodSeconds>0 then 1 else .5
     local bowls = {}
     for slot = 1, Sanctuary.tier(data).bowls do
         local lure = data.sanctuary.lureBowls[tostring(slot)]
@@ -165,6 +167,8 @@ local function status(player: Player, session: Session)
             mood = item.mood, owned = data.sanctuary.furniture[tostring(id)] == true })
     end
     remote:FireClient(player, "Status", {
+        crewRate = rate * fed,
+        crewMultiplier = multiplier * fed,
         furniture = decor,
         upgrades = Sanctuary.trainingOffers(data),
         shopIds = commerce.ids,
@@ -225,6 +229,7 @@ local function snapshot(player: Player, session: Session, message: string?)
         local team = if table.find(data.sanctuaryCrew, uid) then "Crew"
             elseif table.find(data.activeSquad, uid) then "Squad" else "Reserve"
         table.insert(cats, {
+            baseRate = Sanctuary.catRate(cat),
             uid = uid,
             name = Sanctuary.breedName(cat.breedId),
             weight = cat.weight,
@@ -494,7 +499,13 @@ remote.OnServerEvent:Connect(function(player: Player, action: unknown, uid: unkn
     local data = session.profile.Data
     local message: string?
     local changed = false
-    if action == "ClaimUpdate" then
+    if action == "SendSquad" and park then
+        park.sendSquad(player, data, uid)
+        return
+    elseif action == "EquipBest" then
+        settle(session, now)
+        message, changed = Sanctuary.equipBest(data, WorldClock.weatherMood(weather))
+    elseif action == "ClaimUpdate" then
         if not Update.live() or uid~=Release.version then return end
         if Release.claim(data,Release.version) then
             session.profile:Save()

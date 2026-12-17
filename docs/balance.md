@@ -30,6 +30,20 @@ Một vòng tính mỗi điểm một lần, chưa tính điểm hồi lại tro
 
 Sau mốc 4 mèo, mua đệm và nhận quà, người chơi còn 10 Scrap. Một vòng The Alley đủ bù 15 Scrap để lên Lv.2. Với giá 90/140/250 Scrap cho Lv.3/4/5, nếu đã mở lần lượt 2/3/4 khu và bắt đầu từ 0, cần tương đương 3,75 / 3,15 / 3,82 vòng qua các khu đã mở. Đây là tỷ lệ theo sản lượng trung bình, chưa tính thời gian đi bộ, tiền xu, mua nội thất hay nguồn Scrap khác.
 
+### Send Squad
+
+Mỗi lần thành công cho lượng Scrap và cơ hội mồi như lục tay, cộng thêm 20% cơ hội nhận 1 Scrap. Xu tính theo khu. Bảng giả định mỗi điểm được lục một lần, chưa cộng xu thụ động của Crew hoặc phần thưởng thuần hóa.
+
+| Khu | Xu/lượt | Xu/vòng | Scrap trung bình/vòng |
+|---|---:|---:|---:|
+| The Alley | 5 | 40 | 16.6 |
+| City Park | 16 | 96 | 10.2 |
+| Old Town | 65 | 520 | 22.1 |
+| Fisherman's Pier | 280 | 1960 | 22.4 |
+| Mansion Rooftops | 1150 | 6900 | 25.2 |
+
+Mèo Common đi một mình mất 3,2 giây. Tăng số lượng và độ hiếm giúp rút xuống tối thiểu 1,8 giây. Từ City Park, mỗi lượt có 8% cơ hội phát hiện mèo hoang nếu khu còn chỗ cho lượt đặc biệt. Mỗi khu có tối đa một lượt như vậy cùng lúc, các điểm xuất hiện thường vẫn giữ nguyên.
+
 ## Xác suất không có Mutation
 
 | Thời tiết | Ngày | Đêm | Blood Moon |
