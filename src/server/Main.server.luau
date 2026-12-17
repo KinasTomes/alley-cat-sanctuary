@@ -7,6 +7,8 @@ local RunService = game:GetService("RunService")
 
 local ProfileStore = require(script.Parent.Parent.ProfileStore)
 local Sanctuary = require(script.Parent.Sanctuary)
+local Release = require(script.Parent.ReleasePlan)
+local Update = require(script.Parent.LiveUpdate)
 local Alley = require(script.Parent.Alley)
 local Park = require(script.Parent.Park)
 local Hall = require(script.Parent.CupHall)
@@ -58,6 +60,7 @@ type Session = {
     profile: typeof(assert(store:StartSessionAsync("", {}))),
     plot: Alley.Plot?,
     trading: boolean,
+    ready: boolean?,
     incomeAt: number,
     offlineCoins: number,
     offlineSeconds: number,
@@ -103,7 +106,7 @@ end
 
 local commerce = Commerce.start(function(player)
     local session = sessions[player]
-    if session and not session.trading and session.profile:IsActive() then return (session.profile :: any) :: SaveBarrier.Profile end
+    if session and not session.trading and not player:GetAttribute("UpdateMoving") and session.profile:IsActive() then return (session.profile :: any) :: SaveBarrier.Profile end
     return nil
 end, toast, useMock)
 local rankings = Rankings.start(useMock, storeName)
@@ -382,7 +385,7 @@ end
 
 local function writable(player: Player): Session?
     local session = active(player)
-    return if session and not session.trading then session else nil
+    return if session and not session.trading and not player:GetAttribute("UpdateMoving") then session else nil
 end
 
 for _, plot in Alley.allPlots() do
@@ -447,6 +450,15 @@ end,function(player)
     if session then showCats(player,session) end
 end,park)
 
+Update.start(function(player: Player)
+    local session=writable(player)
+    if not session or not session.ready or market.busy(player) or trade.inProgress(player)
+        or player:GetAttribute("InPawCup") or (park and park.busy(player)) then return nil end
+    return session.profile
+end,function(player: Player)
+    settle(sessions[player],os.time())
+end,trade.remove)
+
 remote.OnServerEvent:Connect(function(player: Player, action: unknown, uid: unknown, destination: unknown)
     if action=="CupHold" then
         weekly.action(player,nil,action,uid,destination)
@@ -470,6 +482,10 @@ remote.OnServerEvent:Connect(function(player: Player, action: unknown, uid: unkn
         return
     end
     session.lastRequest = receivedAt
+    if Update.draining() then
+        toast(player,"Update in progress. Please wait.")
+        return
+    end
     if weekly.action(player,session.profile.Data,action,uid,destination) then return end
     if trade.onAction(player, action, uid, destination) then return end
     if market.onAction(player, action, uid, destination) then return end
@@ -478,7 +494,14 @@ remote.OnServerEvent:Connect(function(player: Player, action: unknown, uid: unkn
     local data = session.profile.Data
     local message: string?
     local changed = false
-    if action == "Sync" then
+    if action == "ClaimUpdate" then
+        if not Update.live() or uid~=Release.version then return end
+        if Release.claim(data,Release.version) then
+            session.profile:Save()
+            message=string.format("Update gift · +%d Paw Coins · +%d Scrap",Release.coins,Release.scrap)
+        end
+        player:SetAttribute("UpdateClaimed",Release.version)
+    elseif action == "Sync" then
         settle(session, now)
     elseif action == "BuyTraining" and type(uid)=="string" then
         settle(session,now)
@@ -634,6 +657,9 @@ local function load(player: Player)
     weekly.join(player,profile.Data)
     player:SetAttribute("SanctuaryOrigin", if plot then plot.origin else nil)
     player:SetAttribute("SanctuaryCrewOrigin", if plot then plot.crewOrigin else nil)
+    if profile.Data.meta.updateRewards and profile.Data.meta.updateRewards[Release.version] then
+        player:SetAttribute("UpdateClaimed",Release.version)
+    end
     if park then park.restore(player) end
     rankings.queue(player, profile.Data)
     profile.OnAfterSave:Connect(function(saved)
@@ -716,7 +742,7 @@ local function load(player: Player)
     local function connect(prompt: ProximityPrompt, action: (Sanctuary.PlayerData) -> string)
         prompt.Enabled = true
         local connection = prompt.Triggered:Connect(function(requester)
-            if requester ~= player or writable(player) ~= session or not isNear(player, prompt) then
+            if requester ~= player or Update.draining() or writable(player) ~= session or not isNear(player, prompt) then
                 return
             end
             settle(session, os.time())
@@ -756,6 +782,7 @@ local function load(player: Player)
     snapshot(player, session)
     spawnAtPlot()
     market.join(player, (profile :: any) :: SaveBarrier.Profile)
+    session.ready=true
 end
 
 Players.PlayerRemoving:Connect(function(player)
@@ -776,23 +803,36 @@ for _, player in Players:GetPlayers() do
 end
 
 task.spawn(function()
+    local forced=false
+    while not ProfileStore.IsClosing do
+        task.wait(.25)
+        local now=os.time()
+        local special,ends=Update.event(now)
+        if special then
+            forced=true
+            event,eventEndsAt=special,ends
+        elseif forced or (event ~= "" and now >= eventEndsAt) then
+            forced=false
+            event = ""
+            eventEndsAt=0
+            nextEventAt = now + weatherRandom:NextInteger(1200, 1800) - 300
+        elseif event == "" and now >= nextEventAt then
+            event = WorldClock.eventFor(weatherRandom:NextInteger(1, 2))
+            eventEndsAt = now + 300
+        end
+        worldState:SetAttribute("EventEndsAt",eventEndsAt)
+        worldState:SetAttribute("ActiveEvent",event)
+    end
+end)
+
+task.spawn(function()
     while not ProfileStore.IsClosing do
         task.wait(TICK_SECONDS)
         local now = os.time()
         updateWeather(now)
         worldState:SetAttribute("TimeOfDay", WorldClock.phase(now - cycleStartedAt))
-        if event ~= "" and now >= eventEndsAt then
-            event = ""
-            worldState:SetAttribute("ActiveEvent", event)
-            nextEventAt = now + weatherRandom:NextInteger(1200, 1800) - 300
-        elseif event == "" and now >= nextEventAt then
-            event = WorldClock.eventFor(weatherRandom:NextInteger(1, 2))
-            eventEndsAt = now + 300
-            worldState:SetAttribute("EventEndsAt", eventEndsAt)
-            worldState:SetAttribute("ActiveEvent", event)
-        end
         for player, session in sessions do
-            if not session.trading and session.profile:IsActive() and player.Parent == Players then
+            if writable(player)==session then
                 settleIncome(session, now)
                 if Sanctuary.tryMidasDrop(session.profile.Data, now, function(min, max) return random:NextInteger(min, max) end) then
                     remote:FireClient(player, "Feedback", "Midas Paw found 1 Golden Catnip!")

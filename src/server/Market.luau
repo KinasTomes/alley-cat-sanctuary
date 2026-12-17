@@ -5,6 +5,7 @@ local Sanctuary = require(script.Parent.Sanctuary)
 local SaveBarrier = require(script.Parent.SaveBarrier)
 local MarketStore = require(script.Parent.MarketStore)
 local Market = {}
+local Update = require(script.Parent.LiveUpdate)
 
 local function display(cat: Sanctuary.Cat)
     return {
@@ -127,6 +128,7 @@ function Market.start(remote: RemoteEvent, mock: boolean, prefix: string,
 
     local function handle(player: Player, action: string, id: any, price: any): boolean
         if action:sub(1,6)~="Market" then return false end
+        if Update.draining() then return true end
         local profile = getProfile(player)
         local auto = action=="MarketSync"
         local paging = action=="MarketBrowse" or action=="MarketMore"
@@ -180,6 +182,7 @@ function Market.start(remote: RemoteEvent, mock: boolean, prefix: string,
 
     return {
         recover = recover,
+        busy = function(player: Player) return requests[player]==true end,
         onAction = function(player: Player,action: string,id: any,price: any)
             if action=="MarketSync" then return true end
             return handle(player,action,id,price)

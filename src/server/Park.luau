@@ -11,6 +11,7 @@ local CatModel = require(ReplicatedStorage.Shared.CatModel)
 local WorldClock = require(ReplicatedStorage.Shared.WorldClock)
 
 local Park = {}
+local Update = require(script.Parent.LiveUpdate)
 local Scavenging = require(script.Parent.Scavenging)
 local CAST_COOLDOWN = 10
 local START_DELAY = 0.5
@@ -70,6 +71,7 @@ function Park.start(
 
     local function connect(prompt: ProximityPrompt, run: (Player, Sanctuary.PlayerData) -> ())
         prompt.Triggered:Connect(function(player)
+            if Update.draining() then return end
             if player:GetAttribute("InPawCup") or not prompt.Enabled or not isNear(player, prompt) then
                 return
             end

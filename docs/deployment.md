@@ -23,3 +23,13 @@ Hai game Private độc lập. Trading Plaza nằm trong cùng place. Mỗi game
 ## Khi CI chặn thay đổi map
 
 Assets API có giới hạn với UnionOperation, SurfaceAppearance và một số loại khác. Pipeline chặn mọi thay đổi cây assets hoặc default.project.json so với mốc Studio trong tools/publish_place.py, kể cả thay đổi chỉ ở vị trí. Kiểm tra diff. Khi phải cập nhật bằng Studio, build file của đúng commit, đưa lên Staging, thử và duyệt trước khi lặp lại trên Production. Chỉ cập nhật BASELINE sau khi xác nhận hai nơi tương thích bằng `git rev-parse HEAD:assets HEAD:default.project.json`. Nếu hoàn tác qua mốc này, dùng Studio. Không chạy lại bộ sinh map để deploy vì có thể làm mất chỉnh sửa thủ công.
+
+## Hẹn giờ Live Update
+
+1. Cập nhật version và quà trong `src/server/ReleasePlan.luau`, nội dung bảng trong `src/client/Updates.client.luau`. Dùng version mới cho mỗi đợt quà. Deploy trước giờ mở. Lịch chỉ điều khiển quà, bảng tin và sự kiện. Các thay đổi code khác có hiệu lực ngay khi server chạy build mới.
+2. Chạy `python tools/release_plan.py "2026-12-25 00:00" --event BloodMoon --minutes 15` với ngày mong muốn theo giờ Việt Nam. Có thể dùng FishTruckSpill hoặc bỏ phần --event và --minutes.
+3. Trong Creator Hub của đúng game, mở Configs, tạo khóa chuỗi toàn cục `SanctuaryRelease`, dán nguyên dòng JSON rồi Publish config. Không dùng experiment. Mỗi game có lịch riêng. Đặt trước ít nhất 65 phút để server nhận đủ thông báo. Config có thể mất tới 5 phút để cập nhật. Chưa có khóa thì game vẫn chạy thường.
+4. Để hoãn, thay giá trị bằng lịch mới. Để hủy, đặt chuỗi `off` rồi publish. Hủy không thu hồi quà đã cấp. Sự kiện kết thúc sau thời lượng chỉ định, bảng và quà vẫn còn đến khi tắt lịch. Mỗi tài khoản nhận một lần mỗi version trong từng game.
+5. Khi cần chuyển server, chỉ sau khi đã xác minh revision đích trên đúng place, thêm `--min-place-version N` với **revision Roblox**, không dùng GitHub run ID. Server cũ có mã Live Update chờ giao dịch và minigame, lưu checkpoint rồi chuyển nhóm sang server đặt riêng cùng place. Server mới chạy bản hiện hành, không chọn được revision lịch sử. Trong Studio chỉ kiểm tra đến checkpoint. Khi lỗi, kiểm tra log và đổi lịch để thử lại. Server trước bản alpha chưa có mã này, dùng Restart outdated servers trên Creator Hub. Tắt lịch trước rollback để tránh yêu cầu chuyển tới revision cao hơn.
+
+Thử trong Studio Play trên server dùng Mock. Với file local, đặt attribute chuỗi SanctuaryRelease trên Workspace trong lúc Play. Với bản cloud, dùng ConfigService:SetTestingValue trong phiên Studio. Không lưu override vào map. Kiểm tra WorldState.ReleasePhase, ActiveEvent và RestartPreview.

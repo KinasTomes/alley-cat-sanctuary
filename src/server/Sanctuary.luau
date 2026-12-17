@@ -169,6 +169,8 @@ export type PlayerData = {
         cup: {best: number, rank: number, weeks: {[string]: number}}?,
         hiddenStyles: {[string]: boolean}?,
         journeyRewards: { [string]: boolean }?,
+        updateRewards: { [string]: boolean }?,
+        updateCheckpoint: string?,
         pendingTrade: PendingTrade?,
         listings: {[string]: Listing},
         purchase: Purchase?,

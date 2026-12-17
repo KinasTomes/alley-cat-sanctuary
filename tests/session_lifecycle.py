@@ -37,7 +37,7 @@ local Activities = require("./Activities")
 local Players = {RespawnTime=5}
 local loads, kicks, economyActions, settled = 0, 0, 0, 0
 local profileActive, near = true, true
-local player = {Parent=Players, LoadCharacterAsync=function() loads += 1 end, Kick=function() kicks += 1 end}
+local player = {Parent=Players, GetAttribute=function(self,k) return self[k] end, LoadCharacterAsync=function() loads += 1 end, Kick=function() kicks += 1 end}
 local data = Sanctuary.newProfile()
 data.unlockedZones.CityPark = true
 local profile = {Data=data, IsActive=function() return profileActive end}
