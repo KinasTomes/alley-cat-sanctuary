@@ -1,0 +1,65 @@
+name: Promote or roll back
+run-name: "${{ inputs.action }} to ${{ inputs.target }} from CI ${{ inputs.run_id }}"
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful Test and stage run ID on main
+        type: string
+        required: true
+      target:
+        type: choice
+        options: [production, staging]
+        required: true
+      action:
+        type: choice
+        options: [promote, rollback]
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    outputs:
+      artifact: ${{ steps.verify.outputs.artifact }}
+      commit: ${{ steps.verify.outputs.commit }}
+    steps:
+      - id: verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.run_id }}
+        run: |
+          [[ "$RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" > run.json
+          jq -e '.path == ".github/workflows/ci.yml" and .head_branch == "main" and
+            (.event == "push" or .event == "workflow_dispatch") and .conclusion == "success"' run.json
+          echo "artifact=staged-$RUN-$(jq -r .run_attempt run.json)" >> "$GITHUB_OUTPUT"
+          echo "commit=$(jq -r .head_sha run.json)" >> "$GITHUB_OUTPUT"
+          echo "Staged commit $(jq -r .head_sha run.json) from $(jq -r .html_url run.json)" >> "$GITHUB_STEP_SUMMARY"
+  deploy:
+    needs: verify
+    name: "${{ inputs.target }} · ${{ needs.verify.outputs.commit }}"
+    environment: ${{ inputs.target }}
+    concurrency: roblox-${{ inputs.target }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: ${{ needs.verify.outputs.artifact }}
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: dist
+      - name: Publish verified artifact
+        env:
+          ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
+          EXPECTED_COMMIT: ${{ needs.verify.outputs.commit }}
+          TARGET: ${{ inputs.target }}
+        run: python3 tools/publish_place.py "$TARGET"
