@@ -37,7 +37,11 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" > run.json
           jq -e '.path == ".github/workflows/ci.yml" and .head_branch == "main" and
             (.event == "push" or .event == "workflow_dispatch") and .conclusion == "success"' run.json
-          echo "artifact=staged-$RUN-$(jq -r .run_attempt run.json)" >> "$GITHUB_OUTPUT"
+          NAME="staged-$RUN-$(jq -r .run_attempt run.json)"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts" |
+            jq -e --arg name "$NAME" 'any(.artifacts[]; .name == $name and .expired == false)' ||
+            { echo "::error::No staged artifact. Check for a dry run or expired build."; exit 1; }
+          echo "artifact=$NAME" >> "$GITHUB_OUTPUT"
           echo "commit=$(jq -r .head_sha run.json)" >> "$GITHUB_OUTPUT"
           echo "Staged commit $(jq -r .head_sha run.json) from $(jq -r .html_url run.json)" >> "$GITHUB_STEP_SUMMARY"
   deploy:
