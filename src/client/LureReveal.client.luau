@@ -85,9 +85,9 @@ Run.RenderStepped:Connect(function()
             end
         end
         if s.cat then
-            local t=math.clamp((now-s.started)/.55,0,1)
-            local hop=if Feedback.reducedMotion() then 0 else math.sin(t*math.pi)*2
-            s.cat:PivotTo(s.origin*CFrame.new(0,s.offset+hop,t*1.8)*CFrame.Angles(0,math.pi,0))
+            local t=if Feedback.reducedMotion() then 1 else math.clamp((now-s.started)/.6,0,1)
+            s.cat:PivotTo(s.origin*CFrame.new(0,0,1.8)*Feedback.catLeap(t,1.8,2.65)
+                *CFrame.new(0,s.offset,0)*CFrame.Angles(0,math.pi,0))
             local rarity=Rarity[s.bowl:GetAttribute("LureRarity") or 1]
             s.text.Text=(mutation and mutation.." " or "")..(s.breedName or breed).." · "..string.format("%.1f kg",s.bowl:GetAttribute("LureWeight") or 3).."\nCollect · "..rarity.name
             s.text.TextColor3=rarity.color

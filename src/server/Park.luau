@@ -19,6 +19,7 @@ type Fishing = { kind: "Fishing", zone: number, id: string, prompt: ProximityPro
 type Taming = { kind: "Taming", zone: number, id: string, prompt: ProximityPrompt, run: Activities.Taming, cat: Sanctuary.Cat }
 type Activity = Fishing | Taming
 type Wild = {
+    index: number,
     cat: Sanctuary.Cat,
     model: Model,
     ends: number,
@@ -45,7 +46,7 @@ function Park.start(
     local castAt: { [Player]: number } = {}
     local scrapsAt: { [Player]: { [ProximityPrompt]: number } } = {}
     local searchStarted: { [Player]: { [ProximityPrompt]: number } } = {}
-    local wild: { [number]: Wild } = {}
+    local wild: { [number]: {Wild} } = {}
     local eventParts = Instance.new("Folder")
     eventParts.Name = "Event Scenery"
     eventParts.Parent = city.root
@@ -216,10 +217,31 @@ function Park.start(
     ground.FilterDescendantsInstances = {city.root:FindFirstChild("Approved Zones") or city.root}
     ground.RespectCanCollide = true
 
-    local function spawnWild(zone: number, now: number, bonus: boolean?)
-        local key = if bonus then 6 else zone
+    local function spawnWild(zone: number, slot: number, now: number)
+        local key = zone .. "_" .. slot
         local area = city.wildZones[zone]
-        local previous = wild[key]
+        local pack = wild[zone]
+        local previous = pack[slot]
+        -- Start randomly, then maximize distance to the nearest active den.
+        local spill = zone == 4 and shownEvent == "FishTruckSpill"
+        local index = if previous then previous.index else slot
+        if spill and slot <= 2 then
+            index = slot
+        elseif #pack == 0 then
+            index = random:NextInteger(1, #area.spots)
+        else
+            local best = 0
+            for i, candidate in area.spots do
+                if previous and previous.index == i then continue end
+                local score = math.huge
+                for other, active in pack do
+                    if other ~= slot then
+                        score = math.min(score, (candidate.Position - area.spots[active.index].Position).Magnitude)
+                    end
+                end
+                if score > best then best, index = score, i end
+            end
+        end
         if previous then
             previous.model:Destroy()
         end
@@ -227,15 +249,14 @@ function Park.start(
             return random:NextInteger(min, max)
         end, true, world(math.floor(now)))
         local model = CatModel.create(cat.breedId, Sanctuary.catScale(cat.weight), cat.trait, cat.mutation)
-        local spill = zone == 4 and world(math.floor(now)).event == "FishTruckSpill"
-        local index = if spill then (if bonus then 2 else 1) else random:NextInteger(1, #area.spots)
         local spot = area.spots[index]
         local ends = now + random:NextInteger(180, 300)
         model:SetAttribute("Den", "Den " .. zone .. "-" .. index)
         model:SetAttribute("LeavesAt", ends)
         model:SetAttribute("EventHunt", spill or (zone == 5 and shownEvent == "BloodMoon"))
         model:SetAttribute("WildId", cat.uid)
-        model:SetAttribute("WildZone", key)
+        model:SetAttribute("WildZone", zone)
+        model:SetAttribute("WildSlot", key)
         model:SetAttribute("Rarity",Sanctuary.breedRarity(cat.breedId))
         model:SetAttribute("BreedName",Sanctuary.breedName(cat.breedId))
         -- Markers centre the prompt at hand height. Ground the scaled cat separately.
@@ -246,11 +267,11 @@ function Park.start(
         prompt.ObjectText = (cat.mutation and cat.mutation .. " " or "") .. Sanctuary.breedName(cat.breedId)
         CollectionService:AddTag(model, "WildCat")
         model.Parent = area.root
-        local encounter: Wild = { cat = cat, model = model, ends = ends, claimed = {} }
-        wild[key] = encounter
+        local encounter: Wild = { index = index, cat = cat, model = model, ends = ends, claimed = {} }
+        pack[slot] = encounter
         connect(prompt, function(player, data)
             local startedAt = time()
-            if wild[key] ~= encounter or startedAt >= encounter.ends or Sanctuary.zone(data) < zone or activities[player] then
+            if wild[zone][slot] ~= encounter or scheduledRefresh[zone] or startedAt >= encounter.ends or Sanctuary.zone(data) < zone or activities[player] then
                 return
             end
             local rarity = Sanctuary.breedRarity(cat.breedId)
@@ -280,8 +301,17 @@ function Park.start(
             })
         end)
     end
+    local function refreshZone(zone: number, now: number)
+        for _, encounter in wild[zone] or {} do encounter.model:Destroy() end
+        wild[zone] = {}
+        local extra = (zone == 4 and shownEvent == "FishTruckSpill") or (zone == 5 and shownEvent == "BloodMoon")
+        local count = if zone <= 3 or extra then 3 else 2
+        for slot = 1, math.min(count, #city.wildZones[zone].spots) do
+            spawnWild(zone, slot, now)
+        end
+    end
     for zone in city.wildZones do
-        spawnWild(zone, time())
+        refreshZone(zone, time())
     end
 
     local function changeEvent(name: string)
@@ -400,13 +430,10 @@ function Park.start(
             end
             local name = world(math.floor(now)).event or ""
             if name ~= shownEvent then changeEvent(name) end
-            for key, encounter in wild do
-                if now >= encounter.ends then
-                    if key < 6 then
-                        spawnWild(key, now)
-                    elseif shownEvent == "FishTruckSpill" then
-                        spawnWild(4, now, true)
-                    end
+            for zone, pack in wild do
+                if scheduledRefresh[zone] then continue end
+                for slot, encounter in pack do
+                    if now >= encounter.ends then spawnWild(zone, slot, now) end
                 end
             end
             for zone in scheduledRefresh do
@@ -419,15 +446,7 @@ function Park.start(
                 end
                 if not occupied then
                     scheduledRefresh[zone] = nil
-                    spawnWild(zone, now)
-                    if zone == 4 then
-                        if shownEvent == "FishTruckSpill" then
-                            spawnWild(4, now, true)
-                        elseif wild[6] then
-                            wild[6].model:Destroy()
-                            wild[6] = nil
-                        end
-                    end
+                    refreshZone(zone, now)
                 end
             end
         end
@@ -437,9 +456,11 @@ function Park.start(
         busy = function(player: Player) return activities[player] ~= nil end,
         onAction = onAction,
         restore = function(player: Player)
-            for zone, encounter in wild do
-                if encounter.claimed[player.UserId] then
-                    player:SetAttribute("ClaimedWildId" .. zone, encounter.cat.uid)
+            for _, pack in wild do
+                for _, encounter in pack do
+                    if encounter.claimed[player.UserId] then
+                        player:SetAttribute("ClaimedWildId" .. encounter.model:GetAttribute("WildSlot"), encounter.cat.uid)
+                    end
                 end
             end
         end,

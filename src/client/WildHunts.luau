@@ -1,6 +1,7 @@
 --!strict
 -- Each player sees only their own unspent encounters. The server owns all rolls and claims.
 local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
 local CollectionService = game:GetService("CollectionService")
 local Rarity = require(game.ReplicatedStorage.Shared.Rarity)
 local Feedback = require(script.Parent.GameFeedback)
@@ -42,8 +43,8 @@ local function watch(model: Instance, unlocked: () -> number, notify: (string) -
     end
     if not prompt or not model.Parent then return end
     local anchor = prompt.Parent :: BasePart
-    local key = model:GetAttribute("WildZone")
-    local zone = if key==6 then 4 else key
+    local key = model:GetAttribute("WildSlot")
+    local zone = model:GetAttribute("WildZone")
     local id = model:GetAttribute("WildId")
     local rank = model:GetAttribute("Rarity") or 1
     local tier = Rarity[rank]
@@ -80,6 +81,9 @@ local function watch(model: Instance, unlocked: () -> number, notify: (string) -
     local rest = CFrame.identity
     local moving, announced, approached = false,false,false
     local visible: boolean? = nil
+    local jumped = false
+    local takeoff = 0
+    local landing: {[BasePart]: CFrame} = {}
     local function setVisible(obj: Instance)
         if obj:IsA("BasePart") and obj~=anchor then
             obj.LocalTransparencyModifier = if visible then 0 else 1
@@ -112,7 +116,27 @@ local function watch(model: Instance, unlocked: () -> number, notify: (string) -
         end
         if visible ~= (available and near) then
             visible = available and near
+            if visible and not jumped then
+                jumped = true
+                if not Feedback.reducedMotion() then
+                    settle()
+                    takeoff = now
+                    -- Leave the prompt fixed so distance checks still use the server spot.
+                    for _,part in model:GetDescendants() do
+                        if part:IsA("BasePart") and part ~= anchor then landing[part] = part.CFrame end
+                    end
+                end
+            end
             for _,obj in model:GetDescendants() do setVisible(obj) end
+        end
+        if next(landing) then
+            local t = if visible and not Feedback.reducedMotion() then math.clamp((now-takeoff)/.62,0,1) else 1
+            local origin = CFrame.new(anchor.Position - Vector3.yAxis)
+            local delta = origin * Feedback.catLeap(t,if zone==2 then 2.6 else 3,3.25) * origin:Inverse()
+            for part,cf in landing do
+                if part.Parent then part.CFrame = if t==1 then cf else delta * cf end
+            end
+            if t==1 then table.clear(landing) end
         end
         if available and not announced and (rank>=3 or event) then
             announced = true
@@ -139,7 +163,7 @@ local function watch(model: Instance, unlocked: () -> number, notify: (string) -
         else
             settle()
         end
-        task.wait(if moving then .04 else .18)
+        if next(landing) then RunService.PreRender:Wait() else task.wait(if moving then .04 else .18) end
     end
     added:Disconnect()
     settle()

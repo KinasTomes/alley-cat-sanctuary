@@ -21,6 +21,14 @@ function Feedback.reducedMotion(): boolean
     return Feedback.reduced or (ok and value == true)
 end
 
+-- Offset from the landing point. All hideouts open toward world +Z.
+function Feedback.catLeap(t: number, distance: number, height: number): CFrame
+    if t >= 1 then return CFrame.identity end
+    local lift = 4 * t * (1 - t) * height
+    local pitch = math.rad(18) * math.sin(2 * math.pi * t)
+    return CFrame.new(0, lift, (t - 1) * distance) * CFrame.Angles(-pitch, 0, 0)
+end
+
 function Feedback.play(kind: string)
     if Feedback.muted or os.clock()-(lastPlayed[kind] or -math.huge)<.1 then return end
     local entry = catalog[kind]

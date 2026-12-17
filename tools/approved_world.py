@@ -290,7 +290,7 @@ def apply(district,scenery,review):
             px,pz=x,z-2.1
             if i%2:
                 for dx,dz,r in [(-.8,0,1.2),(.7,-.2,1.35),(0,-.7,1.5)]:
-                    p=part(station,"Foliage",(px+dx,1+r*.5,pz+dz),(r*1.6,r*1.4,r*1.4),"55ab49","grass","ball")
+                    p=part(station,"Foliage",(px+dx,1+r*.7,pz+dz),(r*2,r*1.8,r*1.7),"55ab49","grass","ball")
             else:
                 for dx,dz,w,h,d in [(0,-1,3,1.8,.15),(-1.4,0,.15,1.8,2),(1.4,0,.15,1.8,2),(0,0,2.8,.15,2)]:
                     part(station,"Carton",(px+dx,1+h/2,pz+dz),(w,h,d),"bd8c50","wood")
@@ -352,7 +352,7 @@ def hunting_cover(district, masters):
     folder,_=item(district,"Folder","Wild Hideouts")
     layout=[
         (district,[(474,.04,431),(609,.04,464),(460,.04,333),(590,.04,306)]),
-        (child(district,"Old Town"),[(865,0,452),(716,0,394),(772,0,478),(895,0,357)]),
+        (child(district,"Old Town"),[(865,0,452),(716,0,394),(772,0,478),(892,0,344)]),
         (child(district,"Fisherman's Pier"),[(1168,.8772,320),(1110,.155,487),(986,.07,387),(1052,.09,455)]),
         (child(district,"Mansion Rooftops"),[(1191,41.7544,101),(1197,41.7544,201),(1058,30,204),(1100,34,150)]),
     ]
@@ -394,7 +394,7 @@ def hunting_cover(district, masters):
                 mesh("Planter",0,-3,1.65)
             else:
                 for j in range(-2,3):
-                    piece("Shrub",j*1.15,1.05,-2.6+.26*abs(j),(2.6,3.2-.52*abs(j),2.8),
+                    piece("Shrub",j*1.15,1.45,-2.6+.26*abs(j),(3.4,4-.52*abs(j),3.4),
                           ("27865a","39ae54","57bd48")[abs(j)],"grass","ball")
             for side in (-1,1):
                 for j in range(5):
